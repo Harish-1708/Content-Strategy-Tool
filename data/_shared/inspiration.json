@@ -122,6 +122,78 @@
    "adapted": {
     "defi_snacks": {
      "claims_needed": [],
+     "concept": "Defi Snacks",
+     "cta": "Find your pop.",
+     "hook": "Satisfaction starts with a pop.",
+     "moments": [
+      "a bubble wrap pop",
+      "a crisp snap",
+      "a ripple of texture",
+      "a satisfying squeeze",
+      "a light tap"
+     ],
+     "music_feel": "light, crisp, rhythmic with ASMR-like sound design",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Sensory Fit",
+     "cta": "Step into Swoveralls.",
+     "hook": "That feeling when everything just clicks.",
+     "moments": [
+      "A crisp, metallic snap of a button locking into place",
+      "The smooth, rhythmic glide of a heavy-duty zipper",
+      "The tactile slide of a strap settling over a shoulder",
+      "The satisfying brush of fabric as the fit settles",
+      "The final, perfect click of a buckle"
+     ],
+     "music_feel": "Light, crisp, rhythmic with ASMR-like sound design",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-24T00:19:39Z",
+   "id": "web-deb1aa9c",
+   "marketing": {
+    "creative": true,
+    "originality": 0.72,
+    "resonance": 0.88,
+    "score": 0.824,
+    "trend": null,
+    "trend_basis": "no public numbers: trend not scored",
+    "v": 2,
+    "verdict": "strong",
+    "why": "The sensory equivalence hook is a clever, reusable ad structure that strongly resonates with snack buyers by linking product satisfaction to universal tactile pleasures, though performance metrics are"
+   },
+   "mechanism": {
+    "emotion": "sensory delight and craving",
+    "fit": 0.85,
+    "format": "short-form video ad",
+    "hook": "equates the product with universally satisfying sensory micro-actions like popping bubble wrap",
+    "music_feel": "light, crisp, rhythmic with ASMR-like sound design",
+    "occasions": [
+     "snack breaks",
+     "afternoon slump",
+     "stress relief",
+     "self-care",
+     "back-to-school"
+    ],
+    "structure": "open on a recognizable tactile pleasure, build through a quick montage of satisfying moments, then land on the product bite as the final payoff",
+    "why": "The mechanism of borrowing universal micro-pleasures to frame a product as a satisfying payoff can transfer across many categories and moments."
+   },
+   "not_adapted": [
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe is exceptionally soft and comfortable; DudeRobe provides a cozy, satisfying tactile experience"
+   ],
+   "signals": {
+    "posted": "Aug 14, 20"
+   },
+   "source": "web",
+   "title": "Tasty Nutritious Snack Campaigns: ALOHA Launches the Deliciously Satisfying Campaign",
+   "url": "https://www.trendhunter.com/trends/deliciously-satisfying"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
      "concept": "Nostalgic Bites",
      "cta": "Indulge in the nostalgia, savor the unknown",
      "hook": "Forgotten flavors in the haze",
@@ -1320,6 +1392,66 @@
    "source": "archive",
    "title": "Lore (deep dive): Iji The Traitor, or “why” Iji is covered in black flames",
    "url": "https://www.reddit.com/r/EldenRingLoreTalk/comments/1s2nfy2/lore_deep_dive_iji_the_traitor_or_why_iji_is/"
+  },
+  {
+   "adapted": {
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Snap",
+     "cta": "Tap to discover the full Swoveralls collection now!",
+     "hook": "First snap of the Swoveralls surprise—watch it vanish in a flash!",
+     "moments": [
+      "Extreme close‑up POV of a Swoveralls item being unwrapped, the fabric rippling with a crisp snap sound",
+      "Fast‑forwarded montage of the item being tossed, folded, and revealed from multiple angles",
+      "Amplified focus on texture as the weave glistens and rustles",
+      "Empty space where the item was, looping back to the start"
+     ],
+     "music_feel": "High‑energy upbeat electronic beat synced to rapid cuts, layered with amplified ",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2026-12-24T00:19:39Z",
+   "id": "youtube-56ad5b15",
+   "marketing": {
+    "creative": true,
+    "originality": 0.55,
+    "resonance": 0.78,
+    "score": 0.732,
+    "trend": 0.92,
+    "trend_basis": "116M views and 2.1M likes show strong algorithmic favor",
+    "v": 2,
+    "verdict": "strong",
+    "why": "The zero-intro, fast-forward ASMR structure is a highly reusable sensory hook that performs exceptionally well with snack audiences, though the sped-up eating format is already an established niche."
+   },
+   "mechanism": {
+    "emotion": "Playful sensory satisfaction and oddly comforting curiosity.",
+    "fit": 0.9,
+    "format": "Vertical short-form video featuring extreme close-up POV of themed food being eaten rapidly in fast-forward with amplifi",
+    "hook": "The first exaggerated crunch or bite of an oddly shaped item, paired with \"sped up\" text that promises quick, satisfying disappearance.",
+    "music_feel": "Either pure amplified ASMR with no music, or a fast, upbeat rhythmic track synce",
+    "occasions": [
+     "late-night scroll",
+     "snack breaks",
+     "study/focus sessions",
+     "product launches",
+     "unboxings",
+     "food holidays"
+    ],
+    "structure": "Zero-intro immediate action → rapid montage of bites from multiple angles → focus on texture and sound → clean plate/empty wrapper loop point.",
+    "why": "The mechanism—fast-forwarded close-up consumption with amplified sound—transfers to any edible or tangible product because it relies on sensory speed rather than a specific topic."
+   },
+   "not_adapted": [
+    "defi_snacks: the adaptation wrote the brand as 'Defi Snack' instead of 'Defi Snacks'",
+    "duderobe: claim(s) not verifiable from the brand's catalogue or approved claims: DudeRobe product category and any specific product shown; comfort/feel/material/fit claims implied by 'settle' and texture visuals; any availability or performance claim implied by the CTA"
+   ],
+   "signals": {
+    "comments": 13341,
+    "likes": 2151987,
+    "views": 116920809
+   },
+   "source": "youtube",
+   "title": "asmr EMOJI FOOD eating sounds(sped up)",
+   "url": "https://www.youtube.com/watch?v=3ugenmDRQZA"
   },
   {
    "adapted": {
@@ -5671,150 +5803,6 @@
    "source": "web",
    "title": "Love this snack idea! | Olivia",
    "url": "https://www.facebook.com/WatchTheOliviaShow/videos/love-this-snack-idea-grapes-snacks-healthysnack-catepillars-funfood-fooddisplay/637036692698747/"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [],
-     "concept": "HolidaySnackFrenzy",
-     "cta": "Get your Defi Snacks now and make this holiday unforgettable!",
-     "hook": "'Steal these snack ideas before dinner starts'",
-     "moments": [
-      "Filming a Defi Snacks tasting competition",
-      "Capturing the joy of decorating Defi Snacks-themed cookies",
-      "Recording a heartwarming Defi Snacks gift exchange"
-     ],
-     "music_feel": "Upbeat and festive",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [],
-     "concept": "DudeRobe Holiday Moments",
-     "cta": "Get your DudeRobe for the holidays",
-     "hook": "'Steal these cozy ideas before the game starts'",
-     "moments": [
-      "Wearing DudeRobe by the fireplace",
-      "Lounging in DudeRobe while watching a holiday movie",
-      "Giving DudeRobe as a gift to a friend"
-     ],
-     "music_feel": "Upbeat and festive",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [],
-     "concept": "Swoveralls Holiday Magic",
-     "cta": "...get your Swoveralls for the holidays",
-     "hook": "'Steal these cozy moments before the night ends'",
-     "moments": [
-      "Snuggling up by the fireplace in Swoveralls",
-      "Making holiday cookies while wearing Swoveralls",
-      "Having a family game night in matching Swoveralls"
-     ],
-     "music_feel": "...upbeat and festive",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-19T03:35:58Z",
-   "id": "web-83fe9075",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.694,
-    "trend": null,
-    "trend_basis": "no public numbers: trend not scored",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "This holiday-themed short video format with a clear hook and structure could be reused to create engaging content for our audiences, such as Defi Snacks, DudeRobe, and Swoveralls, by incorporating our"
-   },
-   "mechanism": {
-    "emotion": "Excitement and nostalgia for holiday moments",
-    "fit": 0.8,
-    "format": "Holiday-themed short video",
-    "hook": "'Steal these ideas before dinner starts' creates urgency",
-    "music_feel": "Upbeat and festive",
-    "occasions": [
-     "Christmas",
-     "Holidays",
-     "Family gatherings"
-    ],
-    "structure": "'3 things to film' provides a clear and concise list",
-    "why": "The mechanism of providing a simple, actionable list of ideas to capture memories during a specific occasion can be reused by any brand to create engaging holiday content."
-   },
-   "not_adapted": [],
-   "signals": {},
-   "source": "web",
-   "title": "3 things to film with your family this Christmas (steal these before dinner starts) 🎄 Save this so you don't forget when everyone's together. Comment “TRENDING”",
-   "url": "https://www.instagram.com/reel/DhGVvkdsYZj/"
-  },
-  {
-   "adapted": {
-    "duderobe": {
-     "claims_needed": [],
-     "concept": "DudeRobe Memories",
-     "cta": "Wrap yourself in the warmth of DudeRobe",
-     "hook": "Remember the coziest moments with the crew?",
-     "moments": [
-      "Laughing with friends by the campfire",
-      "Lounging around after a long surf session",
-      "Sharing stories on a chilly winter night",
-      "Having a backyard BBQ on a sunny day",
-      "Relaxing after a big game with teammates"
-     ],
-     "music_feel": "Mellow acoustic guitar",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [],
-     "concept": "Swoveralls Memories",
-     "cta": "Wrap yourself in the warmth of Swoveralls",
-     "hook": "Do you remember the first time you felt cozy?",
-     "moments": [
-      "laughing with friends on a chilly evening",
-      "snuggling up by the fireplace",
-      "having a family game night",
-      "enjoying a warm cup of coffee on a cold morning",
-      "reading a favorite book on a rainy day"
-     ],
-     "music_feel": "mellow acoustic tunes",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-19T03:35:58Z",
-   "id": "web-81fee517",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.694,
-    "trend": null,
-    "trend_basis": "no public numbers: trend not scored",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "The nostalgic montage format with a clear emotional narrative and sentimental music can evoke a strong sense of shared experience and warmth among audiences, making it a compelling creative mechanism "
-   },
-   "mechanism": {
-    "emotion": "Warmth, sentimentality, and a sense of shared experience",
-    "fit": 0.9,
-    "format": "Nostalgic montage with a mix of visuals and storytelling",
-    "hook": "Nostalgic trigger, often using retro elements or sentimental music",
-    "music_feel": "Mellow, acoustic, or classic holiday tunes",
-    "occasions": [
-     "Holidays",
-     "Anniversaries",
-     "Summer",
-     "Back-to-school"
-    ],
-    "structure": "Emotional narrative with a clear beginning, middle, and end",
-    "why": "The mechanism of nostalgia can be applied to various brands and occasions, evoking a universal emotional response that transcends specific products or services."
-   },
-   "not_adapted": [
-    "defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks are available during holidays; Defi Snacks are suitable for picnics; Defi Snacks have a variety of flavors; Defi Snacks can be a comfort food"
-   ],
-   "signals": {},
-   "source": "web",
-   "title": "Nostalgia in Holiday Marketing: Is It Enough or Just a Trend?",
-   "url": "https://www.facebook.com/WalkWest/videos/is-nostalgia-the-secret-ingredient-to-holiday-marketing-from-pradas-hand-drawn-c/1148178844612488/"
   }
  ],
  "judged_this_run": 48,
@@ -5822,887 +5810,6 @@
  "marketing_version": 2,
  "note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent",
  "pending": [
-  {
-   "mech": {
-    "emotion": "Mild shock, curiosity, amusement, and 'wow' surprise; low-stakes entertainment t",
-    "fit": 0.92,
-    "format": "Vertical short-form listicle: rapid-fire numbered or titled clips with text overlays and voiceover, presented as a numbe",
-    "hook": "Curiosity-gap title + shocked emoji ('Unusual Jobs Around The World - 2 😱') promising rare, unknown examples that trigger 'I had no idea that was a job' reactio",
-    "music_feel": "Upbeat, quirky, fast-tempo instrumental with playful sound effects (dings, whoos",
-    "occasions": [
-     "evergreen scrolling",
-     "late-night binge",
-     "back-to-school learning mood",
-     "weekend downtime",
-     "career curiosity moments"
-    ],
-    "structure": "Hook/title card -> 6-10 quick-cut segments (3-15 seconds each) showing a job title, a one-sentence weird fact, and matching B-roll -> fast outro/loop or series CTA.",
-    "why": "The mechanism is a reusable curiosity-gap listicle that any brand can adapt to 'unusual facts about [their category]' without needing the original subject matter."
-   },
-   "ref": {
-    "id": "youtube-5d2f63e5",
-    "scout": {
-     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
-     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
-     "lane": "transfer",
-     "parent": "",
-     "query": "unconventional job description video"
-    },
-    "signals": {
-     "comments": 4863,
-     "likes": 1351747,
-     "views": 49912050
-    },
-    "source": "youtube",
-    "text": "#factaholic #facts #facthilic #factholic #factoholic",
-    "title": "Unusual Jobs Around The World - 2 😱",
-    "url": "https://www.youtube.com/watch?v=gdhL6w3hs0I"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Excitement and empowerment",
-    "fit": 0.92,
-    "format": "Short direct‑to‑camera tutorial with on‑screen text and rapid cuts",
-    "hook": "Bold time‑bound promise (e.g., “Give me 15 mins…”) that guarantees a transformation",
-    "music_feel": "Upbeat, fast‑tempo electronic/motivational track",
-    "occasions": [
-     "product launch",
-     "brand awareness campaign",
-     "educational content series",
-     "holiday promotions",
-     "new‑year resolutions",
-     "back‑to‑school"
-    ],
-    "structure": "Hook claim → quick credibility flash → step‑by‑step demo with visual proof → strong CTA",
-    "why": "A fast, tangible promise paired with rapid visual pacing creates a universally reusable hook for any brand seeking quick‑win messaging."
-   },
-   "ref": {
-    "id": "youtube-4c439115",
-    "signals": {
-     "comments": 1448,
-     "likes": 53940,
-     "posted": "2025-07-03",
-     "views": 1303515
-    },
-    "source": "youtube",
-    "text": "Get my free guide on how to build a winning content system (1B+ views, 1M+ followers): https://shortformsystem.co",
-    "title": "Give me 15 mins, and I'll make your hooks impossible to skip",
-    "url": "https://www.youtube.com/watch?v=2byPP_9F0-Q"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Aspiration and curiosity",
-    "fit": 1.0,
-    "format": "Rapid-fire listicle",
-    "hook": "Aspirational promise of a high-value outcome",
-    "music_feel": "High-energy, rhythmic, and driving",
-    "occasions": [
-     "New Year's resolutions",
-     "Graduation/Back-to-school",
-     "Seasonal planning",
-     "Product launches",
-     "Educational series"
-    ],
-    "structure": "Bold opening claim followed by a fast-paced sequence of categorized options, each paired with a brief justification or key metric, ending with a summary or CTA.",
-    "why": "The 'Top X ways to achieve [Desired Result]' format is a universal template for any brand that offers a solution, a product, or expert advice."
-   },
-   "ref": {
-    "id": "youtube-7b6950c3",
-    "scout": {
-     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
-     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
-     "lane": "transfer",
-     "parent": "",
-     "query": "unconventional job description video"
-    },
-    "signals": {
-     "comments": 990,
-     "likes": 174181,
-     "views": 3435613
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "Careers that can make you rich",
-    "url": "https://www.youtube.com/watch?v=SDRxm5qBvT0"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "curiosity and surprise leading to excitement",
-    "fit": 0.92,
-    "format": "short-form vertical video (15‑30 s) with rapid visual effects",
-    "hook": "instant eye‑catching visual effect (glitch, color pop, motion) that appears in the first 2 seconds",
-    "music_feel": "high‑energy, sync‑opated beat that matches the cuts",
-    "occasions": [
-     "product launch",
-     "seasonal sale",
-     "brand awareness",
-     "holiday campaign",
-     "back‑to‑school",
-     "new collection"
-    ],
-    "structure": "hook → quick montage of variations → reveal of product/message → brief CTA",
-    "why": "The visual‑effect hook is platform‑agnostic and instantly grabs attention, making it reusable across brands and contexts."
-   },
-   "ref": {
-    "id": "youtube-e0572679",
-    "signals": {
-     "comments": 384,
-     "likes": 7582,
-     "posted": "2025-08-17",
-     "views": 2373124
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "The Visual Hook: Effects That Stop the Scroll",
-    "url": "https://www.youtube.com/watch?v=KNWzNymtKkU"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "curiosity",
-    "fit": 0.8,
-    "format": "series of short videos",
-    "hook": "animated sequence",
-    "music_feel": "upbeat and energetic",
-    "occasions": [
-     "gifts",
-     "summer",
-     "back-to-school"
-    ],
-    "structure": "single detail or secret per video",
-    "why": "provides a unique and engaging way to reveal information about a brand"
-   },
-   "ref": {
-    "id": "youtube-c378f5cb",
-    "scout": {
-     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
-     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
-     "lane": "transfer",
-     "parent": "",
-     "query": "unconventional job description video"
-    },
-    "signals": {
-     "comments": 96,
-     "likes": 1652,
-     "views": 426241
-    },
-    "source": "youtube",
-    "text": "KRS VLOGS D10 CHART - https://krschannel.thinkific.com/courses/Krs-vlogs",
-    "title": "Hidden Details & Secrets of your Career (your exact job description)",
-    "url": "https://www.youtube.com/watch?v=6ndlv-0yyCU"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Curiosity mixed with urgency and empowerment—the viewer feels they are getting a",
-    "fit": 0.92,
-    "format": "Vertical talking-head educational short with fast cuts, on-screen keyword captions, and a direct-to-camera authority sta",
-    "hook": "A specific, large-number credential (\"I Studied 1,000 Hooks\") paired with a contrarian promise (\"Here's How to ACTUALLY Go Viral\") that creates an immediate cur",
-    "music_feel": "Driving, syncopated background track with rhythmic cuts and subtle rises that ma",
-    "occasions": [
-     "product launch",
-     "back-to-school",
-     "New Year / resolution season",
-     "campaign kickoff",
-     "evergreen educational content"
-    ],
-    "structure": "Problem (common hooks fail) → Authority proof (volume of study) → Reusable framework/pattern → Quick examples → Low-friction CTA (free analysis).",
-    "why": "The numbered-study hook and listicle teaching structure are subject-agnostic and let any brand position itself as an expert sharing a proven shortcut."
-   },
-   "ref": {
-    "id": "youtube-9ab94986",
-    "signals": {
-     "comments": 745,
-     "likes": 25153,
-     "posted": "2025-07-07",
-     "views": 911116
-    },
-    "source": "youtube",
-    "text": "Free Profile & Content Analysis: https://lab.heydominik.com/analyze?video=Xqy9L-88wcw",
-    "title": "I Studied 1,000 Hooks, Here’s How to ACTUALLY Go Viral",
-    "url": "https://www.youtube.com/watch?v=Xqy9L-88wcw"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Urgency, FOMO, and empowerment from getting paid-level results for free",
-    "fit": 0.9,
-    "format": "Disruptor-claim tutorial: \"[Free/New X] just replaced [Established Y, Z, W] (Complete [Category] Stack)\"",
-    "hook": "A bold, money-saving replacement claim that a free tool makes established paid platforms obsolete",
-    "music_feel": "Driving, upbeat electronic/tech beat with rhythmic cuts and rise-and-drop transi",
-    "occasions": [
-     "New Year career/resolution season",
-     "Back-to-school and graduation",
-     "Post-holiday job-search spike",
-     "Product-launch or tool-discount moments",
-     "General financial-reset periods"
-    ],
-    "structure": "Bold replacement hook → quick proof/demo of the new stack → step-by-step walkthrough replacing each legacy tool → CTA to join a free community",
-    "why": "The \"new free thing replaced expensive incumbents\" claim plus a step-by-step stack and community CTA is a plug-and-play mechanism for any product category."
-   },
-   "ref": {
-    "id": "youtube-67e9afc8",
-    "scout": {
-     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
-     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
-     "lane": "transfer",
-     "parent": "",
-     "query": "unconventional job description video"
-    },
-    "signals": {
-     "comments": 283,
-     "likes": 12247,
-     "views": 417344
-    },
-    "source": "youtube",
-    "text": "🔗 JOIN OUR FREE AI COMMUNITY",
-    "title": "Google's FREE AI Just Replaced LinkedIn, Naukri, and Indeed (Complete Job Hunt Stack)",
-    "url": "https://www.youtube.com/watch?v=L110osBj5Kk"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Curiosity mixed with urgency and empowerment (fear of being ignored, desire for ",
-    "fit": 0.95,
-    "format": "Short-form educational tutorial (talking head with on-screen text overlays and example clips)",
-    "hook": "First-3-seconds pattern interrupt: a direct-address claim or question about why most Reels fail, delivered before any logo or intro",
-    "music_feel": "Trending, mid-tempo instrumental with clear beat drops synced to text appearance",
-    "occasions": [
-     "Product launch",
-     "Seasonal campaign",
-     "Back-to-school",
-     "Holiday promo",
-     "Brand awareness push"
-    ],
-    "structure": "Hook → Problem (low retention) → Hook taxonomy (3–5 repeatable types) → Before/after micro-examples → Save/share CTA",
-    "why": "The hook-first, example-driven tutorial structure is completely brand-agnostic and can be applied to any product or seasonal moment."
-   },
-   "ref": {
-    "id": "youtube-8e79be6e",
-    "signals": {
-     "comments": 4924,
-     "likes": 23758,
-     "posted": "2024-04-02",
-     "views": 874169
-    },
-    "source": "youtube",
-    "text": "Viral Hooks Ideas for Reels and Videos | Viral Hook Ideas | Tips to Write a Hook | Hemant Vyas",
-    "title": "Viral Hooks Ideas for Reels and Videos | Viral Hook Ideas | Tips to Write a Hook | Hemant Vyas",
-    "url": "https://www.youtube.com/watch?v=O65BfiQKj1Q"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Absurdist humor mixed with destructive satisfaction and high-energy chaos.",
-    "fit": 0.9,
-    "format": "Fake-profession absurdity short: creators adopt a ridiculous job title (Professional Couch Testers) and subject a mundan",
-    "hook": "Deadpan declaration of a fake profession followed immediately by extreme physical abuse of an ordinary object.",
-    "music_feel": "Aggressive, bass-heavy build-up with sudden drops timed to impacts; comedic unde",
-    "occasions": [
-     "Product durability demos",
-     "Furniture/home goods sales",
-     "Moving season",
-     "Back-to-school dorm essentials",
-     "April Fools' Day",
-     "Black Friday/Cyber Monday",
-     "Brand awareness stunts"
-    ],
-    "structure": "1) Title card/intro establishing the fake job; 2) Montage of escalating tests (jumping, crashing, vehicles, explosives); 3) Slow-mo destruction money shot; 4) Creator reaction/debrief.",
-    "why": "The fake-profession plus escalating destruction framework is subject-agnostic and lets any brand turn a mundane product into a spectacle."
-   },
-   "ref": {
-    "id": "youtube-cc3795c5",
-    "scout": {
-     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
-     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
-     "lane": "transfer",
-     "parent": "",
-     "query": "professional couch tester ad"
-    },
-    "signals": {
-     "comments": 13,
-     "likes": 1298,
-     "views": 78105
-    },
-    "source": "youtube",
-    "text": "@WestenChamplin",
-    "title": "Professional Couch Testers",
-    "url": "https://www.youtube.com/watch?v=6NvX_CZ18PE"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Aspirational urgency mixed with creator empowerment",
-    "fit": 0.9,
-    "format": "Talking-head tutorial with on-screen text overlays and quick-cut B-roll of social media examples",
-    "hook": "A bold promise in the first 3 seconds about unlocking viral reach or blowing up content, often demonstrated by showing a flat vs. high-performing hook side-by-s",
-    "music_feel": "Upbeat, rhythmic, build-and-drop creator-economy track that punctuates each exam",
-    "occasions": [
-     "product launch",
-     "back-to-school",
-     "holiday sale",
-     "brand awareness push",
-     "new account kickoff"
-    ],
-    "structure": "Problem (low engagement) → Promise (hook framework) → Numbered hook types with visual examples → CTA with limited-time discount code",
-    "why": "The hook-then-framework-then-CTA skeleton is subject-agnostic and can be layered over any product or seasonal moment."
-   },
-   "ref": {
-    "id": "youtube-3277a799",
-    "signals": {
-     "comments": 368,
-     "likes": 14228,
-     "posted": "2025-10-31",
-     "views": 418838
-    },
-    "source": "youtube",
-    "text": "▶epidemic Sounds- 50% for three months (Discount code- NSB50)",
-    "title": "How to Create VIRAL VIDEO HOOKS (and blow up your Content)",
-    "url": "https://www.youtube.com/watch?v=_1FOJwqpZk8"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Playful skepticism and amused curiosity",
-    "fit": 0.92,
-    "format": "Mock-expert POV skit",
-    "hook": "Absurd professional title applied to an ordinary object (\"professional couch testers\" for a car interior)",
-    "music_feel": "Light, quirky, mock-serious instrumental with steady vlog pacing",
-    "occasions": [
-     "product launch",
-     "seasonal campaign",
-     "DIY/how-to",
-     "brand awareness",
-     "unboxing"
-    ],
-    "structure": "Introduce fake experts → perform exaggerated testing ritual → deliver deadpan verdict",
-    "why": "The fake-professional testing frame transfers to any product by swapping the object while keeping the deadpan ritual intact."
-   },
-   "ref": {
-    "id": "youtube-4125edd1",
-    "scout": {
-     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
-     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
-     "lane": "transfer",
-     "parent": "",
-     "query": "professional couch tester ad"
-    },
-    "signals": {
-     "comments": 10,
-     "likes": 2080,
-     "views": 73974
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "Westen and the professional couch testers #automobile #diy",
-    "url": "https://www.youtube.com/watch?v=MABUvyRQyGQ"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Curiosity, urgency, and empowerment (FOMO plus insider-knowledge framing)",
-    "fit": 0.92,
-    "format": "Educational listicle short-form video: \"Steal these 5 [tactics] to go VIRAL\"",
-    "hook": "Direct imperative promise with a number and emoji (\"Steal these 5 visual hooks to go VIRAL 👀\") that signals insider secrets and immediate payoff",
-    "music_feel": "Upbeat, trending short-form audio with rhythmic cuts and beat drops timed to eac",
-    "occasions": [
-     "product launch",
-     "campaign teaser",
-     "holiday promotion",
-     "back-to-school",
-     "sale announcement",
-     "brand awareness push"
-    ],
-    "structure": "Countdown of five discrete visual-hook examples, each shown as a quick clip with on-screen numbering/labeling, fast cuts, and a clear do/don't or before/after contrast",
-    "why": "The numbered \"steal these tactics\" listicle isolates repeatable attention mechanics that any brand can layer over any subject or season."
-   },
-   "ref": {
-    "id": "youtube-371e14b8",
-    "signals": {
-     "comments": 36,
-     "likes": 8786,
-     "posted": "2024-11-02",
-     "views": 613420
-    },
-    "source": "youtube",
-    "text": "Steal these 5 visual hooks to go VIRAL 👀",
-    "title": "Steal these 5 visual hooks to go VIRAL 👀",
-    "url": "https://www.youtube.com/watch?v=nmOPBzEQ34Y"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "light‑hearted humor mixed with cute/relatable laziness",
-    "fit": 0.86,
-    "format": "short, punchy video with text overlay and voice‑over narration",
-    "hook": "absurd job title claim (e.g. “Professional couch tester”) applied to a cute dog",
-    "music_feel": "upbeat, playful, simple looped track",
-    "occasions": [
-     "everyday lazy moments",
-     "weekend relaxation",
-     "home comfort ads",
-     "pet product launches",
-     "seasonal holidays",
-     "back‑to‑school stress relief"
-    ],
-    "structure": "quick intro stating the “job”, montage of the dog lazily testing the couch with comedic commentary, then a punchy closing tag",
-    "why": "The absurd professional framing of a relatable lazy behavior makes the format instantly adaptable to any brand that wants to convey comfort, humor, or everyday joy."
-   },
-   "ref": {
-    "id": "youtube-7397bfea",
-    "scout": {
-     "angle": "Job posting for ‘Professional Couch Tester’ featuring DudeRobe as uniform, with playful office‑style interview clips",
-     "angle_key": "job posting for professional couch tester featuring duderobe as uniform with playful offic",
-     "lane": "transfer",
-     "parent": "",
-     "query": "professional couch tester ad"
-    },
-    "signals": {
-     "comments": 0,
-     "likes": 47,
-     "views": 1227
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "Professional couch tester. 10 years experience. Still testing. #funnydog #lazydog #dogsofyoutube",
-    "url": "https://www.youtube.com/watch?v=bdV84n9qxmY"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Wholesome, nurturing, and low-stakes accomplishment.",
-    "fit": 0.88,
-    "format": "Vertical short-form video showing a child assisting an adult in preparing a school lunch, using quick cuts and close-ups",
-    "hook": "A cute sibling/parent-child dynamic with the promise of a 'healthy choice' lesson, visually anchored by colorful lunchbox items.",
-    "music_feel": "Light acoustic or ukulele-driven, upbeat but gentle, family-vlog energy.",
-    "occasions": [
-     "back-to-school",
-     "school-year routines",
-     "meal-prep Sunday",
-     "New Year health resolutions",
-     "parenting content",
-     "lunchbox inspiration"
-    ],
-    "structure": "Setup (morning/school context) → Collaborative prep (child helps assemble) → Reveal (packed lunch/snacks) → Gentle reminder/CTA about healthy choices.",
-    "why": "The 'child helps adult complete a daily task' mechanism is reusable for any brand because it swaps the subject while keeping the caregiving hook, process montage, and feel-good result intact."
-   },
-   "ref": {
-    "id": "youtube-c52cf0fb",
-    "scout": {
-     "angle": "Custom‑fit health snack packs – let viewers pick superfood flavors and see the nutrition boost",
-     "angle_key": "custom fit health snack packs let viewers pick superfood flavors and see the nutrition boo",
-     "lane": "proven",
-     "parent": "",
-     "query": "build your own healthy snack pack"
-    },
-    "signals": {
-     "likes": 307425,
-     "views": 51358085
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "Sierra helps Rhia make healthy lunch for school - always choose healthy snacks for school",
-    "url": "https://www.youtube.com/watch?v=za2OOIcJrgU"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Comfort, indulgence, and craving triggered by recognizable local flavors",
-    "fit": 0.9,
-    "format": "Vertical short-form food assembly / ingredient reveal",
-    "hook": "Naming the dish and listing its signature ingredients in rapid succession (fries, kebab, sauces, cheese)",
-    "music_feel": "Upbeat, rhythmic track with crisp Foley (sizzle, sprinkle, crunch) synced to eac",
-    "occasions": [
-     "late-night snack",
-     "game day",
-     "casual hangout",
-     "comfort food craving",
-     "cultural food showcase"
-    ],
-    "structure": "Layer-by-layer build of the snack pack, ending with a close-up of the finished dish or first bite",
-    "why": "The mechanism is a simple ingredient-layering reveal of an iconic dish, which any brand can replicate for any menu item or product bundle."
-   },
-   "ref": {
-    "id": "youtube-74beb772",
-    "scout": {
-     "angle": "Custom‑fit health snack packs – let viewers pick superfood flavors and see the nutrition boost",
-     "angle_key": "custom fit health snack packs let viewers pick superfood flavors and see the nutrition boo",
-     "lane": "proven",
-     "parent": "",
-     "query": "build your own healthy snack pack"
-    },
-    "signals": {
-     "comments": 4642,
-     "likes": 472836,
-     "views": 11667192
-    },
-    "source": "youtube",
-    "text": "The HSP (Halal snack pack) french fries, doner kebab meat, BBQ sauce, garlic sauce and grated cheese.",
-    "title": "The HSP (Halal snack pack)",
-    "url": "https://www.youtube.com/watch?v=PJDp3VTQFfE"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Smart-shopping pride mixed with food craving satisfaction",
-    "fit": 0.9,
-    "format": "Vertical short-form food reel (under 60s) with price-anchor text overlay and rapid close-up prep shots",
-    "hook": "Bring-your-own-bag offer plus a sub-100 price tag (value + sustainability hook)",
-    "music_feel": "Fast, percussive street-food beat synced to chopping and sizzling sounds",
-    "occasions": [
-     "Lunch/dinner rush",
-     "Festive street-food seasons",
-     "Sustainability/eco campaigns",
-     "Value/promo periods",
-     "Weekend outings"
-    ],
-    "structure": "Offer text on first frame → fast montage of cooking/assembly ASMR → final packed-in-bag reveal → location/CTA",
-    "why": "The price-plus-BYOB offer paired with rapid food-porn close-ups is a template any retail or food brand can reuse for promos, eco-initiatives, or seasonal launches."
-   },
-   "ref": {
-    "id": "youtube-34b94b77",
-    "scout": {
-     "angle": "Custom‑fit health snack packs – let viewers pick superfood flavors and see the nutrition boost",
-     "angle_key": "custom fit health snack packs let viewers pick superfood flavors and see the nutrition boo",
-     "lane": "proven",
-     "parent": "",
-     "query": "build your own healthy snack pack"
-    },
-    "signals": {
-     "comments": 856,
-     "likes": 215187,
-     "views": 9960387
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "Viral Bring your own Bag in Just 99/-😋🥵 #food #desifoodbloggers #indianstreetfood #streetfood",
-    "url": "https://www.youtube.com/watch?v=lWzIcCvYAXA"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Underdog ambition mixed with nervous excitement and vicarious triumph",
-    "fit": 0.92,
-    "format": "Vertical short-form (Shorts/TikTok/Reels) POV entrepreneurial challenge video",
-    "hook": "A bold, high-stakes premise: taking a personal product into a massive, impersonal retail space to ask for shelf space",
-    "music_feel": "Trending, rhythm-driven audio that builds tension and releases on the payoff bea",
-    "occasions": [
-     "product launch",
-     "small business milestone",
-     "grand opening",
-     "back-to-school",
-     "holiday shopping season",
-     "brand anniversary"
-    ],
-    "structure": "Intro product + location → Attempt to approach gatekeeper/manager → Rising tension/rejection or negotiation → Climactic payoff (yes/no) → Quick CTA/outro",
-    "why": "The mechanism is a repeatable underdog-versus-goliath challenge that any brand can adapt by swapping the product and location while keeping the same tension-and-release arc."
-   },
-   "ref": {
-    "id": "youtube-cbd6656b",
-    "scout": {
-     "angle": "Custom‑fit health snack packs – let viewers pick superfood flavors and see the nutrition boost",
-     "angle_key": "custom fit health snack packs let viewers pick superfood flavors and see the nutrition boo",
-     "lane": "proven",
-     "parent": "",
-     "query": "build your own healthy snack pack"
-    },
-    "signals": {
-     "comments": 148,
-     "views": 16939117
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "Selling my own brand chips in the biggest supermarket #shorts #trending #viral",
-    "url": "https://www.youtube.com/watch?v=p2cZGgyJnIA"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Guilty pleasure, sympathetic cringe, and \"hurt-so-good\" indulgence",
-    "fit": 0.9,
-    "format": "Vertical short-form ASMR confessional (close-up candy eating with regret text overlay)",
-    "hook": "Opening text confession (\"I Got Cavities… 🦷💔\") plus a pained face, making the viewer wonder what indulgence caused the regret",
-    "music_feel": "Intimate ASMR textures (crunch, squish, saliva) underlaid with a sad or playful ",
-    "occasions": [
-     "Halloween",
-     "candy seasons",
-     "summer treats",
-     "back-to-school",
-     "cheat-day content",
-     "dental health month (ironic)",
-     "any indulgence moment"
-    ],
-    "structure": "Regret hook → ASMR montage of eating the giant sour candy → exaggerated sour/physical reaction → callback to the cavity consequence",
-    "why": "The regret-first confession paired with a sensory ASMR payoff is a subject-agnostic template any brand can reuse for food, products, or experiences."
-   },
-   "ref": {
-    "id": "youtube-02b7fc49",
-    "scout": {
-     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
-     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
-     "lane": "proven",
-     "parent": "",
-     "query": "snack crunch ASMR close up"
-    },
-    "signals": {
-     "comments": 8354,
-     "likes": 1449561,
-     "views": 167135510
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "I Got Cavities… 🦷💔 (Giant Sour ASMR)",
-    "url": "https://www.youtube.com/watch?v=Wd0Nf_Y2EmY"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Playful sensory satisfaction and oddly comforting curiosity.",
-    "fit": 0.9,
-    "format": "Vertical short-form video featuring extreme close-up POV of themed food being eaten rapidly in fast-forward with amplifi",
-    "hook": "The first exaggerated crunch or bite of an oddly shaped item, paired with \"sped up\" text that promises quick, satisfying disappearance.",
-    "music_feel": "Either pure amplified ASMR with no music, or a fast, upbeat rhythmic track synce",
-    "occasions": [
-     "late-night scroll",
-     "snack breaks",
-     "study/focus sessions",
-     "product launches",
-     "unboxings",
-     "food holidays"
-    ],
-    "structure": "Zero-intro immediate action → rapid montage of bites from multiple angles → focus on texture and sound → clean plate/empty wrapper loop point.",
-    "why": "The mechanism—fast-forwarded close-up consumption with amplified sound—transfers to any edible or tangible product because it relies on sensory speed rather than a specific topic."
-   },
-   "ref": {
-    "id": "youtube-56ad5b15",
-    "scout": {
-     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
-     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
-     "lane": "proven",
-     "parent": "",
-     "query": "snack crunch ASMR close up"
-    },
-    "signals": {
-     "comments": 13341,
-     "likes": 2151987,
-     "views": 116920809
-    },
-    "source": "youtube",
-    "text": "#asmr #eating #mukbang",
-    "title": "asmr EMOJI FOOD eating sounds(sped up)",
-    "url": "https://www.youtube.com/watch?v=3ugenmDRQZA"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Deep satisfaction, relaxation, sensory curiosity, and comforting indulgence.",
-    "fit": 0.92,
-    "format": "Vertical or horizontal close-up ASMR mukbang video featuring rapid-fire consumption of multiple texturally distinct item",
-    "hook": "A 'satisfying' sensory promise delivered through extreme close-ups of colorful, textured objects being bitten, crushed, or chewed, triggering immediate auditory",
-    "music_feel": "Muted or absent background music; if present, soft ambient or lo-fi that never c",
-    "occasions": [
-     "late-night wind-down",
-     "study or focus sessions",
-     "stress relief",
-     "insomnia aid",
-     "sensory break during work",
-     "mealtime companion"
-    ],
-    "structure": "Teaser shot of the most satisfying item -> quick cuts through a series of different items -> sustained focus on sound-rich textures (crunch, squish, pop) -> no voiceover, only amplified consumption au",
-    "why": "The mechanism isolates texture and sound into a repeatable sensory loop that any brand can apply to unboxings, product demos, material showcases, or service experiences without relying on a specific c"
-   },
-   "ref": {
-    "id": "youtube-bf642aaa",
-    "scout": {
-     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
-     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
-     "lane": "proven",
-     "parent": "",
-     "query": "snack crunch ASMR close up"
-    },
-    "signals": {
-     "comments": 2860,
-     "likes": 669314,
-     "views": 29511046
-    },
-    "source": "youtube",
-    "text": "ASMR satisfying eating emoji food challenge. Mukbang eating many different tasty snacks!",
-    "title": "ASMR Trolli Gummy Planet 🌍 #asmr #mukbang #food",
-    "url": "https://www.youtube.com/watch?v=GOH-G5n9eqU"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Calm, tingling satisfaction, focused relaxation, gentle curiosity",
-    "fit": 0.92,
-    "format": "Close-up, high-fidelity sensory video focusing on detailed sound and texture of interacting with objects, typically shot",
-    "hook": "Sensory promise (ASMR/satisfying/relaxing) paired with a visual trigger that signals a specific sound or texture before it happens",
-    "music_feel": "Near-silence or ultra-low ambient bed; crisp, isolated natural sounds dominate, ",
-    "occasions": [
-     "bedtime wind-down",
-     "study or focus sessions",
-     "stress relief breaks",
-     "sensory reset moments",
-     "late-night scrolling"
-    ],
-    "structure": "Sequential close-up interactions with different items, each isolated for its unique sound, building from soft to intense triggers with no dialogue, ending on the most satisfying payoff",
-    "why": "The mechanism is pure sensory isolation—any brand can swap food for product textures, unboxing sounds, or material interactions to trigger the same relaxing, high-retention response."
-   },
-   "ref": {
-    "id": "youtube-6fcd72d1",
-    "scout": {
-     "angle": "Extreme close‑up crunch ASMR – slow‑motion bite with satisfying crack sound",
-     "angle_key": "extreme close up crunch asmr slow motion bite with satisfying crack sound",
-     "lane": "proven",
-     "parent": "",
-     "query": "snack crunch ASMR close up"
-    },
-    "signals": {
-     "comments": 3290,
-     "likes": 272589,
-     "views": 38373329
-    },
-    "source": "youtube",
-    "text": "ASMR satisfying eating emoji food challenge. Mukbang eating many different tasty snacks!",
-    "title": "ASMR Satisfying Eating Sounds For Relaxing #asmr #eatingsounds #satisfying",
-    "url": "https://www.youtube.com/watch?v=0F1i35w5Yhk"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "sensory delight and craving",
-    "fit": 0.85,
-    "format": "short-form video ad",
-    "hook": "equates the product with universally satisfying sensory micro-actions like popping bubble wrap",
-    "music_feel": "light, crisp, rhythmic with ASMR-like sound design",
-    "occasions": [
-     "snack breaks",
-     "afternoon slump",
-     "stress relief",
-     "self-care",
-     "back-to-school"
-    ],
-    "structure": "open on a recognizable tactile pleasure, build through a quick montage of satisfying moments, then land on the product bite as the final payoff",
-    "why": "The mechanism of borrowing universal micro-pleasures to frame a product as a satisfying payoff can transfer across many categories and moments."
-   },
-   "ref": {
-    "id": "web-deb1aa9c",
-    "scout": {
-     "angle": "Track-by-track micro review: each DEFI flavor gets a bold 5-second verdict with a recurring crunch motif",
-     "angle_key": "track by track micro review each defi flavor gets a bold 5 second verdict with a recurring",
-     "lane": "proven",
-     "parent": "",
-     "query": "track by track snack review bold stance"
-    },
-    "signals": {
-     "posted": "Aug 14, 20"
-    },
-    "source": "web",
-    "text": "The campaign draws parallels between the satisfaction of eating an ALOHA bar and universally pleasing experiences like popping bubble wrap.",
-    "title": "Tasty Nutritious Snack Campaigns: ALOHA Launches the Deliciously Satisfying Campaign",
-    "url": "https://www.trendhunter.com/trends/deliciously-satisfying"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Cozy, contemplative, nostalgic, immersive",
-    "fit": 0.92,
-    "format": "First-person POV atmospheric vignette",
-    "hook": "POV: [specific sensory setting or moment] that drops the viewer directly into the scene",
-    "music_feel": "Muted, low-BPM ambient or lo-fi with soft piano/jazz elements, rhythmic like rai",
-    "occasions": [
-     "rainy days",
-     "autumn",
-     "winter",
-     "cozy season",
-     "mood-based brand awareness",
-     "product launches focused on atmosphere"
-    ],
-    "structure": "Wide establishing shot of the environment → sequence of close-up sensory details (texture, weather, small movements) → slow, immersive pacing with minimal or no dialogue → loopable or fade-out ending",
-    "why": "The POV sensory vignette is fully transferable because any brand can swap the location and details while keeping the immersive, mood-first structure that makes viewers feel present."
-   },
-   "ref": {
-    "id": "tiktok-7ebe0696",
-    "signals": {
-     "posted": "1 week ago"
-    },
-    "source": "tiktok",
-    "text": "The POV format invites the viewer to feel present — sheltered beneath an umbrella or walking between puddles — making familiar urban cues feel ...",
-    "title": "POV: A Rainy Day in New York City",
-    "url": "https://www.google.com/goto?url=CAESggEBxCJF17P2N8LSR0lIoQHSDmo3BFmqXL-tqWPDYTr2nMvq7gNPkjD2jORAA6KTnE0d31tif5MwV9Zdnh7eUI_K-JGuBeRV4jRG13AKHxuA2-2IFVVxNMccabVAykKmnzb9sQbHniMmDl7PJ-3nMhEMgJ4ss3ZLksTa_28QDWgLwIsD&gsessionid=dhRLbEbSKn6AedfZe4emF5ccutp4ampYiAZk8CRY9zFypAbsZ50RRw"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Cozy, nostalgic, introspective, warm, and comforting",
-    "fit": 0.95,
-    "format": "Vertical POV lifestyle Reel/TikTok with atmospheric text overlay and caption-driven mood setting",
-    "hook": "Pov: rainy days feel like this ☕️🤎 — a first-person point-of-view hook that frames the weather as an intimate, shared experience",
-    "music_feel": "Lo-fi, soft piano, acoustic indie, or chillhop — muted, slow-tempo, and rain-amb",
-    "occasions": [
-     "rainy days",
-     "autumn/winter",
-     "self-care Sundays",
-     "reading season",
-     "cozy product launches",
-     "weather-triggered mood moments"
-    ],
-    "structure": "POV text hook → sensory caption elaboration (cozy windows, reading) → open-ended engagement question (What's your perfect rainy day activity?) → hashtags",
-    "why": "The POV-plus-mood-plus-question template is subject-agnostic and lets any brand insert its own seasonal vibe, product, or feeling while driving comments."
-   },
-   "ref": {
-    "id": "instagram-bbd7e8b4",
-    "signals": {
-     "posted": "1 month ag"
-    },
-    "source": "instagram",
-    "text": "☔ Some days are made for cozy moments, rainy windows and getting lost in a good story. ✨ What's your perfect rainy day activity? # ...",
-    "title": "Pov: rainy days feel like this ☕️🤎",
-    "url": "https://www.google.com/goto?url=CAESaQHEIkXX6djoaEJNlK54GOIOwPvTpYnMRSZ_GvknSkHTA3semx3hgmIl_ABeUZ4-KvfSGLWJTqUg3reG0FalMngyniK0j3zM4DFZZRAGvtICAylO_Mfxasd_1TVtqj-mw0zIkQIO4y1n1g&gsessionid=CzJpHvyDqjuYVneEPGPyAj4PhAMScB1mQ9VLf0csDjSAqPAX7q-wKg"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Playful, high-energy belonging; the FOMO of being inside an inside joke with fri",
-    "fit": 0.9,
-    "format": "Celebrity-led casual hangout session (Part 2 of a series) shot in short-form vertical video, blending behind-the-scenes ",
-    "hook": "PART 2 continuation curiosity plus \"barkada mode\" chaos and kulitan (teasing/joking), promising unscripted friend-group energy and an affordable price point.",
-    "music_feel": "Upbeat, fast-paced youth pop or OPM/P-pop instrumental with a bouncy, chaotic rh",
-    "occasions": [
-     "friend hangouts",
-     "merienda/snack breaks",
-     "study sessions",
-     "weekend barkada gatherings",
-     "back-to-school",
-     "summer",
-     "casual parties"
-    ],
-    "structure": "Open with chaotic group banter -> intercut snack moments -> celebrity interaction -> direct-to-camera CTA with price -> \"try it too\" invitation and link to watch more.",
-    "why": "The mechanism—serialized chaotic friend-group content with a low-price combo CTA—transfers to any brand targeting young social groups regardless of product category."
-   },
-   "ref": {
-    "id": "youtube-574b43f8",
-    "scout": {
-     "angle": "Family matching snack moment: parent and kid each grab a DEFI bite, intercut with a childhood photo",
-     "angle_key": "family matching snack moment parent and kid each grab a defi bite intercut with a childhoo",
-     "lane": "explore",
-     "parent": "",
-     "query": "family matching snack moment"
-    },
-    "signals": {
-     "comments": 958,
-     "likes": 12850,
-     "views": 189566
-    },
-    "source": "youtube",
-    "text": "Sarap ng meriendang inextrahan sa chaos at kulitan. Watch more SB19 on barkada mode with McSavers Snack and Match! Try niyo rin at just P79 per combo.",
-    "title": "McDo Snack and Match Inextrahan Sessions with SB19: PART 2",
-    "url": "https://www.youtube.com/watch?v=kMy0W4U06ro"
-   }
-  },
   {
    "mech": {
     "emotion": "Unapologetic validation and empowered indulgence.",
@@ -12849,6 +11956,1544 @@
     "title": "How to Film a Day in the Life Video",
     "url": "https://www.youtube.com/watch?v=SxlhGFFoAoM"
    }
+  },
+  {
+   "mech": {
+    "emotion": "Curiosity mixed with relief; the audience feels guided through a choice they’d o",
+    "fit": 0.9,
+    "format": "Comparative taste test / product shootout",
+    "hook": "Problem-aware search hook: \"Are you on the hunt for the perfect [product]? We’ve got you covered with our...\"",
+    "music_feel": "Light, upbeat, investigative background track—energetic enough to hold attention",
+    "occasions": [
+     "New Year resolutions",
+     "back-to-school",
+     "summer fitness push",
+     "holiday snacking",
+     "any product-launch or restock moment"
+    ],
+    "structure": "State the consumer dilemma → introduce three contenders → evaluate each briefly → reveal results/ranking → direct recommendation or CTA",
+    "why": "The mechanism is a repeatable comparison framework that any brand can apply to multiple SKUs, flavors, or competitors to shortcut buyer decision-making."
+   },
+   "ref": {
+    "id": "web-214ac565",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "protein bar taste test crunch comparison"
+    },
+    "signals": {},
+    "source": "web",
+    "text": "He compares three options: a \"grenade\" bar (Nutrition Grenades), a \"chocolate\" bar (Nature Valley), and a \"high protein\" bar (Nutrition Grenades) ...",
+    "title": "Best protein bar taste test results",
+    "url": "https://www.facebook.com/AnytimeFitnessLansdale/posts/are-you-on-the-hunt-for-the-perfect-protein-bar-weve-got-you-covered-with-our-pr/2043776979010037/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Comforting nostalgia and wistful escapism",
+    "fit": 0.9,
+    "format": "POV text-overlay short video built as a quick-cut sensory montage with a vintage/era-specific visual filter",
+    "hook": "POV: That One [Era/Genre] [Experience] You Could Watch on Repeat",
+    "music_feel": "Upbeat but dreamy indie-pop or early-2000s pop with reverb, clean guitars, and a",
+    "occasions": [
+     "summer",
+     "holidays",
+     "back-to-school",
+     "year-end recaps",
+     "brand anniversaries",
+     "travel campaigns",
+     "product launches"
+    ],
+    "structure": "Hook text appears over the first clip, then 5–8 rapid 1–2 second cuts of small, warm moments synced to the beat, ending on a slow final frame that invites a re-watch loop",
+    "why": "Any brand can swap in its own product or customer moments because the mechanism relies on a familiar POV hook and nostalgic montage rhythm rather than a specific topic."
+   },
+   "ref": {
+    "id": "tiktok-92b9c50d",
+    "signals": {
+     "posted": "1 month ag"
+    },
+    "source": "tiktok",
+    "text": "It's the point-of-view (POV) of that one vacation movie montage from the 2000s that you could watch on repeat. transporting you back to a time",
+    "title": "POV: That One 2000s Vacation Movie Montage You ...",
+    "url": "https://www.tiktok.com/@pinnkrosze/video/7706080683734600990"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Bittersweet nostalgia, belonging, and 'I was there' validation",
+    "fit": 0.92,
+    "format": "Fast-cut vertical video montage of short archival or pop-culture clips synced to music, often with a generational POV ca",
+    "hook": "A shared generational or cultural recognition prompt (e.g., 'POV' or 'only if you remember') that triggers immediate personal identification",
+    "music_feel": "Instantly recognizable era-defining track with a strong, steady beat that dictat",
+    "occasions": [
+     "Throwback Thursday",
+     "brand anniversaries",
+     "back-to-school",
+     "holiday gift guides",
+     "product heritage launches",
+     "seasonal transitions"
+    ],
+    "structure": "Rapid 1–3 second cuts synchronized to beat drops, moving from broadly recognizable icons to increasingly specific details, ending with a comment-bait question or emotional payoff",
+    "why": "The beat-synced rapid montage with a shared-memory hook is a blank template any brand can reskin for its own history, audience, or seasonal moment."
+   },
+   "ref": {
+    "id": "instagram-909278e6",
+    "signals": {
+     "posted": "2 days ago"
+    },
+    "source": "instagram",
+    "text": "90s nostalgia montages circulate widely as fast-cut videos pairing music with iconic clips from TV, games, and news.",
+    "title": "90s Nostalgia Montage",
+    "url": "https://www.instagram.com/popular/90s-nostalgia-montage/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Warm nostalgia, comfort, and longing for a shared past",
+    "fit": 0.92,
+    "format": "Vertical short-form video montage using archival-style visuals (VHS grain, crossfades, retro typography) set to a single",
+    "hook": "A POV or era-specific cue (e.g., \"If you grew up in the 90s...\") that triggers instant recognition within the first 1–2 seconds",
+    "music_feel": "Lo-fi, analog, mid-tempo track with tape hiss or vinyl crackle, consistent throu",
+    "occasions": [
+     "back-to-school",
+     "summer",
+     "holidays",
+     "brand anniversaries",
+     "product launches",
+     "seasonal transitions"
+    ],
+    "structure": "Rapid succession of small, sensory moments—textures, objects, everyday rituals—crossfaded together, building toward one emotional payoff or brand reveal",
+    "why": "The mechanism relies on sensory triggers and a consistent audio-visual mood rather than a specific topic, so any brand can layer its own products or milestones over the same nostalgic arc."
+   },
+   "ref": {
+    "id": "web-bb2bb4a6",
+    "signals": {},
+    "source": "web",
+    "text": "A nostalgic video montage gathers old clips, photos, and music to evoke a specific time period. Creators often use VHS grain, crossfades, and bold 90s fonts ...",
+    "title": "Nostalgic Video Montage",
+    "url": "https://www.instagram.com/popular/nostalgic-video-montage/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Curiosity mixed with skepticism, resolved by authentic satisfaction or disappoin",
+    "fit": 0.88,
+    "format": "Direct-to-camera product taste test and review",
+    "hook": "On-screen text promising an honest assessment of a specific packaged item, paired with the creator holding the product and taking the first bite",
+    "music_feel": "Light, upbeat trending audio or a casual lo-fi beat that keeps the review feelin",
+    "occasions": [
+     "New Year health kick",
+     "post-workout snack",
+     "back-to-school lunch",
+     "travel or on-the-go fuel",
+     "any seasonal product launch"
+    ],
+    "structure": "Product reveal → first bite and immediate facial reaction → breakdown of flavor and texture → honest pros/cons → final verdict or rating → link or CTA",
+    "why": "The honest first-reaction-to-verdict arc works for any physical product because it builds trust through a visible, relatable sensory experience."
+   },
+   "ref": {
+    "id": "tiktok-4ef2ba71",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "protein bar taste test crunch comparison"
+    },
+    "signals": {
+     "posted": "5 months a"
+    },
+    "source": "tiktok",
+    "text": "This content explores the Fit Crunch Protein Bar through a taste test and review. The focus is on providing an honest assessment of the bar's ...",
+    "title": "Fit Crunch Protein Bar Taste Test & Review",
+    "url": "https://www.tiktok.com/@gwennogoode4/video/7658236526081428758"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Bittersweet nostalgia and generational belonging",
+    "fit": 0.95,
+    "format": "Vertical short-form POV montage with text overlays and era-specific archival or lifestyle clips",
+    "hook": "A generational identity statement ('Being a kid in the '90s and a teenager in the 2000s...') that claims shared experience and triggers instant recognition",
+    "music_feel": "Iconic throwback track from the referenced era, likely slowed or reverb-treated ",
+    "occasions": [
+     "Throwback Thursday",
+     "Flashback Friday",
+     "New Year reflections",
+     "Back-to-school",
+     "Holiday seasons",
+     "Brand anniversaries",
+     "Heritage product launches"
+    ],
+    "structure": "Chronological era progression from childhood to adolescence, rapid-fire cultural touchstones listed via text, building to a reflective closing line or image",
+    "why": "The mechanism is a reusable POV identity hook paired with a rapid nostalgia montage, which any brand can adapt to its own category, era, or audience without relying on the original subject matter."
+   },
+   "ref": {
+    "id": "instagram-ea8383e8",
+    "signals": {},
+    "source": "instagram",
+    "text": "Being a kid in the '90s and a teenager in the 2000s meant growing up during two unforgettable eras. From discovering new music and video ...",
+    "title": "Nostalgia POV (@thenostalgiapov)",
+    "url": "https://www.google.com/goto?url=CAESaAHEIkXXysF2fcd6ScSmqxbQCEBU6cuZxxSOuUAibEzi9DFP9-hHyz5boylD9RAGlkvU_Y-mReeByvfqgin2QqLXRwdm9qlsAQkA0aj7QC44qcQ9VkWcYHVsITAxeELM78YsMAun9M4w&gsessionid=iIb0F1Pn3e69YgUF52NkHqC3e2okcE0YyTH742NVNfYooB0NtceMVw"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Curiosity and trust through peer discovery, with a satisfying payoff when the wi",
+    "fit": 0.95,
+    "format": "First-person comparative taste test / product shootout",
+    "hook": "I tried 7 popular [products], and it's safe to say I have a new favorite",
+    "music_feel": "Light, upbeat, investigative rhythm with a clean build-and-release leading to th",
+    "occasions": [
+     "New Year resolutions",
+     "back-to-school",
+     "summer fitness",
+     "post-workout snacking",
+     "holiday gift guides",
+     "try-with-me challenges"
+    ],
+    "structure": "Host introduces the contenders, samples each one in sequence with quick reactions, narrows down to a final winner, and reveals the new favorite at the end",
+    "why": "The mechanism is a personal experiment with a definitive conclusion, which any brand can replicate for any product category by swapping the items while keeping the curiosity-driven hook and winner-rev"
+   },
+   "ref": {
+    "id": "web-2cf18715",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "protein bar taste test crunch comparison"
+    },
+    "signals": {
+     "posted": "Jun 19, 20"
+    },
+    "source": "web",
+    "text": "For this taste test, I. David Protein bar labeled \"David,\" chocolate chip cookie dough flavor, 28g protein, Fit Crunch Fit Crunch peanut butter ...",
+    "title": "I Tried 7 Popular Protein Bars, And It's Safe To Say I Have A New Favorite",
+    "url": "https://www.yahoo.com/lifestyle/articles/tried-7-popular-protein-bars-001602756.html"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Helpful, decisive, and relatable—relieving decision fatigue with a 'real person ",
+    "fit": 0.93,
+    "format": "Vertical short-form product comparison / taste-test review where a creator buys multiple items from one retail location ",
+    "hook": "A problem/solution promise: 'I tried [number] [category] for [specific situation] so you don't have to,' framing the video as a time-saving filter.",
+    "music_feel": "Clean, mid-tempo, upbeat instrumental or lo-fi beat that matches quick cuts with",
+    "occasions": [
+     "back-to-school",
+     "New Year resolutions",
+     "busy workweeks",
+     "travel",
+     "lunch prep",
+     "holiday gifting",
+     "any restock or routine-buy moment"
+    ],
+    "structure": "1) Mission statement hook; 2) Rapid sequential product rounds (reveal → taste/reaction → on-screen stats/price → mini verdict); 3) Final ranking or top pick; 4) Low-friction CTA to comments/link.",
+    "why": "The compare-multiple-options-for-a-specific-use-case mechanism transfers to any brand selling considered, repeat-purchase products."
+   },
+   "ref": {
+    "id": "tiktok-cecc0335",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "protein bar taste test crunch comparison"
+    },
+    "signals": {
+     "posted": "1 year ago"
+    },
+    "source": "tiktok",
+    "text": "The tester tried four items from a corner store and compared taste, macros, and value. 1) FitCrunch Milk & Cookies (Milk and cookies Fit Crunch ...",
+    "title": "Best Protein Bars for Busy Days — FitCrunch vs Special K ...",
+    "url": "https://www.tiktok.com/@yanotom/video/7475850092306812206"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Playful rivalry and curious camaraderie; low-stakes competition that makes the a",
+    "fit": 0.95,
+    "format": "Head-to-head product taste test framed as a boxing match / tournament round",
+    "hook": "Round 2 announcement with direct address (\"Ohh gals!\") and a VS matchup listing two products with calorie/protein stats",
+    "music_feel": "Upbeat, hype energy with possible boxing-bell sound effects and rhythmic cuts ti",
+    "occasions": [
+     "New Year resolutions",
+     "summer/swimsuit season",
+     "back-to-school or back-to-routine",
+     "snack/lunchbox season",
+     "product launch or restock"
+    ],
+    "structure": "Introduce contenders → display side-by-side nutrition stats → taste test/reaction → declare knockout winner → tease next round",
+    "why": "The versus-battle format with stats and a tournament structure works for any brand comparing two comparable products, from skincare to snacks to software."
+   },
+   "ref": {
+    "id": "instagram-751c2a13",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "protein bar taste test crunch comparison"
+    },
+    "signals": {
+     "posted": "3 years ag"
+    },
+    "source": "instagram",
+    "text": "For our second taste test we've got: Future Life Lite Peanut Butter Crunch (107 cals - 9g P) VS Pronutro Original Protein Bar (115 Cals - 4g P)",
+    "title": "Protein Bar Knockout 🥊 Round 2 Ohh gals! We are going to ...",
+    "url": "https://www.instagram.com/reel/CwE7X2iMRGu/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Honest curiosity mixed with anticipation and the satisfaction of a definitive, t",
+    "fit": 0.92,
+    "format": "Vertical short-form taste-test series, labeled “Part 1,” featuring rapid side-by-side sampling of multiple products in o",
+    "hook": "A direct promise to compare and rank similar items (“taste test: part 1”) that triggers curiosity about which option wins.",
+    "music_feel": "Upbeat, rhythmic, and satisfying—often with crisp ASMR-style wrapper/crunch soun",
+    "occasions": [
+     "product launches",
+     "seasonal flavor drops",
+     "New Year resolutions",
+     "back-to-school",
+     "summer snacking",
+     "holiday gift guides",
+     "back-to-work routines"
+    ],
+    "structure": "Introduce the contenders → unwrap/show each product → first bite and immediate facial reaction → quick verdict or score → tease the next installment.",
+    "why": "The blind/comparison tasting format is product-agnostic and turns any category into an episodic, high-engagement discovery ritual."
+   },
+   "ref": {
+    "id": "web-5d300059",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "protein bar taste test crunch comparison"
+    },
+    "signals": {},
+    "source": "web",
+    "text": "",
+    "title": "PROTEIN BAR TASTE TEST: PART 1 #tastetest #proteinbar #highprotein #hi...",
+    "url": "https://www.tiktok.com/@lauraghiacy/video/7304090466864172331"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Bittersweet nostalgia, quiet intimacy, and cozy longing for an ordinary past",
+    "fit": 0.95,
+    "format": "Vertical POV \"day in the life\" aesthetic montage shot on phone cam with grainy/filtered sunlight overlays and quick 1–3 ",
+    "hook": "Text overlay stating \"A random day in [YEAR]\" that frames ordinary footage as an unearthed memory from a specific time",
+    "music_feel": "Lo-fi, slowed-and-reverb indie or bedroom pop with soft guitar/piano, vinyl crac",
+    "occasions": [
+     "brand anniversaries",
+     "seasonal product launches",
+     "customer appreciation",
+     "behind-the-scenes day-in-the-life",
+     "year-end retrospectives",
+     "back-to-school",
+     "summer/winter transitions",
+     "heritage storytelling"
+    ],
+    "structure": "Loose chronological arc of a single day (morning light → midday moments → evening wind-down) told through 6–12 silent micro-clips with optional time-stamp text, ending on a fade or lingering still",
+    "why": "The mechanism relies entirely on era-specific text, lo-fi visual texture, and one cohesive song rather than any holiday or product, so any brand can slot in its own moments and timeline."
+   },
+   "ref": {
+    "id": "tiktok-c42696da",
+    "signals": {
+     "posted": "3 months a"
+    },
+    "source": "tiktok",
+    "text": "A random day in 2019 captures the small, familiar scenes that defined that year's aesthetic—filtered sunlight, phone-cam clips, quick dances, ...",
+    "title": "A Random Day in 2019 — Nostalgic Aesthetic Compilation",
+    "url": "https://www.google.com/goto?url=CAEShgEBxCJF11X3T6XPpeTV9SqKGdhYKT-83E1_nPUGu8oYWZPI3ylEmoEtcDBT38X6grq3AhAIPAXfrfN8ExoI5FJGjNNUKNMuvk4vwizvsvpYzFach1SijZHcksy7FoCGSld8L6zxoo1m3ena8SZwjXimLUv14f4tiVBA17m65iPpndfZNAYFHQ&gsessionid=s0Lz1ZW_BS-63IOT73SXRz_kFwKN0dQRLm1t3qny98PNHejWAknkmw"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Skeptical curiosity resolving into pleasant surprise and trust",
+    "fit": 0.9,
+    "format": "On-camera product taste-test / review reel",
+    "hook": "Disbelief hook questioning how a functional or healthy product can taste indulgent",
+    "music_feel": "Punchy, upbeat, satisfying with a beat drop on the reveal and crisp bite/chew AS",
+    "occasions": [
+     "Product launch",
+     "Snack or post-workout moments",
+     "January health reset",
+     "Summer season",
+     "Back-to-routine",
+     "Any category where taste defies expectat"
+    ],
+    "structure": "Skeptical hook → first-bite sensory reaction → category benchmark numbers → simple evaluation framework → verdict",
+    "why": "The skeptic-to-believer review format paired with a simple decision framework transfers to any brand selling a product that breaks category taste expectations."
+   },
+   "ref": {
+    "id": "instagram-ee546a01",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "protein bar taste test crunch comparison"
+    },
+    "signals": {
+     "posted": "3 weeks ag"
+    },
+    "source": "instagram",
+    "text": "More chocolatey, punchy, Protein's all pretty similar, 15.4g, 15g, 16g. The good bar test: 15–20 g+ protein, go easy on sugar and sugar ...",
+    "title": "How is this a protein bar? 😨 Trying the NEW Musashi ...",
+    "url": "https://www.instagram.com/reel/DgWhDxFzhJP/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Decision relief and trust; reduces purchase anxiety by doing the research for th",
+    "fit": 0.92,
+    "format": "Side-by-side comparison chart / taste test ranking multiple competing products on taste and macros",
+    "hook": "Which [product] actually tastes good? A direct head-to-head of the most popular options so you don't have to buy them all.",
+    "music_feel": "Clean, upbeat, confident instrumental with light percussive ticks or crisp trans",
+    "occasions": [
+     "New Year resolutions",
+     "back-to-school",
+     "summer fitness",
+     "post-workout snacking",
+     "holiday gift guides",
+     "lunchbox planning"
+    ],
+    "structure": "Introduce contenders → rate each on key criteria (taste, macros, texture) → summarize in a chart → give a clear winner or use-case recommendation",
+    "why": "A comparison-chart mechanism is category-agnostic: any brand can pit its product against alternatives, score it on visible criteria, and end with a clear recommendation that shortcuts the buyer's deci"
+   },
+   "ref": {
+    "id": "web-d0806d34",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "protein bar taste test crunch comparison"
+    },
+    "signals": {},
+    "source": "web",
+    "text": "Some notable reviews include a detailed taste test of Built Bars, Quest Bars, and David's protein bars. Users praise the great taste and decent macros of these ...",
+    "title": "Protein Bar Taste Comparison Chart",
+    "url": "https://www.facebook.com/fb-answers/protein-bar-taste-comparison-chart/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Curiosity and decision confidence—viewers feel informed enough to pick the right",
+    "fit": 0.92,
+    "format": "Comparative sensory taste test of multiple product variants in a single short-form video",
+    "hook": "Sequel or “best of” framing that implies a ranked winner and invites viewers to compare options",
+    "music_feel": "Crisp, upbeat, satisfying background track with clean cuts timed to each sample ",
+    "occasions": [
+     "snacking",
+     "post-workout recovery",
+     "on-the-go energy",
+     "meal replacement",
+     "gift guides",
+     "seasonal product launches"
+    ],
+    "structure": "Rapid sequential sampling of each variant with on-screen texture notes and use-case labels, cutting quickly between options",
+    "why": "Any brand with multiple SKUs, flavors, or scents can reuse this side-by-side sensory comparison format to help customers choose between variants."
+   },
+   "ref": {
+    "id": "tiktok-6cc251a3",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "protein bar taste test crunch comparison"
+    },
+    "signals": {
+     "posted": "1 week ago"
+    },
+    "source": "tiktok",
+    "text": "Clear taste comparisons between different protein bar flavors - Texture notes (chewy, cakey, chalky, crunchy) - Use cases: quick snack, post- ...",
+    "title": "Best Protein Bars Taste Test Part 2",
+    "url": "https://www.tiktok.com/@dixiovbn3xv/video/7718058535216598294"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Nostalgic, self-deprecating, humorous, and cozy-chaotic 'main character' energy",
+    "fit": 0.92,
+    "format": "POV first-person montage set to an era-specific song, using rapid-cut visual metaphors for an internal mental state",
+    "hook": "pov: you're stuck in a [era/aesthetic] montage — honestly this is how my brain looks like 24/7",
+    "music_feel": "Upbeat guitar-driven pop-punk or early-2000s alt-rock; familiar, energetic, sing",
+    "occasions": [
+     "Throwback Thursday",
+     "New Year reflections",
+     "Back-to-school",
+     "Seasonal transitions",
+     "Retro product drops",
+     "Vibe-check or mental-health check-in con"
+    ],
+    "structure": "Text-overlay hook establishes POV and premise → quick succession of small, sensory-rich clips matching the era/vibe → caption/punchline reframes the montage as a constant personal reality",
+    "why": "The POV-plus-montage mechanism separates the emotional format from any specific topic, letting any brand plug in their own era, aesthetic, or internal customer feeling."
+   },
+   "ref": {
+    "id": "instagram-5c1ede23",
+    "signals": {
+     "posted": "1 year ago"
+    },
+    "source": "instagram",
+    "text": "pov: you're stuck in a 2000s montage Honestly this is how my brain looks like 24/7 lol #2000s #nostalgia #throwback #nostalgic #90skid ...",
+    "title": "you're stuck in a 2000s montage 🎸 Honestly this is how my ...",
+    "url": "https://www.google.com/goto?url=CAESaQHEIkXXv_pMY6aTQwHDqRDRn6sD3J2cMJS8JOmC5Js1S6r_KVy5BPdxOyG6LwlrR2SAC-C0j-Yiokg_nvYEcir5vwkC9JUXsyadULvG22165QVLFCh_p-JzdAN2WdigNfOzkFagKkB8Qg&gsessionid=iIb0F1Pn3e69YgUF52NkHqC3e2okcE0YyTH742NVNfYooB0NtceMVw"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Nostalgic warmth and sentimental longing",
+    "fit": 0.92,
+    "format": "Postcard-style cinematic montage",
+    "hook": "Trend-alert framing plus quick analog-film flashes that mimic flipping through physical postcards",
+    "music_feel": "Lo-fi, analog, warm-toned indie or acoustic instrumental with subtle surface noi",
+    "occasions": [
+     "year-end recap",
+     "holiday campaign",
+     "back-to-school",
+     "brand anniversary",
+     "seasonal transition",
+     "customer appreciation"
+    ],
+    "structure": "Rapid succession of short, bordered clips/photos with film grain and light leaks, sequenced like a memory reel and ending on a single lingering frame",
+    "why": "The mechanism is purely an editing aesthetic and emotional tone, so any brand can layer its own products, moments, or messages over the same nostalgic postcard structure."
+   },
+   "ref": {
+    "id": "web-2218fc9f",
+    "signals": {
+     "posted": "1 year ago"
+    },
+    "source": "web",
+    "text": "Why it works: It turns a simple recap into a cinematic memory reel. The quick flashes mimic analog film nostalgia, making it scroll-stopping.",
+    "title": "TREND ALERT: Postcard Montage  A nostalgic, cinematic ...",
+    "url": "https://www.instagram.com/reel/DP6wynzjjXs/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Unfiltered excitement and pleasurable surprise; peer-to-peer authenticity",
+    "fit": 0.92,
+    "format": "POV first-person taste test with on-camera reaction and immediate numerical rating",
+    "hook": "Lead with an exaggerated, unscripted-sounding exclamation of approval before the product is fully shown",
+    "music_feel": "High-energy trending audio or crisp, bite-synced beat that amplifies the crunch ",
+    "occasions": [
+     "new product launch",
+     "limited-edition flavor drop",
+     "snack time",
+     "post-workout",
+     "afternoon slump",
+     "grocery haul"
+    ],
+    "structure": "Verbal verdict hook → tight product shot → consumption/crunch → facial reaction → repeated endorsement",
+    "why": "The instant-verdict reaction format works for any food or beverage brand because it trades on authentic sensory response rather than category-specific details."
+   },
+   "ref": {
+    "id": "tiktok-e782e9f8",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "protein bar taste test crunch comparison"
+    },
+    "signals": {
+     "posted": "2 months a"
+    },
+    "source": "tiktok",
+    "text": "\"Easily 10 out of 10, this is so good, oh my god,\" the reviewer exclaims, clearly impressed by the flavor and texture of the Crunch Corn bar.",
+    "title": "Barebells USA Crunch Corn Protein Bar Taste Test",
+    "url": "https://www.google.com/goto?url=CAESegHEIkXXrJoyJJOj5ipDqNiPvmhvxk9p2U0mzyJyGF7ARklwKTBqj7d100xEM13OQJvkHbYd5YQnA9daNEPAaxfZavAs1WOevcsGg0AEypT9MfuE7ISq0EeVghaHRvO3ADNFtvObbepvDAIOm4zzsys6LigM_lCSxLZw&gsessionid=AM-7div2p7nLoi9LgeoUX4dp8oEVTst0aLcVc7uw4LFja-SZdFfZ9g"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Smart-shopper confidence mixed with curiosity and anticipation",
+    "fit": 0.92,
+    "format": "Vertical short-form reel: shelf/POV product comparison with a delayed taste-test payoff",
+    "hook": "Don't buy the multipack until you see the taste test and side-by-side stats",
+    "music_feel": "Upbeat, rhythmic track with beat drops timed to each comparison and the final ta",
+    "occasions": [
+     "grocery shopping",
+     "New Year health resolutions",
+     "back-to-school snack planning",
+     "summer outdoor activities",
+     "budget-conscious restocking"
+    ],
+    "structure": "Show in-store options → state comparison criteria (price per bar, carbs, protein) → narrow down → taste-test reveal → final verdict",
+    "why": "The compare-before-bulk-buy mechanism with a delayed taste-test payoff works for any repeat-purchase product where shoppers fear wasting money on a multipack."
+   },
+   "ref": {
+    "id": "instagram-adc3aa47",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "protein bar taste test crunch comparison"
+    },
+    "signals": {
+     "posted": "2 years ag"
+    },
+    "source": "instagram",
+    "text": "The taste test at the end! Compare three exact flavors by price per bar, total carbs and protein before buying a multipack.",
+    "title": "All of these protein bars that I reviewed at Walmart or buy ...",
+    "url": "https://www.instagram.com/reel/C53vt9Vu0aZ/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Bittersweet, dreamy nostalgia—warm longing mixed with gentle melancholy",
+    "fit": 0.92,
+    "format": "Vertical short-form POV video, part of a numbered aesthetic series, using dreamy filters/overlays and soft focus to simu",
+    "hook": "A POV text prompt that places the viewer inside a personal memory (\"POV: you're looking back\"), reinforced by the \"Part 42\" serial label that signals an ongoing",
+    "music_feel": "Lo-fi, slowed-and-reverb, ambient dream pop or soft piano; hazy, low-fidelity, a",
+    "occasions": [
+     "year-end reflections",
+     "back-to-school",
+     "brand anniversaries",
+     "seasonal transitions",
+     "product care or aging stories",
+     "launch teasers",
+     "customer milestone moments"
+    ],
+    "structure": "Open with the POV/text hook, cut quickly through small sensory details (light, texture, motion), then hold on a single lingering image or loop to let the feeling settle",
+    "why": "The POV-plus-numbered-series mechanism is subject-agnostic and lets any brand borrow a familiar emotional frame to make its own products or moments feel like personal memories."
+   },
+   "ref": {
+    "id": "web-7fa05865",
+    "signals": {
+     "posted": "1 year ago"
+    },
+    "source": "web",
+    "text": "Nostalgia Files Part 42 continues the nostalgic aesthetic series with a short POV-style moment built around the feeling of looking back.",
+    "title": "Nostalgia Files Part 42 – Dreamy Nostalgia Core POV",
+    "url": "https://www.tiktok.com/@thedreamarchiver/video/7517812374896790797"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Curiosity and anticipation mixed with the satisfaction of a definitive verdict",
+    "fit": 0.92,
+    "format": "Ranked comparison taste-test countdown",
+    "hook": "Team taste test of 10 popular options ranked by specific sensory criteria",
+    "music_feel": "Upbeat, rhythmic background track with clean beat drops timed to each reveal or ",
+    "occasions": [
+     "New Year resolutions",
+     "back-to-school",
+     "summer reset",
+     "product launch season",
+     "holiday gift guides"
+    ],
+    "structure": "Introduce contenders and judging criteria → individual reactions/scoring per item → ranked countdown reveal → winner announcement",
+    "why": "The ranked sensory comparison mechanism works for any brand because it substitutes subject matter with a repeatable judgment framework and a payoff reveal."
+   },
+   "ref": {
+    "id": "tiktok-faf8f036",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "protein bar taste test crunch comparison"
+    },
+    "signals": {
+     "posted": "11 months "
+    },
+    "source": "tiktok",
+    "text": "We had our team taste test 10 of the most popular protein bars on the market and rank them based on texture, flavor and chalkiness. popular ...",
+    "title": "Best Tasting Protein Bars Ranked: Texture & Flavor Test",
+    "url": "https://www.google.com/goto?url=CAESeQHEIkXX9qbepPw5yWKix0yDk6vZ6VbMLgglY-yNpNmbYUo2Lwkfi3B2MzMug4iN18BMJA3YzeOh4DmBm__XrJgmm-cEeGKirjws6lC1L8gag0T0-MgWFuYCqnlyn4J85Nlh8oQxXcl-WhMwLSIJOoBY8ukkEB07WvI&gsessionid=AM-7div2p7nLoi9LgeoUX4dp8oEVTst0aLcVc7uw4LFja-SZdFfZ9g"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Playful, curious, appetizing, and confident; the personal recommendation feels r",
+    "fit": 0.9,
+    "format": "Short-form Instagram ad (likely vertical video or carousel) with a question-led hook and fast product/flavor showcase.",
+    "hook": "“Which [product] is the best 👀?? Honestly it’s…”—an open-loop question plus a personal pick that makes viewers want the answer and feel invited to choose.",
+    "music_feel": "Upbeat, casual, trendy short-form audio with a light punchy/poppy beat; conversa",
+    "occasions": [
+     "everyday snacking",
+     "post-workout",
+     "office/afternoon break",
+     "flavor exploration/variety",
+     "routine/back-to-school"
+    ],
+    "structure": "Question → personal recommendation → sensory taste cues → concrete nutrition/benefit → flavor variety → implied CTA to try or choose.",
+    "why": "The reusable mechanism is a curiosity-driven “which option is best?” personal pick backed by sensory details and clear benefits, adaptable to any brand with multiple variants or choices."
+   },
+   "ref": {
+    "id": "instagram-6ad2f726",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "protein bar taste test crunch comparison"
+    },
+    "signals": {
+     "posted": "7 months a"
+    },
+    "source": "instagram",
+    "text": "Crispy, crunchy, chocolatey, They taste really good, have 20g of protein plus 6g of fiber, They also have different flavors, so you don't have ...",
+    "title": "ad Which Power Crunch Bar is the best 👀?? Honestly it's ...",
+    "url": "https://www.google.com/goto?url=CAESaQHEIkXXmXVmg-N-BopJdGIuEIBsOhiTo4A3eAVbXjqU7DC1Cldqm9blEokZoOTu4C2S_z5siK4sip35GCQmzKTzmD_9H72PkZPtysgG3HhFqjj9KYWoGq-cguR2ju2EnrYP0IZ6TpVXCQ&gsessionid=ZlXJkP2Z1UcJRknHkx4dUmU2qpF8TiXWIj3Oerv-CN9xwR77oWTNcQ"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Bittersweet nostalgia and generational recognition ('I remember that')",
+    "fit": 0.92,
+    "format": "POV first-person nostalgia montage / time-jump short-form video",
+    "hook": "Direct address that drops the viewer into a specific past moment ('You just went back to being a teenager in 2009') paired with a reflective setup ('Fascinating",
+    "music_feel": "Mid-2000s-era track or slowed/reverb nostalgic song that feels familiar but slig",
+    "occasions": [
+     "Throwback Thursday",
+     "New Year reflections",
+     "Back-to-school",
+     "Product evolution announcements",
+     "Generational marketing campaigns",
+     "Seasonal transitions"
+    ],
+    "structure": "Rapid-fire sequence of small, era-specific sensory details and cultural artifacts, building recognition through specificity, then a quiet closing beat that invites reflection",
+    "why": "The POV time-jump hook plus era-specific montage structure is subject-agnostic, so any brand can swap the year, category, or memory while keeping the same emotional mechanism."
+   },
+   "ref": {
+    "id": "web-50ef9c5b",
+    "signals": {
+     "posted": "8 months a"
+    },
+    "source": "web",
+    "text": "POV: Being a Teenager in 2009 Nostalgia Memories. The video is a nostalgic POV montage titled 'You just went back to being a teenager in 2009 ...",
+    "title": "Fascinating... something to think about... how things have ...",
+    "url": "https://www.facebook.com/Mandrozos/videos/fascinating-something-to-think-about-how-things-have-changed/1462626632316422/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Bittersweet nostalgia and collective recognition",
+    "fit": 0.9,
+    "format": "POV nostalgia montage using a sticker text hook to frame quick-cut memories",
+    "hook": "Sticker text reading 'pov. those [year/era] videos' that instantly signals a shared cultural memory",
+    "music_feel": "Recognizable lyric-driven audio from the referenced era, timed to cut on key lyr",
+    "occasions": [
+     "year-end retrospectives",
+     "brand anniversaries",
+     "product throwbacks",
+     "seasonal transitions",
+     "milestone celebrations"
+    ],
+    "structure": "Rapid succession of short, low-fidelity clips synchronized to lyric beats, building from setup to emotional payoff",
+    "why": "The POV sticker plus era-specific audio plus quick-cut montage is a plug-and-play template any brand can adapt to any time period or audience memory."
+   },
+   "ref": {
+    "id": "tiktok-c422a957",
+    "signals": {
+     "posted": "2 weeks ag"
+    },
+    "source": "tiktok",
+    "text": "Use the sticker text “pov. those 2020 videos” to signal a nostalgic montage that pairs quick cuts with recognizable lyric-driven audio. Keep ...",
+    "title": "POV those 2020 videos — nostalgia TikTok montage idea",
+    "url": "https://www.google.com/goto?url=CAESeQHEIkXXMNADsR9IowbOZMa7D8PcVQi2_ezn1Ys_hKLJh_EZ8pt1hw2Qhphcrxn84-58OtqGbWDyUB972v4uugcyhBvCyBMXnYcUw1YPgJCRRQtcghgEyKJjLgh0DBGzPxCzL5vwous6QlrIcdyB7Fjn2hdqYASkBWA&gsessionid=s0Lz1ZW_BS-63IOT73SXRz_kFwKN0dQRLm1t3qny98PNHejWAknkmw"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Authentic disappointment and anti-hype skepticism",
+    "fit": 0.92,
+    "format": "Short-form product taste-test Reel with on-screen nutrition stats",
+    "hook": "Immediate, blunt sensory verdict (e.g., 'tastes like a low quality brownie')",
+    "music_feel": "Deadpan or ironic lo-fi beat; trending audio used for contrast with a negative t",
+    "occasions": [
+     "product launch",
+     "new flavor release",
+     "honest review series",
+     "seasonal drop",
+     "customer Q&A"
+    ],
+    "structure": "Claim/stats flash → tasting reaction → specific flavor/texture critique → final verdict",
+    "why": "The anti-hype taste-test structure builds trust through immediate, specific criticism and transfers to any brand selling a consumable or sensory product."
+   },
+   "ref": {
+    "id": "instagram-de1d3aff",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "protein bar taste test crunch comparison"
+    },
+    "signals": {
+     "posted": "10 months "
+    },
+    "source": "instagram",
+    "text": "Each bar has 13g protein 6g fibre 1g sugar. It tastes like a low quality brownie, and the chocolate notes feel very lacking.",
+    "title": "@teamnutrition_au Protein Bar Taste Test (Choc Crunch ...",
+    "url": "https://www.google.com/goto?url=CAESaQHEIkXXWLwDOX0OULVd8FNFdTe7-ituWx-B9Oxfdccclc6FhvEcYtia01MpW-Xj_dh0vXySl_Xh4gcxoSii02AXDDv_M-21L3WJz35ADvvxoDcsIhiwPTruImQwBFwPYhGLZkMK9wKkfg&gsessionid=ZlXJkP2Z1UcJRknHkx4dUmU2qpF8TiXWIj3Oerv-CN9xwR77oWTNcQ"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Relatable, casual, satisfying, guilt-free indulgence",
+    "fit": 0.92,
+    "format": "POV unboxing and review short-form video",
+    "hook": "Relatable problem statement timed to a specific daily moment (\"when those mid-afternoon cravings hit\")",
+    "music_feel": "Light, upbeat, snackable background track with crisp ASMR-adjacent sounds or lo-",
+    "occasions": [
+     "mid-afternoon slump",
+     "work breaks",
+     "snack time",
+     "cravings",
+     "any daily hunger moment"
+    ],
+    "structure": "Trigger moment → product reveal/unboxing → close-up of contents → creator tasting/endorsement",
+    "why": "The mechanism is a universal problem-to-solution product demo that any brand can reuse by naming a specific daily moment and showing the product solving it."
+   },
+   "ref": {
+    "id": "web-7c43df35",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "fitness influencer snack review DEFI"
+    },
+    "signals": {},
+    "source": "web",
+    "text": "A woman unboxes and reviews a bag of \"DEFI Snacks,\" which she describes as a high-protein, chocolate-filled crispy snack. She shows the bag's contents, which ...",
+    "title": "When those mid-afternoon snack cravings hit at LesserEvil ...",
+    "url": "https://www.facebook.com/ciera.dawson.9/videos/when-those-mid-afternoon-snack-cravings-hit-at-lesserevil-snacks-really-hits-the/1527853575764746/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Bittersweet nostalgia, warmth, longing, sentimental reflection",
+    "fit": 0.92,
+    "format": "Vertical short-form timelapse montage with quick cuts of everyday and milestone moments",
+    "hook": "POV or caption promising nostalgia overload / a visual journey through the past",
+    "music_feel": "Slow, sentimental instrumental—piano or acoustic guitar, reverb-heavy, building ",
+    "occasions": [
+     "year-end recap",
+     "anniversary",
+     "back-to-school",
+     "summer",
+     "holidays",
+     "brand milestone",
+     "product launch",
+     "graduation"
+    ],
+    "structure": "Opens with mundane, small details, accelerates through memorable milestones, ends on an emotional peak or present-day payoff",
+    "why": "The mechanism is subject-agnostic: any brand can swap in their own moments, customers, or products while keeping the same emotional arc and timelapse pacing."
+   },
+   "ref": {
+    "id": "tiktok-f57c1a71",
+    "signals": {
+     "posted": "1 month ag"
+    },
+    "source": "tiktok",
+    "text": "This montage serves as a visual journey through past experiences, evoking a deep sense of nostalgia. From the mundane to the memorable, ...",
+    "title": "Sentimental Timelapse Montage: Nostalgia Overload",
+    "url": "https://www.google.com/goto?url=CAESfwHEIkXXEyuA4i-66gv4wIwgfWBrpvwLF-FcRKHj0TseacnguJHQIwsY2ORePFF7_6M2rlD7kwlt1HcEYc6RDLdAwr7qG6oHoEE-oBGFAeNuB_kCX6WLU8Axw0H-2sZmaS8UVZKBFuTnlT09tZc0K1izeHGIW6GZsG23MLR5V_A&gsessionid=s0Lz1ZW_BS-63IOT73SXRz_kFwKN0dQRLm1t3qny98PNHejWAknkmw"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Warm, bittersweet nostalgia; comfort and longing for simpler times",
+    "fit": 0.95,
+    "format": "POV short-form video/montage (vertical Reel/TikTok) using a time-travel point-of-view setup",
+    "hook": "POV: You wake up in [YEAR] with era-specific emoji cues, inviting immediate self-insertion",
+    "music_feel": "Lo-fi, analog, mid-tempo, dreamy—soft era-appropriate pop or acoustic with tape ",
+    "occasions": [
+     "Throwback Thursday",
+     "New Year reflections",
+     "Back-to-school",
+     "Summer",
+     "Holidays",
+     "Brand anniversaries",
+     "Retro product launches",
+     "Any 'remember when' moment"
+    ],
+    "structure": "Open with the POV wake-up prompt, cut to a quick montage of small warm sensory moments (morning light, evening glow), apply a vintage/warm color grade, and close with a reflective one-line caption abo",
+    "why": "The POV-plus-era-plus-sensory-color mechanism is subject-agnostic, so any brand can drop in their own year, aesthetic, and product moments while keeping the same emotional hook."
+   },
+   "ref": {
+    "id": "instagram-3ed56b87",
+    "signals": {
+     "posted": "7 months a"
+    },
+    "source": "instagram",
+    "text": "Somehow the mornings felt more yellow, the evenings glowed a little more orange, and life just felt simpler back then.",
+    "title": "POV: You wake up in 1996 📟☀️ #nostalgic #nostalgia ...",
+    "url": "https://www.google.com/goto?url=CAESaQHEIkXXq6jHSgJ0oXYMHf9gNMe1Z-wwpQ5-5G3ywSwA6DA6AagvjDZ38rhwFd99FT0-JWSPq1tFpOcvq588MmNMonxNZJ9gLAjlW_abMR-3i6kaj1u-FzDj4r-uqXxGrurwvWivmRb2WA&gsessionid=iIb0F1Pn3e69YgUF52NkHqC3e2okcE0YyTH742NVNfYooB0NtceMVw"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Relatable aspiration—viewers feel both seen in their own habits and inspired to ",
+    "fit": 0.95,
+    "format": "First-person POV chronological vlog documenting a full day through sequential, bite-sized moments",
+    "hook": "A promise of transparency and curiosity: \"Here is exactly what happens in one day,\" inviting viewers to compare their own routines",
+    "music_feel": "Clean, minimal lo-fi or acoustic; steady, unobtrusive rhythm that supports routi",
+    "occasions": [
+     "New Year resolutions",
+     "Back-to-school",
+     "Seasonal resets",
+     "Monday motivation",
+     "Wellness or self-care months",
+     "Product launch teasers"
+    ],
+    "structure": "Linear timeline broken into labeled segments (morning, midday, evening), each showing a quick action or item, ending with a wind-down or summary",
+    "why": "The mechanism is a transparent, chronological day-in-the-life format that any brand can adapt to showcase products, services, or routines without relying on a specific subject."
+   },
+   "ref": {
+    "id": "web-3db82740",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "fitness influencer snack review DEFI"
+    },
+    "signals": {},
+    "source": "web",
+    "text": "Fitness influencers often perpetuate weight normative messaging, which is problematic as it leads to false assumptions that the athletic-ideal (which is largely ...",
+    "title": "A Content Analysis of Social Media influencers' \"What I Eat ...",
+    "url": "https://www.researchgate.net/publication/375394138_A_Content_Analysis_of_Social_Media_influencers'_What_I_Eat_in_a_day_Vlogs_on_YouTube"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Bittersweet nostalgia, childhood wonder, and warm longing",
+    "fit": 0.92,
+    "format": "Vertical POV montage / time-capsule short-form video using archival-style footage, Snapchat-style face filters, and date",
+    "hook": "POV hook that anchors a specific past era (\"2016–2018\") and a subjective lens (\"through a kid's eyes\") to trigger instant personal nostalgia",
+    "music_feel": "Emotional pop: melodic, mid-tempo, bittersweet but hopeful, with a steady build ",
+    "occasions": [
+     "back-to-school",
+     "summer",
+     "holidays",
+     "brand anniversaries",
+     "product throwbacks",
+     "seasonal transitions",
+     "New Year reflections"
+    ],
+    "structure": "Chronological quick-cut montage: era-establishing opener → rapid sensory details (rides, snacks, small moments) → filter transitions → emotional closing shot or text card",
+    "why": "The POV-plus-year-range-plus-filter montage is a subject-agnostic template any brand can fill with its own archival or customer-generated moments to spark nostalgia."
+   },
+   "ref": {
+    "id": "tiktok-bb16dc22",
+    "signals": {
+     "posted": "6 days ago"
+    },
+    "source": "tiktok",
+    "text": "Relive Disneyland from 2016–2018 seen through a kid's point of view with Snapchat-style filters and emotional pop — a short nostalgic montage",
+    "title": "2016–2018 Disneyland POV Through a Kid's Eyes",
+    "url": "https://www.google.com/goto?url=CAESgAEBxCJF149ZaDgKBn46gNKzbVJfWFMp2MON0P1Ke3r8l0If15Yo_F-VJXvNCweCPvROYMIAfPE_rEkToBvxoDI2Wao1MHaKzNV_x6QahcbEX_VAZ1AMCKw6TjDqQCVEuDfQ-Lt-Z02DZF8gt47c4p8XaQc_yiE9Gv2Y1IvPhoJBCw&gsessionid=s0Lz1ZW_BS-63IOT73SXRz_kFwKN0dQRLm1t3qny98PNHejWAknkmw"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Bittersweet warmth and longing for a simpler, pre-smartphone era",
+    "fit": 0.95,
+    "format": "Vertical POV nostalgia montage (Reels/TikTok style)",
+    "hook": "A time-specific POV hook (e.g., 'POV: it's 2005') that instantly transports viewers into a shared generational memory",
+    "music_feel": "Era-specific audio—early 2000s pop-punk, emo, or Top 40—often slowed with reverb",
+    "occasions": [
+     "Throwback Thursday",
+     "brand anniversaries",
+     "back-to-school",
+     "summer",
+     "holidays",
+     "retro product launches",
+     "seasonal transitions"
+    ],
+    "structure": "Rapid-fire sequence of tactile, object-focused micro-scenes (malls, burned CDs, game nights) with no dialogue, building collective nostalgia through sensory details",
+    "why": "The mechanism relies on time-period POV plus sensory montage, which any brand can adapt to its own era, audience, or product without needing the original subject matter."
+   },
+   "ref": {
+    "id": "instagram-82bbc4d2",
+    "signals": {},
+    "source": "instagram",
+    "text": "2000s nostalgia content focuses on idealized teen life before smartphones, using POV montages of malls, burned CDs, and Xbox 360 game nights.",
+    "title": "2000s Nostalgia Montage",
+    "url": "https://www.google.com/goto?url=CAESeAHEIkXXKwktbx-0Om2PxGz5LEQ2VUFA3jOcpCHHlcM50Qf_qaFuYU7EuZTr9uF2H1w080w8HZhMuLA-XkFJrCZds5o5mUExjJ0tzVLQT95xR36FU6Tj2LCZ9HrsVedyWaizzEHuLMERukzpFabur-KJBjB9trszSw&gsessionid=iIb0F1Pn3e69YgUF52NkHqC3e2okcE0YyTH742NVNfYooB0NtceMVw"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Aspirational trust—familiar success stories make the tactic feel credible and at",
+    "fit": 0.93,
+    "format": "Curated swipe-file gallery of real, proven examples with brand names and visual previews",
+    "hook": "Authority plus social proof: a large number of winning cases plus famous names like Airbnb, Dropbox, and Uber",
+    "music_feel": "Clean, confident, minimal corporate ambient or lo-fi focus; steady, professional",
+    "occasions": [
+     "fundraising season",
+     "new year planning",
+     "pitch competitions",
+     "product launches",
+     "B2B sales enablement",
+     "quarterly business reviews"
+    ],
+    "structure": "Scrollable grid or list of iconic decks, each anchored by a well-known company and one standout slide or takeaway",
+    "why": "The proven-example swipe file transfers to any category because audiences trust familiar winners and want templates, not theory."
+   },
+   "ref": {
+    "id": "web-d8e618ae",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "fitness influencer snack review DEFI"
+    },
+    "signals": {},
+    "source": "web",
+    "text": "Discover the best pitch deck examples from 1400+ winning startups and billion-dollar unicorns across industries, including Airbnb, Dropbox, Uber, and more.",
+    "title": "Best Pitch Deck Examples — Best Pitch™",
+    "url": "https://bestpitchdeck.com/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Surprised delight and guilt-free indulgence",
+    "fit": 0.92,
+    "format": "Direct-to-camera creator taste test / reaction video",
+    "hook": "Casual exclamation ('Bro, these are so good') paired with the contradiction that it tastes too good to be healthy",
+    "music_feel": "Upbeat, casual background track—lo-fi or trending audio that keeps the vibe conv",
+    "occasions": [
+     "post-workout",
+     "healthy snacking",
+     "New Year resolutions",
+     "summer body goals",
+     "office snacking",
+     "guilt-free treats"
+    ],
+    "structure": "Immediate on-camera reaction → product in hand/eating → taste confirmation → 'healthy but indulgent' payoff → product close-up",
+    "why": "The 'tastes too good to be healthy' reaction is a universal sensory contradiction any food or beverage brand can replicate with a creator tasting and reacting on camera."
+   },
+   "ref": {
+    "id": "tiktok-f7412faf",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "fitness influencer snack review DEFI"
+    },
+    "signals": {
+     "posted": "2 months a"
+    },
+    "source": "tiktok",
+    "text": "\"Bro, these are so good,\" they exclaim, highlighting that the taste is so good it doesn't feel like you're eating something healthy. With a ...",
+    "title": "DEFI Protein Snacks: Delicious and Healthy Gym Fuel",
+    "url": "https://www.tiktok.com/@alxaviridianna_/video/7695951599427980574"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Low-pressure, friendly enthusiasm; shared discovery and casual approval rather t",
+    "fit": 0.92,
+    "format": "Casual group taste-test / product review Reel, likely handheld or POV, featuring a shared snack moment after a routine m",
+    "hook": "Situational timing plus collective action: \"After lunch, we all tried [product]\" — instantly establishes a relatable occasion and built-in social proof",
+    "music_feel": "Light, upbeat background track or trending audio that supports speech without ov",
+    "occasions": [
+     "post-lunch snack",
+     "pre/post workout",
+     "office or school break",
+     "group hangout",
+     "anytime snacking"
+    ],
+    "structure": "Occasion setup → sensory repetition (crunchy, salty, sweet) → benefit stacking (protein, taste) → group verdict (\"3 thumbs up, must try\") → usage context (pre/post workout) → specific nutrition claim",
+    "why": "The mechanism is a reusable \"we tried it after [routine moment]\" template that any brand can adapt by swapping the product, sensory words, benefit, and occasion."
+   },
+   "ref": {
+    "id": "instagram-6987753d",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "fitness influencer snack review DEFI"
+    },
+    "signals": {
+     "posted": "1 year ago"
+    },
+    "source": "instagram",
+    "text": "Crunchy, salty and sweet. High in protein and delicious in taste. 3 thumbs up and a must try. perfect pre or post workout. Packed with 26g of ...",
+    "title": "After lunch, we all tried Defi Snacks. Crunchy, salty and ...",
+    "url": "https://www.instagram.com/reel/DSJHa7qEXg_/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Nostalgic, cozy, aspirational, or mood-driven vibe depending on the chosen accen",
+    "fit": 0.92,
+    "format": "Short-form vertical video montage with a consistent visual styling overlay (e.g., Polaroid frames, neon color accents, v",
+    "hook": "The first frame establishes a distinct aesthetic look—frame style and color treatment—that signals a specific mood before any subject is revealed",
+    "music_feel": "Atmospheric and beat-synced; lo-fi/acoustic for warm vintage tones, synth-driven",
+    "occasions": [
+     "product launches",
+     "seasonal campaigns",
+     "behind-the-scenes",
+     "customer stories",
+     "holidays",
+     "back-to-school",
+     "summer",
+     "brand anniversaries"
+    ],
+    "structure": "Rapid-cut montage of small, detail-oriented moments unified by one visual treatment, typically cut to music beats, moving from close-ups to wider lifestyle shots",
+    "why": "The mechanism is purely a visual styling system—frames, color grade, and beat-synced cuts—that can wrap any subject matter without changing the underlying format."
+   },
+   "ref": {
+    "id": "web-00da6bb1",
+    "signals": {},
+    "source": "web",
+    "text": "Some popular themes include ¹ ² ³: - Polaroid Frames: Add a nostalgic feel with warm tones and vintage vibes. - Neon Accents: Use bold colors like pink, blue, ...",
+    "title": "Aesthetic Montage Ideas For Instagram",
+    "url": "https://www.instagram.com/popular/aesthetic-montage-ideas-for-instagram/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Guilt-free indulgence and relief that a treat fits a disciplined routine",
+    "fit": 0.88,
+    "format": "Vertical short-form product pitch with on-screen text and close-up product shots",
+    "hook": "A relatable fitness-lifestyle pain point: craving chocolate while avoiding empty calories and guilt",
+    "music_feel": "Upbeat, clean, energetic fitness-style audio, possibly with ASMR crunch or bite ",
+    "occasions": [
+     "pre-workout fuel",
+     "post-workout treat",
+     "afternoon craving",
+     "New Year fitness resolutions",
+     "summer body season",
+     "cheat-day alternative"
+    ],
+    "structure": "Hook (craving vs. goals) → product reveal → texture/bite close-up → nutrition or benefit callouts → satisfied enjoyment → CTA",
+    "why": "The mechanism is a universal \"healthy indulgence for a specific audience\" framework that any brand can reuse by swapping the craving, the audience, and the guilt-free benefit."
+   },
+   "ref": {
+    "id": "tiktok-4756f9ed",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "fitness influencer snack review DEFI"
+    },
+    "signals": {
+     "posted": "10 months "
+    },
+    "source": "tiktok",
+    "text": "Discover DEFI Snacks, the healthy chocolate alternative perfect for fitness enthusiasts who crave delicious flavor without empty calories!",
+    "title": "Why DEFI Snacks is Perfect for Fitness Lovers",
+    "url": "https://www.tiktok.com/@defisnacks_/video/7602015055017725198"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Relief, earned reward, and authentic refreshment after exertion",
+    "fit": 0.9,
+    "format": "Vertical short-form UGC/reaction video featuring a real consumer trying a product immediately after a specific activity",
+    "hook": "A stated moment of need ('perfect pick-me-up when you need it most') paired with a relatable trigger (just finished a workout)",
+    "music_feel": "Light, refreshing, mid-tempo—lo-fi or acoustic with a satisfying, clean resoluti",
+    "occasions": [
+     "post-workout",
+     "mid-day slump",
+     "after-work unwind",
+     "morning reset",
+     "post-study session",
+     "any moment of earned reward"
+    ],
+    "structure": "Trigger moment (post-effort fatigue) → product trial → immediate sensory/reward reaction → benefit payoff",
+    "why": "The mechanism is a contextual trigger plus authentic reaction, which any brand can map onto their own product as the solution to a specific, relatable moment of need."
+   },
+   "ref": {
+    "id": "instagram-bd100d33",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "fitness influencer snack review DEFI"
+    },
+    "signals": {
+     "posted": "4 months a"
+    },
+    "source": "instagram",
+    "text": "Watch our consumer try DEFI right after finishing her workout — the perfect pick-me-up when you need it most. Gluten-free, rich in nutrients, ...",
+    "title": "the perfect pick-me-up when you need it most. ...",
+    "url": "https://www.instagram.com/reel/DblVgeTO3Jg/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Trust, relatability, and quiet inspiration",
+    "fit": 0.9,
+    "format": "Creator-led authentic storytelling short-form video (direct-to-camera or POV testimonial)",
+    "hook": "A relatable, trusted creator opens with a personal problem or goal the audience recognizes",
+    "music_feel": "Organic, mid-tempo, acoustic or lo-fi, human and unpolished with a subtle build",
+    "occasions": [
+     "product launch",
+     "seasonal campaign",
+     "new year resolutions",
+     "back-to-school",
+     "summer",
+     "holiday gifting",
+     "brand awareness",
+     "sales promotion"
+    ],
+    "structure": "Relatable hook → creator naturally integrates the product into their routine → authentic demonstration → visible result or transformation → soft call to action",
+    "why": "The mechanism transfers trust from a real person to any product through a simple, repeatable story arc that works across categories."
+   },
+   "ref": {
+    "id": "web-8f0a2a77",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "fitness influencer snack review DEFI"
+    },
+    "signals": {},
+    "source": "web",
+    "text": "Nike's partnerships with fitness influencers, for example, have effectively enhanced both engagement and sales through authentic storytelling.",
+    "title": "A Guide to Integrated Marketing, Finance & HR Practices",
+    "url": "https://papers.ssrn.com/sol3/Delivery.cfm/5161493.pdf?abstractid=5161493&mirid=1&type=2"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Guilt-free satisfaction and relief—a reward that feels indulgent but doesn’t der",
+    "fit": 0.88,
+    "format": "Vertical short-form food creative with extreme close-ups of the product, text overlay stating a specific use case and be",
+    "hook": "A first-frame texture shot or bite pull paired with a text promise about a specific moment (post-gym) and a pain-point solution (no bloating).",
+    "music_feel": "Clean, upbeat, rhythmic track with crisp percussive hits synced to bites or crun",
+    "occasions": [
+     "post-workout",
+     "pre-workout",
+     "midday snack",
+     "healthy treat",
+     "new year fitness",
+     "summer body goals",
+     "back-to-routine",
+     "guilt-free indulgence"
+    ],
+    "structure": "Need/context (post-workout refuel) → product reveal (clean snack close-up) → sensory payoff (eating/chewing/ASMR) → benefit reinforcement (clean protein, no bloat) → brand/name tag.",
+    "why": "The mechanism is a repeatable problem→reveal→sensory payoff→benefit loop that any CPG or service brand can swap into its own category and moment."
+   },
+   "ref": {
+    "id": "tiktok-f4d05de4",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "fitness influencer snack review DEFI"
+    },
+    "signals": {
+     "posted": "1 month ag"
+    },
+    "source": "tiktok",
+    "text": "These snacks are highlighted as the perfect post-gym option, offering a satisfying way to refuel without causing bloating or negating the ...",
+    "title": "DEFI Snacks: Clean & Delicious Protein Treats",
+    "url": "https://www.tiktok.com/@sofoodography/video/7709621663448567070"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Community pride, trust, and guilt-free indulgence",
+    "fit": 0.88,
+    "format": "Vertical short-form creator testimonial with product close-ups and text overlays",
+    "hook": "A values-first conversational opener ('You know I'm all about supporting local small businesses...') that builds trust before mentioning the product",
+    "music_feel": "Warm, upbeat, acoustic or light pop—approachable and friendly, not high-energy",
+    "occasions": [
+     "Shop Small / local business support",
+     "Snack time",
+     "Post-workout refuel",
+     "Holiday gift guides",
+     "Treat-yourself moments"
+    ],
+    "structure": "Hook (shared belief) → Brand/product introduction → Sensory proof points (chocolate, crunch, protein) → Soft CTA/link",
+    "why": "The mechanism separates a relatable values hook from sensory product proof, making it reusable for any brand that wants to lead with community or purpose before the sell."
+   },
+   "ref": {
+    "id": "instagram-aee36289",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "fitness influencer snack review DEFI"
+    },
+    "signals": {
+     "posted": "1 month ag"
+    },
+    "source": "instagram",
+    "text": "@defisnacks has the perfect combination of real chocolate, a satisfying crunch, and protein! DEFI Crispy Superfood Bites: real chocolate, real ...",
+    "title": "You know I'm all about supporting local small businesses ...",
+    "url": "https://www.instagram.com/reel/Df5bWCDPf-R/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Tactile satisfaction, quiet anticipation, and calm curiosity",
+    "fit": 0.92,
+    "format": "Vertical short-form ASMR unboxing and product demonstration",
+    "hook": "Slow, close-up unwrapping of a packaged item with tactile sounds and a \"what's inside?\" reveal promise",
+    "music_feel": "Muted lo-fi or ambient bed with prominent ASMR textures (crinkles, taps, pops) a",
+    "occasions": [
+     "product launches",
+     "gift guides",
+     "seasonal drops",
+     "restocks",
+     "limited editions",
+     "holiday shopping",
+     "brand anniversaries"
+    ],
+    "structure": "Tease sealed package → deliberate layer-by-layer unwrapping → macro close-ups of textures/details → hands-on playful demo of features → final satisfying product-in-use shot",
+    "why": "The slow-reveal ASMR unboxing mechanism transfers to any physical product because it sells texture, anticipation, and feature demonstration rather than a specific category."
+   },
+   "ref": {
+    "id": "tiktok-0c0a4add",
+    "signals": {
+     "posted": "4 days ago"
+    },
+    "source": "tiktok",
+    "text": "The clip features careful unwrapping, clear close-ups of details, and playful demonstrations to highlight each toy's features. Body: This ...",
+    "title": "toy unboxing ASMR: satisfying toy reveal and play",
+    "url": "https://www.tiktok.com/@behind_the_machines/video/7720824450115063062"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Candid excitement, playful trust, and friendly peer recommendation rather than s",
+    "fit": 0.88,
+    "format": "Short-form Instagram creator post/Reel: first-collab announcement combined with an honest taste-test review",
+    "hook": "My first-ever brand collab — and I'm reviewing it honestly, which creates personal stakes and a promise of candid evaluation",
+    "music_feel": "Light, upbeat, conversational background music; playful or lo-fi/trendy, low-key",
+    "occasions": [
+     "product launches",
+     "new flavor drops",
+     "food/snack reviews",
+     "creator collaborations",
+     "casual everyday posting"
+    ],
+    "structure": "Open with the personal first-collab context and honesty promise, introduce the product, try both flavors, compare reactions, then crown a favorite with a specific score",
+    "why": "It turns a sponsorship into a personal first-time story and a side-by-side taste test, making the endorsement feel earned and specific rather than scripted."
+   },
+   "ref": {
+    "id": "instagram-8916a505",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "fitness influencer snack review DEFI"
+    },
+    "signals": {
+     "posted": "1 month ag"
+    },
+    "source": "instagram",
+    "text": "I tried both flavors of DEFI Snacks' Crispy Superfood Bites, and milk chocolate was my favorite, of course! 🍫 Milk chocolate gets a 10/10. Dark ...",
+    "title": "My first-ever brand collab — and I'm reviewing it honestly ...",
+    "url": "https://www.google.com/goto?url=CAESaQHEIkXXCQh9OUwa2RbM6dxvYJeC4ZUQuvBF-ELSnqAPIbkKhjEsxsk826WZIFGHeN-TXmHcNtLHxUNzZpvotmmstLEjm_wcLBwZu4SdIw8X5zbpKH2BgwKD-epxs0UTyq3zb7dYgXx03w&gsessionid=wQgCe9Uoe1WlN_uvMZD207MIFHZ5YbIYvZcTfW1yVJSjjjhoTtChvg"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Anticipation, curiosity, tactile satisfaction, and trust through unfiltered firs",
+    "fit": 0.92,
+    "format": "Vertical short-form POV unboxing: hands opening a shipped package on camera, revealing the product, demonstrating first ",
+    "hook": "A sealed package arrives and the first tear/rip creates an immediate curiosity gap—viewers stay to see what is inside.",
+    "music_feel": "Clean, build-up oriented with crisp ASMR-style sound effects (tape, crinkle, cli",
+    "occasions": [
+     "product launches",
+     "holiday gifting",
+     "back-to-school",
+     "seasonal drops",
+     "restocks",
+     "influencer collaborations",
+     "brand anniversaries"
+    ],
+    "structure": "Package on screen → tearing/opening → product reveal → close-up details → first-use proof or reaction → CTA/link overlay.",
+    "why": "The unboxing mechanism is entirely product-agnostic—any physical item can be wrapped, opened, revealed, and demonstrated in the same repeatable sequence."
+   },
+   "ref": {
+    "id": "web-09202c86",
+    "signals": {
+     "posted": "Oct 22, 20"
+    },
+    "source": "web",
+    "text": "Seven real ecommerce unboxing video examples. We scored hook, product visibility, reveal, first-use proof, credibility and CTA from one to five.",
+    "title": "Unboxing Video: 7 Examples + How to Make One",
+    "url": "https://reloop.so/blog/article/unboxing-video/"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Playful indulgence, curiosity, and satisfying satisfaction",
+    "fit": 0.85,
+    "format": "short-form vertical TikTok product demo with sensory snack reveal",
+    "hook": "Protein chocolate with crunchy superfoods? Heck yeah!",
+    "music_feel": "Upbeat punchy trend-pop with crisp ASMR crunch/melt sounds",
+    "occasions": [
+     "anytime snack",
+     "post-workout",
+     "afternoon pick-me-up",
+     "holiday or gift treat"
+    ],
+    "structure": "Quick hook question, product close-up, bite/crunch/melt proof, benefit line, playful brand sign-off or CTA",
+    "why": "It turns a functional snack into a playful, sensory proof-of-enjoyment moment that any food or CPG brand can adapt to its own product."
+   },
+   "ref": {
+    "id": "tiktok-6bb0b3ef",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "fitness influencer snack review DEFI"
+    },
+    "signals": {},
+    "source": "tiktok",
+    "text": "DEFI is a trending CPG brand, that makes protein filled chocolate with buckwheat. ✨Protein chocolate with crunchy superfoods? Heck yeah!",
+    "title": "DEFI Snacks (@defisnacks_)",
+    "url": "https://www.google.com/goto?url=CAESYQHEIkXXFbVjxKq4uSp-bsXTDBNkLNZIMMGuECb8h4g11y1mcMg6j7Xwho1nhYbC-1vmPio5Uy-No5-b8dlmH7wzkOkO-dJ23JCks6jFFuujq0Lb1EvIo21RehM0YF7Wi3I&gsessionid=4sca1-IZ8LsLaCOKjaytuY5sZBHkVenkQJ2PwUgpa9_jGX1jwsbe-w"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Effortless satisfaction",
+    "fit": 0.9,
+    "format": "UGC-style product testimonial",
+    "hook": "Problem-solution pairing (Busy lifestyle vs. convenient high-value treat)",
+    "music_feel": "Upbeat, light, rhythmic lifestyle track",
+    "occasions": [
+     "Daily routine",
+     "Work/Study breaks",
+     "Fitness/Wellness",
+     "Travel",
+     "On-the-go"
+    ],
+    "structure": "Product identification -> Use-case scenario -> Sensory description -> Key quantitative benefit",
+    "why": "It follows a universal 'Problem -> Solution -> Sensory Proof -> Hard Stat' logic applicable to any consumer product."
+   },
+   "ref": {
+    "id": "instagram-76cca209",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "fitness influencer snack review DEFI"
+    },
+    "signals": {
+     "posted": "2 months a"
+    },
+    "source": "instagram",
+    "text": "DEFI is such an easy on-the-go treat for busy days. Chewy, tasty, and perfect for a quick snack. Love the 10g of protein too! @influenster",
+    "title": "🌟Milk Chocolate Peanut Butter Superfood Bite🌟 __ These ...",
+    "url": "https://www.google.com/goto?url=CAESaQHEIkXXZg4prSJMWmdBRaNaWLqeS8vhFrCwePx6nXZ1torHqOH05NcZ33-RCvgCBeuIhvAzqs_etQPc6WQj9wHpODlSpjf80gN-4yWg5uJWEvjFVHoOk5V7qpFxuv2kv2RlAZFDzdnRoQ&gsessionid=wQgCe9Uoe1WlN_uvMZD207MIFHZ5YbIYvZcTfW1yVJSjjjhoTtChvg"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "Curiosity and excitement mixed with empowerment",
+    "fit": 0.86,
+    "format": "Unboxing demo montage",
+    "hook": "Watch how one product transforms into multiple uses right before your eyes",
+    "music_feel": "Upbeat, modern electronic track with a driving beat",
+    "occasions": [
+     "product launch",
+     "holiday gifting",
+     "back‑to‑school",
+     "seasonal sale",
+     "new year promotions"
+    ],
+    "structure": "Fast-paced opening reveal → sequential showcase of distinct use‑cases with close‑ups and text overlays → final call‑to‑action",
+    "why": "The unboxing‑to‑multi‑use montage is a universally adaptable hook that instantly demonstrates value and sparks desire across any product category."
+   },
+   "ref": {
+    "id": "web-d251acc3",
+    "signals": {},
+    "source": "web",
+    "text": "These videos showcase the versatility of your products, demonstrating their multiple uses and variations. By highlighting the adaptability, you help people see ...",
+    "title": "Product unboxing: Video ideas, Examples, More",
+    "url": "https://vidclue.com/product-unboxing"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "aspirational empowerment mixed with energetic excitement",
+    "fit": 0.86,
+    "format": "short-form vertical video (15‑60s) with fast cuts and text overlay",
+    "hook": "Bold claim that the product is reshaping a whole category (“Transforming Snack Culture”)",
+    "music_feel": "upbeat electronic/hip‑hop beat that builds momentum",
+    "occasions": [
+     "gym workouts",
+     "post‑work break",
+     "travel snacking",
+     "back‑to‑school",
+     "holiday gifting",
+     "summer outings"
+    ],
+    "structure": "Hook statement → quick lifestyle montage (people exercising, snacking, social moments) → benefit captions (energy, indulgence, values) → brand logo & CTA",
+    "why": "The high‑energy, claim‑driven montage format can be swapped for any product that wants to position itself as a cultural disruptor."
+   },
+   "ref": {
+    "id": "tiktok-ada2b7f8",
+    "scout": {
+     "angle": "Fitness influencer DEFI snack taste‑test showdown versus typical protein bars, highlighting crunch and health boost",
+     "angle_key": "fitness influencer defi snack taste test showdown versus typical protein bars highlighting",
+     "lane": "proven",
+     "parent": "",
+     "query": "fitness influencer snack review DEFI"
+    },
+    "signals": {
+     "posted": "6 months a"
+    },
+    "source": "tiktok",
+    "text": "The mission behind DEFI Snacks is clear: to provide delicious, energizing fitness indulgence that aligns with the values of modern consumers,",
+    "title": "Transforming Snack Culture: The Rise of DEFI Snacks",
+    "url": "https://www.google.com/goto?url=CAESewHEIkXXtRAldErbJ5LFzB7SVfN6q2T1lJEHZNTNOsHK7UD9Igk834ILVXSXzYBpDK_fj0q9ZOLHRAVouUW5yqF4dXO-S9p70NKxc0SQBrs1BS-haFhDfNybg32BuiEffvqcBcCiiCAqMx-i3hdCbydTTPvghqPja5F8Lw&gsessionid=4sca1-IZ8LsLaCOKjaytuY5sZBHkVenkQJ2PwUgpa9_jGX1jwsbe-w"
+   }
+  },
+  {
+   "mech": {
+    "emotion": "calm, curiosity, tactile satisfaction",
+    "fit": 0.87,
+    "format": "short-form video (15‑60s) with close‑up product unboxing and amplified ASMR sound effects",
+    "hook": "Bold claim of “most satisfying” reveal that promises a sensory, relaxing experience",
+    "music_feel": "minimal ambient background or silence to let pure ASMR sounds dominate",
+    "occasions": [
+     "product launch",
+     "holiday gifting",
+     "back‑to‑school supplies",
+     "new tech release",
+     "beauty/skin care unveil",
+     "seasonal promotions"
+    ],
+    "structure": "quick teaser → slow, deliberate unboxing with focus on tactile sounds → close‑up product reveal → brief calming CTA",
+    "why": "The sensory‑first, sound‑driven unboxing format creates universal, low‑effort engagement that any brand can adapt to showcase its product."
+   },
+   "ref": {
+    "id": "instagram-eb059944",
+    "signals": {
+     "posted": "1 week ago"
+    },
+    "source": "instagram",
+    "text": "✨ The most satisfying stock unboxing ever! Relax, listen and enjoy these soothing ASMR sounds! Keywords: ASMR unboxing, satisfying ...",
+    "title": "asmr #satisfyingsound #satisfyingforever #unboxing #reveal",
+    "url": "https://www.google.com/goto?url=CAESbwHEIkXXj4NKy07sDU83zv0as4hqaMNRE7a9FXZ1c21_RuKqI-meRTec-rpffgqAaNoXyCBmrJrv7XkajIfAv8FGh4F_c0buY-y4s2e6JOJQsKMx5nGfFRsXNfz8sXWUZq3KopXY_ZgwHRbKGC4enw&gsessionid=-vTbJxOMw_ByV0iJP65M76tAE0M7SkDEPTWz9uD2rhjsTmy5iVeVMA"
+   }
   }
  ],
  "reject_line": {
@@ -12858,6 +13503,361 @@
   "require_creative": true
  },
  "set_aside": [
+  {
+   "id": "web-14c10610",
+   "reason": "mechanism fit 0.20 is below the 0.60 line",
+   "set_aside_at": "2026-12-24T00:19:39Z",
+   "source": "web",
+   "title": "1ffillffill:11 ,,' I",
+   "url": "https://info.informs.org/hubfs/Program_Archives/ISMS/ISMS%202007%20SINGAPORE.pdf"
+  },
+  {
+   "id": "youtube-5d2f63e5",
+   "marketing": {
+    "creative": true,
+    "originality": 0.1,
+    "resonance": 0.2,
+    "score": 0.275,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.20 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-24T00:19:39Z",
+   "source": "youtube",
+   "title": "Unusual Jobs Around The World - 2 😱",
+   "url": "https://www.youtube.com/watch?v=gdhL6w3hs0I"
+  },
+  {
+   "id": "youtube-4c439115",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.3,
+    "score": 0.3,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.30 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-24T00:19:39Z",
+   "source": "youtube",
+   "title": "Give me 15 mins, and I'll make your hooks impossible to skip",
+   "url": "https://www.youtube.com/watch?v=2byPP_9F0-Q"
+  },
+  {
+   "id": "youtube-7b6950c3",
+   "marketing": {
+    "creative": true,
+    "originality": 0.1,
+    "resonance": 0.2,
+    "score": 0.23,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.20 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-24T00:19:39Z",
+   "source": "youtube",
+   "title": "Careers that can make you rich",
+   "url": "https://www.youtube.com/watch?v=SDRxm5qBvT0"
+  },
+  {
+   "id": "youtube-c378f5cb",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.2,
+    "score": 0.245,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.20 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-24T00:19:39Z",
+   "source": "youtube",
+   "title": "Hidden Details & Secrets of your Career (your exact job description)",
+   "url": "https://www.youtube.com/watch?v=6ndlv-0yyCU"
+  },
+  {
+   "id": "youtube-9ab94986",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.3,
+    "score": 0.315,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.30 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-24T00:19:39Z",
+   "source": "youtube",
+   "title": "I Studied 1,000 Hooks, Here’s How to ACTUALLY Go Viral",
+   "url": "https://www.youtube.com/watch?v=Xqy9L-88wcw"
+  },
+  {
+   "id": "youtube-67e9afc8",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks is free; Defi Snacks provides a content cale",
+   "set_aside_at": "2026-12-24T00:19:39Z",
+   "source": "youtube",
+   "title": "Google's FREE AI Just Replaced LinkedIn, Naukri, and Indeed (Complete Job Hunt Stack)",
+   "url": "https://www.youtube.com/watch?v=L110osBj5Kk"
+  },
+  {
+   "id": "youtube-8e79be6e",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.2,
+    "score": 0.23,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.20 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-24T00:19:39Z",
+   "source": "youtube",
+   "title": "Viral Hooks Ideas for Reels and Videos | Viral Hook Ideas | Tips to Write a Hook | Hemant Vyas",
+   "url": "https://www.youtube.com/watch?v=O65BfiQKj1Q"
+  },
+  {
+   "id": "youtube-cc3795c5",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.1,
+    "score": 0.295,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.10 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-24T00:19:39Z",
+   "source": "youtube",
+   "title": "Professional Couch Testers",
+   "url": "https://www.youtube.com/watch?v=6NvX_CZ18PE"
+  },
+  {
+   "id": "youtube-3277a799",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.1,
+    "score": 0.25,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.10 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-24T00:19:39Z",
+   "source": "youtube",
+   "title": "How to Create VIRAL VIDEO HOOKS (and blow up your Content)",
+   "url": "https://www.youtube.com/watch?v=_1FOJwqpZk8"
+  },
+  {
+   "id": "youtube-4125edd1",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.1,
+    "score": 0.28,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.10 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-24T00:19:39Z",
+   "source": "youtube",
+   "title": "Westen and the professional couch testers #automobile #diy",
+   "url": "https://www.youtube.com/watch?v=MABUvyRQyGQ"
+  },
+  {
+   "id": "youtube-371e14b8",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.1,
+    "score": 0.16,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.10 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-24T00:19:39Z",
+   "source": "youtube",
+   "title": "Steal these 5 visual hooks to go VIRAL 👀",
+   "url": "https://www.youtube.com/watch?v=nmOPBzEQ34Y"
+  },
+  {
+   "id": "youtube-7397bfea",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.1,
+    "score": 0.235,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.10 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-24T00:19:39Z",
+   "source": "youtube",
+   "title": "Professional couch tester. 10 years experience. Still testing. #funnydog #lazydog #dogsofyoutube",
+   "url": "https://www.youtube.com/watch?v=bdV84n9qxmY"
+  },
+  {
+   "id": "youtube-c52cf0fb",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.4,
+    "score": 0.34,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.40 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-24T00:19:39Z",
+   "source": "youtube",
+   "title": "Sierra helps Rhia make healthy lunch for school - always choose healthy snacks for school",
+   "url": "https://www.youtube.com/watch?v=za2OOIcJrgU"
+  },
+  {
+   "id": "youtube-34b94b77",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks offers a bring-your-own-bag promotion.; Defi",
+   "set_aside_at": "2026-12-24T00:19:39Z",
+   "source": "youtube",
+   "title": "Viral Bring your own Bag in Just 99/-😋🥵 #food #desifoodbloggers #indianstreetfood #streetfood",
+   "url": "https://www.youtube.com/watch?v=lWzIcCvYAXA"
+  },
+  {
+   "id": "youtube-cbd6656b",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks has a physical product/offer that can be car",
+   "set_aside_at": "2026-12-24T00:19:39Z",
+   "source": "youtube",
+   "title": "Selling my own brand chips in the biggest supermarket #shorts #trending #viral",
+   "url": "https://www.youtube.com/watch?v=p2cZGgyJnIA"
+  },
+  {
+   "id": "youtube-02b7fc49",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks has a snack product that can be shown being ",
+   "set_aside_at": "2026-12-24T00:19:39Z",
+   "source": "youtube",
+   "title": "I Got Cavities… 🦷💔 (Giant Sour ASMR)",
+   "url": "https://www.youtube.com/watch?v=Wd0Nf_Y2EmY"
+  },
+  {
+   "id": "tiktok-7ebe0696",
+   "marketing": {
+    "creative": true,
+    "originality": 0.22,
+    "resonance": 0.45,
+    "score": 0.369,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.45 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-24T00:19:39Z",
+   "source": "tiktok",
+   "title": "POV: A Rainy Day in New York City",
+   "url": "https://www.google.com/goto?url=CAESggEBxCJF17P2N8LSR0lIoQHSDmo3BFmqXL-tqWPDYTr2nMvq7gNPkjD2jORAA6KTnE0d31tif5MwV9Zdnh7eUI_K-JGuBeRV4jRG13AKHxuA2-2IFVVxNMccabVAykKmnzb9sQbHniMmDl7PJ-3nMhEMgJ4ss3ZLksTa_28QDWgLwIsD&gsessionid=dhRLbEbSKn6AedfZe4emF5ccutp4ampYiAZk8CRY9zFypAbsZ50RRw"
+  },
+  {
+   "id": "instagram-bbd7e8b4",
+   "marketing": {
+    "creative": true,
+    "originality": 0.18,
+    "resonance": 0.4,
+    "score": 0.322,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.40 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2026-12-24T00:19:39Z",
+   "source": "instagram",
+   "title": "Pov: rainy days feel like this ☕️🤎",
+   "url": "https://www.google.com/goto?url=CAESaQHEIkXX6djoaEJNlK54GOIOwPvTpYnMRSZ_GvknSkHTA3semx3hgmIl_ABeUZ4-KvfSGLWJTqUg3reG0FalMngyniK0j3zM4DFZZRAGvtICAylO_Mfxasd_1TVtqj-mw0zIkQIO4y1n1g&gsessionid=CzJpHvyDqjuYVneEPGPyAj4PhAMScB1mQ9VLf0csDjSAqPAX7q-wKg"
+  },
+  {
+   "id": "web-83fe9075",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.694,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 81 of 87, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-24T00:19:39Z",
+   "source": "web",
+   "title": "3 things to film with your family this Christmas (steal these before dinner starts) 🎄 Save this so you don't forget when everyone's together. Comment “TRENDING”",
+   "url": "https://www.instagram.com/reel/DhGVvkdsYZj/"
+  },
+  {
+   "id": "web-81fee517",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.694,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 82 of 87, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-24T00:19:39Z",
+   "source": "web",
+   "title": "Nostalgia in Holiday Marketing: Is It Enough or Just a Trend?",
+   "url": "https://www.facebook.com/WalkWest/videos/is-nostalgia-the-secret-ingredient-to-holiday-marketing-from-pradas-hand-drawn-c/1148178844612488/"
+  },
+  {
+   "id": "youtube-74beb772",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.9,
+    "score": 0.69,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 83 of 87, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-24T00:19:39Z",
+   "source": "youtube",
+   "title": "The HSP (Halal snack pack)",
+   "url": "https://www.youtube.com/watch?v=PJDp3VTQFfE"
+  },
+  {
+   "id": "youtube-e0572679",
+   "marketing": {
+    "creative": true,
+    "originality": 0.4,
+    "resonance": 0.8,
+    "score": 0.65,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 84 of 87, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-24T00:19:39Z",
+   "source": "youtube",
+   "title": "The Visual Hook: Effects That Stop the Scroll",
+   "url": "https://www.youtube.com/watch?v=KNWzNymtKkU"
+  },
+  {
+   "id": "youtube-574b43f8",
+   "marketing": {
+    "creative": true,
+    "originality": 0.6,
+    "resonance": 0.7,
+    "score": 0.64,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 85 of 87, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-24T00:19:39Z",
+   "source": "youtube",
+   "title": "McDo Snack and Match Inextrahan Sessions with SB19: PART 2",
+   "url": "https://www.youtube.com/watch?v=kMy0W4U06ro"
+  },
+  {
+   "id": "youtube-bf642aaa",
+   "marketing": {
+    "creative": true,
+    "originality": 0.35,
+    "resonance": 0.75,
+    "score": 0.635,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 86 of 87, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-24T00:19:39Z",
+   "source": "youtube",
+   "title": "ASMR Trolli Gummy Planet 🌍 #asmr #mukbang #food",
+   "url": "https://www.youtube.com/watch?v=GOH-G5n9eqU"
+  },
+  {
+   "id": "youtube-6fcd72d1",
+   "marketing": {
+    "creative": true,
+    "originality": 0.25,
+    "resonance": 0.65,
+    "score": 0.555,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 87 of 87, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2026-12-24T00:19:39Z",
+   "source": "youtube",
+   "title": "ASMR Satisfying Eating Sounds For Relaxing #asmr #eatingsounds #satisfying",
+   "url": "https://www.youtube.com/watch?v=0F1i35w5Yhk"
+  },
   {
    "id": "instagram-30e52e0a",
    "reason": "mechanism fit 0.00 is below the 0.60 line",
@@ -16729,396 +17729,6 @@
    "source": "archive",
    "title": "YU9 AUDIO QUÈ: High-End Hi-fi made affordable - A musical end-game and musical heaven",
    "url": "https://www.reddit.com/r/IemReviews/comments/1q32zkj/yu9_audio_què_highend_hifi_made_affordable_a/"
-  },
-  {
-   "id": "archive-cc573d2c",
-   "marketing": {
-    "creative": false,
-    "originality": 0.25,
-    "resonance": 0.2,
-    "score": 0.218,
-    "verdict": "weak"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "How do you balance taking care of your parents / keeping a healthy relationship with them while trying to start your own life as an adult?",
-   "url": "https://www.reddit.com/r/shia/comments/1tla3sm/how_do_you_balance_taking_care_of_your_parents/"
-  },
-  {
-   "id": "archive-a5e70a7f",
-   "marketing": {
-    "creative": false,
-    "originality": 0.22,
-    "resonance": 0.25,
-    "score": 0.239,
-    "verdict": "weak"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "Clichés and Montages instead of Good Acting and Writing?",
-   "url": "https://www.reddit.com/r/everyyearaftertvshow/comments/1uk5q1j/clichés_and_montages_instead_of_good_acting_and/"
-  },
-  {
-   "id": "archive-33c59d18",
-   "marketing": {
-    "creative": true,
-    "originality": 0.9,
-    "resonance": 0.4,
-    "score": 0.576,
-    "verdict": "worth testing"
-   },
-   "reason": "resonance 0.40 is below the 0.50 line: the end audiences would scroll past it",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "RU POV: Russian and Ukrainian advances from Day 1592 to 1598 of the War - Suriyakmaps",
-   "url": "https://www.reddit.com/r/UkraineRussiaReport/comments/1v1j5r1/ru_pov_russian_and_ukrainian_advances_from_day/"
-  },
-  {
-   "id": "archive-274bb141",
-   "marketing": {
-    "creative": false,
-    "originality": 0.25,
-    "resonance": 0.3,
-    "score": 0.282,
-    "verdict": "weak"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "What went wrong and what went right in my wedding! (LONG POST)",
-   "url": "https://www.reddit.com/r/weddingplanning/comments/1v1zlor/what_went_wrong_and_what_went_right_in_my_wedding/"
-  },
-  {
-   "id": "archive-c9049616",
-   "marketing": {
-    "creative": false,
-    "originality": 0.5,
-    "resonance": 0.4,
-    "score": 0.435,
-    "verdict": "weak"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "The M$G Wedding Pt. 1: James POV...Betty leading him into the \"garden\" and kissing him on the porch",
-   "url": "https://www.reddit.com/r/GaylorSwift/comments/1vj3509/the_mg_wedding_pt_1_james_povbetty_leading_him/"
-  },
-  {
-   "id": "archive-1fab760e",
-   "marketing": {
-    "creative": false,
-    "originality": 0.15,
-    "resonance": 0.1,
-    "score": 0.118,
-    "verdict": "weak"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "[QCrit] THE BELL RINGER, Adult Mystery Thriller, 89k, 2nd attempt",
-   "url": "https://www.reddit.com/r/PubTips/comments/1w2r5o3/qcrit_the_bell_ringer_adult_mystery_thriller_89k/"
-  },
-  {
-   "id": "archive-93e72bf4",
-   "marketing": {
-    "creative": false,
-    "originality": 0.35,
-    "resonance": 0.3,
-    "score": 0.318,
-    "verdict": "weak"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "Ultimate PCS to Hawaii Binder Layout",
-   "url": "https://www.reddit.com/r/PCStoHawaii/comments/1w44us7/ultimate_pcs_to_hawaii_binder_layout/"
-  },
-  {
-   "id": "archive-4d245935",
-   "marketing": {
-    "creative": false,
-    "originality": 0.4,
-    "resonance": 0.18,
-    "score": 0.258,
-    "verdict": "weak"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "(Twilight , vampire movie universe). (Serana Rosa , vampire dragon).",
-   "url": "https://www.reddit.com/r/u_MaleniaValkyrie/comments/1w5r102/twilight_vampire_movie_universe_serana_rosa/"
-  },
-  {
-   "id": "archive-90c74bd7",
-   "marketing": {
-    "creative": false,
-    "originality": 0.25,
-    "resonance": 0.22,
-    "score": 0.231,
-    "verdict": "weak"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "[F4M] Daughter of the Bat - DC Comics RP",
-   "url": "https://www.reddit.com/r/roleplaying/comments/1wact43/f4m_daughter_of_the_bat_dc_comics_rp/"
-  },
-  {
-   "id": "archive-069fef7d",
-   "marketing": {
-    "creative": false,
-    "originality": 0.2,
-    "resonance": 0.45,
-    "score": 0.362,
-    "verdict": "weak"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "California Diaries ebook vs physical copy",
-   "url": "https://www.reddit.com/r/babysittersclub/comments/1wgmt3l/california_diaries_ebook_vs_physical_copy/"
-  },
-  {
-   "id": "archive-1bb7c302",
-   "marketing": {
-    "creative": true,
-    "originality": 0.2,
-    "resonance": 0.55,
-    "score": 0.426,
-    "verdict": "weak"
-   },
-   "reason": "marketing score 0.43 is below the 0.50 line",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "Stationery Festival Brooklyn - Day 1",
-   "url": "https://www.reddit.com/r/stationery/comments/1vb7pfg/stationery_festival_brooklyn_day_1/"
-  },
-  {
-   "id": "archive-daf84190",
-   "marketing": {
-    "creative": true,
-    "originality": 0.2,
-    "resonance": 0.45,
-    "score": 0.362,
-    "verdict": "weak"
-   },
-   "reason": "resonance 0.45 is below the 0.50 line: the end audiences would scroll past it",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "EM5 Private Line - the hate isn't justified",
-   "url": "https://www.reddit.com/r/DesiFragranceAddicts/comments/1ueb348/em5_private_line_the_hate_isnt_justified/"
-  },
-  {
-   "id": "archive-c78ac61b",
-   "marketing": {
-    "creative": true,
-    "originality": 0.2,
-    "resonance": 0.65,
-    "score": 0.491,
-    "verdict": "weak"
-   },
-   "reason": "marketing score 0.49 is below the 0.50 line",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "AI Spokesperson Video Builder Review: I Used it for 5 Days (My Results)",
-   "url": "https://www.reddit.com/r/ShareAiPrompts/comments/1tqcb0b/ai_spokesperson_video_builder_review_i_used_it/"
-  },
-  {
-   "id": "archive-98ed6f6d",
-   "marketing": {
-    "creative": true,
-    "originality": 0.2,
-    "resonance": 0.35,
-    "score": 0.297,
-    "verdict": "weak"
-   },
-   "reason": "resonance 0.35 is below the 0.50 line: the end audiences would scroll past it",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "Wasted months at 300 per video before I finally saw the real issue",
-   "url": "https://www.reddit.com/r/ContentMarketing/comments/1rnefe9/wasted_months_at_300_per_video_before_i_finally/"
-  },
-  {
-   "id": "archive-42e88856",
-   "marketing": {
-    "creative": true,
-    "originality": 0.2,
-    "resonance": 0.25,
-    "score": 0.232,
-    "verdict": "weak"
-   },
-   "reason": "resonance 0.25 is below the 0.50 line: the end audiences would scroll past it",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "is anyone else here finding that just posting consistently isnt working anymore?",
-   "url": "https://www.reddit.com/r/instagramAsk/comments/1sx6hij/is_anyone_else_here_finding_that_just_posting/"
-  },
-  {
-   "id": "archive-f59b8235",
-   "marketing": {
-    "creative": true,
-    "originality": 0.2,
-    "resonance": 0.15,
-    "score": 0.168,
-    "verdict": "weak"
-   },
-   "reason": "resonance 0.15 is below the 0.50 line: the end audiences would scroll past it",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "The ultimate pop culture guide",
-   "url": "https://www.reddit.com/r/StrangerThings/comments/1q4ctxz/the_ultimate_pop_culture_guide/"
-  },
-  {
-   "id": "archive-76ba4d30",
-   "marketing": {
-    "creative": true,
-    "originality": 0.4,
-    "resonance": 0.5,
-    "score": 0.465,
-    "verdict": "weak"
-   },
-   "reason": "marketing score 0.47 is below the 0.50 line",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "Christmas Music",
-   "url": "https://www.reddit.com/r/HomeGlowFinds/comments/1qfrlp6/christmas_music/"
-  },
-  {
-   "id": "archive-bd2ad0a3",
-   "marketing": {
-    "creative": false,
-    "originality": 0.3,
-    "resonance": 0.8,
-    "score": 0.624,
-    "verdict": "worth testing"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "Pokémon 3: The Movie (2001)",
-   "url": "https://www.reddit.com/r/iwatchedanoldmovie/comments/1rh5g9t/pokémon_3_the_movie_2001/"
-  },
-  {
-   "id": "archive-9dadb295",
-   "marketing": {
-    "creative": false,
-    "originality": 0.3,
-    "resonance": 0.6,
-    "score": 0.494,
-    "verdict": "weak"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "My Season 36 Cast Ranking",
-   "url": "https://www.reddit.com/r/LiveFromNewYork/comments/1rcp4dl/my_season_36_cast_ranking/"
-  },
-  {
-   "id": "archive-2",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.45,
-    "score": 0.503,
-    "verdict": "worth testing"
-   },
-   "reason": "resonance 0.45 is below the 0.50 line: the end audiences would scroll past it",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "Full Review & Comparisons: YU9 Audio Què: End-Game Hi-fi made affordable",
-   "url": "https://www.reddit.com/r/inearfidelity/comments/1qfs87h/full_review_comparisons_yu9_audio_què_endgame/"
-  },
-  {
-   "id": "archive-7",
-   "marketing": {
-    "creative": false,
-    "originality": 0.3,
-    "resonance": 0.75,
-    "score": 0.591,
-    "verdict": "worth testing"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "[Grand Seiko] SBGA211 Snowflake — The Grail That Lived Up to the Hype",
-   "url": "https://www.reddit.com/r/Watches/comments/1u7xnnl/grand_seiko_sbga211_snowflake_the_grail_that/"
-  },
-  {
-   "id": "archive-8",
-   "marketing": {
-    "creative": true,
-    "originality": 0.65,
-    "resonance": 0.28,
-    "score": 0.411,
-    "verdict": "weak"
-   },
-   "reason": "resonance 0.28 is below the 0.50 line: the end audiences would scroll past it",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "REVIEW: KIWI EARS “BELLE” - A new competitive hard hitter in the USD 30 price bracket – Full-blown review and comparison",
-   "url": "https://www.reddit.com/r/IemReviews/comments/1pgi95q/review_kiwi_ears_belle_a_new_competitive_hard/"
-  },
-  {
-   "id": "archive-9",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.25,
-    "score": 0.374,
-    "verdict": "weak"
-   },
-   "reason": "resonance 0.25 is below the 0.50 line: the end audiences would scroll past it",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "20 BAs in Perfect Sync – Kiwi Ears Orchestra II Review",
-   "url": "https://www.reddit.com/r/inearfidelity/comments/1skireu/20_bas_in_perfect_sync_kiwi_ears_orchestra_ii/"
-  },
-  {
-   "id": "archive-10",
-   "marketing": {
-    "creative": true,
-    "originality": 0.7,
-    "resonance": 0.3,
-    "score": 0.441,
-    "verdict": "weak"
-   },
-   "reason": "resonance 0.30 is below the 0.50 line: the end audiences would scroll past it",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "PSA: Promotion & Discussion of Tamagotchi Center is Now Fully Banned",
-   "url": "https://www.reddit.com/r/tamagotchi/comments/1v8cx08/psa_promotion_discussion_of_tamagotchi_center_is/"
-  },
-  {
-   "id": "archive-12",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.45,
-    "score": 0.503,
-    "verdict": "worth testing"
-   },
-   "reason": "resonance 0.45 is below the 0.50 line: the end audiences would scroll past it",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "Ultimate go to market plan for an indie game",
-   "url": "https://www.reddit.com/r/gameDevMarketing/comments/1vdom40/ultimate_go_to_market_plan_for_an_indie_game/"
-  },
-  {
-   "id": "archive-13",
-   "marketing": {
-    "creative": false,
-    "originality": 0.1,
-    "resonance": 0.05,
-    "score": 0.068,
-    "verdict": "weak"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-11T18:00:27Z",
-   "source": "archive",
-   "title": "Cuckolded by my Flatmate [M35] [F37/M50s] [Voyeurism] [Cuckolding, No Humiliation] [BJ] [PIV] [Contest Image 16]",
-   "url": "https://www.reddit.com/r/eroticliterature/comments/1u9gqzm/cuckolded_by_my_flatmate_m35_f37m50s_voyeurism/"
   }
  ],
  "tuning": {
@@ -17461,6 +18071,21 @@
     "line": 0.46,
     "old": 0.46,
     "spread": {}
+   },
+   {
+    "at": "2026-12-24T00:19:39Z",
+    "judged": 7,
+    "kept": 7,
+    "line": 0.46,
+    "old": 0.46,
+    "spread": {
+     "max": 0.824,
+     "median": 0.65,
+     "min": 0.555,
+     "n": 7,
+     "p25": 0.64,
+     "p75": 0.69
+    }
    }
   ],
   "line": 0.46,
@@ -17469,5 +18094,5 @@
   "survived": 0,
   "watch": []
  },
- "updated_at": "2026-12-23T13:46:24Z"
+ "updated_at": "2026-12-24T00:19:39Z"
 }
