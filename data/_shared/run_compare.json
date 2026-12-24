@@ -325,5 +325,22 @@
     "examples": []
    }
   }
+ },
+ {
+  "workflow": "brief",
+  "scope": "swoveralls",
+  "key": "BR-0008",
+  "day": "2026-12-24",
+  "metrics": {
+   "concepts": {
+    "taken": 40,
+    "kept": 6,
+    "examples": [
+     "Color Choice Plus Size Chart",
+     "Made To Live In",
+     "Sweatpants Slot Swap"
+    ]
+   }
+  }
  }
 ]

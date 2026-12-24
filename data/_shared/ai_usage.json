@@ -15113,6 +15113,11 @@
    },
    "cloudflare": {
     "by_lane": {
+     "brief_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 0
+     },
      "brief_revise_json": {
       "cost_usd": 0.0,
       "requests": 2,
@@ -15173,6 +15178,16 @@
       "requests": 2,
       "tokens": 534
      },
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "story_review_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 0
+     },
      "storyboard_json": {
       "cost_usd": 0.0,
       "requests": 2,
@@ -15192,15 +15207,15 @@
     "by_model": {
      "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "cost_usd": 0.0,
-      "requests": 296,
+      "requests": 302,
       "tokens_in": 142751,
       "tokens_out": 23814
      }
     },
     "cost_usd": 0.0,
-    "failures": 55,
+    "failures": 61,
     "latency_ms": 761032,
-    "requests": 296,
+    "requests": 302,
     "tokens_in": 142751,
     "tokens_out": 23814
    },
@@ -15220,6 +15235,11 @@
       "cost_usd": 0.0,
       "requests": 8,
       "tokens": 2721
+     },
+     "conflict_check_json": {
+      "cost_usd": 0.0,
+      "requests": 3,
+      "tokens": 0
      },
      "creator_chain_json": {
       "cost_usd": 0.0,
@@ -15266,6 +15286,16 @@
       "requests": 8,
       "tokens": 5556
      },
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "story_review_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 0
+     },
      "storyboard_json": {
       "cost_usd": 0.0,
       "requests": 8,
@@ -15285,7 +15315,7 @@
     "by_model": {
      "command-a-03-2025": {
       "cost_usd": 0.0,
-      "requests": 69,
+      "requests": 74,
       "tokens_in": 24301,
       "tokens_out": 12043
      },
@@ -15297,7 +15327,7 @@
      },
      "command-r-08-2024": {
       "cost_usd": 0.0,
-      "requests": 46,
+      "requests": 47,
       "tokens_in": 3113,
       "tokens_out": 2327
      },
@@ -15309,9 +15339,9 @@
      }
     },
     "cost_usd": 0.0,
-    "failures": 126,
+    "failures": 132,
     "latency_ms": 533207,
-    "requests": 213,
+    "requests": 219,
     "tokens_in": 72853,
     "tokens_out": 34224
    },
@@ -15442,6 +15472,11 @@
       "requests": 14,
       "tokens": 17563
      },
+     "conflict_check_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 8508
+     },
      "creator_chain_json": {
       "cost_usd": 0.0,
       "requests": 10,
@@ -15482,6 +15517,16 @@
       "requests": 10,
       "tokens": 7838
      },
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 3,
+      "tokens": 8692
+     },
+     "story_review_json": {
+      "cost_usd": 0.0,
+      "requests": 5,
+      "tokens": 5976
+     },
      "voice_analyze_json": {
       "cost_usd": 0.0,
       "requests": 4,
@@ -15496,23 +15541,23 @@
     "by_model": {
      "openai/gpt-oss-120b": {
       "cost_usd": 0.0,
-      "requests": 89,
-      "tokens_in": 72723,
-      "tokens_out": 56481
+      "requests": 92,
+      "tokens_in": 78824,
+      "tokens_out": 59072
      },
      "openai/gpt-oss-20b": {
       "cost_usd": 0.0,
-      "requests": 43,
-      "tokens_in": 16770,
-      "tokens_out": 22659
+      "requests": 52,
+      "tokens_in": 24016,
+      "tokens_out": 29897
      }
     },
     "cost_usd": 0.0,
-    "failures": 50,
-    "latency_ms": 123159,
-    "requests": 132,
-    "tokens_in": 89493,
-    "tokens_out": 79140
+    "failures": 51,
+    "latency_ms": 136843,
+    "requests": 144,
+    "tokens_in": 102840,
+    "tokens_out": 88969
    },
    "kilo": {
     "by_lane": {
@@ -15520,6 +15565,11 @@
       "cost_usd": 0.0,
       "requests": 1,
       "tokens": 1341
+     },
+     "brief_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 16112
      },
      "brief_revise_json": {
       "cost_usd": 0.0,
@@ -15535,6 +15585,11 @@
       "cost_usd": 0.0,
       "requests": 4,
       "tokens": 6868
+     },
+     "conflict_check_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 11959
      },
      "creator_chain_json": {
       "cost_usd": 0.0,
@@ -15581,6 +15636,16 @@
       "requests": 4,
       "tokens": 8303
      },
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 7,
+      "tokens": 30617
+     },
+     "story_review_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 4665
+     },
      "storyboard_json": {
       "cost_usd": 0.0,
       "requests": 4,
@@ -15600,23 +15665,23 @@
     "by_model": {
      "kilo-auto/free": {
       "cost_usd": 0.0,
-      "requests": 189,
-      "tokens_in": 122624,
-      "tokens_out": 455306
+      "requests": 196,
+      "tokens_in": 147824,
+      "tokens_out": 470548
      },
      "nvidia/nemotron-3.5-super-vl:free": {
       "cost_usd": 0.0,
-      "requests": 206,
-      "tokens_in": 37568,
-      "tokens_out": 110211
+      "requests": 217,
+      "tokens_in": 51260,
+      "tokens_out": 119430
      }
     },
     "cost_usd": 0.0,
-    "failures": 146,
-    "latency_ms": 4916433,
-    "requests": 395,
-    "tokens_in": 160192,
-    "tokens_out": 565517
+    "failures": 151,
+    "latency_ms": 5162595,
+    "requests": 413,
+    "tokens_in": 199084,
+    "tokens_out": 589978
    },
    "mistral": {
     "by_lane": {
@@ -15887,6 +15952,11 @@
       "requests": 14,
       "tokens": 0
      },
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 6730
+     },
      "storyboard_json": {
       "cost_usd": 0.0,
       "requests": 14,
@@ -15912,9 +15982,9 @@
      },
      "Meta-Llama-3_3-70B-Instruct": {
       "cost_usd": 0.0,
-      "requests": 4,
-      "tokens_in": 42,
-      "tokens_out": 2
+      "requests": 5,
+      "tokens_in": 6577,
+      "tokens_out": 197
      },
      "Mistral-Small-3.2-24B-Instruct-2506": {
       "cost_usd": 0.0,
@@ -15985,10 +16055,10 @@
     },
     "cost_usd": 0.0,
     "failures": 213,
-    "latency_ms": 236748,
-    "requests": 237,
-    "tokens_in": 87296,
-    "tokens_out": 31894
+    "latency_ms": 239597,
+    "requests": 238,
+    "tokens_in": 93831,
+    "tokens_out": 32089
    },
    "pollinations": {
     "by_lane": {
@@ -16057,6 +16127,11 @@
       "requests": 4,
       "tokens": 1266
      },
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 14202
+     },
      "storyboard_json": {
       "cost_usd": 0.0,
       "requests": 4,
@@ -16076,22 +16151,22 @@
     "by_model": {
      "pollinations/mistral": {
       "cost_usd": 0.0,
-      "requests": 52,
-      "tokens_in": 198814,
+      "requests": 53,
+      "tokens_in": 205914,
       "tokens_out": 0
      },
      "pollinations/openai-fast": {
       "cost_usd": 0.0,
-      "requests": 71,
-      "tokens_in": 213237,
+      "requests": 72,
+      "tokens_in": 220339,
       "tokens_out": 12374
      }
     },
     "cost_usd": 0.0,
-    "failures": 117,
-    "latency_ms": 46939,
-    "requests": 123,
-    "tokens_in": 412051,
+    "failures": 119,
+    "latency_ms": 48868,
+    "requests": 125,
+    "tokens_in": 426253,
     "tokens_out": 12374
    },
    "requesty": {
@@ -16329,6 +16404,11 @@
       "requests": 6,
       "tokens": 1963
      },
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 0
+     },
      "storyboard_json": {
       "cost_usd": 0.0,
       "requests": 6,
@@ -16353,7 +16433,7 @@
     "by_model": {
      "glm-4.5-flash": {
       "cost_usd": 0.0,
-      "requests": 33,
+      "requests": 34,
       "tokens_in": 4364,
       "tokens_out": 10006
      },
@@ -16371,9 +16451,9 @@
      }
     },
     "cost_usd": 0.0,
-    "failures": 89,
+    "failures": 90,
     "latency_ms": 760203,
-    "requests": 114,
+    "requests": 115,
     "tokens_in": 9316,
     "tokens_out": 25232
    }

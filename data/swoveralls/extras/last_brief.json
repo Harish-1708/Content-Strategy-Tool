@@ -1,26 +1,26 @@
 {
  "brief": {
-  "audience": "First-time buyers considering their first pair of Swoveralls for everyday January wear.",
+  "audience": "Adults shopping for their own everyday wear who are new to Swoveralls.",
   "concepts": [
    {
-    "alt_hook": "If you are stuck between three colors, watch this.",
-    "angle": "first-time buyer color indecision",
+    "alt_hook": "If your New Year starts with comfort, watch this.",
+    "angle": "First-time buyers hesitate between colors and sizes.",
     "awareness": "Cold",
     "clips": [],
-    "cta": "Pick your color and shop your first pair.",
+    "cta": "Pick your color and check the size chart.",
     "format": "30 second vertical video",
     "framing": "self",
-    "hook": "Nobody tells you your first pair starts with color.",
-    "name": "First Pair Color Debate",
+    "hook": "Nobody tells you your first New Year pair starts with color.",
+    "name": "Color Choice Plus Size Chart",
     "never": [
-     "Do not claim fit or comfort.",
-     "Do not show crossed-strap styling in the first two seconds."
+     "Do not claim the fit is guaranteed.",
+     "Do not invent measurements or size chart numbers."
     ],
     "product": "swoveralls-midnight-black",
     "quote": {
-     "attribution": "LINDA H, 9 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-1e2f4298)",
-     "review_id": "RV-1e2f4298",
-     "text": "Probably going to live in these... They are super soft, feel great, fit great, no complaints. Ran smaller than expected but still works. Looking forward to no waistband! Exceptional speed in delivery, excellent tracking & communication"
+     "attribution": "Jenn M, last month (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-0b349fbf)",
+     "review_id": "RV-0b349fbf",
+     "text": "There are dog people... There are dog people and then there are dog people like us. These were my first pair of swoveralls and mannnn they're my favorite. They get so many compliments. So comfortable. They're just the best."
     },
     "reference_links": [
      {
@@ -31,30 +31,30 @@
     "references": [
      "IB-0053"
     ],
-    "script": "First-time buyer holds three Swoveralls colors.\nShe cannot choose between Dark Athletic Grey, Navy, Midnight Black.\nSize chart appears on screen.\nMaterials on screen: 95% cotton, 5% spandex; 6 pockets.\nproof needed: real customer quote about color choice.",
+    "script": "Open on three folded pairs in Dark Athletic Grey, Midnight Black and Navy.\nSay you could not pick between Dark Athletic Grey, Navy and Midnight Black.\nShow the three colors side by side.\nCut to a size chart callout on screen.\nEnd on one pair being chosen and worn out the door.",
     "size": "9:16 1080x1920",
-    "tests": "Tests whether color choice plus a size chart reduces first-purchase hesitation.",
-    "visual_direction": "Single-take talking head in natural light, minimal editing, product colors laid out, size chart overlay."
+    "tests": "Whether a color-choice hook plus a size chart callout reduces first-purchase hesitation.",
+    "visual_direction": "Natural light, single-take talking head, minimal editing, product colors clearly visible."
    },
    {
-    "alt_hook": "If your January outfit is still undecided, watch this.",
-    "angle": "no-trend everyday wear",
+    "alt_hook": "Nobody tells you one pair can cover a whole New Year week.",
+    "angle": "A no-trend staple for daily wear.",
     "awareness": "Cold",
     "clips": [],
-    "cta": "Start with Navy.",
+    "cta": "See the three staple colors.",
     "format": "30 second vertical video",
     "framing": "self",
-    "hook": "Nobody tells you January needs one pair.",
-    "name": "January One Pair",
+    "hook": "This pair replaced my New Year sweatpants.",
+    "name": "Made To Live In",
     "never": [
-     "Do not claim comfort or quality.",
-     "Do not use trend language as a product claim."
+     "Do not call the product the comfiest or best.",
+     "Do not imply trend-proof quality without proof."
     ],
-    "product": "swoveralls-navy",
+    "product": "swoveralls-dark-athletic-grey",
     "quote": {
-     "attribution": "Lori D, 9 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-207c3c97)",
-     "review_id": "RV-207c3c97",
-     "text": "First rate dopamine dressing! Dopamine dressing at it's finest! Adorable print that makes me smile every time I see it pair with unmatched comfort. It just doesn't get any better than this! (My third pair and I'm always watching to see \"what's next\".)"
+     "attribution": "Lindsay P, last month (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-14a614b5)",
+     "review_id": "RV-14a614b5",
+     "text": "I get compliments every... I get compliments every time I wear these! They are super comfy and they easily became one of my favorite outfits!"
     },
     "reference_links": [
      {
@@ -65,253 +65,191 @@
     "references": [
      "IB-0148"
     ],
-    "script": "First-time buyer talks to camera in natural light.\nShows Navy Swoveralls on a hanger.\nMaterials on screen: 95% cotton, 5% spandex.\nPockets on screen: 6.\nproof needed: real customer quote about wearing them often.",
+    "script": "Open on a closet with weekend sweatpants.\nSay this pair took their place.\nShow Dark Athletic Grey, Midnight Black and Navy as staples.\nShow the 95% cotton, 5% spandex and 6 pockets as on-screen facts.\nEnd on the same pair worn across three simple moments.",
     "size": "9:16 1080x1920",
-    "tests": "Tests a no-trend, fabric-first message for first-time buyers.",
-    "visual_direction": "Yapper-style single take, minimal editing, natural light, no trend styling."
+    "tests": "Whether a daily-wear framing holds attention for first-time buyers.",
+    "visual_direction": "Natural light, single-take talking head, minimal editing, no trend styling."
    },
    {
-    "alt_hook": "If your January closet needs one change, watch this.",
-    "angle": "visual reset for a first pair",
-    "awareness": "Unaware",
-    "clips": [],
-    "cta": "Build your first pair.",
-    "format": "15 second vertical video",
-    "framing": "self",
-    "hook": "This was my closet in December. This is it now.",
-    "name": "New Year Color Roll",
-    "never": [
-     "Do not claim the garments roll neatly without testing.",
-     "Do not show crossed-strap styling in the first two seconds."
-    ],
-    "product": "swoveralls-dark-athletic-grey",
-    "quote": {
-     "attribution": "Dylan O, 9 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-22b89610)",
-     "review_id": "RV-22b89610",
-     "text": "Love them! Just got mine and I absolutely love them! Very comfy, and fits well! Will definitely be buying more soon!"
-    },
-    "reference_links": [
-     {
-      "id": "IB-0327",
-      "url": "https://www.instagram.com/reel/DZbfKHXquG4/"
-     }
-    ],
-    "references": [
-     "IB-0327"
-    ],
-    "script": "Three Swoveralls colors rolled and tied with ribbon.\nUnroll to show Dark Athletic Grey.\nMaterials on screen: 95% cotton, 5% spandex.\nPockets on screen: 6.\nproof needed: whether garments roll neatly.",
-    "size": "9:16 1080x1920",
-    "tests": "Tests a visual, shareable hook for first-time buyers.",
-    "visual_direction": "Close-up build and reveal, natural light, no denim style visual in first two seconds."
-   },
-   {
-    "alt_hook": "If you say you are fine after work, watch this.",
-    "angle": "after-work routine",
+    "alt_hook": "Steal this New Year sweatpants swap.",
+    "angle": "Reframe the default comfort choice.",
     "awareness": "Cold",
     "clips": [],
-    "cta": "Try your first pair after work.",
-    "format": "30 second vertical video",
+    "cta": "Try the swap for yourself.",
+    "format": "15 second vertical video",
     "framing": "self",
-    "hook": "Nobody tells you the first pair is for after work.",
-    "name": "After Work First Pair",
+    "hook": "This pair replaced my New Year sweatpants.",
+    "name": "Sweatpants Slot Swap",
     "never": [
-     "Do not copy wellness or soothing claims.",
-     "Do not claim comfort or relief."
-    ],
-    "product": "swoveralls-midnight-black",
-    "quote": {
-     "attribution": "LINDA H, 9 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-c003be68)",
-     "review_id": "RV-c003be68",
-     "text": "Can't wait to wear! They are super soft, feel great, fit great, no complaints. Darker, less purple-ish than expected but still nice. Looking forward to no waistband! Exceptional speed in delivery, excellent tracking & communication"
-    },
-    "reference_links": [
-     {
-      "id": "IB-0389",
-      "url": "https://www.instagram.com/reel/De5AoLLPwlb/"
-     }
-    ],
-    "references": [
-     "IB-0389"
-    ],
-    "script": "Boots come off by the door.\nCoffee in hand.\nPerson settles into Midnight Black Swoveralls.\nMaterials on screen: 95% cotton, 5% spandex.\nPockets on screen: 6.\nproof needed: real customer quote about after-work wear.",
-    "size": "9:16 1080x1920",
-    "tests": "Tests an after-work routine hook for first-time buyers.",
-    "visual_direction": "Documentary-style, natural light, no crossed-strap look in first two seconds."
-   },
-   {
-    "alt_hook": "Nobody tells you the first unboxing matters.",
-    "angle": "first unboxing",
-    "awareness": "Warm",
-    "clips": [],
-    "cta": "Unwrap your first pair.",
-    "format": "20 second vertical video",
-    "framing": "self",
-    "hook": "If your first pair is still unopened, watch this.",
-    "name": "First Unboxing",
-    "never": [
-     "Do not use scripted reactions.",
-     "Do not claim a reaction is typical."
+     "Do not claim softness or comfort.",
+     "Do not compare to unnamed competitors."
     ],
     "product": "swoveralls-navy",
     "quote": {
-     "attribution": "Michele S, 8 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-0e07ebed)",
-     "review_id": "RV-0e07ebed",
-     "text": "I LOVE LOVE these overalls. I wore them one time and immediately ordered the burgundy pair also. If the corduroy came in more colors, I'd buy those too. They're super soft, warm, stretchy, comfy and cute. Seriously - worth every penny"
+     "attribution": "Meagan S, last month (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-3a349e79)",
+     "review_id": "RV-3a349e79",
+     "text": "So comfy Pajamas, but make them socially appropriate to wear in public!"
     },
     "reference_links": [
      {
-      "id": "IB-0410",
-      "url": "https://www.tiktok.com/@why.do.i.try.555/video/7693108799103618317"
+      "id": "IB-1467",
+      "url": "https://www.tiktok.com/@wuaymiy2/video/7718818406442536205"
+     },
+     {
+      "id": "IB-1556",
+      "url": "https://www.instagram.com/p/DT7_TDpiNWH/"
      }
     ],
     "references": [
-     "IB-0410"
+     "IB-1467",
+     "IB-1556"
     ],
-    "script": "Wrapped box on table.\nCountdown: three, two, one.\nFirst reaction: what is that?\nFinal shot: wearing Navy Swoveralls.\nMaterials on screen: 95% cotton, 5% spandex.\nPockets on screen: 6.",
+    "script": "Open on a drawer full of sweatpants.\nCut to the same person wearing Swoveralls.\nShow the 6 pockets in close-up.\nEnd on a simple walk out the door.",
     "size": "9:16 1080x1920",
-    "tests": "Tests a UGC-style reveal for first-time buyers.",
-    "visual_direction": "UGC, real reaction, permission to reuse, no staged reaction."
+    "tests": "Whether a before-and-after swap hook drives first-time clicks.",
+    "visual_direction": "Fast but clean cuts, product-first framing, no classic bib look in the first two seconds."
    },
    {
-    "alt_hook": "If you buy one pair a year, watch this.",
-    "angle": "color range over time",
-    "awareness": "Warm",
+    "alt_hook": "Nobody tells you New Year lazy days need pockets.",
+    "angle": "Comfort wear for quiet nights at home.",
+    "awareness": "Unaware",
     "clips": [],
-    "cta": "Start your color rotation.",
+    "cta": "See the pocket layout.",
     "format": "30 second vertical video",
     "framing": "self",
-    "hook": "Steal this January color rotation.",
-    "name": "January Color Rotation",
+    "hook": "If your January nights are all couch, watch this.",
+    "name": "January Couch Pockets",
     "never": [
-     "Do not imply a purchase schedule is required.",
-     "Do not claim the reaction is guaranteed."
+     "Do not make warmth or insulation claims.",
+     "Do not stage a fake reaction."
     ],
-    "product": "swoveralls-dark-athletic-grey",
+    "product": "swoveralls-navy",
     "quote": {
-     "attribution": "Fogell L, 8 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-1297a1ec)",
-     "review_id": "RV-1297a1ec",
-     "text": "I wear overalls every day. I have several types by different manufacturers. I admit to being a sucker for corduroy. I bought these not expecting to LOVE THEM like I do. The material is even softer than promised. The fit is so freaking comfortable. I think Swoveralls are my new favorite brand!"
+     "attribution": "Ramon M, last month (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-4d7dc400)",
+     "review_id": "RV-4d7dc400",
+     "text": "Very soft and comfortable. Very soft and comfortable. A great fit. Well tailored for something so casual."
     },
     "reference_links": [
      {
-      "id": "IB-0423",
-      "url": "https://www.instagram.com/reel/DZ2iiO9h1ZS/"
+      "id": "IB-1416",
+      "url": "https://www.instagram.com/p/DefyVMOovVY/"
      }
     ],
     "references": [
-     "IB-0423"
+     "IB-1416"
     ],
-    "script": "Same person opens a new color each January.\nThrilled reaction each time.\nColors shown: Dark Athletic Grey, Navy, Midnight Black.\nMaterials on screen: 95% cotton, 5% spandex.\nPockets on screen: 6.",
+    "script": "Open on a soft-lit living room and a couch.\nShow a phone, remote and snack within reach.\nShow the 6 pockets being used.\nShow Navy as the featured color.\nEnd on the person staying in the same pair.",
     "size": "9:16 1080x1920",
-    "tests": "Tests a repeat-purchase color angle for first-time buyers.",
-    "visual_direction": "Light humor, natural reactions, no crossed-strap look in first two seconds."
+    "tests": "Whether a cozy-night scenario attracts first-time buyers.",
+    "visual_direction": "Warm home lighting, slow pacing, product details in close-up."
    },
    {
-    "alt_hook": "If your January clothes are still unworn, watch this.",
-    "angle": "contrast with unwanted gifts",
+    "alt_hook": "You are dressing for New Year comfort wrong.",
+    "angle": "A personal timeline that frames the product as a new staple.",
     "awareness": "Cold",
     "clips": [],
-    "cta": "Choose the pair you'll wear.",
-    "format": "carousel",
+    "cta": "Start your own timeline.",
+    "format": "30 second vertical video",
     "framing": "self",
-    "hook": "Stop buying January clothes you hate.",
-    "name": "January Clothes You Hate",
+    "hook": "Nobody tells you your first New Year pair ends the sweatpants search.",
+    "name": "Sweatpants Timeline",
     "never": [
-     "Do not mock shoppers.",
-     "Do not claim comfort."
+     "Do not claim the product is better than sweatpants.",
+     "Do not use a staged testimonial."
     ],
     "product": "swoveralls-midnight-black",
     "quote": {
-     "attribution": "Ember B, 8 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-254808a5)",
-     "review_id": "RV-254808a5",
-     "text": "soft and nice quality soft and nice quality"
+     "attribution": "Steve G, last month (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-692064b4)",
+     "review_id": "RV-692064b4",
+     "text": "New uniform for guy that no longer works As an old retired guy, these are awesome. Comfortable, roomy (not easy to fit a 6'5\" 285 guy) - and the pockets come in handy when doing fix up work around the house"
     },
     "reference_links": [
      {
-      "id": "IB-0428",
-      "url": "https://www.instagram.com/p/DZa9CPdjjdO/"
+      "id": "IB-1525",
+      "url": "https://www.instagram.com/p/DdU-ZzAgnaA/"
      }
     ],
     "references": [
-     "IB-0428"
+     "IB-1525"
     ],
-    "script": "Slide 1: Novelty socks and random gadgets.\nSlide 2: Midnight Black Swoveralls.\nSlide 3: Navy Swoveralls.\nMaterials on screen: 95% cotton, 5% spandex.\nPockets on screen: 6.",
-    "size": "4:5 1080x1350",
-    "tests": "Tests a problem-first carousel for first-time buyers.",
-    "visual_direction": "Static or carousel, light tone, no crossed-strap look in first two seconds."
+    "script": "Open on old sweatpants from different years.\nSay the search ended with this pair.\nShow Midnight Black in a simple everyday setting.\nShow the 95% cotton, 5% spandex and 6 pockets as facts.\nEnd on the person keeping the pair on all day.",
+    "size": "9:16 1080x1920",
+    "tests": "Whether a personal timeline hook earns trust from first-time buyers.",
+    "visual_direction": "Documentary feel, natural light, minimal editing."
    },
    {
-    "alt_hook": "If dad says he needs nothing, watch this.",
-    "angle": "POV reaction payoff",
-    "awareness": "Cold",
+    "alt_hook": "Steal this 15-second New Year sound check.",
+    "angle": "Let product sounds carry the first impression.",
+    "awareness": "Unaware",
     "clips": [],
-    "cta": "Try your first pair.",
+    "cta": "Hear it for yourself.",
     "format": "15 second vertical video",
     "framing": "self",
-    "hook": "Nobody tells you you need nothing.",
-    "name": "POV You Need Nothing",
+    "hook": "Five sounds. One New Year pair. Zero words.",
+    "name": "Sound Check",
     "never": [
-     "Do not use staged reactions.",
-     "Do not claim a reaction is typical."
+     "Do not add comfort or quality claims in voiceover.",
+     "Do not use a denim-overalls visual in the first two seconds."
     ],
     "product": "swoveralls-dark-athletic-grey",
     "quote": {
-     "attribution": "Naysan M, 8 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-4d3bf606)",
-     "review_id": "RV-4d3bf606",
-     "text": "Recommend! Very comfy, and people compliment it every time I wear it!"
+     "attribution": "Joni M, last month (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-71837a22)",
+     "review_id": "RV-71837a22",
+     "text": "Cute and comfy! The cords are cute and extremely comfortable. If they wash well, I may prefer them to the regular material."
     },
     "reference_links": [
      {
-      "id": "IB-0429",
-      "url": "https://www.instagram.com/reel/DZt09TSzoC2/"
+      "id": "IB-1431",
+      "url": "https://www.tiktok.com/tag/stopmotioncooking"
      }
     ],
     "references": [
-     "IB-0429"
+     "IB-1431"
     ],
-    "script": "POV: I don't need anything.\nTries on Swoveralls.\nKeeps wearing them.\nMaterials on screen: 95% cotton, 5% spandex.\nPockets on screen: 6.",
+    "script": "Show a close-up of fabric unfolding.\nShow a zipper closing.\nShow a pocket snapping shut.\nShow a buckle clicking into place.\nEnd on Dark Athletic Grey being worn.",
     "size": "9:16 1080x1920",
-    "tests": "Tests a POV hook for first-time buyers.",
-    "visual_direction": "UGC, real reaction, natural light, no crossed-strap look in first two seconds."
+    "tests": "Whether a sound-led video can introduce the product without claims.",
+    "visual_direction": "Stop-motion style, crisp sound design, close-ups only, no classic bib look early."
    }
   ],
   "deliverables": [
-   "30 second vertical videos",
-   "15 second vertical videos",
-   "carousel post"
+   "Six short-form vertical videos.",
+   "One revised brief in JSON."
   ],
   "done_when": [
-   "All 8 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
-   "Every concept is delivered at its own size: 9:16 1080x1920, 4:5 1080x1350",
+   "All 6 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 9:16 1080x1920",
    "Nothing is said or shown that a concept's own Never list rules out",
    "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
    "Each video is cut to the length its format names, with the hook in the first two seconds"
   ],
   "donts": [
-   "Do not state prices, offers, claims, results or quotes that are not approved.",
-   "Do not use em dashes or exclamation points.",
-   "Do not use the word overalls as a standalone word."
+   "Do not use em dashes.",
+   "Do not use exclamation points.",
+   "Do not use the word overalls.",
+   "Do not invent prices, offers, claims, results or quotes."
   ],
   "dos": [
-   "Use only the approved product handles and catalogue facts.",
-   "Keep hooks to one of the approved hook shapes.",
-   "Use real customer quotes only when copied exactly."
+   "Use only the three listed product handles.",
+   "State only the approved catalogue facts.",
+   "Keep hooks to 14 words or fewer.",
+   "Use natural speech with normal apostrophes."
   ],
   "framing": {
    "alternatives": [
     "buyer"
    ],
-   "confidence": 0.8,
+   "confidence": 0.9,
    "decision": "self",
-   "who": "first-time buyers choosing their own first pair",
-   "why": "The ask targets first-time buyers and the concepts speak in the buyer's own voice."
+   "who": "Adults buying Swoveralls for their own everyday wear",
+   "why": "The ask names first-time buyers and the audience is adults shopping for their own everyday wear."
   },
   "held_back": [],
   "held_claims": [],
-  "key_message": "A first pair of Swoveralls in Dark Athletic Grey, Navy or Midnight Black comes in 95% cotton, 5% spandex with 6 pockets.",
+  "key_message": "Swoveralls come in Dark Athletic Grey, Midnight Black and Navy, with 95% cotton, 5% spandex and 6 pockets.",
   "kind": "video",
-  "notes_for_creators": "Check with John before commissioning new footage for Concept 2.",
-  "objective": "Introduce first-time buyers to Swoveralls for a New Year reset, using color choice, routine and reveal hooks without making unverified product claims.",
+  "notes_for_creators": "Keep every hook tied to the New Year comfort push for first-time buyers. Use only the listed product handles and approved catalogue facts. Remove any price claim from scripts and key message.",
+  "objective": "Drive first-time purchases of Swoveralls during a New Year comfort push.",
   "offer": "",
   "offer_placement": "",
   "seo": {
@@ -333,10 +271,10 @@
    "title": "Father's Day Gift: Comfy Bib Overalls for Dad"
   },
   "title": "New Year Comfort Push for First-Time Buyers",
-  "tone": "Conversational, warm, direct and light."
+  "tone": "Conversational, warm, direct and low-hype."
  },
- "created": "2026-12-23T14:44:30Z",
- "id": "BR-0007",
+ "created": "2026-12-24T15:05:00Z",
+ "id": "BR-0008",
  "status": "needs review",
  "title": "New Year Comfort Push for First-Time Buyers",
  "violations": []
