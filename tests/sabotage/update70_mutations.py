@@ -569,7 +569,7 @@ U73V = [
     ('u73v-proof-route', 'contentintel/session_live.py', '    if platform in BROWSER_PROOF:\n        got =', '    if False:\n        got =', 'the rendered page proof is never used'),
     ('u73v-proof-cookies', 'contentintel/session_live.py', 'cookies_text = session.browser_cookies_json() if session is not None else ""', 'cookies_text = ""', 'the browser is not given the stored session'),
     ('u73v-proof-challenge', 'contentintel/session_live.py', '            if state == "challenge":                                                     # a challenge page is never asked for again', '            if False:                                                     # a challenge page is never asked for again', 'a challenge page is waited on and retried'),
-    ('u73v-proof-wall', 'contentintel/session_live.py', '            if state == "login_wall":\n                return {"state": REJECTED, "reason": f"the rendered', '            if False:\n                return {"state": REJECTED, "reason": f"the rendered', 'a login wall is not a refusal'),
+    ('u73v-proof-wall', 'contentintel/session_live.py', '            if state == "login_wall":\n                return looked(REJECTED, f"the rendered', '            if False:\n                return looked(REJECTED, f"the rendered', 'a login wall is not a refusal'),          # answers F (24 Dec 2026): retargeted to the N12 verdict line
     ('u73v-sticky', 'contentintel/session_live.py', '    if entry.get("state") == REJECTED and str(entry.get("reason", "")).startswith(("no sign', '    if False and str(entry.get("reason", "")).startswith(("no sign', 'a refusal is overwritten by the next doubtful check'),
     ('u73v-ledger-phase', 'contentintel/ideabank.py', '    lines.append(ph.line(paused[0]))', '    pass', 'the Idea Bank run never says where its time went'),
     ('u73v-front-page', 'contentintel/assets_find.py', 'front_page=about_brand or not words(query))', 'front_page=True)', 'an unrelated topic still gets the front-page picture'),
@@ -1229,7 +1229,7 @@ U78A = [   # Update 75 v22, follow-up 23: each line breaks one thing the v22 tes
     ('u78-yt-rmdir', 'contentintel/learning.py', '                        os.rmdir(os.path.dirname(jar))', '                        pass', 'the empty yt-cookies folder is left behind'),
     ('u78-sess-first', 'contentintel/sessions.py', 'order = [n for n in (LOGIN_SESSION_FIRST.get(platform), spec["secret"]) if n]', 'order = [spec["secret"]]', 'the Sessions check tests only the old Instagram secret'),
     ('u78-sess-fallback', 'contentintel/sessions.py', '            first_failure = first_failure or exc\n', '            raise\n', 'a broken login session hides a usable stored capture'),
-    ('u78-sess-wf', '.github/workflows/sessions.yml', '          INSTAGRAM_LOGIN_SESSION: ${{ secrets.INSTAGRAM_LOGIN_SESSION }}', '          # INSTAGRAM_LOGIN_SESSION: ${{ secrets.INSTAGRAM_LOGIN_SESSION }}', 'the Sessions workflow does not pass the login session'),
+    ('u78-sess-wf', '.github/workflows/sessions.yml', '          INSTAGRAM_LOGIN_SESSION: ${{ secrets.INSTAGRAM_LOGIN_SESSION }}          # F23 2.7', '          # INSTAGRAM_LOGIN_SESSION: ${{ secrets.INSTAGRAM_LOGIN_SESSION }}          # F23 2.7', 'the Sessions workflow does not pass the login session'),          # answers F (24 Dec 2026): the scrub step names the same secret, so the check step's own line (with its comment) is the target
     ('u78-ar-fast', 'contentintel/observatory/commands.py', '            return 1\n    elif "search" in channel_actions:', '            pass\n    elif "search" in channel_actions:', 'a wrong action for the channel no longer fails fast'),
     ('u78-ar-opts', '.github/workflows/observatory.yml', 'subtitle, hot, node, user, profile', 'subtitle, profile', 'v2ex and bilibili actions cannot be chosen in the dispatch form'),
     ('u78-acc-reddit', 'contentintel/session_live.py', '    count = 1 ', '    count = 10 ', 'the Acceptance Reddit probe asks for 10 items again (the size was never the cause of the HTTP 400)'),
@@ -1477,7 +1477,7 @@ U86A = [
     ('u86-offer-subject', 'contentintel/offers.py', '        if (_content_words(phrase) - o_words - _GENERIC_OFFER_WORDS) or ', '        if False and (_content_words(phrase) - o_words - _GENERIC_OFFER_WORDS) or ', 'a different subject is swapped into the offer'),
     ('u86-offer-adopt', 'contentintel/offers.py', '        adopted, adopted_from = adopt(offer, site)', '        adopted, adopted_from = "", ""', 'the brief never uses the site\'s own phrase'),
     ('u86-stock-line', 'contentintel/mpt.py', '    pix = bool((environ.get("PIXABAY_API_KEY") or "").strip())', '    pix = True', 'the stock line says Pixabay is set when it is not'),
-    ('u86-accept-classify', 'contentintel/acceptance.py', '    if "quota" in text or "quotaexceeded" in text or "credits" in text or "402" in text or "monthly cap" in text or "over the cap" in text or "over cap" in text:', '    if False:', 'a quota failure is not named a quota'),
+    ('u86-accept-classify', 'contentintel/acceptance.py', '    if "quota" in text or "quotaexceeded" in text or "credits" in text or "402" in text or "monthly cap" in text or "over the cap" in text or "over cap" in text or "free limit" in text or "daily limit" in text or "monthly limit" in text:', '    if False:', 'a quota failure is not named a quota'),          # answers F (24 Dec 2026): retargeted to the N11 line
     ('u86-accept-gemini', 'contentintel/acceptance.py', 'skipped ones stay unverified)", GEMINI_LINE, *secret_lines(environ)]', 'skipped ones stay unverified)", *secret_lines(environ)]', 'Acceptance no longer says Gemini is parked'),
     ('u86-totals-needs', '.github/workflows/tests.yml', 'needs: [sabotage-full-main, sabotage-full-observatory]', 'needs: sabotage-full-main', 'the totals job does not wait for the observatory slices'),
     ('u86-apify-keys', 'contentintel/apify_budget.py', '        for line in key_lines():', '        for line in []:', 'the per-key money left is not printed'),
@@ -2089,7 +2089,7 @@ U118A = [
     ('u118-rung-failed', 'contentintel/engines.py', '        for url, row in failed:', '        for url, row in []:', 'a failed rung is never named'),
     ('u118-queue-capacity', '.github/workflows/queue-watch.yml', 'if [ "$njobs" -ge "$limit" ]; then v="RUNNER CAPACITY', 'if false; then v="RUNNER CAPACITY', 'runner capacity is never named as the cause'),
     ('u118-tests-group', '.github/workflows/tests.yml', "&& 'sabotage' || 'plain'", "&& 'plain' || 'plain'", 'a plain Tests dispatch waits behind a sabotage run again'),
-    ('u118-max-parallel', '.github/workflows/tests.yml', 'max-parallel: ${{ inputs.slices_at_once || 8 }}', 'max-parallel: 12', 'the full sabotage takes every runner again'),
+    ('u118-max-parallel', '.github/workflows/tests.yml', "max-parallel: ${{ fromJSON(format('{0}', inputs.slices_at_once || 8)) }}", 'max-parallel: 12', 'the full sabotage takes every runner again'),          # answers F (24 Dec 2026): retargeted to the N9 line
     ('u118-catchmap-proof', '.github/workflows/sabotage-catch-map.yml', "NOT PROVEN, it is the catalogue-data group again", "PROVEN", 'the catch-map proof cannot fail'),
     ('u118-script-proof', '.github/scripts/agent-browser-read.sh', 'log "PROOF opened=yes', ': "PROOF opened=yes', 'the agent-browser script prints no proof line'),
     ('u118-collect-arm-env', '.github/workflows/collect.yml', "CONTENTINTEL_PREFETCH: ${{ inputs.prefetch || 'on' }}", 'CONTENTINTEL_PREFETCH: on', 'the Collect input never reaches the run'),
@@ -2527,6 +2527,45 @@ U131A = [
     ('u131-e2-step-limit', '.github/workflows/pool-retest.yml', 'timeout-minutes: 325', 'timeout-minutes: 345', 'the measuring step outlasts the job limit'),
     ('u131-e2-budget', '.github/workflows/pool-retest.yml', '--budget-minutes 290', '--budget-minutes 0', 'no measuring budget'),
     ('u131-n2-total-checkout', '.github/workflows/tests.yml', 'sparse-checkout: .github/scripts', 'sparse-checkout: docs', 'the grand-total job loses its script checkout'),
+]
+
+U132A = [
+    # THE ANSWERS F UPDATE (24 Dec 2026, after Muse's runs of 23 Dec): deliberate breaks of each fix (N9, N10, N11, N12, N13, N14, N17, E4), all caught by tests/test_answers_f.py
+    ('u132-e4-no-login-trigger', 'contentintel/session_live.py', '_RLx.set_trigger("ACCEPTANCE_PROBE")                                         # ANSWERS N-E4', '_RLx.set_trigger(None)                                         # ANSWERS N-E4', 'the no-login Reddit reads declare no reason, so the route ladder refuses them again'),
+    ('u132-n11-spent-free-limit', 'contentintel/acceptance.py', '|402|budget|free limit|daily limit|monthly limit|usage limit"', '|402|budget"', "a provider's free limit turns Acceptance red as a breakage again"),
+    ('u132-n11-classify-free-limit', 'contentintel/acceptance.py', ' or "free limit" in text or "daily limit" in text or "monthly limit" in text:', ':', "a provider's free limit is no longer called a quota"),
+    ('u132-n9-max-parallel-plain', '.github/workflows/tests.yml', "max-parallel: ${{ fromJSON(format('{0}', inputs.slices_at_once || 8)) }}", 'max-parallel: ${{ inputs.slices_at_once || 8 }}', 'the main slices setting is the bare expression that left the job uncreated'),
+    ('u132-n9-never-started-line', '.github/workflows/tests.yml', 'if not rows and main_result in ("", "skipped"):', 'if False:', 'a main job that never existed is reported only as 0 of 12'),
+    ('u132-n13-holder-verdict', '.github/workflows/queue-watch.yml', 'not proven to be the exact group)" || true) (one running', 'not proven to be the exact group)") (one running', 'the holder verdict line stops the step under bash -e (Queue watch #28)'),
+    ('u132-n13-no-holder', '.github/workflows/queue-watch.yml', 'done | head -1 || true)"', 'done | head -1)"', 'a stalled run with no holder stops the step under bash -e'),
+    ('u132-n13-no-workflow-file', '.github/workflows/queue-watch.yml', '.github/workflows/*.yml 2>/dev/null | head -1 || true)"          # ANSWERS N13', '.github/workflows/*.yml 2>/dev/null | head -1)"          # ANSWERS N13', 'a waiting run with no workflow file stops the step under bash -e'),
+    ('u132-n10-no-fallback', 'contentintel/session_live.py', 'if got["state"] == REJECTED:                                                  # ANSWERS N10', 'if False:                                                  # ANSWERS N10', 'a refused first session is the verdict even when the next secret works'),
+    ('u132-n10-accept-ignored', 'contentintel/session_live.py', 'if nxt["state"] == ACCEPTED:', 'if False:', 'an accepted second session is not used'),
+    ('u132-n10-secret-name', 'contentintel/session_live.py', ', from_secret=name)', ')', 'the verdict names the refused secret as the one read'),
+    ('u132-n12-signs', 'contentintel/session_live.py', '                if browser.exists([sel]):', '                if False:', 'the debug file says no sign was on the page'),
+    ('u132-n12-picture', 'contentintel/session_live.py', 'picture = shot(f"sessions-check-{platform}-{tag}") or ""', 'picture = ""', 'no picture is taken for the debug file'),
+    ('u132-n12-landed-query', 'contentintel/session_live.py', '"landed": S._landed(getattr(browser, "url", "") or "")}', '"landed": str(getattr(browser, "url", "") or "")}', 'the landing address keeps its query (a token could leak)'),
+    ('u132-n12-no-file', 'contentintel/session_live.py', 'path.write_text(scrub_text(json.dumps(body, indent=2, default=str)), encoding="utf-8")', 'path.parent.mkdir(parents=True, exist_ok=True)', 'the debug file is not written'),
+    ('u132-n12-look-saved', 'contentintel/session_live.py', '"worker_error")', '"worker_error", "look")', 'the page look goes into the saved public record'),
+    ('u132-n12-upload-name', '.github/workflows/sessions.yml', 'name: debug', 'name: sessions-debug', 'the Sessions debug file is not the run\'s debug artifact'),
+    ('u132-n14-command-order', 'contentintel/ai/commands.py', 'jobs = rk.oldest_first(jobs, previous)', 'jobs = list(jobs)', 'an all retest measures the same first jobs every time'),
+    ('u132-n14-sort', 'contentintel/ai/ranking.py', 'return sorted(jobs, key=lambda n: (when[n] != "", when[n], pos[n]))', 'return list(jobs)', 'the stalest jobs are not put first'),
+    ('u132-n17-undeclared-fallback', 'contentintel/collectors.py', '            except evidence_mod.sources_mod.SourcesError:', '            except KeyError:', 'a page-reader fallback that is not a declared route stops Collect again (Collect #131)'),
+]
+
+
+U133A = [
+    # REVIEW OF THE ANSWERS F UPDATE (24 Dec 2026): breaks the update's own list (U132A) does not cover. Three of them (n10-unconfirmed-falls-back, n17-catch-all, n12-noscrub) were caught only by the anchor-text check until tests/test_answers_f_review.py pinned their behaviour
+    ('u133-n10-unconfirmed-falls-back', 'contentintel/session_live.py', 'if got["state"] == REJECTED:                                                  # ANSWERS N10', 'if got["state"] in (REJECTED, UNCONFIRMED):                                                  # ANSWERS N10', 'an unconfirmed page (bot check) also tries a second session'),
+    ('u133-n10-skip-same', 'contentintel/session_live.py', 'if name == row["from_secret"]:\n                        continue', 'if False:\n                        continue', 'the refused secret is checked a second time'),
+    ('u133-n10-order', 'contentintel/sessions.py', 'for name in [n for n in (LOGIN_SESSION_FIRST.get(platform), spec["secret"]) if n]:\n        if not (env.get(name) or "").strip():\n            continue\n        try:\n            out.append', 'for name in [n for n in (spec["secret"], LOGIN_SESSION_FIRST.get(platform)) if n]:\n        if not (env.get(name) or "").strip():\n            continue\n        try:\n            out.append', 'load_all lists the older secret first'),
+    ('u133-n10-unset', 'contentintel/sessions.py', 'out = []\n    for name in [n for n in (LOGIN_SESSION_FIRST', 'out = []\n    env = {**env, **{k: "x" for k in ("INSTAGRAM_LOGIN_SESSION", "INSTAGRAM_SESSION_B64") if k not in env}}\n    for name in [n for n in (LOGIN_SESSION_FIRST', 'load_all lists secrets that are not set'),
+    ('u133-n11-429', 'contentintel/acceptance.py', '|budget|free limit|daily limit|monthly limit|usage limit", re.I)', '|budget|free limit|daily limit|monthly limit|usage limit|too many requests|429", re.I)', 'a plain 429 is wrongly called a spent quota'),
+    ('u133-n14-reverse', 'contentintel/ai/ranking.py', 'return sorted(jobs, key=lambda n: (when[n] != "", when[n], pos[n]))', 'return sorted(jobs, key=lambda n: (when[n] == "", when[n], pos[n]))', 'measured jobs come before never-measured ones'),
+    ('u133-n14-typed-list', 'contentintel/ai/commands.py', 'if not [j for j in args.jobs.split(",") if j.strip() and j.strip() != "all"]:', 'if True:', 'a list the owner typed is reordered too'),
+    ('u133-n17-catch-all', 'contentintel/collectors.py', 'except evidence_mod.sources_mod.SourcesError:', 'except Exception:', 'every error in the health lookup is swallowed'),
+    ('u133-n12-noscrub', 'contentintel/session_live.py', 'path.write_text(scrub_text(json.dumps(body, indent=2, default=str)), encoding="utf-8")', 'path.write_text(json.dumps(body, indent=2, default=str), encoding="utf-8")', 'the debug file is not scrubbed'),
+    ('u133-n12-wf-scrub', '.github/workflows/sessions.yml', 'run: python -m contentintel.debug_scrub debug 2>&1', 'run: echo skip 2>&1', 'the Sessions workflow does not scrub before upload'),
 ]
 
 

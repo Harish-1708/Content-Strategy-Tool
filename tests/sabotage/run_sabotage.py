@@ -3705,8 +3705,8 @@ MUTATIONS = [
     ("s1-col-rest-takes-all", "contentintel/collectors.py",
      "                        routes = [r for r in routes if not resting[r]]", "                        routes = []",
      "one resting route stops the other"),
-    ("s1-col-health-at-capture", "contentintel/collectors.py",
-     "health.status(task.source, first, now) if health is not None else \"\")", "\"\")",
+    ("s1-col-health-at-capture", "contentintel/collectors.py",          # answers F (24 Dec 2026, N17): retargeted to the lookup's new line inside the SourcesError guard
+     "source_health = health.status(task.source, first, now) if health is not None else \"\"", "source_health = \"\"",
      "provenance forgets the route's health"),
     ("s1-col-provenance-route", "contentintel/collectors.py",
      "evidence_mod.provenance(registry, task.source, via, now, run_id,", "evidence_mod.provenance(registry, task.source, \"browser\", now, run_id,",
