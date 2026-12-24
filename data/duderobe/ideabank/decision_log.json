@@ -1,5 +1,32 @@
 {
  "rows": {
+  "IB-0340": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Shows long-term durability of loungewear, a clear hook for DudeRobe’s product longevity messaging.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Shows long-term durability of loungewear, a clear hook for DudeRobe’s product longevity messaging.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0341": {
    "ai_decided": false,
    "current": {
@@ -22,6 +49,222 @@
     }
    ],
    "human": true
+  },
+  "IB-0357": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "use",
+    "reason": "Directly showcases cozy winter set and CTA, aligning with DudeRobe's product positioning",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "use",
+     "reason": "Directly showcases cozy winter set and CTA, aligning with DudeRobe's product positioning",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0395": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "maybe",
+    "reason": "Shows cozy winter product vibe that could inspire DudeRobe's seasonal campaigns",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "maybe",
+     "reason": "Shows cozy winter product vibe that could inspire DudeRobe's seasonal campaigns",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0447": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Highlights winter loungewear comfort, directly relevant to DudeRobe’s core offerings.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Highlights winter loungewear comfort, directly relevant to DudeRobe’s core offerings.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0458": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.87,
+    "decision": "use",
+    "reason": "Focus on stay‑in luxury loungewear mirrors DudeRobe's comfort narrative",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.87,
+     "decision": "use",
+     "reason": "Focus on stay‑in luxury loungewear mirrors DudeRobe's comfort narrative",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0472": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.88,
+    "decision": "use",
+    "reason": "Directly showcases a sherpa dressing gown, highly relevant to DudeRobe's product line",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.88,
+     "decision": "use",
+     "reason": "Directly showcases a sherpa dressing gown, highly relevant to DudeRobe's product line",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0629": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.88,
+    "decision": "use",
+    "reason": "High‑engagement endorsement of a robe purchase provides a strong testimonial model",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.88,
+     "decision": "use",
+     "reason": "High‑engagement endorsement of a robe purchase provides a strong testimonial model",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0728": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "Santa comfort narrative aligns with holiday gift‑giving and comfort themes.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "Santa comfort narrative aligns with holiday gift‑giving and comfort themes.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0787": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Positions a robe for public wear, a clear fit for DudeRobe's brand image",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Positions a robe for public wear, a clear fit for DudeRobe's brand image",
+     "source": "ai"
+    }
+   ],
+   "human": false
   },
   "IB-0854": {
    "ai_decided": true,
@@ -77,6 +320,168 @@
    ],
    "human": false
   },
+  "IB-0962": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Provides a product‑agnostic seasonal urgency video‑shop‑add‑on framework perfect for DudeRobe drops",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Provides a product‑agnostic seasonal urgency video‑shop‑add‑on framework perfect for DudeRobe drops",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0964": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Focuses on lore storytelling unrelated to apparel or DudeRobe's brand",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Focuses on lore storytelling unrelated to apparel or DudeRobe's brand",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0965": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "maybe",
+    "reason": "Transparent comparative review template can build trust for robe product reviews",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "maybe",
+     "reason": "Transparent comparative review template can build trust for robe product reviews",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0966": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "maybe",
+    "reason": "Addresses wardrobe overhaul, which could be adapted for a clothing brand narrative",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "maybe",
+     "reason": "Addresses wardrobe overhaul, which could be adapted for a clothing brand narrative",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0967": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "maybe",
+    "reason": "Ironic brand‑statement humor can create engaging content for DudeRobe’s playful tone",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "maybe",
+     "reason": "Ironic brand‑statement humor can create engaging content for DudeRobe’s playful tone",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0968": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Humorous anecdote about music listening, not pertinent to DudeRobe",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Humorous anecdote about music listening, not pertinent to DudeRobe",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0969": {
    "ai_decided": true,
    "current": {
@@ -99,6 +504,33 @@
      "confidence": 1.0,
      "decision": "skip",
      "reason": "Mentions DudeRobe: Unwrapped, brand's own content.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0970": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "maybe",
+    "reason": "Research framework for spotting outlier formats can guide DudeRobe’s viral content strategy",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "maybe",
+     "reason": "Research framework for spotting outlier formats can guide DudeRobe’s viral content strategy",
      "source": "ai"
     }
    ],
@@ -212,6 +644,33 @@
    ],
    "human": false
   },
+  "IB-0976": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "maybe",
+    "reason": "Lost‑story checklist format can drive nostalgic participation around DudeRobe experiences",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "maybe",
+     "reason": "Lost‑story checklist format can drive nostalgic participation around DudeRobe experiences",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0977": {
    "ai_decided": true,
    "current": {
@@ -320,6 +779,33 @@
    ],
    "human": false
   },
+  "IB-0984": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Nostalgic montage concept is directly reusable for seasonal DudeRobe campaigns",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Nostalgic montage concept is directly reusable for seasonal DudeRobe campaigns",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0985": {
    "ai_decided": true,
    "current": {
@@ -401,6 +887,33 @@
    ],
    "human": false
   },
+  "IB-0995": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Focuses on music debate content unrelated to robe or lifestyle branding",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Focuses on music debate content unrelated to robe or lifestyle branding",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0996": {
    "ai_decided": true,
    "current": {
@@ -427,7 +940,196 @@
     }
    ],
    "human": false
+  },
+  "IB-0997": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Centers on Christmas decorations, irrelevant to robe/comfort wear",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Centers on Christmas decorations, irrelevant to robe/comfort wear",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0999": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Features LEGO-to-candy transformation, unrelated to DudeRobe's market",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Features LEGO-to-candy transformation, unrelated to DudeRobe's market",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1000": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Educational activity for school‑agers, not applicable to DudeRobe",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Educational activity for school‑agers, not applicable to DudeRobe",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1001": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Child preparation 'recipes' concept not aligned with DudeRobe's product focus",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Child preparation 'recipes' concept not aligned with DudeRobe's product focus",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1002": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Snack‑making stop‑motion video unrelated to DudeRobe's apparel",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Snack‑making stop‑motion video unrelated to DudeRobe's apparel",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1073": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "maybe",
+    "reason": "Timeline‑plus‑constraint format could showcase DudeRobe heritage but needs brand‑specific adaptation",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "maybe",
+     "reason": "Timeline‑plus‑constraint format could showcase DudeRobe heritage but needs brand‑specific adaptation",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1074": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "maybe",
+    "reason": "Self‑deprecating ‘from the team’ letter style can humanise product updates for DudeRobe",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "maybe",
+     "reason": "Self‑deprecating ‘from the team’ letter style can humanise product updates for DudeRobe",
+     "source": "ai"
+    }
+   ],
+   "human": false
   }
  },
- "updated": "2026-12-23T11:45:26Z"
+ "updated": "2026-12-24T04:12:21Z"
 }

@@ -119,6 +119,39 @@
    "reason": "the page name says 'for Business': an agency, a marketing service or an ad platform's business page, not a brand whose ads are worth following",
    "verdict": "skip"
   },
+  "nike": {
+   "by": "ai:groq/openai/gpt-oss-120b",
+   "checked_at": "2026-12-24T03:36:46Z",
+   "confidence": 0.95,
+   "kind": "cross_industry",
+   "name": "Nike",
+   "page_id": "15087023444",
+   "page_name": "Nike",
+   "reason": "Nike is a consumer brand famed for iconic advertising",
+   "verdict": "keep"
+  },
+  "olipop": {
+   "by": "ai:groq/openai/gpt-oss-120b",
+   "checked_at": "2026-12-24T03:36:46Z",
+   "confidence": 0.9,
+   "kind": "adjacent",
+   "name": "Olipop",
+   "page_id": "100066140546867",
+   "page_name": "Olipop (@drinkolipop)",
+   "reason": "Olipop is a health‑focused beverage brand relevant to snack consumers",
+   "verdict": "keep"
+  },
+  "purposefuelfoods": {
+   "by": "ai:groq/openai/gpt-oss-120b",
+   "checked_at": "2026-12-24T03:36:46Z",
+   "confidence": 0.5,
+   "kind": "unknown",
+   "name": "Purposefuel Foods",
+   "page_id": "108793830738831",
+   "page_name": "Purposefuel Foods",
+   "reason": "Purposefuel Foods unclear if it is a consumer brand",
+   "verdict": "review"
+  },
   "rxbar": {
    "by": "ai:bazaarlink/bazaarlink/auto:free",
    "checked_at": "2026-12-23T11:01:04Z",

@@ -1,12 +1,12 @@
 {
- "at": "2026-12-23T11:42:29Z",
+ "at": "2026-12-24T04:07:25Z",
  "label": "PUBLIC-ENGAGEMENT PROXY, a RESONANCE PROXY, NOT PERFORMANCE (reactions, comments and shares on public posts, weighted 1:2:3 in the engagement score, not adjusted for how big a Page's audience is; and how long ads have run in the public Ad Library): it says what people react to and what advertisers keep running, NOT what sold; no spend, conversion or sales figure is used or made up. A real Meta Ads Manager export is read when the owner uploads one to imports/<brand>-ad-results.csv",
  "lines": [
-  "Per-ad matching is too thin to learn from (10 of 1395 ads matched by the strict rules; nothing loose is used): the lesson below comes from page-level baselines instead.",
+  "Per-ad matching is too thin to learn from (11 of 1424 ads matched by the strict rules; nothing loose is used): the lesson below comes from page-level baselines instead.",
   "Own Page (defisnacks, 53 posts): median 12 reactions / 2 comments / 1 shares; the strongest compared Page (chobani, 5 posts) has a median of 99 reactions, so the own Page sits below it.",
   "Weighted engagement per post (reactions + 2 x comments + 3 x shares, the median): own Page 65 against 403 for the strongest compared Page.",
   "Lesson (a proxy): the compared Pages get more reactions per post: study their post format and caption shape before the next concepts.",
-  "Ad run duration (public Ad Library; a resonance proxy, not performance): 1395 of 1395 ads carry a run length; median 99 days; 1178 (84%) have run 30+ days, which advertisers tend to do with ads that work for them (no spend or sales is shown by the Library).",
+  "Ad run duration (public Ad Library; a resonance proxy, not performance): 1424 of 1424 ads carry a run length; median 101 days; 1204 (85%) have run 30+ days, which advertisers tend to do with ads that work for them (no spend or sales is shown by the Library).",
   "Longest-running compared ads (study the format, never copy): Nexpak Packaging - Your Container Packaging Solution 1282 days: Direct Local Manufacturer of your Packaging Requirements. Industrial Crates, Jer; Nexpak Packaging - Your Container Packaging Solution 1282 days: Direct Local Manufacturer of your Packaging Requirements. Industrial Crates, Jer; Nexpak Packaging - Your Container Packaging Solution 1282 days: Direct Local Manufacturer of your Packaging Requirements. Industrial Crates, Jer"
  ],
  "others": [
@@ -21,7 +21,7 @@
    "posts": 5
   },
   {
-   "ads": 26,
+   "ads": 35,
    "median_comments": 0.0,
    "median_engagement": 33.0,
    "median_reactions": 30.5,
@@ -42,17 +42,17 @@
   "posts": 53
  },
  "per_ad": {
-  "ads": 1395,
-  "matched": 10,
-  "share": 0.0072,
+  "ads": 1424,
+  "matched": 11,
+  "share": 0.0077,
   "thin": true
  },
  "retention": {},
  "run_duration": {
-  "ads": 1395,
+  "ads": 1424,
   "long_days": 30,
-  "long_runners": 1178,
-  "long_share": 0.8444,
+  "long_runners": 1204,
+  "long_share": 0.8455,
   "longest": [
    {
     "days": 1282,
@@ -80,7 +80,7 @@
     "title": "Direct Local Manufacturer of your Packaging Requirements. Industrial Crates, Jer"
    }
   ],
-  "median_days": 99.0,
+  "median_days": 101.0,
   "own": {},
   "pages": [
    {
@@ -98,6 +98,13 @@
     "page": "Graza"
    },
    {
+    "ads": 85,
+    "long_runners": 85,
+    "median_days": 285.0,
+    "own": false,
+    "page": "Troovy Foods"
+   },
+   {
     "ads": 83,
     "long_runners": 80,
     "median_days": 254.0,
@@ -105,11 +112,11 @@
     "page": "SnackCrate"
    },
    {
-    "ads": 75,
-    "long_runners": 75,
-    "median_days": 285.0,
+    "ads": 79,
+    "long_runners": 74,
+    "median_days": 68.0,
     "own": false,
-    "page": "Troovy Foods"
+    "page": "The Whole Truth Foods"
    },
    {
     "ads": 70,
@@ -117,13 +124,6 @@
     "median_days": 347.0,
     "own": false,
     "page": "Hungryroot"
-   },
-   {
-    "ads": 69,
-    "long_runners": 67,
-    "median_days": 68.0,
-    "own": false,
-    "page": "The Whole Truth Foods"
    },
    {
     "ads": 42,
@@ -140,8 +140,8 @@
     "page": "Tropical Smoothie Cafe"
    },
    {
-    "ads": 26,
-    "long_runners": 26,
+    "ads": 35,
+    "long_runners": 35,
     "median_days": 125.0,
     "own": false,
     "page": "The Conscious Bar"
@@ -168,6 +168,6 @@
     "page": "Howdysnax"
    }
   ],
-  "with_days": 1395
+  "with_days": 1424
  }
 }

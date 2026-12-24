@@ -1,62 +1,59 @@
 {
  "defi_snacks": {
-  "at": "2026-12-23T11:45:26Z",
+  "at": "2026-12-24T04:12:21Z",
   "carry_over_waiting": 0,
   "counts": {
    "ambiguous": 0,
    "canonical_url": 1,
    "carried": 0,
    "exact_text": 0,
-   "known_id": 1251,
+   "known_id": 1295,
    "mechanism": 0,
    "media": 0,
    "near": 0,
-   "new": 44,
+   "new": 3,
    "own": 103,
    "queued": 0,
-   "read": 1556
+   "read": 1562
   },
   "max_new_per_run": 60
  },
  "duderobe": {
-  "at": "2026-12-23T11:45:26Z",
+  "at": "2026-12-24T04:12:21Z",
   "carry_over_waiting": 0,
   "counts": {
    "ambiguous": 0,
    "canonical_url": 0,
    "carried": 0,
    "exact_text": 0,
-   "judged": 1,
-   "known_id": 1024,
+   "known_id": 1057,
    "mechanism": 0,
    "media": 0,
    "near": 0,
-   "new": 33,
+   "new": 3,
    "own": 89,
    "queued": 0,
-   "read": 1264,
-   "variation": 1
+   "read": 1267
   },
   "max_new_per_run": 60
  },
  "swoveralls": {
-  "at": "2026-12-23T11:45:26Z",
+  "at": "2026-12-24T04:12:21Z",
   "carry_over_waiting": 0,
   "counts": {
-   "ambiguous": 0,
-   "canonical_url": 7,
+   "ambiguous": 1,
+   "canonical_url": 8,
    "carried": 0,
    "exact_text": 0,
    "judged": 2,
-   "known_id": 1364,
+   "known_id": 1416,
    "mechanism": 0,
    "media": 0,
    "near": 2,
-   "new": 52,
+   "new": 7,
    "own": 165,
    "queued": 0,
-   "read": 1725,
-   "variation": 1
+   "read": 1735
   },
   "max_new_per_run": 60
  }

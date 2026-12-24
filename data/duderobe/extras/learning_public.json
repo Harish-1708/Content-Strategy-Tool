@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T11:42:29Z",
+ "at": "2026-12-24T04:07:25Z",
  "label": "PUBLIC-ENGAGEMENT PROXY, a RESONANCE PROXY, NOT PERFORMANCE (reactions, comments and shares on public posts, weighted 1:2:3 in the engagement score, not adjusted for how big a Page's audience is; and how long ads have run in the public Ad Library): it says what people react to and what advertisers keep running, NOT what sold; no spend, conversion or sales figure is used or made up. A real Meta Ads Manager export is read when the owner uploads one to imports/<brand>-ad-results.csv",
  "lines": [
   "Per-ad matching is too thin to learn from (0 of 1151 ads matched by the strict rules; nothing loose is used): the lesson below comes from page-level baselines instead.",

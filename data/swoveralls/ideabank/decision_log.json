@@ -947,6 +947,114 @@
    ],
    "human": false
   },
+  "IB-0721": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: aihorde/aihorde/any",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: aihorde/aihorde/any",
+    "confidence": 0.89,
+    "decision": "use",
+    "reason": "Community challenge format with free treat incentive could drive local engagement and UGC.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: aihorde/aihorde/any",
+     "confidence": 0.89,
+     "decision": "use",
+     "reason": "Community challenge format with free treat incentive could drive local engagement and UGC.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0741": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.87,
+    "decision": "use",
+    "reason": "Oversize style tip in Chinese offers clear fashion inspiration for relaxed fits",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.87,
+     "decision": "use",
+     "reason": "Oversize style tip in Chinese offers clear fashion inspiration for relaxed fits",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0825": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Dickies insulated overalls example offers a clear hook for Swoveralls to highlight warmth and functionality",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Dickies insulated overalls example offers a clear hook for Swoveralls to highlight warmth and functionality",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0935": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "use",
+    "reason": "Cozy autumn outfit showcase aligns with Swoveralls’ comfort‑first positioning",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "use",
+     "reason": "Cozy autumn outfit showcase aligns with Swoveralls’ comfort‑first positioning",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1033": {
    "ai_decided": true,
    "current": {
@@ -996,6 +1104,87 @@
      "confidence": 0.86,
      "decision": "maybe",
      "reason": "Collectible overalls angle aligns with Swoveralls product narrative",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1065": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: aihorde/aihorde/any",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: aihorde/aihorde/any",
+    "confidence": 0.85,
+    "decision": "skip",
+    "reason": "TikTok Shop post with partner promotion doesn't provide creative content inspiration.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: aihorde/aihorde/any",
+     "confidence": 0.85,
+     "decision": "skip",
+     "reason": "TikTok Shop post with partner promotion doesn't provide creative content inspiration.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1218": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: aihorde/aihorde/any",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: aihorde/aihorde/any",
+    "confidence": 0.85,
+    "decision": "skip",
+    "reason": "Focuses on kids' hairstyles, not relevant to Swoveralls' adult-focused overalls brand.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: aihorde/aihorde/any",
+     "confidence": 0.85,
+     "decision": "skip",
+     "reason": "Focuses on kids' hairstyles, not relevant to Swoveralls' adult-focused overalls brand.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1297": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: aihorde/aihorde/any",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: aihorde/aihorde/any",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Security notification mimicry is deceptive and unrelated to fashion content strategy.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: aihorde/aihorde/any",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Security notification mimicry is deceptive and unrelated to fashion content strategy.",
      "source": "ai"
     }
    ],
@@ -1352,6 +1541,87 @@
    ],
    "human": false
   },
+  "IB-1366": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Technical guide on ChatGPT images is unrelated to fashion content",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Technical guide on ChatGPT images is unrelated to fashion content",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1367": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.88,
+    "decision": "maybe",
+    "reason": "Exploration theme could inspire a hidden‑location campaign for Swoveralls.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.88,
+     "decision": "maybe",
+     "reason": "Exploration theme could inspire a hidden‑location campaign for Swoveralls.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1368": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.87,
+    "decision": "maybe",
+    "reason": "Nostalgic summer‑night user‑generated content fits Swoveralls’ lifestyle vibe.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.87,
+     "decision": "maybe",
+     "reason": "Nostalgic summer‑night user‑generated content fits Swoveralls’ lifestyle vibe.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1369": {
    "ai_decided": true,
    "current": {
@@ -1374,6 +1644,33 @@
      "confidence": 0.85,
      "decision": "maybe",
      "reason": "Lost‑story checklist format encourages community participation.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1370": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Focus on a game trailer with a cartoon character isn’t relevant to apparel.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Focus on a game trailer with a cartoon character isn’t relevant to apparel.",
      "source": "ai"
     }
    ],
@@ -1428,6 +1725,411 @@
      "confidence": 0.86,
      "decision": "maybe",
      "reason": "Generic nostalgia montage can be adapted for Swoveralls branding",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1379": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "maybe",
+    "reason": "Humorous holiday scene with music can be adapted for a festive Swoveralls push.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "maybe",
+     "reason": "Humorous holiday scene with music can be adapted for a festive Swoveralls push.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1384": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Same game‑trailer concept; not applicable to clothing brand.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Same game‑trailer concept; not applicable to clothing brand.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1389": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.92,
+    "decision": "skip",
+    "reason": "Gaming nostalgia content doesn’t align with Swoveralls’ product focus.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.92,
+     "decision": "skip",
+     "reason": "Gaming nostalgia content doesn’t align with Swoveralls’ product focus.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1390": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "maybe",
+    "reason": "Curated nostalgic Christmas décor ideas can inspire a holiday collection showcase.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "maybe",
+     "reason": "Curated nostalgic Christmas décor ideas can inspire a holiday collection showcase.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1391": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "maybe",
+    "reason": "Vintage‑Christmas angle can be repurposed for a retro‑styled Swoveralls campaign.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "maybe",
+     "reason": "Vintage‑Christmas angle can be repurposed for a retro‑styled Swoveralls campaign.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1416": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: aihorde/aihorde/any",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: aihorde/aihorde/any",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Soft pastel loungewear aesthetic aligns with Swoveralls' comfort-focused brand identity.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: aihorde/aihorde/any",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Soft pastel loungewear aesthetic aligns with Swoveralls' comfort-focused brand identity.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1431": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Stop‑motion cooking visuals can showcase Swoveralls in a fun, food‑related context",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Stop‑motion cooking visuals can showcase Swoveralls in a fun, food‑related context",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1432": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Surprise reveal with a playful twist can be adapted for Swoveralls holiday or product launches",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Surprise reveal with a playful twist can be adapted for Swoveralls holiday or product launches",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1433": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Intricate stop‑motion food prep offers a whimsical way to highlight Swoveralls' design details",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Intricate stop‑motion food prep offers a whimsical way to highlight Swoveralls' design details",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1434": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Transforming beloved characters into candy demonstrates a surprise‑transformation tactic usable for Swoveralls branding",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Transforming beloved characters into candy demonstrates a surprise‑transformation tactic usable for Swoveralls branding",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1435": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Step‑by‑step creative activity guides can be repurposed for Swoveralls DIY or styling tutorials",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Step‑by‑step creative activity guides can be repurposed for Swoveralls DIY or styling tutorials",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1436": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Animated characters and interactive storytelling can educate audiences about Swoveralls features",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Animated characters and interactive storytelling can educate audiences about Swoveralls features",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1437": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "'Recipe' format provides a versatile metaphor for presenting Swoveralls lifestyle tips",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "'Recipe' format provides a versatile metaphor for presenting Swoveralls lifestyle tips",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1438": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Visually appealing snack‑style stop‑motion can be re‑imagined to promote Swoveralls products",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Visually appealing snack‑style stop‑motion can be re‑imagined to promote Swoveralls products",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1439": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Holiday‑themed list of family filming ideas creates urgency and can be applied to Swoveralls seasonal campaigns",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Holiday‑themed list of family filming ideas creates urgency and can be applied to Swoveralls seasonal campaigns",
      "source": "ai"
     }
    ],
@@ -1514,6 +2216,60 @@
    ],
    "human": false
   },
+  "IB-1525": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: aihorde/aihorde/any",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: aihorde/aihorde/any",
+    "confidence": 0.87,
+    "decision": "use",
+    "reason": "Personal history hook about wearing overalls since age 14 validates product's timeless appeal.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: aihorde/aihorde/any",
+     "confidence": 0.87,
+     "decision": "use",
+     "reason": "Personal history hook about wearing overalls since age 14 validates product's timeless appeal.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1556": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: aihorde/aihorde/any",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: aihorde/aihorde/any",
+    "confidence": 0.88,
+    "decision": "use",
+    "reason": "High-engagement German post showcasing multiple outfit combinations with clear call-to-action.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: aihorde/aihorde/any",
+     "confidence": 0.88,
+     "decision": "use",
+     "reason": "High-engagement German post showcasing multiple outfit combinations with clear call-to-action.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1576": {
    "ai_decided": true,
    "current": {
@@ -1540,7 +2296,61 @@
     }
    ],
    "human": false
+  },
+  "IB-1613": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: aihorde/aihorde/any",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: aihorde/aihorde/any",
+    "confidence": 0.92,
+    "decision": "use",
+    "reason": "Strong emotional thank-you post with winter sweatshirt styling inspiration and high engagement.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: aihorde/aihorde/any",
+     "confidence": 0.92,
+     "decision": "use",
+     "reason": "Strong emotional thank-you post with winter sweatshirt styling inspiration and high engagement.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1617": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T04:12:21Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "use",
+    "reason": "High‑engagement TikTok showing soft pink loungewear can inspire comfy‑style content",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T04:12:21Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "use",
+     "reason": "High‑engagement TikTok showing soft pink loungewear can inspire comfy‑style content",
+     "source": "ai"
+    }
+   ],
+   "human": false
   }
  },
- "updated": "2026-12-23T11:45:26Z"
+ "updated": "2026-12-24T04:12:21Z"
 }
