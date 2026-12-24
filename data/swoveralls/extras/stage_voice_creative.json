@@ -2,6 +2,18 @@
  "note": "PROPOSALS only: nothing here is canon, posted or sent",
  "runs": [
   {
+   "at": "2026-12-24T02:29:09Z",
+   "proposals": {
+    "social_creative": {
+     "at": "2026-12-24T02:29:09Z",
+     "gate": "OK",
+     "note": "gate: OK; needs input: None",
+     "skill": "social/craft/social-creative-builder",
+     "text": "Here are five social post concepts for Swoveralls, grounded in the audience voice. Each includes the line, the visual idea, and the voice item it comes from.\n\n1. **Line:** \"Somebody say I’ll never be poor in my life.\"\n**Visual Idea:** A person wearing Swoveralls, confidently posing in front of a luxury car or a stack of cash, with a playful expression.\n**Voice Item:** (instagram comment, 153127 engagement)\n\n2. **Line:** \"Its VENGEANCE time!\"\n**Visual Idea:** A before-and-after shot of someone transforming from a stressed, uncomfortable outfit to a relaxed, confident look in Swoveralls, with a dramatic lighting effect.\n**Voice Item:** (apify tiktok, 92000 engagement)\n\n3. **Line:** \"Cozy gaming season is finally here.\"\n**Visual Idea:** A gamer wearing Swoveralls, lounging on a couch with a controller in hand, surrounded by snacks and gaming accessories, with a warm, cozy lighting.\n**Voice Item:** (apify tiktok, 68000 engagement)\n\n4. **Line:** \"You trust your legs than the bike.\"\n**Visual Idea:** A person wearing Swoveralls, effortlessly running alongside a bike, with a humorous caption highlighting the comfort and mobility of the product.\n**Voice Item:** (instagram comment, 7248 engagement)\n\n5. **Line:** \"Creating problem for a solution.\"\n**Visual Idea:** A side-by-side comparison of traditional overalls and Swoveralls, showcasing the discomfort of the former and the comfort and functionality of the latter, with a witty caption."
+    }
+   }
+  },
+  {
    "at": "2026-11-19T10:41:15Z",
    "proposals": {
     "short_video_scripts": {

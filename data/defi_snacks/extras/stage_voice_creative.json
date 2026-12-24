@@ -2,6 +2,25 @@
  "note": "PROPOSALS only: nothing here is canon, posted or sent",
  "runs": [
   {
+   "at": "2026-12-24T02:29:09Z",
+   "proposals": {
+    "short_video_scripts": {
+     "at": "2026-12-24T02:29:09Z",
+     "gate": "OK",
+     "note": "gate: OK; needs input: Exact founding date; Good Morning America segment; Funding",
+     "skill": "social/craft/short-video-scripter",
+     "text": "### Short Video Script 1: DEFI Snacks - Real Chocolate, Real Good\n\n**Hook (0-2s):**\n- [Visual: Close-up of DEFI Snacks bag with real chocolate pieces]\n- [Text on screen: \"Craving chocolate?\"]\n- [Spoken: \"Craving chocolate?\"]\n\n**Confirmation (2-5s):**\n- [Visual: Show the sprouted buckwheat and real chocolate ingredients]\n- [Text on screen: \"Real chocolate, real good.\"]\n- [Spoken: \"Real chocolate, real good.\"]\n\n**Payoff (5-15s):**\n- [Visual: Show the protein blend and fitness enthusiasts enjoying DEFI Snacks]\n- [Text on screen: \"25g protein, no sugar substitutes.\"]\n- [Spoken: \"25g protein, no sugar substitutes. Perfect for your fitness journey.\"]\n\n**Call to Action (Loop or CTA):**\n- [Visual: Show the DEFI Snacks logo and website]\n- [Text on screen: \"Try DEFI Snacks today! Visit defi-snacks.com\"]\n- [Spoken: \"Try DEFI Snacks today! Visit defi-snacks.com\"]\n\n\n### Short Video Script 2: DEFI Snacks - Fuel Your Workout\n\n**Hook (0-2s):**\n- [Visual: Fitness enthusiasts working out]\n- [Text on screen: \"Fuel your workout?\"]\n- [Spoken: \"Fuel your workout?\"]\n\n**Confirmation (2-5s):**\n- [Visual: Show DEFI Snacks bag with protein blend details]\n- [Text on screen: \"Whey and casein for sustained energy.\"]\n- [Spoken: \"Whey and casein for sustained energy.\"]\n\n**Payoff (5-15s):**\n- [Visual: Show the sprouted buckwheat and real chocolate ingredients]\n- [Text on screen: \"Real chocolate, no compromises.\"]\n- [Spoken: \"Real chocolate, no compromises. Perfect for pre or post-workout.\"]\n\n**Call to Action (Loop or CTA):**\n- [Visual: Show the DEFI Snacks logo and website]\n- [Text on screen: \"Try DEFI Snacks today! Visit defi-snacks.com\"]\n- [Spoken: \"Try DEFI Snacks today! Visit defi-snacks.com\"]\n\n\n### Short Video Script 3: DEFI Snacks - Indulge Without Guilt\n\n**Hook (0-2s):**\n- [Visual: Close-up of DEFI Snacks bag with real chocolate pieces]\n- [Text on screen: \"Indulge without guilt?\"]\n- [Spoken: \"Indulge without guilt?\"]\n\n**Confirmation (2-5s):**\n- [Visual: Show the sprouted buckwheat and real chocolate ingredients]\n- [Text on screen: \"Real chocolate, real good.\"]\n- [Spoken: \"Real chocolate, real good.\"]\n\n**Payoff (5-15s):**\n- [Visual: Show the protein blend and fitness enthusiasts enjoying DEFI Snacks]\n- [Text on screen: \"25g protein, no sugar substitutes.\"]\n- [Spoken: \"25g protein, no sugar substitutes. Perfect for your fitness journey.\"]\n\n**Call to Action (Loop or CTA):**\n- [Visual: Show the DEFI Snacks logo and website]\n- [Text on screen: \"Try DEFI Snacks today! Visit defi-snacks.com\"]\n- [Spoken: \"Try DEFI Snacks today! Visit defi-snacks.com\"]"
+    },
+    "social_creative": {
+     "at": "2026-12-24T02:29:09Z",
+     "gate": "OK",
+     "note": "gate: OK",
+     "skill": "social/craft/social-creative-builder",
+     "text": "Five social post concepts for DEFI Snacks:\n\n1. **Line:** \"Real chocolate. Real protein. Real you.\" | **Visual:** Close-up of Dark Chocolate Pink Himalayan Salt bites scattered on a gym floor mat with workout gear in background | **Voice item:** From \"Indulgence without guilt\" pillar - customer review theme: \"tastes like real chocolate, not a protein bar\"\n\n2. **Line:** \"Two bites. Full satisfaction. No crash.\" | **Visual:** Flat lay of Milk Chocolate Peanut Butter Crunch beside a water bottle and phone showing fitness app | **Voice item:** From \"Functional fuel\" pillar - customer testimonial: \"just two pieces leave me feeling satisfied\"\n\n3. **Line:** \"Buckwheat: the Ukrainian superfood seed that's closer to fruit than grain.\" | **Visual:** Split-screen showing raw buckwheat groats transitioning to the final chocolate bites | **Voice item:** From \"Superfood ingredient story\" - founder quote about buckwheat heritage\n\n4. **Line:** \"Every bag fuels women-owned businesses. 1% of sales to Enthuse Foundation.\" | **Visual:** Founder Tatyana Jones holding a bag with overlay graphic showing donation percentage | **Voice item:** From \"Purpose-driven\" pillar - About page wording: \"donates 1% of sales to women-owned businesses\"\n\n5. **Line:** \"Pre-workout? Post-run? This is your fuel.\" | **Visual:** Creator testimonial reel screenshot (@ledatsavo) with text overlay \"25g protein - my new gym go-to\" | **Voice item:** From customer stories - creator @ledatsavo: \"just two pieces leave me feeling satisfied; takes them to work and workouts\""
+    }
+   }
+  },
+  {
    "at": "2026-11-19T10:41:15Z",
    "proposals": {
     "short_video_scripts": {

@@ -1,13 +1,27 @@
-# Stage 8: voice-to-creative for swoveralls: proposals of 2026-11-19T10:41:15Z
+# Stage 8: voice-to-creative for swoveralls: proposals of 2026-12-24T02:29:09Z
 
 Proposals only: nothing here is canon, posted or sent. Each section was read against the claims gate.
 
-## short_video_scripts
-(gate: OK; needs input: Brand-specific content or details to create the scripts)
-
-I cannot complete this task as the provided material does not contain the necessary information to write three short-video scripts for the brand. The material includes a method for scripting short videos, but it does not provide any brand-specific content or details required to create the scripts.
-
 ## social_creative
-(gate: OK; needs input: Target audience demographics and psychographics; Brand's social media voice and tone guidelines; Examples of successful social media posts from the brand)
+(gate: OK; needs input: None)
 
-I'm unable to complete the task as there is insufficient information provided. The brand facts, story bank, voice, claims ledger, and canon so far do not contain the necessary details to write five social post concepts for the brand. Specifically, I need more information on the brand's target audience, their language and tone, and examples of successful social media posts to understand their voice and style. Additionally, I require more details on the brand's unique selling points, values, and mission to create concepts that align with their identity.
+Here are five social post concepts for Swoveralls, grounded in the audience voice. Each includes the line, the visual idea, and the voice item it comes from.
+
+1. **Line:** "Somebody say I’ll never be poor in my life."
+**Visual Idea:** A person wearing Swoveralls, confidently posing in front of a luxury car or a stack of cash, with a playful expression.
+**Voice Item:** (instagram comment, 153127 engagement)
+
+2. **Line:** "Its VENGEANCE time!"
+**Visual Idea:** A before-and-after shot of someone transforming from a stressed, uncomfortable outfit to a relaxed, confident look in Swoveralls, with a dramatic lighting effect.
+**Voice Item:** (apify tiktok, 92000 engagement)
+
+3. **Line:** "Cozy gaming season is finally here."
+**Visual Idea:** A gamer wearing Swoveralls, lounging on a couch with a controller in hand, surrounded by snacks and gaming accessories, with a warm, cozy lighting.
+**Voice Item:** (apify tiktok, 68000 engagement)
+
+4. **Line:** "You trust your legs than the bike."
+**Visual Idea:** A person wearing Swoveralls, effortlessly running alongside a bike, with a humorous caption highlighting the comfort and mobility of the product.
+**Voice Item:** (instagram comment, 7248 engagement)
+
+5. **Line:** "Creating problem for a solution."
+**Visual Idea:** A side-by-side comparison of traditional overalls and Swoveralls, showcasing the discomfort of the former and the comfort and functionality of the latter, with a witty caption.
