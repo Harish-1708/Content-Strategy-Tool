@@ -170,7 +170,7 @@ def test_tests_dispatches_have_separate_queue_groups_and_the_full_sabotage_leave
     assert "github.event.inputs.sabotage == 'true'" in grp and "'sabotage' || 'plain'" in grp
     inp = wf[True]["workflow_dispatch"]["inputs"]["slices_at_once"]
     assert inp["default"] == 8 and inp["type"] == "number"
-    assert wf["jobs"]["sabotage-full-main"]["strategy"]["max-parallel"] == "${{ inputs.slices_at_once || 8 }}"
+    assert wf["jobs"]["sabotage-full-main"]["strategy"]["max-parallel"] == "${{ fromJSON(format('{0}', inputs.slices_at_once || 8)) }}"          # ANSWERS N9: the same setting, turned into a plain number (the bare expression left the job uncreated)
     # one test job + 8 observatory + 8 of the main slices at a time = 17 of about 20 runners
     assert 1 + len(wf["jobs"]["sabotage-full-observatory"]["strategy"]["matrix"]["chunk"]) + 8 <= 17
 
