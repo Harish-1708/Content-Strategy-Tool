@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       jobs:
-        description: "Which jobs: all, or comma-separated (foundation_json, story_extract_json, story_review_json, conflict_check_json, claim_verify_json, brief_json, brief_review_json, competitor_ideas_json, creator_chain_json, listen_learn_json, voice_creative_json, seo_lens_json, seo_terms_json, storyboard_json, inspiration_json, inspiration_scout_json, idea_score_json)"
+        description: "Which jobs: all (the jobs never measured by a retest go first, then the oldest), or comma-separated, using exactly these names: duplicate_judge_json, foundation_json, story_extract_json, story_review_json, conflict_check_json, claim_verify_json, brief_json, competitor_ideas_json, brief_review_json, seed_judge_json, account_verify_json, framing_json, brief_revise_json, voice_analyze_json, creator_chain_json, listen_learn_json, voice_creative_json, seo_lens_json, seo_terms_json, storyboard_json, inspiration_json, inspiration_scout_json, idea_score_json, competitor_intelligence, visual_review_json, idea_decide_json, benchmark_check_json"
         required: false
         default: "all"
       runs:

@@ -411,7 +411,7 @@ jobs:
     timeout-minutes: 345
     strategy:
       fail-fast: false
-      max-parallel: ${{ inputs.slices_at_once || 8 }}          # FOLLOW-UP 63 item 4: leaves runners free for the other workflows (see the slices_at_once input)
+      max-parallel: ${{ fromJSON(format('{0}', inputs.slices_at_once || 8)) }}          # FOLLOW-UP 63 item 4: leaves runners free for the other workflows (see the slices_at_once input). ANSWERS N9 (Tests #1699, #1700, #1702): with the bare expression GitHub never created this job in a full run (no job, no error); the value is now turned into a plain number first
       matrix:
         chunk: ["1/12", "2/12", "3/12", "4/12", "5/12", "6/12", "7/12", "8/12", "9/12", "10/12", "11/12", "12/12"]
     steps:
@@ -516,10 +516,15 @@ jobs:
           path: obs-slices
       - name: GRAND TOTAL of the main slices
         shell: bash
+        env:
+          MAIN_RESULT: ${{ needs.sabotage-full-main.result }}          # ANSWERS N9: whether GitHub created the main job at all
         run: |
           python - <<'PY' | bash .github/scripts/result-first-tee.sh
-          import glob, json
+          import glob, json, os
           rows = [json.load(open(f)) for f in sorted(glob.glob("slices/*/slice.json"))]
+          main_result = os.environ.get("MAIN_RESULT", "")
+          if not rows and main_result in ("", "skipped"):          # ANSWERS N9: the 12 main slices were never created (Tests #1699, #1700, #1702): said in plain words, not only as 0 of 12
+              print(f"MAIN JOB NOT CREATED: GitHub did not create the sabotage-full-main job in this run (its result reads '{main_result or 'none'}'), so none of its 12 slices ran: the main checks are UNKNOWN, not zero; read the run's job list and the 'max-parallel' line of tests.yml")
           tried = sum(r["tried"] for r in rows)
           caught = sum(r["caught"] for r in rows)
           never = [r["slice"] for r in rows if not r["started"]]
