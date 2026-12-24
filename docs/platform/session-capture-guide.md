@@ -240,3 +240,15 @@ In collect #56 the finder (Update 62) resolved neither Chobani nor Dude Wipes be
 
 The Sessions check (Actions > Sessions) now reads Instagram the way the collectors do: it tries `INSTAGRAM_LOGIN_SESSION` first and the older `INSTAGRAM_SESSION_B64` second, and the line it prints names which secret it used (a name, never a value). If the login session is set but unusable, a usable older capture is still tested, so one broken secret never hides a working one; if neither works, the reason names the login session. A fresh capture belongs in `INSTAGRAM_LOGIN_SESSION` (the same capture the collectors use); no Collect run is needed to prove it.
 
+
+## Answers F update (24 Dec 2026): the Sessions check tries the second Instagram secret, and leaves a debug file
+
+What the runs showed: Stored login sessions #53 to #57 all read `INSTAGRAM_LOGIN_SESSION`, which still held the capture of 22 Dec, and Instagram refused it. The capture of 23 Dec was in `INSTAGRAM_SESSION_B64` (Acceptance #64 read it and Instagram accepted it), but the check never looked at it.
+
+What changes:
+
+- **The second secret is checked when the first is refused.** The check still reads `INSTAGRAM_LOGIN_SESSION` first. When Instagram's own page refuses it (the login wall), the check now loads `INSTAGRAM_SESSION_B64` and checks that too. If that one is accepted, the verdict is ACCEPTED and says which secret was refused and which was accepted, so you know which secret to update or remove. If both are refused, the verdict stays REJECTED and names both.
+- **A debug file for every check.** Each Sessions run with `what = check` now has a `debug` artifact. `debug/sessions-check/instagram.json` lists, for each secret checked: the secret's name (never its value), the verdict, the capture's expiry date, the cookie NAMES it holds, where the page landed (no query), the page title, which of browser.yaml's signs (logged in, login wall, signed out, challenge, warning) were on the page, and the name of the picture. The picture is taken with the account's name and picture blurred, and the workflow's scrub step runs over everything before upload. No cookie value, session value or password is ever written.
+- The same lines are printed in the log under the verdict (`instagram debug 1: ...`), so the log alone already says what the page showed.
+
+The collectors (Collect and the rest) are unchanged: they already went on from `INSTAGRAM_LOGIN_SESSION` to the saved profile click, then `INSTAGRAM_SESSION_B64`, then `INSTAGRAM_COOKIES`.
