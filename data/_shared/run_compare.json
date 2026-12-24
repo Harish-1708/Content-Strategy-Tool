@@ -245,5 +245,46 @@
     ]
    }
   }
+ },
+ {
+  "workflow": "inspiration",
+  "scope": "all",
+  "key": "2026-12-24T04:46:14Z",
+  "day": "2026-12-24",
+  "metrics": {
+   "kept": {
+    "taken": 48,
+    "kept": 2,
+    "examples": [
+     "Tasty Nutritious Snack Campaigns: ALOHA Launches the Delici…",
+     "asmr EMOJI FOOD eating sounds(sped up)"
+    ]
+   }
+  }
+ },
+ {
+  "workflow": "collect",
+  "scope": "all",
+  "key": "2026-12-24T03:36:43Z",
+  "day": "2026-12-24",
+  "metrics": {
+   "primary": {
+    "taken": 13,
+    "kept": 4,
+    "examples": [
+     "defi_snacks: Just Cacao And Dates. 0g Added Sugar.",
+     "defi_snacks: Holiday dessert hack: s’mores in a cup 🤎",
+     "swoveralls: Heavy is the warm-up for @ilovehercrookedteeth 💪"
+    ]
+   },
+   "ai": {
+    "taken": 2,
+    "kept": 2,
+    "examples": [
+     "defi_snacks: Tasty Nutritious Snack Campaigns: ALOHA Launch…",
+     "swoveralls: Tasty Nutritious Snack Campaigns: ALOHA Launche…"
+    ]
+   }
+  }
  }
 ]

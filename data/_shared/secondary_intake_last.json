@@ -1,12 +1,12 @@
 {
  "defi_snacks": {
-  "at": "2026-12-23T14:07:25Z",
+  "at": "2026-12-24T05:07:23Z",
   "counts": {
-   "added": 0,
-   "already": 65,
+   "added": 1,
+   "already": 64,
    "ambiguous": 0,
    "below_resonance": 0,
-   "fresh": 0,
+   "fresh": 1,
    "judged_different": 0,
    "judged_same": 0,
    "max_new_cut": 0,
@@ -19,17 +19,17 @@
   "refs": 80
  },
  "duderobe": {
-  "at": "2026-12-23T14:07:25Z",
+  "at": "2026-12-24T05:07:23Z",
   "counts": {
    "added": 0,
-   "already": 43,
+   "already": 41,
    "ambiguous": 0,
    "below_resonance": 0,
    "fresh": 0,
    "judged_different": 0,
    "judged_same": 0,
    "max_new_cut": 0,
-   "not_adapted": 37,
+   "not_adapted": 39,
    "reuse_capped": 0,
    "same_mechanism": 0,
    "stored": 0,
@@ -38,13 +38,13 @@
   "refs": 80
  },
  "swoveralls": {
-  "at": "2026-12-23T14:07:25Z",
+  "at": "2026-12-24T05:07:23Z",
   "counts": {
-   "added": 0,
-   "already": 60,
+   "added": 1,
+   "already": 59,
    "ambiguous": 0,
    "below_resonance": 0,
-   "fresh": 0,
+   "fresh": 1,
    "judged_different": 0,
    "judged_same": 0,
    "max_new_cut": 0,

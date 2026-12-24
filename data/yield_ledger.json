@@ -1,4 +1,13 @@
 {
+ "collect/apify/facebook-ads-scraper": [
+  {
+   "asked": 30,
+   "kept": 1,
+   "new": 2,
+   "spent": 30,
+   "when": "2026-12-24T03:36:43Z"
+  }
+ ],
  "collect/apify/instagram-hashtag-scraper": [
   {
    "asked": 33,
@@ -59,16 +68,16 @@
    "new": 0,
    "spent": 50,
    "when": "2026-12-23T11:01:03Z"
+  },
+  {
+   "asked": 0,
+   "kept": 0,
+   "new": 0,
+   "spent": 0,
+   "when": "2026-12-24T03:36:43Z"
   }
  ],
  "method/PRIMARY (collectors and fixed methods)": [
-  {
-   "asked": 9,
-   "kept": 5,
-   "new": 5,
-   "spent": 0,
-   "when": "2026-12-19T15:07:41Z"
-  },
   {
    "asked": 0,
    "kept": 0,
@@ -145,16 +154,16 @@
    "new": 39,
    "spent": 200,
    "when": "2026-12-23T11:01:03Z"
+  },
+  {
+   "asked": 30,
+   "kept": 4,
+   "new": 4,
+   "spent": 30,
+   "when": "2026-12-24T03:36:43Z"
   }
  ],
  "method/SECONDARY (AI loop)": [
-  {
-   "asked": 0,
-   "kept": 0,
-   "new": 0,
-   "spent": 0,
-   "when": "2026-12-19T15:07:41Z"
-  },
   {
    "asked": 0,
    "kept": 0,
@@ -231,6 +240,13 @@
    "new": 0,
    "spent": 0,
    "when": "2026-12-23T11:01:03Z"
+  },
+  {
+   "asked": 2,
+   "kept": 2,
+   "new": 2,
+   "spent": 0,
+   "when": "2026-12-24T03:36:43Z"
   }
  ],
  "route/defi_snacks/collector: facebook via browser": [
@@ -254,6 +270,13 @@
    "new": 3,
    "spent": 14,
    "when": "2026-12-23T11:01:03Z"
+  },
+  {
+   "asked": 1,
+   "kept": 1,
+   "new": 1,
+   "spent": 1,
+   "when": "2026-12-24T03:36:43Z"
   }
  ],
  "route/defi_snacks/collector: instagram via apify": [
@@ -284,6 +307,15 @@
    "new": 7,
    "spent": 13,
    "when": "2026-12-23T11:01:03Z"
+  }
+ ],
+ "route/defi_snacks/collector: meta_ads via apify": [
+  {
+   "asked": 2,
+   "kept": 1,
+   "new": 1,
+   "spent": 2,
+   "when": "2026-12-24T03:36:43Z"
   }
  ],
  "route/defi_snacks/collector: meta_ads via browser": [
@@ -394,6 +426,13 @@
    "new": 0,
    "spent": 1,
    "when": "2026-12-22T20:38:19Z"
+  },
+  {
+   "asked": 3,
+   "kept": 0,
+   "new": 0,
+   "spent": 3,
+   "when": "2026-12-24T03:36:43Z"
   }
  ],
  "route/duderobe/collector: instagram via apify": [
@@ -516,6 +555,13 @@
    "new": 3,
    "spent": 19,
    "when": "2026-12-23T11:01:03Z"
+  },
+  {
+   "asked": 7,
+   "kept": 2,
+   "new": 2,
+   "spent": 7,
+   "when": "2026-12-24T03:36:43Z"
   }
  ],
  "route/swoveralls/collector: instagram via apify": [
