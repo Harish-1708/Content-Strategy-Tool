@@ -1,4 +1,24 @@
 {
+ "Fashion": {
+  "dropped": 0,
+  "kept": 0,
+  "last": "2026-12-24"
+ },
+ "MaleFashion": {
+  "dropped": 0,
+  "kept": 0,
+  "last": "2026-12-24"
+ },
+ "Streetwear": {
+  "dropped": 0,
+  "kept": 0,
+  "last": "2026-12-24"
+ },
+ "SustainableFashion": {
+  "dropped": 0,
+  "kept": 0,
+  "last": "2026-12-24"
+ },
  "fashion": {
   "dropped": 0,
   "kept": 0,

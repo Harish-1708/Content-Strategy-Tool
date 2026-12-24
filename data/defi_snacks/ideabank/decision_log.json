@@ -1,5 +1,32 @@
 {
  "rows": {
+  "IB-0267": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: cohere/command-a-03-2025",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: cohere/command-a-03-2025",
+    "confidence": 0.85,
+    "decision": "skip",
+    "reason": "The content is focused on low-tox living and parenting, which is not directly relevant to Defi Snacks.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: cohere/command-a-03-2025",
+     "confidence": 0.85,
+     "decision": "skip",
+     "reason": "The content is focused on low-tox living and parenting, which is not directly relevant to Defi Snacks.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0315": {
    "ai_decided": true,
    "current": {
@@ -54,6 +81,33 @@
    ],
    "human": false
   },
+  "IB-0613": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: cohere/command-a-03-2025",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: cohere/command-a-03-2025",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "High relevance and engagement, highlights protein content, fitting brand’s health-focused messaging.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: cohere/command-a-03-2025",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "High relevance and engagement, highlights protein content, fitting brand’s health-focused messaging.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0869": {
    "ai_decided": true,
    "current": {
@@ -76,6 +130,168 @@
      "confidence": 0.86,
      "decision": "use",
      "reason": "Uses authenticity claims to challenge chocolate myths, a useful angle for Defi.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0881": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: cohere/command-a-03-2025",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: cohere/command-a-03-2025",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "Clean label and ingredient transparency align with Defi Snacks' health-focused brand.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: cohere/command-a-03-2025",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "Clean label and ingredient transparency align with Defi Snacks' health-focused brand.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0882": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: cohere/command-a-03-2025",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: cohere/command-a-03-2025",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "The superfood chocolate bar concept and emphasis on organic, healthy ingredients align with Defi Snacks' potential product offerings.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: cohere/command-a-03-2025",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "The superfood chocolate bar concept and emphasis on organic, healthy ingredients align with Defi Snacks' potential product offerings.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0914": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: cohere/command-a-03-2025",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: cohere/command-a-03-2025",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Irrelevant to Defi Snacks; focuses on mattresses, not health or snacks.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: cohere/command-a-03-2025",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Irrelevant to Defi Snacks; focuses on mattresses, not health or snacks.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0915": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: ovh/Mistral-Small-3.2-24B-Instruct-2506",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: ovh/Mistral-Small-3.2-24B-Instruct-2506",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "The cacao origin story highlights the importance of real ingredients, which aligns with Defi Snacks' messaging.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: ovh/Mistral-Small-3.2-24B-Instruct-2506",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "The cacao origin story highlights the importance of real ingredients, which aligns with Defi Snacks' messaging.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0918": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: ovh/Mistral-Small-3.2-24B-Instruct-2506",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: ovh/Mistral-Small-3.2-24B-Instruct-2506",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "A trail-snack lifestyle narrative aligns well with Defi Snacks' active and health-conscious branding.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: ovh/Mistral-Small-3.2-24B-Instruct-2506",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "A trail-snack lifestyle narrative aligns well with Defi Snacks' active and health-conscious branding.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0942": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: cohere/command-a-03-2025",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: cohere/command-a-03-2025",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "Predicts health trends, positions brand as forward-thinking in superfoods/health space.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: cohere/command-a-03-2025",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "Predicts health trends, positions brand as forward-thinking in superfoods/health space.",
      "source": "ai"
     }
    ],
@@ -212,6 +428,33 @@
    ],
    "human": true
   },
+  "IB-1035": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: cohere/command-a-03-2025",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: cohere/command-a-03-2025",
+    "confidence": 0.85,
+    "decision": "skip",
+    "reason": "The pattern interrupt technique is interesting, but the content is unrelated to Defi Snacks' brand or products.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: cohere/command-a-03-2025",
+     "confidence": 0.85,
+     "decision": "skip",
+     "reason": "The pattern interrupt technique is interesting, but the content is unrelated to Defi Snacks' brand or products.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1071": {
    "ai_decided": true,
    "current": {
@@ -261,6 +504,33 @@
      "confidence": 0.87,
      "decision": "use",
      "reason": "Problem‑first hook about quick, filling snacks fits Defi's quick‑energy narrative.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1107": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: cohere/command-a-03-2025",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: cohere/command-a-03-2025",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "Positioning as a 'daily partner' for health goals matches Defi Snacks' potential messaging.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: cohere/command-a-03-2025",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "Positioning as a 'daily partner' for health goals matches Defi Snacks' potential messaging.",
      "source": "ai"
     }
    ],
@@ -833,6 +1103,33 @@
    ],
    "human": false
   },
+  "IB-1182": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: cohere/command-a-03-2025",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: cohere/command-a-03-2025",
+    "confidence": 0.85,
+    "decision": "skip",
+    "reason": "The content is focused on school-aged children, which is not the target audience for Defi Snacks.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: cohere/command-a-03-2025",
+     "confidence": 0.85,
+     "decision": "skip",
+     "reason": "The content is focused on school-aged children, which is not the target audience for Defi Snacks.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1185": {
    "ai_decided": true,
    "current": {
@@ -882,6 +1179,33 @@
      "confidence": 0.86,
      "decision": "maybe",
      "reason": "Holiday filming list can be adapted for snack‑focused festive content",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1193": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: cohere/command-a-03-2025",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: cohere/command-a-03-2025",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Irrelevant snack comparison (chips), no connection to Defi Snacks’ health focus.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: cohere/command-a-03-2025",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Irrelevant snack comparison (chips), no connection to Defi Snacks’ health focus.",
      "source": "ai"
     }
    ],
@@ -968,6 +1292,33 @@
    ],
    "human": false
   },
+  "IB-1219": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: cohere/command-a-03-2025",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: cohere/command-a-03-2025",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "Directly showcases product use with high engagement, aligning with brand’s fitness focus.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: cohere/command-a-03-2025",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "Directly showcases product use with high engagement, aligning with brand’s fitness focus.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1224": {
    "ai_decided": true,
    "current": {
@@ -1017,6 +1368,87 @@
      "confidence": 0.86,
      "decision": "maybe",
      "reason": "User‑generated recipe with superfood blend offers a relatable snack‑creation angle.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1233": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: cohere/command-a-03-2025",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: cohere/command-a-03-2025",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "The problem-first hook and focus on superfoods align with Defi Snacks' potential interest in promoting healthy, satisfying snacks.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: cohere/command-a-03-2025",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "The problem-first hook and focus on superfoods align with Defi Snacks' potential interest in promoting healthy, satisfying snacks.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1287": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: cohere/command-a-03-2025",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: cohere/command-a-03-2025",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "High engagement with keyword trigger strategy, aligns with health/wellness brand positioning.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: cohere/command-a-03-2025",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "High engagement with keyword trigger strategy, aligns with health/wellness brand positioning.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1289": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: cohere/command-a-03-2025",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: cohere/command-a-03-2025",
+    "confidence": 0.85,
+    "decision": "skip",
+    "reason": "Promotes competitor’s snack (Bikano), not aligned with Defi Snacks’ brand.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: cohere/command-a-03-2025",
+     "confidence": 0.85,
+     "decision": "skip",
+     "reason": "Promotes competitor’s snack (Bikano), not aligned with Defi Snacks’ brand.",
      "source": "ai"
     }
    ],
@@ -1075,7 +1507,34 @@
     }
    ],
    "human": false
+  },
+  "IB-1359": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: ovh/Mistral-Small-3.2-24B-Instruct-2506",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: ovh/Mistral-Small-3.2-24B-Instruct-2506",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "The mechanism of borrowing universal micro-pleasures is highly relevant to snack marketing.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: ovh/Mistral-Small-3.2-24B-Instruct-2506",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "The mechanism of borrowing universal micro-pleasures is highly relevant to snack marketing.",
+     "source": "ai"
+    }
+   ],
+   "human": false
   }
  },
- "updated": "2026-12-24T04:12:21Z"
+ "updated": "2026-12-24T13:49:05Z"
 }

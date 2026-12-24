@@ -1,5 +1,32 @@
 {
  "rows": {
+  "IB-0088": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.91,
+    "decision": "use",
+    "reason": "High‑engagement seasonal showcase of a cozy, heated robe aligns with DudeRobe's product vibe",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.91,
+     "decision": "use",
+     "reason": "High‑engagement seasonal showcase of a cozy, heated robe aligns with DudeRobe's product vibe",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0340": {
    "ai_decided": true,
    "current": {
@@ -49,6 +76,33 @@
     }
    ],
    "human": true
+  },
+  "IB-0344": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 1.0,
+    "decision": "skip",
+    "reason": "Focuses on sneakers and Gen X culture, unrelated to robes.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 1.0,
+     "decision": "skip",
+     "reason": "Focuses on sneakers and Gen X culture, unrelated to robes.",
+     "source": "ai"
+    }
+   ],
+   "human": false
   },
   "IB-0357": {
    "ai_decided": true,
@@ -185,6 +239,33 @@
    ],
    "human": false
   },
+  "IB-0588": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.92,
+    "decision": "use",
+    "reason": "User‑generated testimonial praising robe fit and comfort.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.92,
+     "decision": "use",
+     "reason": "User‑generated testimonial praising robe fit and comfort.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0629": {
    "ai_decided": true,
    "current": {
@@ -212,6 +293,60 @@
    ],
    "human": false
   },
+  "IB-0630": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: cohere/command-a-03-2025",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: cohere/command-a-03-2025",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "Directly relevant to DudeRobe's product evolution and viral potential.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: cohere/command-a-03-2025",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "Directly relevant to DudeRobe's product evolution and viral potential.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0660": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: cohere/command-a-03-2025",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: cohere/command-a-03-2025",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Focuses on jackets, not relevant to DudeRobe's robe products.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: cohere/command-a-03-2025",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Focuses on jackets, not relevant to DudeRobe's robe products.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0728": {
    "ai_decided": true,
    "current": {
@@ -234,6 +369,60 @@
      "confidence": 0.85,
      "decision": "use",
      "reason": "Santa comfort narrative aligns with holiday gift‑giving and comfort themes.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0769": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "Positions comfort as luxury for men, aligning with robe marketing.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "Positions comfort as luxury for men, aligning with robe marketing.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0770": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Features a robe‑tying hack and family matching, directly relevant.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Features a robe‑tying hack and family matching, directly relevant.",
      "source": "ai"
     }
    ],
@@ -288,6 +477,60 @@
      "confidence": 0.86,
      "decision": "maybe",
      "reason": "Competitor insight with wordplay hook that could be adapted.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0897": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 1.0,
+    "decision": "skip",
+    "reason": "Promotes maternity peplum sets, not robes.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 1.0,
+     "decision": "skip",
+     "reason": "Promotes maternity peplum sets, not robes.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0900": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 1.0,
+    "decision": "skip",
+    "reason": "Dress comment trigger unrelated to robe product.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 1.0,
+     "decision": "skip",
+     "reason": "Dress comment trigger unrelated to robe product.",
      "source": "ai"
     }
    ],
@@ -1076,6 +1319,87 @@
    ],
    "human": false
   },
+  "IB-1009": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Viral collection showcase of favorite robes offers a strong template for product highlight reels",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Viral collection showcase of favorite robes offers a strong template for product highlight reels",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1017": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: cohere/command-a-03-2025",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: cohere/command-a-03-2025",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Heated robe concept is too niche and doesn't fit DudeRobe's current product line.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: cohere/command-a-03-2025",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Heated robe concept is too niche and doesn't fit DudeRobe's current product line.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1071": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.88,
+    "decision": "use",
+    "reason": "Frames garment as a wearable blanket, a concept applicable to robes.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.88,
+     "decision": "use",
+     "reason": "Frames garment as a wearable blanket, a concept applicable to robes.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1073": {
    "ai_decided": true,
    "current": {
@@ -1131,5 +1455,5 @@
    "human": false
   }
  },
- "updated": "2026-12-24T04:12:21Z"
+ "updated": "2026-12-24T13:49:05Z"
 }

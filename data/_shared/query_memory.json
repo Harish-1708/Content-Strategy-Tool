@@ -1,27 +1,27 @@
 {
- "apify/instagram-hashtag-scraper|{\"hashtags\": [\"overalls\"]}": {
-  "at": "2026-12-24T12:49:20Z",
+ "hyperbach/apify-reddit-api|{\"searchComments\": false, \"searchCommunityName\": \"MensFashion\", \"searchPosts\": true, \"searches\": [\"hooded bathrobe\"], \"skipComments\": true, \"sort\": \"top\"}": {
+  "at": "2026-12-24T13:44:34Z",
+  "new": 1,
+  "read": 1
+ },
+ "hyperbach/apify-reddit-api|{\"searchComments\": false, \"searchCommunityName\": \"malefashionadvice\", \"searchPosts\": true, \"searches\": [\"hooded bathrobe\"], \"skipComments\": true, \"sort\": \"top\"}": {
+  "at": "2026-12-24T13:44:23Z",
   "new": 3,
   "read": 3
  },
- "clockworks/tiktok-scraper|{\"hashtags\": [\"overalls\"]}": {
-  "at": "2026-12-24T12:45:41Z",
-  "new": 3,
-  "read": 3
+ "hyperbach/apify-reddit-api|{\"searchComments\": false, \"searchCommunityName\": \"malefashionadvice\", \"searchPosts\": true, \"searches\": [\"hoodie robe gift\"], \"skipComments\": true, \"sort\": \"top\"}": {
+  "at": "2026-12-24T13:44:29Z",
+  "new": 10,
+  "read": 10
  },
- "harvestapi/linkedin-company-posts|{\"targetUrls\": [\"https://www.linkedin.com/company/nasa/\"]}": {
-  "at": "2026-12-24T12:50:19Z",
-  "new": 1,
-  "read": 1
+ "hyperbach/apify-reddit-api|{\"searchComments\": false, \"searchCommunityName\": \"snacks\", \"searchPosts\": true, \"searches\": [\"crispy superfood bites\"], \"skipComments\": true, \"sort\": \"top\"}": {
+  "at": "2026-12-24T13:42:05Z",
+  "new": 10,
+  "read": 10
  },
- "hyperbach/apify-reddit-api|{\"searchComments\": false, \"searchCommunityName\": \"overalls\", \"searchPosts\": true, \"searches\": [\"overalls\"], \"skipComments\": true, \"sort\": \"top\"}": {
-  "at": "2026-12-24T12:50:06Z",
-  "new": 1,
-  "read": 1
- },
- "khadinakbar/x-tweet-scraper|{\"handles\": [\"NASA\"]}": {
-  "at": "2026-12-24T12:50:11Z",
-  "new": 1,
-  "read": 1
+ "hyperbach/apify-reddit-api|{\"searchComments\": false, \"searchCommunityName\": \"snacks\", \"searchPosts\": true, \"searches\": [\"healthy chocolate snack\"], \"skipComments\": true, \"sort\": \"top\"}": {
+  "at": "2026-12-24T13:42:24Z",
+  "new": 10,
+  "read": 10
  }
 }

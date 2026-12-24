@@ -1,11 +1,11 @@
 {
- "ads": 1151,
- "at": "2026-12-24T04:07:25Z",
+ "ads": 1211,
+ "at": "2026-12-24T13:44:46Z",
  "by_basis": {},
  "lines": [
-  "Public engagement matched to 0 of 1151 ad(s) (0% coverage); a proxy only.",
-  "Why: 341 of the 1151 ad(s) come from a Page that also has a collected post, but no ad repeats the words of a post (an ad is paid copy, a post is the Page's own caption), so there was nothing to carry a post's reactions to an ad.",
-  "Page-level signal (not a per-ad match): 4 Page(s) have both ads and 3+ collected posts; barefootdreams: 15 posts, median 11 reactions / 1 comments / 1 shares, 96 ad(s); cozyearth: 9 posts, median 8 reactions / 9 comments / 2 shares, 89 ad(s); chubbies: 18 posts, median 6 reactions / 0 comments / 0 shares, 83 ad(s); duderobe: 17 posts, median 3 reactions / 1 comments / 0 shares, 57 ad(s)",
+  "Public engagement matched to 0 of 1211 ad(s) (0% coverage); a proxy only.",
+  "Why: 357 of the 1211 ad(s) come from a Page that also has a collected post, but no ad repeats the words of a post (an ad is paid copy, a post is the Page's own caption), so there was nothing to carry a post's reactions to an ad.",
+  "Page-level signal (not a per-ad match): 5 Page(s) have both ads and 3+ collected posts; carpe: 3 posts, median 31 reactions / 7 comments / 0 shares, 15 ad(s); barefootdreams: 15 posts, median 11 reactions / 1 comments / 1 shares, 100 ad(s); cozyearth: 12 posts, median 9.5 reactions / 9 comments / 2.5 shares, 93 ad(s); chubbies: 21 posts, median 6 reactions / 0 comments / 0 shares, 87 ad(s); duderobe: 20 posts, median 2 reactions / 1 comments / 0 shares, 61 ad(s)",
   "Public engagement is a PROXY for resonance (reactions, comments, shares), not for conversion: a post people like is not necessarily a post that sold.",
   "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be.",
   "Ad run duration (days an ad has run in the public Ad Library) is a resonance proxy, not performance: advertisers tend to keep ads that work for them, but the Library shows no spend, sales or results."
@@ -16,7 +16,17 @@
  ],
  "page_level": [
   {
-   "ads": 96,
+   "ads": 15,
+   "median_comments": 7,
+   "median_engagement": 58,
+   "median_reactions": 31,
+   "median_shares": 0,
+   "own": false,
+   "page": "carpe",
+   "posts": 3
+  },
+  {
+   "ads": 100,
    "median_comments": 1,
    "median_engagement": 16,
    "median_reactions": 11,
@@ -26,42 +36,47 @@
    "posts": 15
   },
   {
-   "ads": 89,
-   "median_comments": 9,
-   "median_engagement": 34,
-   "median_reactions": 8,
-   "median_shares": 2,
+   "ads": 93,
+   "median_comments": 9.0,
+   "median_engagement": 35.0,
+   "median_reactions": 9.5,
+   "median_shares": 2.5,
    "own": false,
    "page": "cozyearth",
-   "posts": 9
+   "posts": 12
   },
   {
-   "ads": 83,
-   "median_comments": 0.0,
-   "median_engagement": 7.0,
-   "median_reactions": 6.0,
-   "median_shares": 0.0,
+   "ads": 87,
+   "median_comments": 0,
+   "median_engagement": 7,
+   "median_reactions": 6,
+   "median_shares": 0,
    "own": false,
    "page": "chubbies",
-   "posts": 18
+   "posts": 21
   },
   {
-   "ads": 57,
-   "median_comments": 1,
-   "median_engagement": 9,
-   "median_reactions": 3,
-   "median_shares": 0,
+   "ads": 61,
+   "median_comments": 1.0,
+   "median_engagement": 6.5,
+   "median_reactions": 2.0,
+   "median_shares": 0.0,
    "own": true,
    "page": "duderobe",
-   "posts": 17
+   "posts": 20
   }
  ],
  "run_duration": {
-  "ads": 1151,
+  "ads": 1211,
   "long_days": 30,
-  "long_runners": 915,
-  "long_share": 0.795,
+  "long_runners": 966,
+  "long_share": 0.7977,
   "longest": [
+   {
+    "days": 956,
+    "page": "Faribault Vacuum & Sewing Center",
+    "title": "Industrial Strength For Home Use Multi-Needle Embroidery Machine"
+   },
    {
     "days": 955,
     "page": "Faribault Vacuum & Sewing Center",
@@ -81,108 +96,103 @@
     "days": 948,
     "page": "Faribault Vacuum & Sewing Center",
     "title": "Industrial Strength For Home Use Multi-Needle Embroidery Machine"
-   },
-   {
-    "days": 944,
-    "page": "Faribault Vacuum & Sewing Center",
-    "title": "Industrial Strength For Home Use Multi-Needle Embroidery Machine"
    }
   ],
-  "median_days": 73.0,
+  "median_days": 74.0,
   "own": {
-   "ads": 57,
-   "long_runners": 26,
-   "median_days": 28.0,
+   "ads": 61,
+   "long_runners": 30,
+   "median_days": 29.0,
    "own": true,
    "page": "DudeRobe"
   },
   "pages": [
    {
-    "ads": 104,
-    "long_runners": 65,
+    "ads": 108,
+    "long_runners": 67,
     "median_days": 39.5,
     "own": false,
     "page": "The Oodie"
    },
    {
-    "ads": 96,
-    "long_runners": 96,
-    "median_days": 203.0,
-    "own": false,
-    "page": "Barefoot Dreams"
-   },
-   {
-    "ads": 96,
-    "long_runners": 60,
-    "median_days": 86.0,
+    "ads": 106,
+    "long_runners": 70,
+    "median_days": 86.5,
     "own": false,
     "page": "Gymshark"
    },
    {
-    "ads": 90,
-    "long_runners": 90,
-    "median_days": 125.5,
+    "ads": 100,
+    "long_runners": 100,
+    "median_days": 209.0,
+    "own": false,
+    "page": "Barefoot Dreams"
+   },
+   {
+    "ads": 94,
+    "long_runners": 94,
+    "median_days": 128.5,
     "own": false,
     "page": "Liquid Death"
    },
    {
-    "ads": 89,
-    "long_runners": 60,
-    "median_days": 36.0,
+    "ads": 93,
+    "long_runners": 64,
+    "median_days": 39.0,
     "own": false,
     "page": "Cozy Earth"
    },
    {
-    "ads": 83,
-    "long_runners": 83,
+    "ads": 87,
+    "long_runners": 87,
     "median_days": 77.0,
     "own": false,
     "page": "Chubbies"
    },
    {
-    "ads": 57,
-    "long_runners": 26,
-    "median_days": 28.0,
+    "ads": 61,
+    "long_runners": 30,
+    "median_days": 29.0,
     "own": true,
     "page": "DudeRobe"
    },
    {
-    "ads": 52,
-    "long_runners": 43,
+    "ads": 58,
+    "long_runners": 47,
     "median_days": 48.0,
     "own": false,
     "page": "Amazon India"
    },
    {
-    "ads": 35,
-    "long_runners": 29,
+    "ads": 36,
+    "long_runners": 30,
     "median_days": 47.0,
     "own": false,
     "page": "Pocket FM Stories"
    },
    {
-    "ads": 21,
-    "long_runners": 21,
-    "median_days": 144.0,
+    "ads": 23,
+    "long_runners": 23,
+    "median_days": 145.0,
     "own": false,
     "page": "Mattel Creations"
    },
    {
-    "ads": 20,
-    "long_runners": 20,
-    "median_days": 60.5,
+    "ads": 22,
+    "long_runners": 22,
+    "median_days": 61.5,
     "own": false,
     "page": "Lee Anne Benjamin"
    },
    {
-    "ads": 18,
-    "long_runners": 10,
-    "median_days": 41.0,
+    "ads": 21,
+    "long_runners": 0,
+    "median_days": 20.0,
     "own": false,
-    "page": "Temu"
+    "page": "Amazon.co.uk"
    }
   ],
-  "with_days": 1151
+  "with_days": 1211
  },
  "share": 0.0
 }

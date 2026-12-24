@@ -920,6 +920,33 @@
    ],
    "human": true
   },
+  "IB-0496": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: ovh/Meta-Llama-3_3-70B-Instruct",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: ovh/Meta-Llama-3_3-70B-Instruct",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Customer ties outfit to a beloved TV character, sparking nostalgia and instant identity, which could inspire similar content for Swoveralls",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: ovh/Meta-Llama-3_3-70B-Instruct",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Customer ties outfit to a beloved TV character, sparking nostalgia and instant identity, which could inspire similar content for Swoveralls",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0682": {
    "ai_decided": true,
    "current": {
@@ -947,6 +974,33 @@
    ],
    "human": false
   },
+  "IB-0695": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "use",
+    "reason": "Shows a trend revival of classic overalls, useful for positioning Swoveralls as modern heritage.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "use",
+     "reason": "Shows a trend revival of classic overalls, useful for positioning Swoveralls as modern heritage.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0721": {
    "ai_decided": true,
    "current": {
@@ -969,6 +1023,33 @@
      "confidence": 0.89,
      "decision": "use",
      "reason": "Community challenge format with free treat incentive could drive local engagement and UGC.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0724": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.87,
+    "decision": "use",
+    "reason": "Effortless outfit hack directly promotes overalls as a style shortcut.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.87,
+     "decision": "use",
+     "reason": "Effortless outfit hack directly promotes overalls as a style shortcut.",
      "source": "ai"
     }
    ],
@@ -1023,6 +1104,87 @@
      "confidence": 0.9,
      "decision": "use",
      "reason": "Dickies insulated overalls example offers a clear hook for Swoveralls to highlight warmth and functionality",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0829": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Shows size flexibility, a strong hook for Swoveralls' fit messaging.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Shows size flexibility, a strong hook for Swoveralls' fit messaging.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0832": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Centers on a loungewear mistake, unrelated to overalls.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Centers on a loungewear mistake, unrelated to overalls.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0932": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: ovh/Meta-Llama-3_3-70B-Instruct",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: ovh/Meta-Llama-3_3-70B-Instruct",
+    "confidence": 1.0,
+    "decision": "skip",
+    "reason": "The ad is for cooling blankets, which is not related to Swoveralls' products or target audience",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: ovh/Meta-Llama-3_3-70B-Instruct",
+     "confidence": 1.0,
+     "decision": "skip",
+     "reason": "The ad is for cooling blankets, which is not related to Swoveralls' products or target audience",
      "source": "ai"
     }
    ],
@@ -1131,6 +1293,60 @@
      "confidence": 0.85,
      "decision": "skip",
      "reason": "TikTok Shop post with partner promotion doesn't provide creative content inspiration.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1147": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.88,
+    "decision": "use",
+    "reason": "Positions overalls as a cozy travel two‑piece set, aligning with Swoveralls' lifestyle angle.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.88,
+     "decision": "use",
+     "reason": "Positions overalls as a cozy travel two‑piece set, aligning with Swoveralls' lifestyle angle.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1187": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Focuses on fleece layering rather than overalls.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Focuses on fleece layering rather than overalls.",
      "source": "ai"
     }
    ],
@@ -1266,6 +1482,60 @@
      "confidence": 0.86,
      "decision": "maybe",
      "reason": "Limited‑edition framing can be repurposed for exclusive Swoveralls drops",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1318": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Family matching chaos highlights overalls for group styling, a relevant brand narrative.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Family matching chaos highlights overalls for group styling, a relevant brand narrative.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1342": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "Uses overalls in a fun workwear/dance context, fitting Swoveralls' brand tone.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "Uses overalls in a fun workwear/dance context, fitting Swoveralls' brand tone.",
      "source": "ai"
     }
    ],
@@ -2162,6 +2432,87 @@
    ],
    "human": false
   },
+  "IB-1467": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "use",
+    "reason": "Positions overalls as a comfortable alternative to sweatpants, matching brand comfort messaging.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "use",
+     "reason": "Positions overalls as a comfortable alternative to sweatpants, matching brand comfort messaging.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1471": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "use",
+    "reason": "Heritage workwear angle parallels Swoveralls' rugged appeal.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "use",
+     "reason": "Heritage workwear angle parallels Swoveralls' rugged appeal.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1482": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Directly showcases overalls design details and functional pockets, matching Swoveralls' product focus.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Directly showcases overalls design details and functional pockets, matching Swoveralls' product focus.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1485": {
    "ai_decided": true,
    "current": {
@@ -2184,6 +2535,33 @@
      "confidence": 0.85,
      "decision": "maybe",
      "reason": "Family‑matching concept could translate to coordinated Swoveralls sets",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1506": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: ovh/Meta-Llama-3_3-70B-Instruct",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: ovh/Meta-Llama-3_3-70B-Instruct",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "The post is focused on sweaters, which is not the primary product of Swoveralls",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: ovh/Meta-Llama-3_3-70B-Instruct",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "The post is focused on sweaters, which is not the primary product of Swoveralls",
      "source": "ai"
     }
    ],
@@ -2216,6 +2594,33 @@
    ],
    "human": false
   },
+  "IB-1514": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Focuses on layering with jeans and sweaters, not on overalls.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Focuses on layering with jeans and sweaters, not on overalls.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1525": {
    "ai_decided": true,
    "current": {
@@ -2238,6 +2643,33 @@
      "confidence": 0.87,
      "decision": "use",
      "reason": "Personal history hook about wearing overalls since age 14 validates product's timeless appeal.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1544": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.92,
+    "decision": "use",
+    "reason": "Highlights family matching overalls, a strong thematic fit for Swoveralls.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.92,
+     "decision": "use",
+     "reason": "Highlights family matching overalls, a strong thematic fit for Swoveralls.",
      "source": "ai"
     }
    ],
@@ -2297,6 +2729,87 @@
    ],
    "human": false
   },
+  "IB-1597": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "use",
+    "reason": "Direct overalls ad with a compelling utility hook, highly relevant for Swoveralls.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "use",
+     "reason": "Direct overalls ad with a compelling utility hook, highly relevant for Swoveralls.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1606": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.88,
+    "decision": "use",
+    "reason": "Promotes cotton overalls with pockets and versatility, aligning with Swoveralls' value proposition.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.88,
+     "decision": "use",
+     "reason": "Promotes cotton overalls with pockets and versatility, aligning with Swoveralls' value proposition.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1610": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Discusses stretchy pants, not relevant to overalls.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Discusses stretchy pants, not relevant to overalls.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1613": {
    "ai_decided": true,
    "current": {
@@ -2350,7 +2863,34 @@
     }
    ],
    "human": false
+  },
+  "IB-1618": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: ovh/Meta-Llama-3_3-70B-Instruct",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-24T13:49:05Z",
+    "by": "AI: ovh/Meta-Llama-3_3-70B-Instruct",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "The post highlights comfortable, put-together pants with features like airy linen and deep pockets, which aligns with Swoveralls' product benefits",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-24T13:49:05Z",
+     "by": "AI: ovh/Meta-Llama-3_3-70B-Instruct",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "The post highlights comfortable, put-together pants with features like airy linen and deep pockets, which aligns with Swoveralls' product benefits",
+     "source": "ai"
+    }
+   ],
+   "human": false
   }
  },
- "updated": "2026-12-24T04:12:21Z"
+ "updated": "2026-12-24T13:49:05Z"
 }

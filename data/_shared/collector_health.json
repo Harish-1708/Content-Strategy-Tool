@@ -5192,30 +5192,9 @@
   },
   "ai:cloudflare|gateway": {
    "acceptance": null,
-   "consecutive_failures": 11,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 3,
    "history": [
-    {
-     "at": "2026-12-19T03:41:42Z",
-     "code": "",
-     "items": 1,
-     "ms": 3639,
-     "ok": true
-    },
-    {
-     "at": "2026-12-19T03:41:46Z",
-     "code": "",
-     "items": 1,
-     "ms": 3848,
-     "ok": true
-    },
-    {
-     "at": "2026-12-19T03:41:50Z",
-     "code": "",
-     "items": 1,
-     "ms": 2203,
-     "ok": true
-    },
     {
      "at": "2026-12-19T03:41:52Z",
      "code": "",
@@ -6594,6 +6573,27 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-24T13:42:15Z",
+     "code": "",
+     "items": 1,
+     "ms": 404,
+     "ok": true
+    },
+    {
+     "at": "2026-12-24T13:42:24Z",
+     "code": "",
+     "items": 1,
+     "ms": 482,
+     "ok": true
+    },
+    {
+     "at": "2026-12-24T13:49:17Z",
+     "code": "",
+     "items": 1,
+     "ms": 1154,
+     "ok": true
     }
    ],
    "last_error": {
@@ -6601,11 +6601,11 @@
     "code": "RATE_LIMITED",
     "message": "4 keys are paused by provider free limits, and the first comes back in under a minute. Add keys from more providers in Keys. This request pinned model '@cf/meta/llama-3.3-70b-instruct-fp8-fast'; use \"auto\" to allow other models."
    },
-   "last_success": "2026-12-22T09:30:44Z",
+   "last_success": "2026-12-24T13:49:17Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:cloudflare",
-   "state": "degraded"
+   "state": "healthy"
   },
   "ai:cloudflare|model:@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
    "acceptance": null,
@@ -7544,15 +7544,8 @@
   "ai:cohere|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 4,
+   "consecutive_successes": 5,
    "history": [
-    {
-     "at": "2026-12-10T16:09:15Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
     {
      "at": "2026-12-10T16:09:15Z",
      "code": "RATE_LIMITED",
@@ -8945,6 +8938,13 @@
      "items": 1,
      "ms": 9755,
      "ok": true
+    },
+    {
+     "at": "2026-12-24T13:49:18Z",
+     "code": "",
+     "items": 1,
+     "ms": 676,
+     "ok": true
     }
    ],
    "last_error": {
@@ -8952,7 +8952,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: cohere/command-a-reasoning-08-2025 key1: timeout. Last error: The operation was aborted (cohere, chat, 15s). Fai"
    },
-   "last_success": "2026-12-24T05:04:58Z",
+   "last_success": "2026-12-24T13:49:18Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:cohere",
@@ -31736,7 +31736,7 @@
     "version": "8a6125e5a0a9"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 45,
+   "consecutive_successes": 48,
    "history": [
     {
      "at": "2026-11-03T07:34:12Z",
@@ -32122,6 +32122,27 @@
      "items": 3,
      "ms": 6394,
      "ok": true
+    },
+    {
+     "at": "2026-12-24T13:21:25Z",
+     "code": "",
+     "items": 22,
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "at": "2026-12-24T13:21:25Z",
+     "code": "",
+     "items": 22,
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "at": "2026-12-24T13:21:25Z",
+     "code": "",
+     "items": 22,
+     "ms": 0,
+     "ok": true
     }
    ],
    "last_error": {
@@ -32129,7 +32150,7 @@
     "code": "NEED_SETUP",
     "message": "Apify rejected the API key (HTTP 401)"
    },
-   "last_success": "2026-12-24T12:43:22Z",
+   "last_success": "2026-12-24T13:21:25Z",
    "pause": null,
    "route": "apify",
    "source": "instagram",
@@ -33513,7 +33534,7 @@
     "version": "8a6125e5a0a9"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 28,
+   "consecutive_successes": 34,
    "history": [
     {
      "at": "2026-11-03T07:34:12Z",
@@ -34375,6 +34396,48 @@
      "items": 3,
      "ms": 18511,
      "ok": true
+    },
+    {
+     "at": "2026-12-24T13:21:25Z",
+     "code": "",
+     "items": 25,
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "at": "2026-12-24T13:21:25Z",
+     "code": "",
+     "items": 30,
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "at": "2026-12-24T13:21:25Z",
+     "code": "",
+     "items": 30,
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "at": "2026-12-24T13:21:25Z",
+     "code": "",
+     "items": 30,
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "at": "2026-12-24T13:21:25Z",
+     "code": "",
+     "items": 30,
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "at": "2026-12-24T13:21:25Z",
+     "code": "",
+     "items": 29,
+     "ms": 0,
+     "ok": true
     }
    ],
    "last_error": {
@@ -34382,7 +34445,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "login ok; 0 items (0 from the site's data, 0 only from page links) - stealth: 1 page(s) read as meta_ads through patchright with no proxy; human score 40/100; nothing could be read (run Recon to see what the site sends)"
    },
-   "last_success": "2026-12-24T12:43:22Z",
+   "last_success": "2026-12-24T13:21:25Z",
    "pause": null,
    "route": "browser",
    "source": "meta_ads",
@@ -36191,7 +36254,7 @@
     "version": "8a6125e5a0a9"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 48,
+   "consecutive_successes": 51,
    "history": [
     {
      "at": "2026-11-03T07:34:12Z",
@@ -36542,6 +36605,27 @@
      "items": 3,
      "ms": 16550,
      "ok": true
+    },
+    {
+     "at": "2026-12-24T13:21:25Z",
+     "code": "",
+     "items": 22,
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "at": "2026-12-24T13:21:25Z",
+     "code": "",
+     "items": 22,
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "at": "2026-12-24T13:21:25Z",
+     "code": "",
+     "items": 22,
+     "ms": 0,
+     "ok": true
     }
    ],
    "last_error": {
@@ -36549,7 +36633,7 @@
     "code": "NEED_SETUP",
     "message": "Apify rejected the API key (HTTP 401)"
    },
-   "last_success": "2026-12-24T12:43:22Z",
+   "last_success": "2026-12-24T13:21:25Z",
    "pause": null,
    "route": "apify",
    "source": "tiktok",

@@ -15128,6 +15128,11 @@
       "requests": 2,
       "tokens": 1075
      },
+     "duplicate_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 197
+     },
      "framing_json": {
       "cost_usd": 0.0,
       "requests": 2,
@@ -15170,8 +15175,8 @@
      },
      "voice_analyze_json": {
       "cost_usd": 0.0,
-      "requests": 2,
-      "tokens": 244
+      "requests": 4,
+      "tokens": 1195
      },
      "voice_creative_json": {
       "cost_usd": 0.0,
@@ -15182,17 +15187,17 @@
     "by_model": {
      "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "cost_usd": 0.0,
-      "requests": 27,
-      "tokens_in": 10700,
-      "tokens_out": 3752
+      "requests": 30,
+      "tokens_in": 11810,
+      "tokens_out": 3790
      }
     },
     "cost_usd": 0.0,
     "failures": 4,
-    "latency_ms": 114009,
-    "requests": 27,
-    "tokens_in": 10700,
-    "tokens_out": 3752
+    "latency_ms": 116049,
+    "requests": 30,
+    "tokens_in": 11810,
+    "tokens_out": 3790
    },
    "cohere": {
     "by_lane": {
@@ -15215,6 +15220,11 @@
       "cost_usd": 0.0,
       "requests": 8,
       "tokens": 6264
+     },
+     "duplicate_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 161
      },
      "framing_json": {
       "cost_usd": 0.0,
@@ -15270,9 +15280,9 @@
     "by_model": {
      "command-a-03-2025": {
       "cost_usd": 0.0,
-      "requests": 36,
-      "tokens_in": 24166,
-      "tokens_out": 12017
+      "requests": 37,
+      "tokens_in": 24301,
+      "tokens_out": 12043
      },
      "command-a-reasoning-08-2025": {
       "cost_usd": 0.0,
@@ -15295,10 +15305,10 @@
     },
     "cost_usd": 0.0,
     "failures": 34,
-    "latency_ms": 532531,
-    "requests": 120,
-    "tokens_in": 72718,
-    "tokens_out": 34198
+    "latency_ms": 533207,
+    "requests": 121,
+    "tokens_in": 72853,
+    "tokens_out": 34224
    },
    "google": {
     "by_lane": {
