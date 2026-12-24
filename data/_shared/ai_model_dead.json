@@ -1,4 +1,9 @@
 {
+ "anyapi/nvidia/nemotron-3-ultra-550b-a55b:free": {
+  "last": "2026-12-24",
+  "reason": "Not Found",
+  "streak": 1
+ },
  "anyapi/recursive/flint-v1.0:free": {
   "last": "2026-12-05",
   "reason": "Not Found",
