@@ -2146,8 +2146,11 @@ def run_collect(brands, store, *, browser_factory, creds, settings, browser_cfg,
                   "from_site_data": stats.get("json", 0), "from_links": stats.get("links", 0), "items": rows}
         if registry is not None:
             first = via.split("+")[0]
-            record["provenance"] = evidence_mod.provenance(registry, task.source, via, now, run_id,
-                                                           health.status(task.source, first, now) if health is not None else "")
+            try:
+                source_health = health.status(task.source, first, now) if health is not None else ""
+            except evidence_mod.sources_mod.SourcesError:                                # ANSWERS N17 (Collect #131, 24 Dec 2026): the page-reader fallback delivered meta_ads rows, then this lookup raised "meta_ads has no route
+                source_health = f"fallback route '{first}' (not declared for {task.source} in sources.yaml, so it has no health state of its own)"          # 'page_reader' in sources.yaml" and the whole Collect step stopped: an undeclared fallback is recorded as such and its rows are saved
+            record["provenance"] = evidence_mod.provenance(registry, task.source, via, now, run_id, source_health)
         record.update(extra or {})
         store.append_collected(brand.slug, record)
         store.save_usage(ledger.usage)

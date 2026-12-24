@@ -161,7 +161,7 @@ READER_NAMES = {("competitor_pages", "reader"): " [Jina Reader]"}
 def classify_failure(code, detail):
     """FOLLOW-UP 31 RF13: WHY a route failed and WHO acts, in plain words: a quota resets by itself, a rate limit resets by itself, a missing session is Harish's call, a refused key or permission needs Harish. Never a cookie refresh on a theory."""
     text = f"{code} {detail}".lower()
-    if "quota" in text or "quotaexceeded" in text or "credits" in text or "402" in text or "monthly cap" in text or "over the cap" in text or "over cap" in text:
+    if "quota" in text or "quotaexceeded" in text or "credits" in text or "402" in text or "monthly cap" in text or "over the cap" in text or "over cap" in text or "free limit" in text or "daily limit" in text or "monthly limit" in text:          # ANSWERS N11
         return "QUOTA: it resets by itself (daily) or needs credits; nothing is refreshed, the route is tried again next run"
     if "429" in text or "rate limit" in text or "too many" in text:
         return "RATE LIMIT: it clears by itself; the route is tried again next run, nothing is refreshed"
@@ -263,7 +263,7 @@ def denominator_lines(results):
 
 # AUDIT-FIX W16 (Acceptance was red in 16 of 25 runs, mostly for an Apify month cap that was spent): a FAILED route is sorted into one of three groups. Only a real breakage turns the run red; a quota or cap that
 # is spent (it resets by itself or needs credits) and a route the owner parked (switched off, or a channel the owner chose not to set up) are listed under their own headings. Every line printed before is still printed.
-_SPENT_WORDS = re.compile(r"quota|credits|\bcap\b|cap-blocked|over the cap|over cap|402|budget", re.I)
+_SPENT_WORDS = re.compile(r"quota|credits|\bcap\b|cap-blocked|over the cap|over cap|402|budget|free limit|daily limit|monthly limit|usage limit", re.I)          # ANSWERS N11 (Acceptance #64): "Exa (free hosted search): its free limit was reached" is a spent allowance that resets by itself, not a breakage
 _PARKED_WORDS = re.compile(r"\bparked\b|switched off|owner switch|turned off by|off by the owner|off by (?:harish's |the owner's )?decision|chose not to set", re.I)
 
 

@@ -283,6 +283,46 @@ BROWSER_PROOF = ("tiktok", "instagram")                      # platforms whose p
 PROOF_WAITS = (3, 3, 6, 9)                                   # seconds waited before each look at the SAME page: a half-drawn page is given time, a challenge page is never asked again
 
 
+PROOF_SIGNS = ("logged_in_any", "login_wall_any", "signed_out_any", "challenge_any", "warning_any")
+
+
+def _proof_look(platform, browser, site_cfg, ev, tag):
+    """ANSWERS N12 (Harish, 23 Dec 2026: "if we had the debug file we can resolve it"): what the rendered page showed when the verdict was made, for the debug file, with no secret in it: the page title
+    (scrubbed), where it landed (no query or fragment), which of browser.yaml's signs were on the page (selectors, never page text) and a picture through the browser's own screenshot, which blurs the
+    account's name and picture first (ANSWERS-14). It never changes the verdict: any part that cannot be read is said and the rest goes on."""
+    try:
+        title = str(browser.page.title() or "")
+    except Exception:                                                                    # noqa: BLE001
+        title = ""
+    try:
+        from .debug_scrub import scrub_text
+        title = scrub_text(title)
+    except Exception:                                                                    # noqa: BLE001 - the workflow's scrub step runs again before the upload
+        pass
+    look = {"title": " ".join(title.split())[:120], "landed": S._landed(getattr(browser, "url", "") or "")}
+    signs = {}
+    for key in PROOF_SIGNS:
+        found = []
+        for sel in site_cfg.get(key) or []:
+            try:
+                if browser.exists([sel]):
+                    found.append(sel)
+            except Exception:                                                            # noqa: BLE001
+                continue
+        signs[key] = found
+    look["signs_found"] = signs
+    picture = ""
+    shot = getattr(browser, "screenshot", None)
+    if callable(shot):
+        try:
+            picture = shot(f"sessions-check-{platform}-{tag}") or ""
+        except Exception:                                                                # noqa: BLE001
+            picture = ""
+    look["picture"] = Path(picture).name if picture else "none (the picture could not be taken)"
+    ev["look"] = look                                                                    # kept apart from the verdict's evidence: it goes to the debug file and the log, never into the saved sessions_health.json
+    return ev
+
+
 def browser_proof(platform, spec, session, *, cfg_path="browser.yaml", opener=None, sleep=None):
     """Judge a stored session by the login markers on the rendered home page, loaded WITH the stored cookies in a real browser (the collectors' own `open_browser` and `session_state`, the markers listed in browser.yaml).
     Returns None when this proof cannot be made here (no markers for the platform, no cookies, no browser engine): the caller then uses the older route. Otherwise {'state', 'reason', 'evidence'} with state ACCEPTED (markers of a
@@ -303,6 +343,10 @@ def browser_proof(platform, spec, session, *, cfg_path="browser.yaml", opener=No
     if not site_cfg or not site_cfg.get("logged_in_any") or not site_cfg.get("home") or not cookies_text.strip():
         return None
     ev = {"route": PROOF_ROUTE, "polls": 0, "reloaded": False}
+
+    def looked(state, reason):                                                           # ANSWERS N12: every verdict carries what the page showed (title, landing, signs found, a masked picture); names and selectors only
+        _proof_look(platform, browser, site_cfg, ev, state.lower().replace(" ", "-"))
+        return {"state": state, "reason": reason, "evidence": ev}
     try:
         manager = (opener or B.open_browser)(platform, cfg, B.site_pacing(cfg, platform), cookies_text, "debug/sessions-proof", headless=True)
         browser = manager.__enter__()
@@ -312,35 +356,80 @@ def browser_proof(platform, spec, session, *, cfg_path="browser.yaml", opener=No
         try:
             browser.open(site_cfg["home"])
         except Exception as exc:                                                         # noqa: BLE001 - the page did not open (a redirect loop, a refused connection)
-            return {"state": CANNOT_CHECK, "reason": f"the browser could not open {spec['label']}'s home page ({str(exc)[:200]}); nothing was judged, this is not the platform's answer about the session", "evidence": ev}
+            return looked(CANNOT_CHECK, f"the browser could not open {spec['label']}'s home page ({str(exc)[:200]}); nothing was judged, this is not the platform's answer about the session")
         for attempt, wait in enumerate(PROOF_WAITS):
             sleep(wait)
             ev["polls"] = attempt + 1
             ev["landed"] = str(getattr(browser, "url", "") or "")[:200]
             if account_check_landing(getattr(browser, "url", "")):                        # AUDIT-FIX C13: the account's own security check needs the owner, it is not a half-drawn page
-                return {"state": REJECTED, "reason": account_check_reason(spec["label"], getattr(browser, "url", "")), "evidence": ev}
+                return looked(REJECTED, account_check_reason(spec["label"], getattr(browser, "url", "")))
             warning = C.warning_seen(browser, site_cfg)
             if warning:
-                return {"state": BLOCKED, "reason": f"{spec['label']} is showing a warning to the account ({warning}); the session was not judged and the page is not asked again", "evidence": ev}
+                return looked(BLOCKED, f"{spec['label']} is showing a warning to the account ({warning}); the session was not judged and the page is not asked again")
             state = C.session_state(browser, site_cfg)
             if state == "challenge":                                                     # a challenge page is never asked for again with the same session
-                return {"state": BLOCKED, "reason": f"{spec['label']} showed a bot-check or challenge page to this runner, so the session itself could not be judged (not asked again); this is the platform blocking the runner, not a bad session", "evidence": ev}
+                return looked(BLOCKED, f"{spec['label']} showed a bot-check or challenge page to this runner, so the session itself could not be judged (not asked again); this is the platform blocking the runner, not a bad session")
             if state == "ok":
-                return {"state": ACCEPTED, "reason": f"the rendered {spec['label']} page, loaded with the stored cookies, showed a logged-in state (check {ev['polls']})", "evidence": ev}
+                return looked(ACCEPTED, f"the rendered {spec['label']} page, loaded with the stored cookies, showed a logged-in state (check {ev['polls']})")
             if state == "login_wall":
-                return {"state": REJECTED, "reason": f"the rendered {spec['label']} page, loaded with the stored cookies, showed its login wall: the stored session was not accepted; capture a new one", "evidence": ev}
+                return looked(REJECTED, f"the rendered {spec['label']} page, loaded with the stored cookies, showed its login wall: the stored session was not accepted; capture a new one")
             if attempt == len(PROOF_WAITS) - 2 and not ev["reloaded"]:                   # a half-drawn page: one reload, then the last look
                 try:
                     browser.open(site_cfg["home"])
                     ev["reloaded"] = True
                 except Exception:                                                        # noqa: BLE001
                     break
-        return {"state": UNCONFIRMED, "reason": "no sign of being logged in was found on the rendered page after waiting and one reload (it gave no logged-out sign either)", "evidence": ev}
+        return looked(UNCONFIRMED, "no sign of being logged in was found on the rendered page after waiting and one reload (it gave no logged-out sign either)")
     finally:
         try:
             manager.__exit__(None, None, None)
         except Exception:                                                                # noqa: BLE001
             pass
+
+
+SESSIONS_DEBUG_DIR = Path("debug") / "sessions-check"
+_ATTEMPT_KEEP = ("polls", "reloaded")
+
+
+def _proof_attempt(secret, session, got):
+    """ANSWERS N12: one rendered-page check, for the debug file and the log: the secret's NAME, the verdict, the capture's expiry, the cookie NAMES it holds and what the page showed. Never a value."""
+    ev = got.get("evidence") or {}
+    try:
+        names = sorted(session.names())
+    except Exception:                                                                    # noqa: BLE001
+        names = []
+    try:
+        expires = session.expires_on()
+    except Exception:                                                                    # noqa: BLE001
+        expires = ""
+    return {"secret_name": secret or "unnamed", "state": got.get("state", ""), "reason": " ".join(str(got.get("reason", "")).split())[:300], "expires_on": expires, "cookie_names": names,
+            **{k: ev[k] for k in _ATTEMPT_KEEP if k in ev}, **(ev.get("look") or {"landed": ev.get("landed", "")} if ("look" in ev or "landed" in ev) else {})}
+
+
+def proof_debug_lines(platform, attempts):
+    """The debug file's contents as log lines (names, dates, the landing page, the title and the signs found only)."""
+    out = []
+    for n, a in enumerate(attempts, 1):
+        signs = a.get("signs_found") or {}
+        seen = "; ".join(f"{k}: {', '.join(v)}" for k, v in signs.items() if v) or "none of browser.yaml's signs"
+        out.append(f"{platform} debug {n}: secret {a['secret_name']}: {a['state']}; capture expires {a.get('expires_on') or 'unknown'}; cookie names {', '.join(a.get('cookie_names') or []) or 'none'}")
+        if "landed" in a or "title" in a:
+            out.append(f"{platform} debug {n}: landed on {a.get('landed') or 'no address'}; title '{a.get('title') or ''}'; {a.get('polls', 0)} look(s){'; reloaded once' if a.get('reloaded') else ''}; signs on the page: {seen}; picture {a.get('picture') or 'none'}")
+    return out
+
+
+def _write_proof_debug(platform, got, attempts):
+    """ANSWERS N12: debug/sessions-check/<platform>.json, uploaded as the run's 'debug' artifact after the workflow's scrub step. Scrubbed here too; names, dates, addresses without a query and selectors only."""
+    try:
+        from .debug_scrub import scrub_text
+        SESSIONS_DEBUG_DIR.mkdir(parents=True, exist_ok=True)
+        body = {"platform": platform, "verdict": got.get("state", ""), "why": " ".join(str(got.get("reason", "")).split()), "checks": attempts,
+                "note": "the secrets are named (secret_name), never shown; cookie VALUES, passwords and session values are never written; pictures are taken with the account's name and picture blurred"}
+        path = SESSIONS_DEBUG_DIR / f"{platform}.json"
+        path.write_text(scrub_text(json.dumps(body, indent=2, default=str)), encoding="utf-8")
+        return f"{platform} debug: written to {path} (the run's 'debug' artifact, scrubbed before upload)"
+    except Exception as exc:                                                             # noqa: BLE001 - a debug file never changes the verdict
+        return f"{platform} debug: the debug file could not be written ({exc.__class__.__name__})"
 
 
 def check_platform(platform, settings, contact, python, *, environ=None, runner=subprocess.run, now="", ledger=None, offline=False, proof=None):
@@ -384,6 +473,33 @@ def check_platform(platform, settings, contact, python, *, environ=None, runner=
         else:
             unavailable = ""
         if got is not None:
+            attempts = [_proof_attempt(row["from_secret"], session, got)]
+            if got["state"] == REJECTED:                                                  # ANSWERS N10: the first stored session was refused by the platform's own page: the next SET secret is checked too, so a newer capture is never ignored
+                first = f"{row['from_secret'] or 'the first secret'} was REJECTED ({' '.join(str(got['reason']).split())[:140]})"
+                others = []
+                for name, other in S.load_all(platform, environ, now):
+                    if name == row["from_secret"]:
+                        continue
+                    if isinstance(other, K.Failure):
+                        attempts.append({"secret_name": name, "state": "NOT USABLE", "reason": " ".join(str(other).split())[:300]})
+                        others.append(f"{name} could not be used ({str(other)[:120]})")
+                        continue
+                    nxt = (proof or browser_proof)(platform, spec, other)
+                    if nxt is None or "unavailable" in nxt or "state" not in nxt:
+                        attempts.append({"secret_name": name, "state": "NOT CHECKED", "reason": str((nxt or {}).get("unavailable") or "the rendered-page proof could not run")[:300]})
+                        others.append(f"{name} could not be checked")
+                        continue
+                    attempts.append(_proof_attempt(name, other, nxt))
+                    if nxt["state"] == ACCEPTED:
+                        session, got = other, {**nxt, "reason": f"{nxt['reason']}; {first}, so the next stored secret, {name}, was checked and the platform accepted it: put the same capture in {row['from_secret']} too, or remove {row['from_secret']}, so every reader uses the working one"}
+                        row.update(expires_on=other.expires_on(), days_left="" if other.days_left() is None else other.days_left(), from_secret=name)
+                        others = []
+                        break
+                    others.append(f"{name} was {nxt['state']} too ({' '.join(str(nxt['reason']).split())[:120]})")
+                if others:
+                    got = {**got, "reason": f"{got['reason']}; the next stored secret was checked as well: {'; '.join(others)}"}
+            row["proof_attempts"] = attempts
+            row["debug_lines"] = proof_debug_lines(platform, attempts) + [_write_proof_debug(platform, got, attempts)]
             row["evidence"] = {**got.get("evidence", {}), "fetched_with": "browser (rendered page, stored cookies)"}
             if got["state"] == UNCONFIRMED:
                 return _ambiguous(done, ledger, platform, got["reason"])
@@ -951,6 +1067,8 @@ def apify_rows(platform, url, client, usage=None, now="", keys=None, environ=Non
         tried = no_login
         for alt in RP.NO_LOGIN_ACTORS:
             try:
+                from . import route_ladder as _RLx
+                _RLx.set_trigger("ACCEPTANCE_PROBE")                                         # ANSWERS N-E4 (Acceptance #64, 23 Dec 2026): a reason belongs to ONE read, so each no-login read declares its own; without it the ladder refused both no-login actors as UNCLASSIFIED
                 items = client.run(alt, RP.no_login_payload((sub_m.group(1) if sub_m else "reddit"), sub_m.group(1) if sub_m else "", count), max_items=count, max_cost_usd=APIFY_PAGE_CEILING)
             except Exception as exc:                                                         # noqa: BLE001
                 tried.append(f"{alt}: {type(exc).__name__}: {str(exc)[:120]}")

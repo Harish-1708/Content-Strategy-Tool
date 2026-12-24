@@ -321,6 +321,22 @@ def load(platform, environ=None, now=""):
     raise first_failure
 
 
+def load_all(platform, environ=None, now=""):
+    """ANSWERS N10 (Stored login sessions #53 to #57, 23 Dec 2026): every SET secret of the platform, in load()'s order, as (secret name, Session or K.Failure). The Sessions check uses it to try the next
+    stored session when the platform's own page REFUSES the first one (load() alone stops at the first secret that decodes, so a newer capture in the second secret was never looked at). Names only."""
+    spec = _spec(platform)
+    env = os.environ if environ is None else environ
+    out = []
+    for name in [n for n in (LOGIN_SESSION_FIRST.get(platform), spec["secret"]) if n]:
+        if not (env.get(name) or "").strip():
+            continue
+        try:
+            out.append((name, _load_one(platform, spec, name, env, now)))
+        except K.Failure as exc:
+            out.append((name, exc))
+    return out
+
+
 def status(platform, environ=None, now=""):
     """{'state', 'reason', 'expires_on', 'days_left', 'verified'} for the Connections Health tab, with no request made. States: healthy, degraded (expired, or expiring within a week), down (cannot be
     used), unknown (never set up). `verified` is whether a real run has proved the platform accepts it."""
