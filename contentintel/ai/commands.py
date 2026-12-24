@@ -453,6 +453,9 @@ def _rank(args, lanes, router, usage, review, health, store, now, mode, notes):
     only = {x.strip() for x in args.only.split(",") if x.strip()} or None
     path = Path(store.data_dir) / "_shared" / rk.RANKINGS_FILE
     previous = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {"jobs": {}}
+    if not [j for j in args.jobs.split(",") if j.strip() and j.strip() != "all"]:          # ANSWERS N14 (Pool retest #11, 23 Dec 2026: 11 of 27 jobs fit in the time budget, so every "all" run measured the same 11 first and the other 16 never)
+        jobs = rk.oldest_first(jobs, previous)
+        print(f"AI rank: job order this run: never measured by a retest first, then the oldest measured ({', '.join(jobs)})")
 
     def write(report):
         merged = {**(previous.get("jobs") or {}), **{k: v for k, v in report.items() if v["ranking"]}}          # a job that measured nothing keeps its earlier measured order

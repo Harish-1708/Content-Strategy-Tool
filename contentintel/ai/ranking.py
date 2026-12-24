@@ -277,6 +277,16 @@ def run_ranking(router, lanes, jobs, *, now, runs=2, only_providers=None, progre
     return report
 
 
+def oldest_first(jobs, previous):
+    """ANSWERS N14: the jobs of an "all" retest in the order that measures the stalest first: jobs the retest never measured (in their usual order), then the measured ones from the oldest date.
+    With a time budget that fits only part of the list, repeated runs now cover every job in turn instead of the same first ones every time."""
+    kept = (previous or {}).get("jobs_retest") if isinstance(previous, dict) else None
+    kept = kept if isinstance(kept, dict) else {}
+    when = {n: str((kept.get(n) or {}).get("measured_at") or "") for n in jobs}
+    pos = {n: i for i, n in enumerate(jobs)}
+    return sorted(jobs, key=lambda n: (when[n] != "", when[n], pos[n]))
+
+
 def retest_jobs(previous, report, now):
     """AUDIT-FIX C14: the pool retest's own lists, kept apart from the daily health run's (which replaces `jobs` entries in place): the earlier retest lists (jobs_retest, or, in a file written before this
     key existed, every `jobs` entry the health run did not write, dated by the file's measured_at), updated with this retest's measured jobs, each with the day it was measured."""
