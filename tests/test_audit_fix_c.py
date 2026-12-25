@@ -273,9 +273,10 @@ def test_w11_the_observatory_slices_are_capped_and_the_counts_and_text_match():
 
 
 # ---- W22: the catch map runs only after a Tests run that finished success or failure -------------------------------------------------------------------------------------------------------------
-def _catch_map_runs(conclusion, event="workflow_run", branch="main"):
+def _catch_map_runs(conclusion, event="workflow_run", branch="main", run_event="push"):
     cond = _wf("sabotage-catch-map.yml")["jobs"]["merge"]["if"]
     expr = cond.strip()[3:-2]
+    expr = expr.replace("github.event.workflow_run.event", repr(run_event))                                     # ANSWERS G N20: how the finished Tests run was started (push, or a person's full run)
     expr = expr.replace("github.event_name", repr(event)).replace("github.event.workflow_run.head_branch", repr(branch)).replace("github.event.workflow_run.conclusion", repr(conclusion))
     expr = expr.replace("contains(fromJSON('[\"success\",\"failure\"]'), ", "(lambda v: v in ('success', 'failure'))(").replace("||", " or ").replace("&&", " and ")
     return eval(expr)                                                                                          # noqa: S307 - a fixed expression from the repository's own workflow file
@@ -285,6 +286,7 @@ def test_w22_the_catch_map_merges_only_after_a_success_or_a_failure():
     assert _catch_map_runs("success") and _catch_map_runs("failure")
     assert not _catch_map_runs("cancelled") and not _catch_map_runs("skipped") and not _catch_map_runs("neutral") and not _catch_map_runs("stale")
     assert _catch_map_runs("cancelled", event="workflow_dispatch") and not _catch_map_runs("success", branch="other")
+    assert _catch_map_runs("cancelled", run_event="workflow_dispatch") and not _catch_map_runs("cancelled", run_event="push")          # ANSWERS G N20: a full run stopped by its time limit is merged; a cancelled push run still never is
 
 
 # ---- S09: the Controls switches follow ai_providers.yaml ----------------------------------------------------------------------------------------------------------------------------------------------

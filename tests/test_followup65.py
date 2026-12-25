@@ -429,7 +429,9 @@ def test_a_full_sabotage_run_that_left_no_slice_map_is_still_a_loud_no_op_never_
 
 def test_a_cancelled_push_run_never_starts_a_catch_map_merge_and_the_stale_push_check_exists():
     wf = yaml.safe_load((ROOT / ".github/workflows/sabotage-catch-map.yml").read_text())
-    assert "workflow_run.conclusion != 'cancelled'" in wf["jobs"]["merge"]["if"]
+    cond = wf["jobs"]["merge"]["if"]                                                                   # ANSWERS G N20: a cancelled PUSH run still never merges; only a full run (workflow_dispatch) stopped by its time limit is merged
+    assert "contains(fromJSON('[\"success\",\"failure\"]'), github.event.workflow_run.conclusion)" in cond and "github.event.workflow_run.conclusion == 'cancelled' && github.event.workflow_run.event == 'workflow_dispatch'" in cond
+    assert "event == 'push'" not in cond
     tests = (ROOT / ".github/workflows/tests.yml").read_text()
     assert "PUSH HEAD CHECK: CURRENT" in tests and "PUSH HEAD CHECK: STALE" in tests and 'gh run cancel "$GITHUB_RUN_ID"' in tests and "actions: write" in tests
     assert "SLICES AT ONCE: $AT_ONCE of the 12 main slices run side by side (default 8;" in tests and "TRADE-OFF" in tests
