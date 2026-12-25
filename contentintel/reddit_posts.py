@@ -237,9 +237,18 @@ def collect_brand(brand, cfg, store, now, run_id, *, apify=None, tokens=(), arch
                     state["lane"] = used
                     state["token_actor_dead"] = True
                     notes.append(f"{brand.slug}: the no-login actor {used} returned {len(raw)} item(s) for {query!r}{' in r/' + sub if sub else ''}, {len(rows)} usable")
-                else:
+                elif state.get("no_login_dead") or (any("refused" in x for x in said_n) and all("refused" in x or "not asked" in x for x in said_n)):          # ANSWERS G N19 (+ review): only actors that REFUSED stop the actors for the run; a brand using up its own actor runs ("not asked") does not
                     state["dead"] = True
+                    state["dead_why"] = f"{brand.slug}'s search {query!r} found every Reddit actor refusing"
                     notes.append(f"{brand.slug}: the Reddit actors are left alone for the rest of this run and the public archive is used")
+                else:                                                                   # ANSWERS G N19 (Collect #132): an actor that answered with no usable post works; one empty search no longer stops the actors for the next brands
+                    if any("returned no usable post" in x for x in said_n):
+                        notes.append(f"{brand.slug}: the Reddit actors answered but found no usable post for {query!r}{' in r/' + sub if sub else ''}: the public archive is tried for this search, and the actors stay on for the next search and the next brands")
+                    else:                                                           # review of G: this brand's own actor runs are used up; that says nothing about the actors, so later brands are still asked
+                        notes.append(f"{brand.slug}: the Reddit actors were not asked again for {query!r}{' in r/' + sub if sub else ''}: this brand's actor runs for this Collect are used; the public archive is tried for this search, and the actors stay on for the next brands")
+        elif apify is not None and state.get("dead") and not state.get("said_dead_" + brand.slug):          # ANSWERS G N19: the brand is told why the actors were not asked (Collect #132 said nothing for Swoveralls)
+            state["said_dead_" + brand.slug] = True
+            notes.append(f"{brand.slug}: the Reddit actors were not asked for this brand: they were stopped earlier in this run ({state.get('dead_why') or 'every actor refused'}); the public archive is the only route left")
         elif apify is None and not state.get("said_no_apify"):
             state["said_no_apify"] = True
             notes.append("no APIFY_TOKEN: the Reddit actor was not used; the public archive is the only route")

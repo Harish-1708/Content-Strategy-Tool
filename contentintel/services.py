@@ -708,6 +708,7 @@ class RoutedClaude:
         self.allow_claude = True                      # F20 N12: False when the month's Claude allowance is used up: the free pool may still answer, Claude is not asked
         self._ledger_factory, self._own_ledger = ledger_factory, None                       # AUDIT-FIX C03: the spending ledger and registry used for Claude's own calls when the gateway did not start
         self.exclude_providers = ()                   # FOLLOW-UP 51: providers the next call must NOT use (a second opinion is asked of a different provider than the first answer)
+        self.pool_stop_at = None                      # ANSWERS G N23: a clock reading after which the free pool starts no new route for the next call (the brief writer keeps time for Claude)
 
     @property
     def last_route(self):                             # F14 item 13: who answered the last JSON call ("groq/llama-3.3", or "claude"), so a summary can name its judge (per thread since FOLLOW-UP 60)
@@ -764,6 +765,8 @@ class RoutedClaude:
         if stack is None:
             return None
         extra = {"exclude_providers": tuple(self.exclude_providers)} if self.exclude_providers else {}                 # passed only when a second opinion needs it
+        if getattr(self, "pool_stop_at", None) is not None:
+            extra["stop_at"] = self.pool_stop_at                                                                        # ANSWERS G N23: set by a caller with a time budget (the brief writer), so Claude, the last route, keeps its time
         if images:
             extra["images"] = tuple(images)                                                                             # AUDIT-FIX C22: pictures go to the lane's vision-capable pool models
         res = stack[0].run(lane, data_class="internal", instructions=user, system=system, now=self._now(), item_ids=(self.purpose,), **extra)

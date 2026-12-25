@@ -833,6 +833,7 @@ def _roles():
 
 
 MAX_CALL_SECONDS = 420
+CLAUDE_RESERVE_SECONDS = 180                                                                    # ANSWERS G N23: of a writer or reviser call's time, this much (at most 45% of it) is kept for Claude, the last route, when Claude may be asked
 
 
 def lap(name, started):
@@ -883,9 +884,15 @@ def counted_json(claude, budget, system, user, max_tokens, per_call=None):
     if pool:
         routed.allow_claude = claude_ok
         routed.last_route = ""
+        if hasattr(routed, "pool_stop_at"):                                                     # ANSWERS G N23 (Brief #72/#73: the free routes used all 420 s, so Claude, the last route, was cut off and no brief came out)
+            routed.pool_stop_at = (time.monotonic() + max(30.0, left - min(CLAUDE_RESERVE_SECONDS, left * 0.45))) if (claude_ok and left is not None) else None
     answered_by_claude = lambda: str(getattr(routed, "last_route", "")).startswith("claude")       # noqa: E731
     try:
-        raw = _call_within_budget(claude, system, user, max_tokens, left)
+        try:
+            raw = _call_within_budget(claude, system, user, max_tokens, left)
+        finally:
+            if pool and hasattr(routed, "pool_stop_at"):
+                routed.pool_stop_at = None                                                      # ANSWERS G N23: only this call is limited
     except ProviderError as exc:
         if claude_ok and pool and not answered_by_claude():
             budget.give_back()                                                               # Claude was never reached: not a Claude call

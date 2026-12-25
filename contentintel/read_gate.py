@@ -69,8 +69,10 @@ def decide(page_log, site, site_cfg, now):
     return "read", None
 
 
-def reuse_row(source, action, outcome, site_cfg, now):
-    """The Acceptance row when the gate says not to read: the route reported from the last read's own outcome."""
+def reuse_row(source, action, outcome, site_cfg, now, newer_proof=""):
+    """The Acceptance row when the gate says not to read: the route reported from the last read's own outcome.
+    ANSWERS G N22 (Acceptance #66, 24 Dec: it reported Instagram's login wall from a read made with the capture Harish then replaced, though the Sessions check had ACCEPTED the new one an hour later):
+    `newer_proof` is when the Sessions check last proved the stored session; a login wall recorded BEFORE that proof is not reported as a failure of the new capture. The account is still not read inside the gap."""
     outcome = outcome or {}
     when = str(outcome.get("at", ""))
     ago = _hours_since(when, now)
@@ -79,6 +81,9 @@ def reuse_row(source, action, outcome, site_cfg, now):
     why = (f"inside the {site_cfg.get('min_hours_between_runs'):g} hour gap" if action == "reuse" else f"the day's {site_cfg.get('max_pages_per_day')} pages are used")
     if state == OK:
         return {"source": source, "ok": True, "detail": f"proven by {where}: {outcome.get('detail') or 'the login looked fine and pages were read'}; not read again ({why})"}
+    proof_after = _hours_since(when, newer_proof) if newer_proof and when else None
+    if state in (LOGIN_WALL, CHALLENGE) and proof_after is not None and proof_after > 0:
+        return {"source": source, "ok": False, "detail": f"skipped: NOT TESTED (not a route failure): not read again ({why}); {where} ended with {state.replace('_', ' ')}, but the Sessions check ACCEPTED the stored session later, at {str(newer_proof)[11:16]} UTC ({proof_after:.1f} h after that read), so that result is older than the session in use now; this route is read again after the gap"}
     if state == "unknown":
         return {"source": source, "ok": False, "detail": f"not read again ({why}) and {where} recorded no outcome, so this route is neither proven nor refuted now; it is checked after the gap"}
     return {"source": source, "ok": False, "detail": f"not read again ({why}); {where} ended with {state.replace('_', ' ')}: {outcome.get('detail') or 'no detail was recorded'}"}

@@ -1626,7 +1626,12 @@ def _acceptance_context(args, store, registry, now):
         if careful:                                                                                 # the one gate Collect uses too: inside the gap Acceptance reports from the last read instead of reading again
             action, outcome = read_gate_mod.decide(page_log, site, site_cfg, now)
             if action != "read":
-                return read_gate_mod.reuse_row(source, action, outcome, site_cfg, now)
+                try:                                                                              # ANSWERS G N22: the Sessions check's last proof of this site's stored session, so a login wall older than a newer capture is not reported as the new capture failing
+                    from . import session_live as _SLg
+                    _proof = _SLg.SessionLedger(Path(store.data_dir) / "_shared" / "sessions_health.json").proved_on(site)
+                except Exception:                                                                 # noqa: BLE001 - no ledger is no proof, never a crash
+                    _proof = ""
+                return read_gate_mod.reuse_row(source, action, outcome, site_cfg, now, newer_proof=_proof)
         if "factory" not in state:
             state["factory"] = (_BROWSER_FACTORY or _real_factory)(browser_cfg, creds, args.debug_dir)
         rows = collectors_mod.check_collectors(state["factory"], creds, settings, browser_cfg, store, research_mod.Ledger, now, [source],
