@@ -28,5 +28,10 @@
   "last": "2026-12-18",
   "reason": "The model `clef-flash` does not exist.",
   "streak": 1
+ },
+ "siliconflow/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": {
+  "last": "2026-12-25",
+  "reason": "Every routed provider reports the model as not found or removed upstream (1 attempt(s)). The catalog entry looks stale; pick another model or call /v1/models fo",
+  "streak": 1
  }
 }
