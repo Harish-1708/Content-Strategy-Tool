@@ -133,6 +133,8 @@ class Router:
         chain = self._spread(chain, now, lane)
         if lane.claude_fallback and not any(r["provider"] == CLAUDE for r in chain):
             chain.append({"provider": CLAUDE, "model": lane.claude_model, "gateway_model": lane.claude_model})
+        if not getattr(lane, "claude_leads", False):          # ANSWERS G N21 (owner rule: the free pool first, Claude LAST): a measured order that ranked Claude high (Pool retest #14/#15) never moves Claude ahead of a free route
+            chain = [r for r in chain if r["provider"] != CLAUDE] + [r for r in chain if r["provider"] == CLAUDE]
         return chain
 
     def capable(self, lane, route):
@@ -168,8 +170,10 @@ class Router:
 
     # ---- running --------------------------------------------------------------------------------------------------------------------
 
-    def run(self, lane_name, *, data_class, instructions, context=(), now, system="", item_ids=(), exclude_providers=(), images=()):
+    def run(self, lane_name, *, data_class, instructions, context=(), now, system="", item_ids=(), exclude_providers=(), images=(), stop_at=None):
+        """stop_at (ANSWERS G N23): a clock reading (time.monotonic) after which no further free route is started and a route's own call is cut to what is left, so the caller's last route (Claude) keeps its time."""
         lane = self.lanes[lane_name]
+        import time as _t
         dc.validate(data_class)
         base = {"lane": lane_name, "data_class": data_class, "attempts": [], "skipped": [], "route": None, "output": None, "text": "", "review_id": ""}
         if not dc.within(lane.max_data_class, data_class):
@@ -180,6 +184,9 @@ class Router:
             prompt = vision_content(prompt, images)                                              # AUDIT-FIX C22: text and pictures in one user message (only vision-capable routes are ever tried for such a lane)
         paced = []
         for route in self._routes(lane, now):
+            if stop_at is not None and route["provider"] != CLAUDE and _t.monotonic() >= stop_at:          # ANSWERS G N23 (Brief #72/#73: the free routes used the whole 420 s and Claude, last, was cut off): the rest of the free routes are not started
+                base["skipped"].append({"provider": route["provider"], "reason": "not asked: this call's time for the free pool is used; the time left is kept for the last route"})
+                continue
             if route["provider"] in exclude_providers:                  # a second opinion is never asked of the provider that gave the first one
                 base["skipped"].append({"provider": route["provider"], "reason": "not asked: it gave the first opinion"})
                 continue
@@ -187,14 +194,17 @@ class Router:
             if not ok:
                 base["skipped"].append({"provider": route["provider"], "reason": why})
                 continue
-            result = self._try(lane, route, system, prompt, now, base, patient=False)
+            result = self._try(lane, route, system, prompt, now, base, patient=False, stop_at=stop_at)
             if result is PACED:
                 paced.append(route)                                    # its provider's own limit has no slot soon: the next provider is tried first, so load is spread
                 continue
             if result is not None:
                 return self._finish(lane, route, result, data_class, item_ids, now, base)
         for route in paced:                                            # nothing else answered: now wait for a free slot, as long as the provider's own limit needs
-            result = self._try(lane, route, system, prompt, now, base, patient=True)
+            if stop_at is not None and route["provider"] != CLAUDE and _t.monotonic() >= stop_at:          # ANSWERS G N23: no waiting for a slot once the free pool's time is used
+                base["skipped"].append({"provider": route["provider"], "reason": "paced, and not waited for: this call's time for the free pool is used"})
+                continue
+            result = self._try(lane, route, system, prompt, now, base, patient=True, stop_at=stop_at)
             if result is PACED:
                 base["skipped"].append({"provider": route["provider"], "reason": "paced: no free slot within the longest wait"})
                 continue
@@ -220,7 +230,7 @@ class Router:
         return {**base, "status": "ok", "route": {"provider": route["provider"], "model": route["model"]}, "output": result[0], "text": result[1].text,
                 "completion": result[1]}
 
-    def _try(self, lane, route, system, prompt, now, base, patient=True):
+    def _try(self, lane, route, system, prompt, now, base, patient=True, stop_at=None):
         pid = route["provider"]
         provider = self.registry.provider(pid)
         client = self.clients[pid]
@@ -237,6 +247,10 @@ class Router:
                     extra = {"timeout": max(90, provider.timeout_seconds)} if getattr(provider, "timeout_seconds", 0) else {}
                     if getattr(lane, "timeout_seconds", 0):
                         extra = {"timeout": lane.timeout_seconds}                    # FOLLOW-UP 31 RF1: a lane for a short answer limits ONE provider's call (a provider that hangs costs seconds, then the next provider is tried)
+                    _stop = stop_at
+                    if _stop is not None and pid != CLAUDE:                            # ANSWERS G N23: one free route's call never runs past the free pool's share of the caller's time
+                        import time as _tt
+                        extra = {"timeout": max(15, int(min(extra.get("timeout") or 10 ** 6, _stop - _tt.monotonic())))}
                     comp = client.complete(route, system, prompt, cap, expect_platform=provider.gateway_platform if pid != CLAUDE else None, lane=lane.name, **extra)
                     break
                 except Exception as exc:       # every failure of every client is classified; none can end the run

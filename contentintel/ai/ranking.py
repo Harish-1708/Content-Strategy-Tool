@@ -347,6 +347,11 @@ def apply_overlay(lanes, path, now=None, stale_days=3):
         dropped = {(r["provider"], r["model"]) for r in job.get("excluded") or []}
         chain = [{"provider": r["provider"], "model": r["model"]} for r in ranked]
         chain += [dict(r) for r in lane.chain if (r["provider"], r["model"]) not in keep and (r["provider"], r["model"]) not in dropped]
+        if not getattr(lane, "claude_leads", False) and any(r["provider"] == "claude" for r in chain[:-1]) and any(r["provider"] != "claude" for r in chain):          # ANSWERS G N21: the owner rule puts Claude last, whatever it scored
+            ahead = next(i for i, r in enumerate(chain) if r["provider"] == "claude")
+            if any(r["provider"] != "claude" for r in chain[ahead:]):
+                notes.append(f"{name}: the measured order ranked Claude {ahead + 1} of {len(chain)}; Claude is kept LAST (owner rule: the free pool first, Claude last; only a lane that leads with Claude by design differs)")
+            chain = [r for r in chain if r["provider"] != "claude"] + [r for r in chain if r["provider"] == "claude"]
         out[name] = dataclasses.replace(lane, chain=tuple(chain))
         _age = age_of(stamp)
         notes.append(f"{name}: measured order {data.get('measured_at', '')[:10]}: " + " > ".join(f"{r['provider']}" for r in ranked[:4]) + (f"; left out: {', '.join(sorted(p for p, _m in dropped))}" if dropped else "")
