@@ -1,17 +1,17 @@
 {
- "brief": "BR-0008",
+ "brief": "BR-0010",
  "brief_title": "New Year Comfort Push for First-Time Buyers",
  "cost_usd": 0.0,
- "ended": "2026-12-25T02:12:00.003000Z",
+ "ended": "2026-12-25T02:54:52.002000Z",
  "run": "openmontage-swoveralls-2026-12-25",
- "seconds": 0.003,
- "started": "2026-12-25T02:12:00Z",
+ "seconds": 0.002,
+ "started": "2026-12-25T02:54:52Z",
  "status": "stopped",
  "steps": [
   {
    "cost_usd": 0.0,
    "gate": null,
-   "input_hash": "6952a9c094a6e398",
+   "input_hash": "2de6486caa8e951d",
    "note": "no brief, or its status is not 'ready', or it has an error violation: nothing is rendered from it",
    "output": "not ready",
    "provider": "",
