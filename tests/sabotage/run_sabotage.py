@@ -4408,6 +4408,44 @@ def prepare_copy(dest):
 
 
 _TEST_TEXTS = {}
+CATCH_MAP_FILE = Path(__file__).with_name("catch_map.json")
+
+
+def load_catch_map(path=None):
+    """ANSWERS G N20: {deliberate bug id: the test file that caught it last time}, the same file the observatory sabotage uses (the main ids are its own). The mapped file runs FIRST; every other test file still
+    follows, so nothing is weakened. A missing or unreadable map is an empty map."""
+    try:
+        data = json.loads(Path(path or CATCH_MAP_FILE).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {str(k): str(v) for k, v in data.items() if isinstance(v, str) and v.startswith("tests/")} if isinstance(data, dict) else {}
+
+
+CATCH_MAP = {}
+
+
+def caught_by(output):
+    """ANSWERS G N20: the first test file pytest's own summary names as failing ('FAILED tests/test_x.py::name' at the start of a line), or ''."""
+    import re as _re
+    text = str(output or "")
+    hits = [h for h in _re.finditer(r"(?:FAILED|ERROR) (tests/[\w./-]+?\.py)(?:::| )", text) if h.start() == 0 or text[h.start() - 1] == "\n"]
+    return hits[0].group(1) if hits else ""
+
+
+def word_tests(workdir, old, limit=6):
+    """ANSWERS G N20 (Tests #1705: 21 of slice 1's 93 checks ran the whole suite past their 30 minutes): the test files that name the distinctive identifiers of the text being broken (a word of 8 or more
+    letters that appears in at most 15 test files), most hits first. They run right after the module's own tests, so a check is caught by the test that names what it breaks instead of after the whole suite."""
+    import re as _re
+    if not _TEST_TEXTS:
+        related_tests(workdir, "contentintel/x_placeholder.py")
+    words = {w for w in _re.findall(r"[A-Za-z_][A-Za-z0-9_]{7,}", str(old or ""))}
+    score = {}
+    for w in words:
+        files = [name for name, text in _TEST_TEXTS.items() if w in text]
+        if 0 < len(files) <= 15:
+            for name in files:
+                score[name] = score.get(name, 0) + 1
+    return [f"tests/{name}" for name, _n in sorted(score.items(), key=lambda kv: (-kv[1], kv[0]))[:limit]]
 
 
 def related_tests(workdir, rel):
@@ -4426,12 +4464,25 @@ def related_tests(workdir, rel):
 BASELINE_TIMEOUT = int(os.environ.get("SABOTAGE_BASELINE_TIMEOUT", "3600"))         # ANSWERS N2 (Tests #1700, 22 Dec 2026): the clean copy runs the whole suite and gets its own, longer limit; one broken copy keeps SABOTAGE_TIMEOUT
 
 
-def run_tests(workdir, rel="", timeout=None):
-    first = [] if os.environ.get("SABOTAGE_TESTS") else related_tests(workdir, rel) if rel else []
+def first_tests(workdir, rel, mid="", old=""):
+    """ANSWERS G N20: the files a broken copy runs first: the one that caught this bug last time (catch map), then the module's own tests, then the files that name what is broken. The whole suite still follows."""
+    if os.environ.get("SABOTAGE_TESTS") or not rel:
+        return []
+    mapped = [CATCH_MAP[mid]] if mid in CATCH_MAP and (Path(workdir) / CATCH_MAP[mid]).is_file() else []
+    return list(dict.fromkeys(mapped + related_tests(workdir, rel) + word_tests(workdir, old)))
+
+
+LAST_OUTPUT = {}
+
+
+def run_tests(workdir, rel="", timeout=None, mid="", old=""):
+    first = first_tests(workdir, rel, mid, old)
     proc = subprocess.run(
         [sys.executable, "-m", "pytest", "-x", "-q", "-p", "no:cacheprovider", *first, *(os.environ.get("SABOTAGE_TESTS", "").split() or ["tests"])],
         cwd=workdir, capture_output=True, text=True, timeout=int(timeout or os.environ.get("SABOTAGE_TIMEOUT", "1800")))
     tail = (proc.stdout.strip().splitlines() or [""])[-1]
+    if mid:
+        LAST_OUTPUT[mid] = caught_by(proc.stdout) if proc.returncode != 0 else ""          # ANSWERS G N20: which file caught it, for the next run's catch map
     return proc.returncode, tail
 
 
@@ -4455,7 +4506,7 @@ def one(mutation):
             problem = apply(work, rel, old, new)
             if problem:
                 return mid, "ERROR", problem, what
-            code, tail = run_tests(work, rel)
+            code, tail = run_tests(work, rel, mid=mid, old=old)
             return mid, ("CAUGHT" if code != 0 else "SURVIVED"), tail, what
     except subprocess.TimeoutExpired:
         return mid, "TIMEOUT", "the tests did not finish in time, so this mutation is NOT verified", what
@@ -4479,8 +4530,16 @@ def _slice_pending(label, total, already):
     print(line, flush=True)                                                                  # FOLLOW-UP 32 RF8: the INTERIM heading stays in the job LOG only; the step summary carries the final verdict alone, so no 'PENDING' line sits above a finished slice
 
 
-def _slice_summary(label, tried, caught, started, note=""):
+def _slice_summary(label, tried, caught, started, note="", queued=None, finished=True, catch=None):
     """F29 5.12: one line per slice with its counts, in the log, the step summary and a small JSON file the totals job adds up. A slice that never started its checks says so (tried 0, started false) instead of looking like a quiet pass."""
+    if not finished:                                                                  # ANSWERS G N20: the counts written after each check, so a slice stopped by its time limit still leaves them (Tests #1705 left none)
+        out = os.environ.get("SABOTAGE_SLICE_JSON")
+        if out:
+            Path(out).parent.mkdir(parents=True, exist_ok=True)
+            Path(out).write_text(json.dumps({"slice": label or "all", "tried": tried, "caught": caught, "started": started, "queued": queued, "finished": False}), encoding="utf-8")
+            if catch:
+                Path(out).with_name("catch_map.json").write_text(json.dumps(catch, indent=1, sort_keys=True), encoding="utf-8")
+        return
     line = (f"SLICE {label or 'all'}: " + (f"{caught} of {tried} deliberate bug(s) caught (FINAL: this line replaces the interim 'PENDING' heading printed in the log when the slice began)" if started else "NEVER STARTED ITS CHECKS (the clean copy did not pass or nothing was selected)") + (f" {note}" if note else ""))
     print(line, flush=True)
     path = os.environ.get("GITHUB_STEP_SUMMARY")
@@ -4490,7 +4549,14 @@ def _slice_summary(label, tried, caught, started, note=""):
     out = os.environ.get("SABOTAGE_SLICE_JSON")
     if out:
         Path(out).parent.mkdir(parents=True, exist_ok=True)
-        Path(out).write_text(json.dumps({"slice": label or "all", "tried": tried, "caught": caught, "started": started}), encoding="utf-8")
+        Path(out).write_text(json.dumps({"slice": label or "all", "tried": tried, "caught": caught, "started": started, **({"queued": queued} if queued is not None else {})}), encoding="utf-8")
+        if catch:
+            Path(out).with_name("catch_map.json").write_text(json.dumps(catch, indent=1, sort_keys=True), encoding="utf-8")
+
+
+DEADLINE_MINUTES = float(os.environ.get("SABOTAGE_DEADLINE_MINUTES", "0") or 0)        # ANSWERS G N20: no new check starts after this many minutes from the runner's start (the clean copy included; 0 = no limit); the workflow sets it below the job's limit
+import time as _start_time
+STARTED = _start_time.monotonic()
 
 
 def main():
@@ -4527,15 +4593,38 @@ def main():
     todo = [m for m in chosen if m[0] not in done]
     results = [(r["id"], r["status"], r["detail"], r["what"]) for r in done.values() if r["id"] in {m[0] for m in chosen}]
     _slice_pending(os.environ.get("SABOTAGE_CHUNK", ""), len(chosen), len(done))
-    with ThreadPoolExecutor(max_workers=int(os.environ.get("SABOTAGE_WORKERS", "4"))) as pool:
-        futures = [pool.submit(one, m) for m in todo]
-        for fut in as_completed(futures):
+    import time as _time
+    CATCH_MAP.update(load_catch_map())
+    label = os.environ.get("SABOTAGE_CHUNK", "")
+    mapped_first = sum(1 for m in todo if m[0] in CATCH_MAP)
+    print(f"catch map: {mapped_first} of {len(todo)} check(s) have a test file that caught them last time; it runs first, then the module's own tests, then the files naming what is broken, then the whole suite (no check is dropped)", flush=True)
+    stop_at = STARTED + DEADLINE_MINUTES * 60 if DEADLINE_MINUTES > 0 else None
+    new_catch, not_started = {}, []
+    workers = int(os.environ.get("SABOTAGE_WORKERS", "4"))
+    queue = list(todo)
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        running = set()
+        while queue or running:
+            while queue and len(running) < workers and (stop_at is None or _time.monotonic() < stop_at):          # ANSWERS G N20: a check starts only while there is time left for it, so the slice ends itself and keeps its counts
+                running.add(pool.submit(one, queue.pop(0)))
+            if not running:
+                not_started = [m[0] for m in queue]
+                queue = []
+                break
+            fut = next(as_completed(running))
+            running.discard(fut)
             mid, status, detail, what = fut.result()
             results.append((mid, status, detail, what))
-            print(f"{status:9} {mid}   {what}" + ("" if status == "CAUGHT" else f"   <- {detail}"), flush=True)
+            if status == "CAUGHT" and LAST_OUTPUT.get(mid):
+                new_catch[mid] = LAST_OUTPUT[mid]
+            print(f"{status:9} {mid}   {what}" + ("" if status == "CAUGHT" else f"   <- {detail}") + (f"   (caught by {new_catch[mid]})" if mid in new_catch else ""), flush=True)
             if os.environ.get("SABOTAGE_RESULTS"):                       # one line per finished mutation
                 with open(log, "a", encoding="utf-8") as fh:
                     fh.write(json.dumps({"id": mid, "status": status, "detail": detail, "what": what}) + "\n")
+            _slice_summary(label, len(results), sum(1 for r in results if r[1] == "CAUGHT"), True, queued=len(chosen), finished=False, catch={**{k: v for k, v in CATCH_MAP.items() if k in {m[0] for m in chosen}}, **new_catch})
+    if not results:
+        _slice_summary(label, 0, 0, False, "(no mutation was selected for this slice)" if not not_started else f"(the time limit of {DEADLINE_MINUTES:g} minutes passed before any check started)", queued=len(chosen))
+        return 1 if not_started else 0
     results.sort()
     width = max(len(r[0]) for r in results)
     for mid, status, detail, what in results:
@@ -4544,12 +4633,16 @@ def main():
         print(f"{mark}{mid:<{width}}  {status:<8} {what}{extra}")
     caught = sum(1 for r in results if r[1] == "CAUGHT")
     print(f"\n{caught} of {len(results)} deliberate bugs were caught by the tests.")
-    print(f"GRAND TOTAL (this slice): {len(results)} deliberate bug(s) tried, {caught} caught, {len(results) - caught} not caught or broken")
-    _slice_summary(os.environ.get("SABOTAGE_CHUNK", ""), len(results), caught, bool(results), "" if results else "(no mutation was selected for this slice)")
+    print(f"GRAND TOTAL (this slice): {len(results)} deliberate bug(s) tried, {caught} caught, {len(results) - caught} not caught or broken" + (f"; {len(not_started)} NOT STARTED (the slice's time limit of {DEADLINE_MINUTES:g} minutes came first; they are NOT verified, see the catch map for the next run)" if not_started else ""))
+    catch = {**{k: v for k, v in CATCH_MAP.items() if k in {m[0] for m in chosen}}, **new_catch}
+    print(f"catch map: {len(new_catch)} caught check(s) named the file that caught them this run; the slice's catch_map.json is merged by Sabotage catch map so the next run starts each check there", flush=True)
+    _slice_summary(label, len(results), caught, bool(results), (f"PARTIAL: {len(not_started)} of {len(chosen)} not started before the slice's time limit" if not_started else ""), queued=len(chosen), catch=catch)
     bad = [r for r in results if r[1] != "CAUGHT"]
     if bad:
         print("Not caught: " + ", ".join(r[0] for r in bad))
-    return 0 if not bad else 1
+    if not_started:
+        print("Not started (time limit): " + ", ".join(not_started[:20]) + (" ..." if len(not_started) > 20 else ""))
+    return 0 if not bad and not not_started else 1
 
 
 if __name__ == "__main__":

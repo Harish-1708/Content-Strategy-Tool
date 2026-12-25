@@ -699,7 +699,7 @@ U73AB = [
     ('u73ab-unknown', 'contentintel/read_gate.py', '"state": "unknown", "pages": 0, "detail": ""}', '"state": "ok", "pages": 0, "detail": ""}', 'a clock with no recorded outcome is reported as proven'),
     ('u73ab-reuse-ok', 'contentintel/read_gate.py', '    if state == OK:\n        return {"source": source, "ok": True,', '    if state == OK:\n        return {"source": source, "ok": False,', 'a good read is reported as a failure'),
     ('u73ab-classify', 'contentintel/read_gate.py', '    if "warn" in text or any(w in text for w in ("automated behavior", "action blocked", "suspended")):\n        return WARNING', '    if False:\n        return WARNING', 'an account warning is called an error'),
-    ('u73ab-cli-gate', 'contentintel/cli.py', '            if action != "read":\n                return read_gate_mod.reuse_row', '            if False:\n                return read_gate_mod.reuse_row', 'Acceptance reads inside the gap'),
+    ('u73ab-cli-gate', 'contentintel/cli.py', '            if action != "read":\n                try:                                                                              # ANSWERS G N22', '            if False:\n                try:                                                                              # ANSWERS G N22', 'Acceptance reads inside the gap'),
     ('u73ab-cli-by', 'contentintel/cli.py', 'read_gate_mod.record(page_log, site, now, by="acceptance",', 'read_gate_mod.record(page_log, site, now, by="collect",', 'an Acceptance read is recorded as Collect\'s'),
     ('u73ab-cli-careful', 'contentintel/cli.py', '        careful = backend == "browser" and bool(site_cfg.get("min_hours_between_runs"))', '        careful = False', 'Acceptance ignores the gate'),
     ('u73ab-blocked-dry', 'contentintel/collectors.py', '        if dry_run:\n            return\n        RG.record(page_log, site, now, by="collect", state={"warning"', '        if True:\n            return\n        RG.record(page_log, site, now, by="collect", state={"warning"', 'a login wall met by Collect is never recorded'),
@@ -2147,7 +2147,7 @@ U120A = [                                                                       
     ('u120-audit-raw', 'contentintel/config_audit.py', '            elif (fname, dotted) in RAW_READS:', '            elif True:', 'every unread key passes as read by a named module'),
     ('u120-catchmap-lookback', '.github/workflows/sabotage-catch-map.yml', 'if [ "${c:-0}" != "0" ]; then RUN_ID="$id"', 'if [ "${c:-0}" = "99999" ]; then RUN_ID="$id"', 'the merge never looks for the full sabotage run'),
     ('u120-catchmap-noop', '.github/workflows/sabotage-catch-map.yml', 'CATCH MAP RESULT: NO-OP, PARTLY: nothing was merged; this is NOT proof', 'CATCH MAP RESULT: ok: nothing was merged; this is fine', 'a merge of nothing reads as a result'),
-    ('u120-catchmap-cancelled', '.github/workflows/sabotage-catch-map.yml', "github.event.workflow_run.conclusion != 'cancelled'", "github.event.workflow_run.conclusion != 'zzz'", 'a cancelled push run starts a merge'),
+    ('u120-catchmap-cancelled', '.github/workflows/sabotage-catch-map.yml', "github.event.workflow_run.conclusion == 'cancelled' && github.event.workflow_run.event == 'workflow_dispatch'", "github.event.workflow_run.conclusion == 'cancelled'", 'a cancelled push run starts a merge'),
     ('u120-stale-cancel', '.github/workflows/tests.yml', 'gh run cancel "$GITHUB_RUN_ID" 2>&1 | tail -1; sleep 45', 'echo "left running"', 'a stale push run keeps burning a runner'),
     ('u120-slices-tradeoff', '.github/workflows/tests.yml', 'SLICES AT ONCE: $AT_ONCE of the 12 main slices run side by side', 'SLICES: $AT_ONCE of the 12 main slices run side by side', 'the slices-at-once setting is not printed'),
 ]
@@ -2569,6 +2569,20 @@ U133A = [
 ]
 
 
+U135A = [
+    # REVIEW OF THE ANSWERS G UPDATE (25 Dec 2026): breaks the update's own list (U134A) did not catch with a behaviour test; tests/test_answers_g_review.py now pins each
+    ('u135-n19-told-every-time', 'contentintel/reddit_posts.py', 'state["said_dead_" + brand.slug] = True', 'pass', 'the stopped-actors line repeats for every search'),
+    ('u135-n22-challenge', 'contentintel/read_gate.py', 'if state in (LOGIN_WALL, CHALLENGE) and proof_after', 'if state in (LOGIN_WALL,) and proof_after', 'an old challenge page is a failure of the new capture'),
+    ('u135-n22-no-proof', 'contentintel/cli.py', 'newer_proof=_proof)', 'newer_proof="")', 'Acceptance never reads the Sessions check proof'),
+    ('u135-n23-claude-cut', 'contentintel/ai/router.py', 'if _stop is not None and pid != CLAUDE:', 'if _stop is not None:', 'Claude call is cut to the free pool time'),
+    ('u135-n23-min-timeout', 'contentintel/ai/router.py', 'extra = {"timeout": max(15, int(min(extra.get("timeout") or 10 ** 6, _stop - _tt.monotonic())))}', 'extra = {"timeout": max(15, int(extra.get("timeout") or 90))}', 'a running free route is not cut to the time left'),
+    ('u135-n20-exit', 'tests/sabotage/run_sabotage.py', 'return 0 if not bad and not not_started else 1', 'return 0 if not bad else 1', 'a slice with unstarted checks exits green'),
+    ('u135-n20-finished', 'tests/sabotage/run_sabotage.py', '"queued": queued, "finished": False}', '"queued": queued, "finished": True}', 'interim counts claim to be final'),
+    ('u135-n20-wf-total', '.github/workflows/tests.yml', 'if never or partial or len(rows) < 12', 'if never or len(rows) < 12', 'a partial slice does not turn the total red'),
+    ('u135-n19-cap-kills', 'contentintel/reddit_posts.py', '(any("refused" in x for x in said_n) and all("refused" in x or "not asked" in x for x in said_n))', 'all("refused" in x or "not asked" in x for x in said_n)', 'one brand using up its own actor runs stops the actors for every later brand'),
+]
+
+
 def _repoint75():
     """FOLLOW-UP 75: older mutations whose anchor text moved (same bug, new line): the bug each plants is unchanged."""
     fix = {
@@ -2612,3 +2626,27 @@ def _repoint75():
 
 
 _repoint75()
+
+
+U134A = [
+    # ANSWERS G UPDATE (25 Dec 2026): Muse's runs of 24 and 25 Dec (Collect #132, Tests #1705, Pool retest #14/#15, Acceptance #66)
+    ('u134-n19-empty-stops', 'contentintel/reddit_posts.py', 'elif state.get("no_login_dead") or (any("refused" in x for x in said_n) and all("refused" in x or "not asked" in x for x in said_n)):', 'elif True:', 'one empty Reddit search stops the actors for every later brand again'),
+    ('u134-n19-silent', 'contentintel/reddit_posts.py', 'elif apify is not None and state.get("dead") and not state.get("said_dead_" + brand.slug):', 'elif False:', 'a brand whose Reddit actors were stopped earlier is not told why'),
+    ('u134-n21-router', 'contentintel/ai/router.py', 'if not getattr(lane, "claude_leads", False):          # ANSWERS G N21', 'if False:          # ANSWERS G N21', 'a measured order that put Claude first is called with Claude first'),
+    ('u134-n21-leads-ignored', 'contentintel/ai/router.py', 'if not getattr(lane, "claude_leads", False):          # ANSWERS G N21', 'if True:          # ANSWERS G N21', 'a lane that leads with Claude by design loses its lead'),
+    ('u134-n21-overlay', 'contentintel/ai/ranking.py', '            chain = [r for r in chain if r["provider"] != "claude"] + [r for r in chain if r["provider"] == "claude"]', '            chain = chain', 'the retest overlay keeps Claude where it scored'),
+    ('u134-n21-overlay-note', 'contentintel/ai/ranking.py', 'notes.append(f"{name}: the measured order ranked Claude', 'print(f"{name}: the measured order ranked Claude', 'moving Claude last is not said in the lane notes'),
+    ('u134-n22-proof-ignored', 'contentintel/read_gate.py', 'if state in (LOGIN_WALL, CHALLENGE) and proof_after is not None and proof_after > 0:', 'if False:', 'a login wall older than the accepted session is reported as a failure again'),
+    ('u134-n22-older-proof', 'contentintel/read_gate.py', 'and proof_after > 0:', 'and proof_after > -100:', 'a proof older than the login wall also hides the wall'),
+    ('u134-n20-caught-by', 'tests/sabotage/run_sabotage.py', 'if h.start() == 0 or text[h.start() - 1] == "\\n"]', ']', 'a FAILED line quoted inside an assertion is taken as the catching file'),
+    ('u134-n20-deadline-ignored', 'tests/sabotage/run_sabotage.py', 'while queue and len(running) < workers and (stop_at is None or _time.monotonic() < stop_at):', 'while queue and len(running) < workers:', 'a main slice keeps starting checks past its time limit'),
+    ('u134-n20-first-tests-map', 'tests/sabotage/run_sabotage.py', 'mapped = [CATCH_MAP[mid]] if mid in CATCH_MAP', 'mapped = [] if mid in CATCH_MAP', 'the catch map no longer puts the catching file first'),
+    ('u134-n20-wf-deadline', '.github/workflows/tests.yml', 'SABOTAGE_DEADLINE_MINUTES: "300"', 'SABOTAGE_DEADLINE_MINUTES: "345"', 'the slice time limit leaves no room before the job limit'),
+    ('u134-n20-wf-upload', '.github/workflows/tests.yml', 'path: slice-out/          # ANSWERS G N20', 'path: slice-out/slice.json          # ANSWERS G N20', 'the slice catch map is not uploaded'),
+    ('u134-n20-cm-cancelled', '.github/workflows/sabotage-catch-map.yml', " || (github.event.workflow_run.conclusion == 'cancelled' && github.event.workflow_run.event == 'workflow_dispatch')", '', 'a full run stopped by its time limit is never merged'),
+    ('u134-n23-router-skip', 'contentintel/ai/router.py', 'if stop_at is not None and route["provider"] != CLAUDE and _t.monotonic() >= stop_at:          # ANSWERS G N23 (Brief', 'if False:          # ANSWERS G N23 (Brief', 'the free routes keep starting after their share of the brief call is used'),
+    ('u134-n23-claude-skipped', 'contentintel/ai/router.py', 'route["provider"] != CLAUDE and _t.monotonic() >= stop_at:          # ANSWERS G N23 (Brief', 'True and _t.monotonic() >= stop_at:          # ANSWERS G N23 (Brief', 'Claude, the last route, is skipped too once the free share is used'),
+    ('u134-n23-brief-no-reserve', 'contentintel/brief.py', 'left - min(CLAUDE_RESERVE_SECONDS, left * 0.45)', 'left', 'the brief writer keeps no time for Claude again'),
+    ('u134-n23-not-cleared', 'contentintel/brief.py', 'routed.pool_stop_at = None                                                      # ANSWERS G N23: only this call is limited', 'pass', 'the free pool stays limited for every later call'),
+    ('u134-n23-client-not-passed', 'contentintel/services.py', 'extra["stop_at"] = self.pool_stop_at', 'pass', 'the stop time never reaches the gateway'),
+]

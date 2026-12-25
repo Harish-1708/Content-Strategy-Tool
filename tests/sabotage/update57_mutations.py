@@ -15,7 +15,7 @@ U57 = [
     ('u57-route-pool-missing', 'contentintel/ai/router.py', 'chain += [r for r in self.pool if (r["provider"], r["model"]) not in have]', 'pass', 'the shared pool is never used'),
     ('u57-route-pool-duplicates', 'contentintel/ai/router.py', 'chain += [r for r in self.pool if (r["provider"], r["model"]) not in have]', 'chain += list(self.pool)', 'a model in the lane and the pool is tried twice'),
     ('u57-route-use-pool-ignored', 'contentintel/ai/router.py', '        if lane.use_pool:', '        if True:', 'a Claude lane draws on the free pool'),
-    ('u57-route-no-pass-over', 'contentintel/ai/router.py', 'now, base, patient=False)\n            if result is PACED:', 'now, base, patient=True)\n            if result is PACED:', 'a paced provider is waited for before another is tried'),
+    ('u57-route-no-pass-over', 'contentintel/ai/router.py', 'now, base, patient=False, stop_at=stop_at)\n            if result is PACED:', 'now, base, patient=True, stop_at=stop_at)\n            if result is PACED:', 'a paced provider is waited for before another is tried'),
     ('u57-route-no-second-pass', 'contentintel/ai/router.py', '        for route in paced:', '        for route in []:', 'a paced route is never waited for'),
     ('u57-route-retry-after-not-to-pacer', 'contentintel/ai/router.py', 'self.pacer.rate_limited(provider, short)', 'pass', "a 429's Retry-After never reaches pacing"),
     ('u57-route-retry-after-not-to-health', 'contentintel/ai/router.py', 'now=now, retry_after=short or err.get("retry_after_seconds"))', 'now=now)', "a 429's Retry-After never reaches the rest"),
