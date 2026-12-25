@@ -292,7 +292,34 @@
  },
  "created": "2026-12-25T02:26:29Z",
  "drive_link": "https://drive.google.com/file/d/1na1RRtk7hRDga2OPG68YbxguXhoqnhWI/view",
- "framing": null,
+ "framing": {
+  "alternatives": [
+   "buyer",
+   "recipient"
+  ],
+  "confidence": 0.9,
+  "decided_afterwards_by_model": true,
+  "decision": "self",
+  "derived_afterwards": false,
+  "evidence": [
+   "\"Nobody tells first-time buyers that their New Year comfort pair starts with color\" and \"Pick your color\" address the person choosing a pair for themselves.",
+   "\"your first comfort pair replaces the sweatpants you live in\" speaks directly to the wearer's own habits.",
+   "\"Steal this New Year comfort swap for your first pair\" and \"Try the swap for yourself\" address the person who will wear it.",
+   "\"If your January nights are all couch\" and \"New Year lazy days need pockets\" speak to the person's own routine.",
+   "\"your first New Year comfort pair ends the sweatpants search\" and \"Start your own timeline\" are first-person to the wearer.",
+   "\"Hear it for yourself\" and \"Steal this 15-second New Year sound check\" address the person judging the pair for themselves."
+  ],
+  "per_concept": [
+   "self",
+   "self",
+   "self",
+   "self",
+   "self",
+   "self"
+  ],
+  "who": "adult shopping for their own everyday wear",
+  "why": "The audience line says \"Adults shopping for their own everyday wear,\" and the hooks address \"your first comfort pair\" and \"your January nights,\" so the buyer and the wearer are the same person."
+ },
  "framing_gaps": [
   {
    "message": "the brief does not record which framing was chosen (who the hooks speak to and in what role) and the evidence for it: a brief without it is not ready",
