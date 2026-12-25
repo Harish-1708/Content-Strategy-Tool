@@ -1,14 +1,14 @@
 {
  "collect/apify/instagram-hashtag-scraper": {
-  "lifts": 0,
-  "throttled_in_a_row": 3
+  "lifts": 1,
+  "throttled_in_a_row": 2
  },
  "collect/clockworks/tiktok-scraper": {
-  "lifts": 0,
-  "throttled_in_a_row": 3
+  "lifts": 1,
+  "throttled_in_a_row": 1
  },
  "collect/trudax/reddit-scraper-lite": {
   "lifts": 0,
-  "throttled_in_a_row": 1
+  "throttled_in_a_row": 2
  }
 }

@@ -5346,44 +5346,9 @@
   },
   "ai:cloudflare|gateway": {
    "acceptance": null,
-   "consecutive_failures": 24,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 5,
    "history": [
-    {
-     "at": "2026-12-24T14:27:03Z",
-     "code": "",
-     "items": 1,
-     "ms": 3680,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:03Z",
-     "code": "",
-     "items": 1,
-     "ms": 3884,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:07Z",
-     "code": "",
-     "items": 1,
-     "ms": 3440,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:07Z",
-     "code": "",
-     "items": 1,
-     "ms": 3464,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:07Z",
-     "code": "",
-     "items": 1,
-     "ms": 3586,
-     "ok": true
-    },
     {
      "at": "2026-12-24T14:27:07Z",
      "code": "",
@@ -6748,6 +6713,41 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-25T10:15:28Z",
+     "code": "",
+     "items": 1,
+     "ms": 560,
+     "ok": true
+    },
+    {
+     "at": "2026-12-25T10:15:36Z",
+     "code": "",
+     "items": 1,
+     "ms": 918,
+     "ok": true
+    },
+    {
+     "at": "2026-12-25T10:16:19Z",
+     "code": "",
+     "items": 1,
+     "ms": 667,
+     "ok": true
+    },
+    {
+     "at": "2026-12-25T10:16:31Z",
+     "code": "",
+     "items": 1,
+     "ms": 392,
+     "ok": true
+    },
+    {
+     "at": "2026-12-25T10:16:50Z",
+     "code": "",
+     "items": 1,
+     "ms": 454,
+     "ok": true
     }
    ],
    "last_error": {
@@ -6755,11 +6755,11 @@
     "code": "RATE_LIMITED",
     "message": "2 keys are paused by provider free limits, and the first comes back in under a minute. Add keys from more providers in Keys. This request pinned model '@cf/meta/llama-3.3-70b-instruct-fp8-fast'; use \"auto\" to allow other models."
    },
-   "last_success": "2026-12-24T14:30:07Z",
+   "last_success": "2026-12-25T10:16:50Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:cloudflare",
-   "state": "degraded"
+   "state": "healthy"
   },
   "ai:cloudflare|model:@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
    "acceptance": null,
@@ -14341,30 +14341,9 @@
   },
   "ai:kilo|gateway": {
    "acceptance": null,
-   "consecutive_failures": 1,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 3,
    "history": [
-    {
-     "at": "2026-12-24T04:29:27Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-24T04:31:08Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-24T04:31:08Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
     {
      "at": "2026-12-24T04:36:25Z",
      "code": "UPSTREAM_BROKEN",
@@ -15743,6 +15722,27 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-25T10:24:13Z",
+     "code": "",
+     "items": 1,
+     "ms": 6507,
+     "ok": true
+    },
+    {
+     "at": "2026-12-25T10:24:20Z",
+     "code": "",
+     "items": 1,
+     "ms": 2708,
+     "ok": true
+    },
+    {
+     "at": "2026-12-25T10:24:32Z",
+     "code": "",
+     "items": 1,
+     "ms": 2403,
+     "ok": true
     }
    ],
    "last_error": {
@@ -15750,7 +15750,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: kilo/nvidia/nemotron-3.5-super-vl:free key1: timeout. Last error: The operation was aborted (kilo, chat, 60s). F"
    },
-   "last_success": "2026-12-25T03:58:30Z",
+   "last_success": "2026-12-25T10:24:32Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:kilo",
@@ -22080,30 +22080,9 @@
   },
   "ai:requesty|gateway": {
    "acceptance": null,
-   "consecutive_failures": 22,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 3,
    "history": [
-    {
-     "at": "2026-12-13T11:02:03Z",
-     "code": "",
-     "items": 1,
-     "ms": 23,
-     "ok": true
-    },
-    {
-     "at": "2026-12-13T11:02:24Z",
-     "code": "TIMEOUT",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-13T11:03:10Z",
-     "code": "TIMEOUT",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
     {
      "at": "2026-12-13T11:03:56Z",
      "code": "TIMEOUT",
@@ -23482,6 +23461,27 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-25T10:24:05Z",
+     "code": "",
+     "items": 1,
+     "ms": 8778,
+     "ok": true
+    },
+    {
+     "at": "2026-12-25T10:24:23Z",
+     "code": "",
+     "items": 1,
+     "ms": 9141,
+     "ok": true
+    },
+    {
+     "at": "2026-12-25T10:24:34Z",
+     "code": "",
+     "items": 1,
+     "ms": 7875,
+     "ok": true
     }
    ],
    "last_error": {
@@ -23489,11 +23489,11 @@
     "code": "TIMEOUT",
     "message": "the gateway could not be reached: timed out"
    },
-   "last_success": "2026-12-23T13:57:22Z",
+   "last_success": "2026-12-25T10:24:34Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:requesty",
-   "state": "degraded"
+   "state": "healthy"
   },
   "ai:siliconflow|gateway": {
    "acceptance": null,
@@ -23674,16 +23674,9 @@
   },
   "ai:zhipu|gateway": {
    "acceptance": null,
-   "consecutive_failures": 1,
+   "consecutive_failures": 2,
    "consecutive_successes": 0,
    "history": [
-    {
-     "at": "2026-12-11T19:59:56Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
     {
      "at": "2026-12-11T19:59:56Z",
      "code": "RATE_LIMITED",
@@ -25076,12 +25069,19 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-25T10:24:34Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-25T04:00:17Z",
-    "code": "RATE_LIMITED",
-    "message": "4 keys are paused by provider free limits, and the first comes back in about 1 minute. Add keys from more providers in Keys. This request pinned model 'glm-4.7-flash'; use \"auto\" to allow other models."
+    "at": "2026-12-25T10:24:34Z",
+    "code": "UPSTREAM_BROKEN",
+    "message": "All 1 routed attempt(s) failed with upstream provider errors (empty_completion ×1). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: zhipu/glm-4.6v-flash key1: empty_completion. Last error: empty completion from GLM-4.6V Flash (reasonin"
    },
    "last_success": "2026-12-25T03:55:52Z",
    "pause": null,
@@ -32597,7 +32597,7 @@
     "version": "8a6125e5a0a9"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 48,
+   "consecutive_successes": 51,
    "history": [
     {
      "at": "2026-11-03T07:34:12Z",
@@ -33004,6 +33004,27 @@
      "items": 22,
      "ms": 0,
      "ok": true
+    },
+    {
+     "at": "2026-12-25T09:51:44Z",
+     "code": "",
+     "items": 30,
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "at": "2026-12-25T09:51:44Z",
+     "code": "",
+     "items": 22,
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "at": "2026-12-25T09:51:44Z",
+     "code": "",
+     "items": 22,
+     "ms": 0,
+     "ok": true
     }
    ],
    "last_error": {
@@ -33011,7 +33032,7 @@
     "code": "NEED_SETUP",
     "message": "Apify rejected the API key (HTTP 401)"
    },
-   "last_success": "2026-12-24T13:21:25Z",
+   "last_success": "2026-12-25T09:51:44Z",
    "pause": null,
    "route": "apify",
    "source": "instagram",
@@ -33027,7 +33048,7 @@
     "run": "845d9fbd",
     "version": "8a6125e5a0a9"
    },
-   "consecutive_failures": 2,
+   "consecutive_failures": 3,
    "consecutive_successes": 0,
    "history": [
     {
@@ -33568,10 +33589,17 @@
      "items": 0,
      "ms": 213160,
      "ok": false
+    },
+    {
+     "at": "2026-12-25T09:51:44Z",
+     "code": "NEED_LOGIN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-24T12:43:22Z",
+    "at": "2026-12-25T09:51:44Z",
     "code": "NEED_LOGIN",
     "message": "instagram: the site showed its login page, so the session in INSTAGRAM_LOGIN_SESSION was not accepted from this runner. The other captures (INSTAGRAM_SESSION_B64 and INSTAGRAM_COOKIES) were tried too and showed the login page as well. The saved profile harish_.1801 was clicked and the site still did"
    },
@@ -33579,7 +33607,7 @@
    "pause": null,
    "route": "browser",
    "source": "instagram",
-   "state": "healthy"
+   "state": "degraded"
   },
   "linkedin_posts|apify": {
    "acceptance": {
@@ -34395,7 +34423,7 @@
     "version": "8a6125e5a0a9"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 34,
+   "consecutive_successes": 40,
    "history": [
     {
      "at": "2026-11-03T07:34:12Z",
@@ -35299,6 +35327,48 @@
      "items": 29,
      "ms": 0,
      "ok": true
+    },
+    {
+     "at": "2026-12-25T09:51:44Z",
+     "code": "",
+     "items": 30,
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "at": "2026-12-25T09:51:44Z",
+     "code": "",
+     "items": 30,
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "at": "2026-12-25T09:51:44Z",
+     "code": "",
+     "items": 30,
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "at": "2026-12-25T09:51:44Z",
+     "code": "",
+     "items": 30,
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "at": "2026-12-25T09:51:44Z",
+     "code": "",
+     "items": 30,
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "at": "2026-12-25T09:51:44Z",
+     "code": "",
+     "items": 30,
+     "ms": 0,
+     "ok": true
     }
    ],
    "last_error": {
@@ -35306,7 +35376,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "login ok; 0 items (0 from the site's data, 0 only from page links) - stealth: 1 page(s) read as meta_ads through patchright with no proxy; human score 40/100; nothing could be read (run Recon to see what the site sends)"
    },
-   "last_success": "2026-12-24T13:21:25Z",
+   "last_success": "2026-12-25T09:51:44Z",
    "pause": null,
    "route": "browser",
    "source": "meta_ads",
@@ -37115,7 +37185,7 @@
     "version": "8a6125e5a0a9"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 51,
+   "consecutive_successes": 53,
    "history": [
     {
      "at": "2026-11-03T07:34:12Z",
@@ -37487,6 +37557,20 @@
      "items": 22,
      "ms": 0,
      "ok": true
+    },
+    {
+     "at": "2026-12-25T09:51:44Z",
+     "code": "",
+     "items": 30,
+     "ms": 0,
+     "ok": true
+    },
+    {
+     "at": "2026-12-25T09:51:44Z",
+     "code": "",
+     "items": 22,
+     "ms": 0,
+     "ok": true
     }
    ],
    "last_error": {
@@ -37494,7 +37578,7 @@
     "code": "NEED_SETUP",
     "message": "Apify rejected the API key (HTTP 401)"
    },
-   "last_success": "2026-12-24T13:21:25Z",
+   "last_success": "2026-12-25T09:51:44Z",
    "pause": null,
    "route": "apify",
    "source": "tiktok",
@@ -37511,7 +37595,7 @@
     "version": "8a6125e5a0a9"
    },
    "consecutive_failures": 0,
-   "consecutive_successes": 57,
+   "consecutive_successes": 58,
    "history": [
     {
      "at": "2026-11-03T07:34:12Z",
@@ -38086,6 +38170,13 @@
      "items": 3,
      "ms": 59723,
      "ok": true
+    },
+    {
+     "at": "2026-12-25T09:51:44Z",
+     "code": "",
+     "items": 15,
+     "ms": 0,
+     "ok": true
     }
    ],
    "last_error": {
@@ -38093,7 +38184,7 @@
     "code": "UPSTREAM_BROKEN",
     "message": "the page opened but no ads or posts could be read (a screenshot was saved; run Recon to see what the site sends)"
    },
-   "last_success": "2026-12-24T12:43:22Z",
+   "last_success": "2026-12-25T09:51:44Z",
    "pause": null,
    "route": "browser",
    "source": "tiktok",

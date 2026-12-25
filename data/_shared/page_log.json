@@ -1,14 +1,10 @@
 {
  "cursor": {
   "instagram": 77,
-  "meta_ads": 978,
-  "tiktok": 127
+  "meta_ads": 1023,
+  "tiktok": 129
  },
  "days": {
-  "2026-12-09": {
-   "instagram": 1,
-   "tiktok": 1
-  },
   "2026-12-10": {
    "instagram": 2,
    "meta_ads": 46,
@@ -66,17 +62,14 @@
    "instagram": 1,
    "meta_ads": 61,
    "tiktok": 1
+  },
+  "2026-12-25": {
+   "meta_ads": 45,
+   "tiktok": 2
   }
  },
  "history": {
   "instagram": [
-   {
-    "at": "2026-12-14T16:52:06Z",
-    "by": "acceptance",
-    "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - stealth: 2 page(s) read as instagram through patchright with no proxy; human score 52/100: hemaradhakrishnan1301 Finally me To me it’s ok….Everything is A lesson…",
-    "pages": 1,
-    "state": "ok"
-   },
    {
     "at": "2026-12-15T15:42:13Z",
     "by": "acceptance",
@@ -139,74 +132,81 @@
     "detail": "instagram: the site showed its login page, so the session in INSTAGRAM_LOGIN_SESSION was not accepted from this runner. The other captures (INSTAGRAM_SESSION_B64 and INSTAGRAM_COOKIES) were tried too and showed the login page as well. The saved profile harish_.1801 was clicked and the site still did not let it in (a password prompt is never filled in) ...",
     "pages": 1,
     "state": "login_wall"
+   },
+   {
+    "at": "2026-12-25T09:51:44Z",
+    "by": "collect",
+    "detail": "instagram: the site showed its login page, so the session in INSTAGRAM_LOGIN_SESSION was not accepted from this runner. The other captures (INSTAGRAM_SESSION_B64 and INSTAGRAM_COOKIES) were tried too and showed the login page as well. The saved profile harish_.1801 was clicked and the site still did not let it in (a password prompt is never filled in) ...",
+    "pages": 0,
+    "state": "login_wall"
    }
   ],
   "meta_ads": [
    {
-    "at": "2026-12-23T11:01:04Z",
+    "at": "2026-12-24T13:21:25Z",
     "by": "collect",
     "detail": "Collect read 7 page(s)",
     "pages": 0,
     "state": "ok"
    },
    {
-    "at": "2026-12-23T11:01:04Z",
+    "at": "2026-12-24T13:21:25Z",
+    "by": "collect",
+    "detail": "Collect read 7 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-24T13:21:25Z",
+    "by": "collect",
+    "detail": "Collect read 7 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-24T13:21:25Z",
     "by": "collect",
     "detail": "Collect read 8 page(s)",
     "pages": 0,
     "state": "ok"
    },
    {
-    "at": "2026-12-24T03:36:46Z",
+    "at": "2026-12-25T09:51:44Z",
     "by": "collect",
     "detail": "Collect read 7 page(s)",
     "pages": 0,
     "state": "ok"
    },
    {
-    "at": "2026-12-24T03:36:46Z",
+    "at": "2026-12-25T09:51:44Z",
     "by": "collect",
     "detail": "Collect read 9 page(s)",
     "pages": 0,
     "state": "ok"
    },
    {
-    "at": "2026-12-24T13:21:25Z",
+    "at": "2026-12-25T09:51:44Z",
     "by": "collect",
     "detail": "Collect read 7 page(s)",
     "pages": 0,
     "state": "ok"
    },
    {
-    "at": "2026-12-24T13:21:25Z",
-    "by": "collect",
-    "detail": "Collect read 9 page(s)",
-    "pages": 0,
-    "state": "ok"
-   },
-   {
-    "at": "2026-12-24T13:21:25Z",
+    "at": "2026-12-25T09:51:44Z",
     "by": "collect",
     "detail": "Collect read 7 page(s)",
     "pages": 0,
     "state": "ok"
    },
    {
-    "at": "2026-12-24T13:21:25Z",
+    "at": "2026-12-25T09:51:44Z",
     "by": "collect",
     "detail": "Collect read 7 page(s)",
     "pages": 0,
     "state": "ok"
    },
    {
-    "at": "2026-12-24T13:21:25Z",
-    "by": "collect",
-    "detail": "Collect read 7 page(s)",
-    "pages": 0,
-    "state": "ok"
-   },
-   {
-    "at": "2026-12-24T13:21:25Z",
+    "at": "2026-12-25T09:51:44Z",
     "by": "collect",
     "detail": "Collect read 8 page(s)",
     "pages": 0,
@@ -214,13 +214,6 @@
    }
   ],
   "tiktok": [
-   {
-    "at": "2026-12-14T16:52:06Z",
-    "by": "acceptance",
-    "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: altruisism \" curls doesnt matters \" #lion #lionking #lions…",
-    "pages": 1,
-    "state": "ok"
-   },
    {
     "at": "2026-12-15T12:56:29Z",
     "by": "collect",
@@ -283,34 +276,41 @@
     "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 67/100: vibeframes54 The latest episode of Georgie & Mandy's First…",
     "pages": 1,
     "state": "ok"
+   },
+   {
+    "at": "2026-12-25T09:51:44Z",
+    "by": "collect",
+    "detail": "Collect read 2 page(s)",
+    "pages": 0,
+    "state": "ok"
    }
   ]
  },
  "last": {
-  "instagram": "2026-12-24T12:43:22Z",
-  "meta_ads": "2026-12-24T13:21:25Z",
-  "tiktok": "2026-12-24T12:43:22Z"
+  "instagram": "2026-12-25T09:51:44Z",
+  "meta_ads": "2026-12-25T09:51:44Z",
+  "tiktok": "2026-12-25T09:51:44Z"
  },
  "outcomes": {
   "instagram": {
-   "at": "2026-12-24T12:43:22Z",
-   "by": "acceptance",
+   "at": "2026-12-25T09:51:44Z",
+   "by": "collect",
    "detail": "instagram: the site showed its login page, so the session in INSTAGRAM_LOGIN_SESSION was not accepted from this runner. The other captures (INSTAGRAM_SESSION_B64 and INSTAGRAM_COOKIES) were tried too and showed the login page as well. The saved profile harish_.1801 was clicked and the site still did not let it in (a password prompt is never filled in) ...",
-   "pages": 1,
+   "pages": 0,
    "state": "login_wall"
   },
   "meta_ads": {
-   "at": "2026-12-24T13:21:25Z",
+   "at": "2026-12-25T09:51:44Z",
    "by": "collect",
    "detail": "Collect read 8 page(s)",
    "pages": 0,
    "state": "ok"
   },
   "tiktok": {
-   "at": "2026-12-24T12:43:22Z",
-   "by": "acceptance",
-   "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 67/100: vibeframes54 The latest episode of Georgie & Mandy's First…",
-   "pages": 1,
+   "at": "2026-12-25T09:51:44Z",
+   "by": "collect",
+   "detail": "Collect read 2 page(s)",
+   "pages": 0,
    "state": "ok"
   }
  }

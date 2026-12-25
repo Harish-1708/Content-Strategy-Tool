@@ -1,5 +1,5 @@
 {
- "saved_at": "2026-12-25T06:08Z",
+ "saved_at": "2026-12-25T11:21Z",
  "decisions": {
   "IB-0004": {
    "decision": "",
@@ -99,24 +99,28 @@
    "notes": ""
   },
   "IB-0311": {
-   "decision": "",
-   "notes": ""
+   "decision": "use",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0316": {
-   "decision": "",
-   "notes": ""
+   "decision": "maybe",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0317": {
-   "decision": "",
-   "notes": ""
+   "decision": "maybe",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0335": {
    "decision": "",
    "notes": ""
   },
   "IB-0337": {
-   "decision": "",
-   "notes": ""
+   "decision": "use",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0340": {
    "decision": "use",
@@ -162,8 +166,9 @@
    "notes": ""
   },
   "IB-0383": {
-   "decision": "",
-   "notes": ""
+   "decision": "maybe",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0387": {
    "decision": "",
@@ -175,20 +180,23 @@
    "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0402": {
-   "decision": "",
-   "notes": ""
+   "decision": "use",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0417": {
-   "decision": "",
-   "notes": ""
+   "decision": "maybe",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0440": {
    "decision": "",
    "notes": ""
   },
   "IB-0441": {
-   "decision": "",
-   "notes": ""
+   "decision": "use",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0446": {
    "decision": "",
@@ -222,8 +230,9 @@
    "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0483": {
-   "decision": "",
-   "notes": ""
+   "decision": "use",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0495": {
    "decision": "",
@@ -246,8 +255,9 @@
    "notes": ""
   },
   "IB-0575": {
-   "decision": "",
-   "notes": ""
+   "decision": "use",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0656": {
    "decision": "",
@@ -301,8 +311,9 @@
    "notes": ""
   },
   "IB-0639": {
-   "decision": "",
-   "notes": ""
+   "decision": "use",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0673": {
    "decision": "",
@@ -325,8 +336,9 @@
    "notes": ""
   },
   "IB-0558": {
-   "decision": "",
-   "notes": ""
+   "decision": "maybe",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0601": {
    "decision": "",
@@ -337,12 +349,14 @@
    "notes": ""
   },
   "IB-0646": {
-   "decision": "",
-   "notes": ""
+   "decision": "maybe",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0650": {
-   "decision": "",
-   "notes": ""
+   "decision": "use",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0660": {
    "decision": "skip",
@@ -354,12 +368,14 @@
    "notes": ""
   },
   "IB-0697": {
-   "decision": "",
-   "notes": ""
+   "decision": "maybe",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0699": {
-   "decision": "",
-   "notes": ""
+   "decision": "maybe",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0702": {
    "decision": "",
@@ -374,8 +390,9 @@
    "notes": ""
   },
   "IB-0711": {
-   "decision": "",
-   "notes": ""
+   "decision": "use",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0714": {
    "decision": "",
@@ -434,12 +451,14 @@
    "notes": ""
   },
   "IB-0824": {
-   "decision": "",
-   "notes": ""
+   "decision": "use",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0828": {
-   "decision": "",
-   "notes": ""
+   "decision": "use",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0832": {
    "decision": "",
@@ -458,16 +477,18 @@
    "notes": ""
   },
   "IB-0838": {
-   "decision": "",
-   "notes": ""
+   "decision": "skip",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0845": {
    "decision": "",
    "notes": ""
   },
   "IB-0848": {
-   "decision": "",
-   "notes": ""
+   "decision": "skip",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0849": {
    "decision": "",
@@ -511,8 +532,9 @@
    "notes": ""
   },
   "IB-0874": {
-   "decision": "",
-   "notes": ""
+   "decision": "skip",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0882": {
    "decision": "",
@@ -541,16 +563,19 @@
    "notes": ""
   },
   "IB-0910": {
-   "decision": "",
-   "notes": ""
+   "decision": "use",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0913": {
-   "decision": "",
-   "notes": ""
+   "decision": "skip",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0915": {
-   "decision": "",
-   "notes": ""
+   "decision": "use",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0918": {
    "decision": "",
@@ -585,12 +610,14 @@
    "notes": ""
   },
   "IB-0890": {
-   "decision": "",
-   "notes": ""
+   "decision": "use",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0894": {
-   "decision": "",
-   "notes": ""
+   "decision": "use",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0961": {
    "decision": "use",
@@ -603,8 +630,9 @@
    "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0963": {
-   "decision": "",
-   "notes": ""
+   "decision": "maybe",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0964": {
    "decision": "skip",
@@ -746,8 +774,9 @@
    "notes": ""
   },
   "IB-1007": {
-   "decision": "",
-   "notes": ""
+   "decision": "maybe",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-1009": {
    "decision": "use",
@@ -764,8 +793,9 @@
    "decided_by": "AI: cohere/command-a-03-2025"
   },
   "IB-1068": {
-   "decision": "",
-   "notes": ""
+   "decision": "maybe",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-1071": {
    "decision": "use",
@@ -867,10 +897,32 @@
    "notes": ""
   },
   "IB-1118": {
+   "decision": "maybe",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
+  },
+  "IB-1117": {
+   "decision": "use",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
+  },
+  "IB-1142": {
    "decision": "",
    "notes": ""
   },
-  "IB-1117": {
+  "IB-1136": {
+   "decision": "",
+   "notes": ""
+  },
+  "IB-1137": {
+   "decision": "",
+   "notes": ""
+  },
+  "IB-1138": {
+   "decision": "",
+   "notes": ""
+  },
+  "IB-1140": {
    "decision": "",
    "notes": ""
   }

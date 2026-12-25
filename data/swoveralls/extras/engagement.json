@@ -1,11 +1,11 @@
 {
- "ads": 1679,
- "at": "2026-12-24T13:44:46Z",
+ "ads": 1739,
+ "at": "2026-12-25T10:19:12Z",
  "by_basis": {},
  "lines": [
-  "Public engagement matched to 0 of 1679 ad(s) (0% coverage); a proxy only.",
-  "Why: 950 of the 1679 ad(s) come from a Page that also has a collected post, but no ad repeats the words of a post (an ad is paid copy, a post is the Page's own caption), so there was nothing to carry a post's reactions to an ad.",
-  "Page-level signal (not a per-ad match): 5 Page(s) have both ads and 3+ collected posts; lululemon: 6 posts, median 1498 reactions / 1286.5 comments / 143 shares, 74 ad(s); swoveralls: 62 posts, median 108 reactions / 4 comments / 2 shares, 320 ad(s); gymshark: 9 posts, median 28 reactions / 0 comments / 1 shares, 132 ad(s); madepants: 3 posts, median 23 reactions / 15 comments / 0 shares, 153 ad(s); dollarshaveclub: 12 posts, median 2.5 reactions / 13 comments / 0 shares, 9 ad(s)",
+  "Public engagement matched to 0 of 1739 ad(s) (0% coverage); a proxy only.",
+  "Why: 989 of the 1739 ad(s) come from a Page that also has a collected post, but no ad repeats the words of a post (an ad is paid copy, a post is the Page's own caption), so there was nothing to carry a post's reactions to an ad.",
+  "Page-level signal (not a per-ad match): 5 Page(s) have both ads and 3+ collected posts; lululemon: 6 posts, median 1498 reactions / 1286.5 comments / 143 shares, 78 ad(s); swoveralls: 64 posts, median 108 reactions / 4 comments / 2.5 shares, 333 ad(s); gymshark: 11 posts, median 44 reactions / 0 comments / 2 shares, 136 ad(s); madepants: 3 posts, median 23 reactions / 15 comments / 0 shares, 158 ad(s); dollarshaveclub: 12 posts, median 2.5 reactions / 13 comments / 0 shares, 9 ad(s)",
   "Public engagement is a PROXY for resonance (reactions, comments, shares), not for conversion: a post people like is not necessarily a post that sold.",
   "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be.",
   "Ad run duration (days an ad has run in the public Ad Library) is a resonance proxy, not performance: advertisers tend to keep ads that work for them, but the Library shows no spend, sales or results."
@@ -16,7 +16,7 @@
  ],
  "page_level": [
   {
-   "ads": 74,
+   "ads": 78,
    "median_comments": 1286.5,
    "median_engagement": 4579.0,
    "median_reactions": 1498.0,
@@ -26,27 +26,27 @@
    "posts": 6
   },
   {
-   "ads": 320,
+   "ads": 333,
    "median_comments": 4.0,
-   "median_engagement": 109.0,
+   "median_engagement": 110.5,
    "median_reactions": 108.0,
-   "median_shares": 2.0,
+   "median_shares": 2.5,
    "own": true,
    "page": "swoveralls",
-   "posts": 62
+   "posts": 64
   },
   {
-   "ads": 132,
+   "ads": 136,
    "median_comments": 0,
-   "median_engagement": 33,
-   "median_reactions": 28,
-   "median_shares": 1,
+   "median_engagement": 61,
+   "median_reactions": 44,
+   "median_shares": 2,
    "own": false,
    "page": "gymshark",
-   "posts": 9
+   "posts": 11
   },
   {
-   "ads": 153,
+   "ads": 158,
    "median_comments": 15,
    "median_engagement": 72,
    "median_reactions": 23,
@@ -67,10 +67,10 @@
   }
  ],
  "run_duration": {
-  "ads": 1679,
+  "ads": 1739,
   "long_days": 30,
-  "long_runners": 1137,
-  "long_share": 0.6895,
+  "long_runners": 1186,
+  "long_share": 0.694,
   "longest": [
    {
     "days": 1148,
@@ -98,67 +98,67 @@
     "title": "Floral Monogram Personalized Canvas Tote Bag"
    }
   ],
-  "median_days": 62.0,
+  "median_days": 63.0,
   "own": {
-   "ads": 305,
-   "long_runners": 145,
+   "ads": 318,
+   "long_runners": 154,
    "median_days": 28.0,
    "own": true,
    "page": "Swoveralls"
   },
   "pages": [
    {
-    "ads": 305,
-    "long_runners": 145,
+    "ads": 318,
+    "long_runners": 154,
     "median_days": 28.0,
     "own": true,
     "page": "Swoveralls"
    },
    {
-    "ads": 153,
-    "long_runners": 152,
-    "median_days": 451.0,
+    "ads": 158,
+    "long_runners": 157,
+    "median_days": 452.5,
     "own": false,
     "page": "Madepants"
    },
    {
-    "ads": 141,
-    "long_runners": 66,
+    "ads": 145,
+    "long_runners": 68,
     "median_days": 26.0,
     "own": false,
     "page": "The Oodie"
    },
    {
-    "ads": 132,
-    "long_runners": 68,
-    "median_days": 74.0,
+    "ads": 136,
+    "long_runners": 72,
+    "median_days": 76.0,
     "own": false,
     "page": "Gymshark"
    },
    {
-    "ads": 126,
-    "long_runners": 62,
-    "median_days": 28.5,
+    "ads": 131,
+    "long_runners": 67,
+    "median_days": 30.0,
     "own": false,
     "page": "SKIMS"
    },
    {
-    "ads": 108,
-    "long_runners": 101,
+    "ads": 117,
+    "long_runners": 109,
     "median_days": 113.0,
     "own": false,
     "page": "SHEIN"
    },
    {
-    "ads": 74,
-    "long_runners": 58,
-    "median_days": 154.5,
+    "ads": 78,
+    "long_runners": 61,
+    "median_days": 156.0,
     "own": false,
     "page": "lululemon"
    },
    {
-    "ads": 34,
-    "long_runners": 32,
+    "ads": 37,
+    "long_runners": 35,
     "median_days": 69.0,
     "own": false,
     "page": "Meesho"
@@ -178,9 +178,9 @@
     "page": "SHEIN CURVE"
    },
    {
-    "ads": 22,
-    "long_runners": 22,
-    "median_days": 150.0,
+    "ads": 24,
+    "long_runners": 24,
+    "median_days": 150.5,
     "own": false,
     "page": "Mattel Creations"
    },
@@ -192,7 +192,7 @@
     "page": "Italian Shoes Company"
    }
   ],
-  "with_days": 1649
+  "with_days": 1709
  },
  "share": 0.0
 }

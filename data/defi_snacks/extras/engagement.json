@@ -1,17 +1,17 @@
 {
- "ads": 1479,
- "at": "2026-12-24T13:44:46Z",
+ "ads": 1539,
+ "at": "2026-12-25T10:19:12Z",
  "by_basis": {
-  "words": 12
+  "words": 14
  },
  "lines": [
-  "Public engagement matched to 12 of 1479 ad(s) (1% coverage); a proxy only.",
-  "Page-level signal (not a per-ad match): 2 Page(s) have both ads and 3+ collected posts; chobani: 7 posts, median 99 reactions / 149 comments / 2 shares, 3 ad(s); theconsciousbar: 14 posts, median 28 reactions / 0 comments / 0 shares, 39 ad(s)",
+  "Public engagement matched to 14 of 1539 ad(s) (1% coverage); a proxy only.",
+  "Page-level signal (not a per-ad match): 2 Page(s) have both ads and 3+ collected posts; chobani: 7 posts, median 99 reactions / 149 comments / 2 shares, 3 ad(s); theconsciousbar: 15 posts, median 28 reactions / 0 comments / 0 shares, 44 ad(s)",
   "Public engagement is a PROXY for resonance (reactions, comments, shares), not for conversion: a post people like is not necessarily a post that sold.",
   "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be.",
   "Ad run duration (days an ad has run in the public Ad Library) is a resonance proxy, not performance: advertisers tend to keep ads that work for them, but the Library shows no spend, sales or results."
  ],
- "matched": 12,
+ "matched": 14,
  "own_keys": [
   "defisnacks"
  ],
@@ -27,31 +27,31 @@
    "posts": 7
   },
   {
-   "ads": 0,
-   "median_comments": 2.0,
-   "median_engagement": 70.0,
-   "median_reactions": 69.0,
-   "median_shares": 1.0,
-   "own": true,
-   "page": "defisnacks",
-   "posts": 58
-  },
-  {
-   "ads": 39,
-   "median_comments": 0.0,
-   "median_engagement": 33.0,
-   "median_reactions": 28.0,
-   "median_shares": 0.0,
+   "ads": 44,
+   "median_comments": 0,
+   "median_engagement": 33,
+   "median_reactions": 28,
+   "median_shares": 0,
    "own": false,
    "page": "theconsciousbar",
-   "posts": 14
+   "posts": 15
+  },
+  {
+   "ads": 0,
+   "median_comments": 2,
+   "median_engagement": 69,
+   "median_reactions": 14,
+   "median_shares": 1,
+   "own": true,
+   "page": "defisnacks",
+   "posts": 61
   }
  ],
  "run_duration": {
-  "ads": 1479,
+  "ads": 1539,
   "long_days": 30,
-  "long_runners": 1247,
-  "long_share": 0.8431,
+  "long_runners": 1296,
+  "long_share": 0.8421,
   "longest": [
    {
     "days": 1282,
@@ -79,13 +79,13 @@
     "title": "Direct Local Manufacturer of your Packaging Requirements. Industrial Crates, Jer"
    }
   ],
-  "median_days": 102.0,
+  "median_days": 103.0,
   "own": {},
   "pages": [
    {
-    "ads": 165,
-    "long_runners": 165,
-    "median_days": 114.0,
+    "ads": 170,
+    "long_runners": 170,
+    "median_days": 122.5,
     "own": false,
     "page": "Liquid Death"
    },
@@ -97,32 +97,39 @@
     "page": "Graza"
    },
    {
-    "ads": 90,
-    "long_runners": 90,
+    "ads": 96,
+    "long_runners": 96,
     "median_days": 286.0,
     "own": false,
     "page": "Troovy Foods"
    },
    {
-    "ads": 88,
-    "long_runners": 84,
+    "ads": 92,
+    "long_runners": 88,
     "median_days": 254.0,
     "own": false,
     "page": "SnackCrate"
    },
    {
-    "ads": 83,
-    "long_runners": 74,
-    "median_days": 61.0,
+    "ads": 89,
+    "long_runners": 75,
+    "median_days": 59.0,
     "own": false,
     "page": "The Whole Truth Foods"
    },
    {
-    "ads": 74,
-    "long_runners": 74,
-    "median_days": 348.0,
+    "ads": 79,
+    "long_runners": 79,
+    "median_days": 349.0,
     "own": false,
     "page": "Hungryroot"
+   },
+   {
+    "ads": 44,
+    "long_runners": 44,
+    "median_days": 125.0,
+    "own": false,
+    "page": "The Conscious Bar"
    },
    {
     "ads": 42,
@@ -139,15 +146,8 @@
     "page": "Tropical Smoothie Cafe"
    },
    {
-    "ads": 39,
-    "long_runners": 39,
-    "median_days": 125.0,
-    "own": false,
-    "page": "The Conscious Bar"
-   },
-   {
-    "ads": 26,
-    "long_runners": 26,
+    "ads": 29,
+    "long_runners": 29,
     "median_days": 169.0,
     "own": false,
     "page": "Howdysnax"
@@ -167,7 +167,7 @@
     "page": "Meta for Business"
    }
   ],
-  "with_days": 1479
+  "with_days": 1539
  },
  "share": 0.01
 }

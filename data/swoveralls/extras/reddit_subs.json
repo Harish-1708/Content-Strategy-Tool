@@ -2,17 +2,22 @@
  "Fashion": {
   "dropped": 0,
   "kept": 0,
-  "last": "2026-12-24"
+  "last": "2026-12-25"
  },
  "MaleFashion": {
   "dropped": 0,
   "kept": 0,
-  "last": "2026-12-24"
+  "last": "2026-12-25"
+ },
+ "Sneakerheads": {
+  "dropped": 0,
+  "kept": 0,
+  "last": "2026-12-25"
  },
  "Streetwear": {
   "dropped": 0,
   "kept": 0,
-  "last": "2026-12-24"
+  "last": "2026-12-25"
  },
  "SustainableFashion": {
   "dropped": 0,

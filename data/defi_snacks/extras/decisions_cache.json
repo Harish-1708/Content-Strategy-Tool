@@ -1,5 +1,5 @@
 {
- "saved_at": "2026-12-25T06:08Z",
+ "saved_at": "2026-12-25T11:21Z",
  "decisions": {
   "IB-0007": {
    "decision": "",
@@ -18,8 +18,9 @@
    "notes": ""
   },
   "IB-0038": {
-   "decision": "",
-   "notes": ""
+   "decision": "use",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0041": {
    "decision": "",
@@ -34,8 +35,9 @@
    "notes": ""
   },
   "IB-0060": {
-   "decision": "",
-   "notes": ""
+   "decision": "use",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0071": {
    "decision": "",
@@ -216,8 +218,9 @@
    "notes": ""
   },
   "IB-0372": {
-   "decision": "",
-   "notes": ""
+   "decision": "skip",
+   "notes": "",
+   "decided_by": "AI: zhipu/glm-4.5-flash"
   },
   "IB-0376": {
    "decision": "",
@@ -365,8 +368,9 @@
    "notes": ""
   },
   "IB-0521": {
-   "decision": "",
-   "notes": ""
+   "decision": "use",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0557": {
    "decision": "",
@@ -377,8 +381,9 @@
    "notes": ""
   },
   "IB-0589": {
-   "decision": "",
-   "notes": ""
+   "decision": "use",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-0595": {
    "decision": "",
@@ -466,8 +471,9 @@
    "notes": ""
   },
   "IB-0672": {
-   "decision": "",
-   "notes": ""
+   "decision": "use",
+   "notes": "",
+   "decided_by": "AI: zhipu/glm-4.5-flash"
   },
   "IB-0675": {
    "decision": "",
@@ -506,8 +512,9 @@
    "notes": ""
   },
   "IB-0728": {
-   "decision": "",
-   "notes": ""
+   "decision": "skip",
+   "notes": "",
+   "decided_by": "AI: zhipu/glm-4.5-flash"
   },
   "IB-0730": {
    "decision": "",
@@ -569,10 +576,6 @@
    "decision": "",
    "notes": ""
   },
-  "IB-0835": {
-   "decision": "",
-   "notes": ""
-  },
   "IB-0846": {
    "decision": "",
    "notes": ""
@@ -611,8 +614,9 @@
    "decided_by": "AI: ovh/Mistral-Small-3.2-24B-Instruct-2506"
   },
   "IB-0917": {
-   "decision": "",
-   "notes": ""
+   "decision": "skip",
+   "notes": "",
+   "decided_by": "AI: zhipu/glm-4.5-flash"
   },
   "IB-0918": {
    "decision": "use",
@@ -656,12 +660,14 @@
    "notes": ""
   },
   "IB-0939": {
-   "decision": "",
-   "notes": ""
+   "decision": "use",
+   "notes": "",
+   "decided_by": "AI: zhipu/glm-4.5-flash"
   },
   "IB-0940": {
-   "decision": "",
-   "notes": ""
+   "decision": "use",
+   "notes": "",
+   "decided_by": "AI: ovh/gpt-oss-20b"
   },
   "IB-0941": {
    "decision": "",
@@ -775,8 +781,9 @@
    "decided_by": "AI: cohere/command-a-03-2025"
   },
   "IB-1108": {
-   "decision": "",
-   "notes": ""
+   "decision": "use",
+   "notes": "",
+   "decided_by": "AI: ovh/gpt-oss-20b"
   },
   "IB-1112": {
    "decision": "",
@@ -805,8 +812,9 @@
    "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-1078": {
-   "decision": "",
-   "notes": ""
+   "decision": "use",
+   "notes": "",
+   "decided_by": "AI: zhipu/glm-4.5-flash"
   },
   "IB-1080": {
    "decision": "",
@@ -818,8 +826,9 @@
    "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-1086": {
-   "decision": "",
-   "notes": ""
+   "decision": "skip",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-1093": {
    "decision": "",
@@ -1274,6 +1283,42 @@
    "notes": ""
   },
   "IB-1364": {
+   "decision": "",
+   "notes": ""
+  },
+  "IB-1391": {
+   "decision": "",
+   "notes": ""
+  },
+  "IB-1399": {
+   "decision": "",
+   "notes": ""
+  },
+  "IB-1411": {
+   "decision": "",
+   "notes": ""
+  },
+  "IB-1413": {
+   "decision": "",
+   "notes": ""
+  },
+  "IB-1394": {
+   "decision": "",
+   "notes": ""
+  },
+  "IB-1412": {
+   "decision": "",
+   "notes": ""
+  },
+  "IB-1390": {
+   "decision": "",
+   "notes": ""
+  },
+  "IB-1397": {
+   "decision": "",
+   "notes": ""
+  },
+  "IB-1398": {
    "decision": "",
    "notes": ""
   }

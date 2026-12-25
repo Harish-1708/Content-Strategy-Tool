@@ -1,5 +1,59 @@
 {
  "rows": {
+  "IB-0038": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-25T10:23:46Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "use",
+    "reason": "Protein‑bar flavor showcase aligns with functional snack product development",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-25T10:23:46Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "use",
+     "reason": "Protein‑bar flavor showcase aligns with functional snack product development",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0060": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-25T10:23:46Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.87,
+    "decision": "use",
+    "reason": "Superfood snack box ad matches Defi Snacks’ health‑forward messaging and product format",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-25T10:23:46Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.87,
+     "decision": "use",
+     "reason": "Superfood snack box ad matches Defi Snacks’ health‑forward messaging and product format",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0267": {
    "ai_decided": true,
    "current": {
@@ -54,6 +108,33 @@
    ],
    "human": false
   },
+  "IB-0372": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: zhipu/glm-4.5-flash",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-25T10:23:46Z",
+    "by": "AI: zhipu/glm-4.5-flash",
+    "confidence": 0.85,
+    "decision": "skip",
+    "reason": "The post is about a chocolate cake recipe that doesn't feature or relate to protein snacks like Defi Snacks.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-25T10:23:46Z",
+     "by": "AI: zhipu/glm-4.5-flash",
+     "confidence": 0.85,
+     "decision": "skip",
+     "reason": "The post is about a chocolate cake recipe that doesn't feature or relate to protein snacks like Defi Snacks.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0437": {
    "ai_decided": true,
    "current": {
@@ -81,6 +162,60 @@
    ],
    "human": false
   },
+  "IB-0521": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-25T10:23:46Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "use",
+    "reason": "Purpose‑driven snack narrative aligns with Defi Snacks’ functional, mission‑focused positioning",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-25T10:23:46Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "use",
+     "reason": "Purpose‑driven snack narrative aligns with Defi Snacks’ functional, mission‑focused positioning",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0589": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-25T10:23:46Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Functional chocolate with adaptogens directly parallels Defi Snacks’ potential functional‑food angle",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-25T10:23:46Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Functional chocolate with adaptogens directly parallels Defi Snacks’ potential functional‑food angle",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0613": {
    "ai_decided": true,
    "current": {
@@ -103,6 +238,60 @@
      "confidence": 0.85,
      "decision": "use",
      "reason": "High relevance and engagement, highlights protein content, fitting brand’s health-focused messaging.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0672": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: zhipu/glm-4.5-flash",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-25T10:23:46Z",
+    "by": "AI: zhipu/glm-4.5-flash",
+    "confidence": 0.95,
+    "decision": "use",
+    "reason": "This TikTok post directly features Defi Snacks in a high-protein recipe, demonstrating how to use their products in appealing content.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-25T10:23:46Z",
+     "by": "AI: zhipu/glm-4.5-flash",
+     "confidence": 0.95,
+     "decision": "use",
+     "reason": "This TikTok post directly features Defi Snacks in a high-protein recipe, demonstrating how to use their products in appealing content.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0728": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: zhipu/glm-4.5-flash",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-25T10:23:46Z",
+    "by": "AI: zhipu/glm-4.5-flash",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "The post is about a viral challenge format that doesn't relate to Defi Snacks' product positioning or messaging.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-25T10:23:46Z",
+     "by": "AI: zhipu/glm-4.5-flash",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "The post is about a viral challenge format that doesn't relate to Defi Snacks' product positioning or messaging.",
      "source": "ai"
     }
    ],
@@ -243,6 +432,33 @@
    ],
    "human": false
   },
+  "IB-0917": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: zhipu/glm-4.5-flash",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-25T10:23:46Z",
+    "by": "AI: zhipu/glm-4.5-flash",
+    "confidence": 0.85,
+    "decision": "skip",
+    "reason": "The ad focuses on gut health supplements and enzymes, which is unrelated to Defi Snacks' protein snack positioning.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-25T10:23:46Z",
+     "by": "AI: zhipu/glm-4.5-flash",
+     "confidence": 0.85,
+     "decision": "skip",
+     "reason": "The ad focuses on gut health supplements and enzymes, which is unrelated to Defi Snacks' protein snack positioning.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0918": {
    "ai_decided": true,
    "current": {
@@ -265,6 +481,60 @@
      "confidence": 0.85,
      "decision": "use",
      "reason": "A trail-snack lifestyle narrative aligns well with Defi Snacks' active and health-conscious branding.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0939": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: zhipu/glm-4.5-flash",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-25T10:23:46Z",
+    "by": "AI: zhipu/glm-4.5-flash",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "The 'secret recipe' format is highly relevant for showcasing Defi Snacks as a key ingredient in popular snacks.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-25T10:23:46Z",
+     "by": "AI: zhipu/glm-4.5-flash",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "The 'secret recipe' format is highly relevant for showcasing Defi Snacks as a key ingredient in popular snacks.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0940": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: ovh/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-25T10:23:46Z",
+    "by": "AI: ovh/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Ranking protein sources for fullness directly supports Defi Snacks’ protein‑snack positioning.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-25T10:23:46Z",
+     "by": "AI: ovh/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Ranking protein sources for fullness directly supports Defi Snacks’ protein‑snack positioning.",
      "source": "ai"
     }
    ],
@@ -482,6 +752,33 @@
    ],
    "human": false
   },
+  "IB-1078": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: zhipu/glm-4.5-flash",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-25T10:23:46Z",
+    "by": "AI: zhipu/glm-4.5-flash",
+    "confidence": 0.95,
+    "decision": "use",
+    "reason": "This post directly positions snacks as energy-boosting tools for high-performance personas, which aligns perfectly with Defi Snacks' positioning.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-25T10:23:46Z",
+     "by": "AI: zhipu/glm-4.5-flash",
+     "confidence": 0.95,
+     "decision": "use",
+     "reason": "This post directly positions snacks as energy-boosting tools for high-performance personas, which aligns perfectly with Defi Snacks' positioning.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1084": {
    "ai_decided": true,
    "current": {
@@ -509,6 +806,33 @@
    ],
    "human": false
   },
+  "IB-1086": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-25T10:23:46Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Low‑calorie recipe video is unrelated to snack‑brand content",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-25T10:23:46Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Low‑calorie recipe video is unrelated to snack‑brand content",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1107": {
    "ai_decided": true,
    "current": {
@@ -531,6 +855,33 @@
      "confidence": 0.85,
      "decision": "use",
      "reason": "Positioning as a 'daily partner' for health goals matches Defi Snacks' potential messaging.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1108": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: ovh/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-25T10:23:46Z",
+    "by": "AI: ovh/gpt-oss-20b",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "Flavor choice framing with trending slang aligns with Defi Snacks’ flavor marketing strategy.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-25T10:23:46Z",
+     "by": "AI: ovh/gpt-oss-20b",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "Flavor choice framing with trending slang aligns with Defi Snacks’ flavor marketing strategy.",
      "source": "ai"
     }
    ],
@@ -1536,5 +1887,5 @@
    "human": false
   }
  },
- "updated": "2026-12-24T13:49:05Z"
+ "updated": "2026-12-25T10:23:46Z"
 }

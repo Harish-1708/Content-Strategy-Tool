@@ -1,12 +1,12 @@
 {
- "at": "2026-12-24T13:44:46Z",
+ "at": "2026-12-25T10:19:12Z",
  "label": "PUBLIC-ENGAGEMENT PROXY, a RESONANCE PROXY, NOT PERFORMANCE (reactions, comments and shares on public posts, weighted 1:2:3 in the engagement score, not adjusted for how big a Page's audience is; and how long ads have run in the public Ad Library): it says what people react to and what advertisers keep running, NOT what sold; no spend, conversion or sales figure is used or made up. A real Meta Ads Manager export is read when the owner uploads one to imports/<brand>-ad-results.csv",
  "lines": [
-  "Per-ad matching is too thin to learn from (12 of 1479 ads matched by the strict rules; nothing loose is used): the lesson below comes from page-level baselines instead.",
-  "Own Page (defisnacks, 58 posts): median 69 reactions / 2 comments / 1 shares; the strongest compared Page (chobani, 7 posts) has a median of 99 reactions, so the own Page sits below it.",
-  "Weighted engagement per post (reactions + 2 x comments + 3 x shares, the median): own Page 70 against 403 for the strongest compared Page.",
+  "Per-ad matching is too thin to learn from (14 of 1539 ads matched by the strict rules; nothing loose is used): the lesson below comes from page-level baselines instead.",
+  "Own Page (defisnacks, 61 posts): median 14 reactions / 2 comments / 1 shares; the strongest compared Page (chobani, 7 posts) has a median of 99 reactions, so the own Page sits below it.",
+  "Weighted engagement per post (reactions + 2 x comments + 3 x shares, the median): own Page 69 against 403 for the strongest compared Page.",
   "Lesson (a proxy): the compared Pages get more reactions per post: study their post format and caption shape before the next concepts.",
-  "Ad run duration (public Ad Library; a resonance proxy, not performance): 1479 of 1479 ads carry a run length; median 102 days; 1247 (84%) have run 30+ days, which advertisers tend to do with ads that work for them (no spend or sales is shown by the Library).",
+  "Ad run duration (public Ad Library; a resonance proxy, not performance): 1539 of 1539 ads carry a run length; median 103 days; 1296 (84%) have run 30+ days, which advertisers tend to do with ads that work for them (no spend or sales is shown by the Library).",
   "Longest-running compared ads (study the format, never copy): Nexpak Packaging - Your Container Packaging Solution 1282 days: Direct Local Manufacturer of your Packaging Requirements. Industrial Crates, Jer; Nexpak Packaging - Your Container Packaging Solution 1282 days: Direct Local Manufacturer of your Packaging Requirements. Industrial Crates, Jer; Nexpak Packaging - Your Container Packaging Solution 1282 days: Direct Local Manufacturer of your Packaging Requirements. Industrial Crates, Jer"
  ],
  "others": [
@@ -21,38 +21,38 @@
    "posts": 7
   },
   {
-   "ads": 39,
-   "median_comments": 0.0,
-   "median_engagement": 33.0,
-   "median_reactions": 28.0,
-   "median_shares": 0.0,
+   "ads": 44,
+   "median_comments": 0,
+   "median_engagement": 33,
+   "median_reactions": 28,
+   "median_shares": 0,
    "own": false,
    "page": "theconsciousbar",
-   "posts": 14
+   "posts": 15
   }
  ],
  "own": {
   "ads": 0,
-  "median_comments": 2.0,
-  "median_engagement": 70.0,
-  "median_reactions": 69.0,
-  "median_shares": 1.0,
+  "median_comments": 2,
+  "median_engagement": 69,
+  "median_reactions": 14,
+  "median_shares": 1,
   "own": true,
   "page": "defisnacks",
-  "posts": 58
+  "posts": 61
  },
  "per_ad": {
-  "ads": 1479,
-  "matched": 12,
-  "share": 0.0081,
+  "ads": 1539,
+  "matched": 14,
+  "share": 0.0091,
   "thin": true
  },
  "retention": {},
  "run_duration": {
-  "ads": 1479,
+  "ads": 1539,
   "long_days": 30,
-  "long_runners": 1247,
-  "long_share": 0.8431,
+  "long_runners": 1296,
+  "long_share": 0.8421,
   "longest": [
    {
     "days": 1282,
@@ -80,13 +80,13 @@
     "title": "Direct Local Manufacturer of your Packaging Requirements. Industrial Crates, Jer"
    }
   ],
-  "median_days": 102.0,
+  "median_days": 103.0,
   "own": {},
   "pages": [
    {
-    "ads": 165,
-    "long_runners": 165,
-    "median_days": 114.0,
+    "ads": 170,
+    "long_runners": 170,
+    "median_days": 122.5,
     "own": false,
     "page": "Liquid Death"
    },
@@ -98,32 +98,39 @@
     "page": "Graza"
    },
    {
-    "ads": 90,
-    "long_runners": 90,
+    "ads": 96,
+    "long_runners": 96,
     "median_days": 286.0,
     "own": false,
     "page": "Troovy Foods"
    },
    {
-    "ads": 88,
-    "long_runners": 84,
+    "ads": 92,
+    "long_runners": 88,
     "median_days": 254.0,
     "own": false,
     "page": "SnackCrate"
    },
    {
-    "ads": 83,
-    "long_runners": 74,
-    "median_days": 61.0,
+    "ads": 89,
+    "long_runners": 75,
+    "median_days": 59.0,
     "own": false,
     "page": "The Whole Truth Foods"
    },
    {
-    "ads": 74,
-    "long_runners": 74,
-    "median_days": 348.0,
+    "ads": 79,
+    "long_runners": 79,
+    "median_days": 349.0,
     "own": false,
     "page": "Hungryroot"
+   },
+   {
+    "ads": 44,
+    "long_runners": 44,
+    "median_days": 125.0,
+    "own": false,
+    "page": "The Conscious Bar"
    },
    {
     "ads": 42,
@@ -140,15 +147,8 @@
     "page": "Tropical Smoothie Cafe"
    },
    {
-    "ads": 39,
-    "long_runners": 39,
-    "median_days": 125.0,
-    "own": false,
-    "page": "The Conscious Bar"
-   },
-   {
-    "ads": 26,
-    "long_runners": 26,
+    "ads": 29,
+    "long_runners": 29,
     "median_days": 169.0,
     "own": false,
     "page": "Howdysnax"
@@ -168,6 +168,6 @@
     "page": "Meta for Business"
    }
   ],
-  "with_days": 1479
+  "with_days": 1539
  }
 }
