@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   merge:
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.conclusion != 'cancelled' && contains(fromJSON('["success","failure"]'), github.event.workflow_run.conclusion)) }}          # FOLLOW-UP 65 item 6: a cancelled push run (the older push of a package pushed in parts) never starts a merge. AUDIT-FIX W22: only a Tests run that ENDED success or failure starts one (not cancelled, skipped, neutral or stale)
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.head_branch == 'main' && (contains(fromJSON('["success","failure"]'), github.event.workflow_run.conclusion) || (github.event.workflow_run.conclusion == 'cancelled' && github.event.workflow_run.event == 'workflow_dispatch'))) }}          # FOLLOW-UP 65 item 6: a cancelled push run (the older push of a package pushed in parts) never starts a merge. AUDIT-FIX W22: only a Tests run that ENDED success or failure starts one (not cancelled, skipped, neutral or stale)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -199,6 +199,43 @@ jobs:
           open("catchmap-state.txt", "w").write("noop" if not files else "partial" if (missing or problems) else "identical" if unchanged else "merged")
           if files:
               print(f"CATCH MAP RESULT: MERGED {len(files)} slice file(s) from Tests #{os.environ['RUN_NUM']}: {len(merged)} bug(s) mapped to the test file that catches each ({before} before)" + (" (this Tests run was already merged earlier: the same maps were applied again, nothing new)" if same else ""))
+          PY
+
+      - name: Merge the main slices' catch maps (ANSWERS G N20)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id || inputs.run_id }}
+        shell: bash
+        run: |
+          set +e
+          # ANSWERS G N20 (Tests #1705): the 12 main slices now save which test file caught each bug; merged here into the same catch_map.json (their ids are their own), so the next full run starts each check there
+          [ -z "$RUN_ID" ] && { echo "main catch maps: no Tests run named: nothing to merge for the main slices"; exit 0; }
+          mkdir -p main-slices
+          gh run download "$RUN_ID" -p 'sabotage-slice-*' -D main-slices > main-download.log 2>&1 || { echo "main catch maps: none downloaded ($(tail -1 main-download.log)); the main slices of this run saved no catch map"; exit 0; }
+          python3 - <<'PY' 2>&1 | bash .github/scripts/result-first-tee.sh
+          import glob, json
+          path = "tests/sabotage/catch_map.json"
+          merged = json.load(open(path)) if glob.glob(path) else {}
+          before = dict(merged)
+          files = sorted(glob.glob("main-slices/*/catch_map.json"))
+          added = 0
+          for f in files:
+              try:
+                  data = json.load(open(f))
+              except (OSError, ValueError):
+                  print(f"main catch maps: {f} could not be read: left out")
+                  continue
+              for bug, test in (data.items() if isinstance(data, dict) else []):
+                  if isinstance(bug, str) and isinstance(test, str) and test.startswith("tests/") and merged.get(bug) != test:
+                      merged[bug] = test
+                      added += 1
+          if merged != before:
+              json.dump(merged, open(path, "w"), indent=1, sort_keys=True)
+              state = open("catchmap-state.txt").read().strip() if glob.glob("catchmap-state.txt") else "none"
+              if state in ("notice", "noop", "identical", "none"):
+                  open("catchmap-state.txt", "w").write("merged")
+          print(f"CATCH MAP MAIN: {len(files)} main slice catch map(s) read; {added} entr(y/ies) added or changed; {len(merged)} bug(s) mapped in all")
           PY
 
       - name: Save the data and give the verdict

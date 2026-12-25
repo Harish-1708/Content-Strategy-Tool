@@ -450,6 +450,7 @@ jobs:
           SABOTAGE_CHUNK: ${{ matrix.chunk }}
           SABOTAGE_WORKERS: "4"
           SABOTAGE_SLICE_JSON: slice-out/slice.json
+          SABOTAGE_DEADLINE_MINUTES: "300"          # ANSWERS G N20 (Tests #1705: every main slice hit the 345-minute limit and left no counts): no new check starts after 300 minutes, so the slice ends itself with its counts and catch map
         run: |
           set -u
           python tests/sabotage/run_sabotage.py 2>&1 | bash .github/scripts/result-first-tee.sh
@@ -459,7 +460,7 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: sabotage-slice-${{ strategy.job-index }}
-          path: slice-out/slice.json
+          path: slice-out/          # ANSWERS G N20: slice.json (written after every check) and catch_map.json (which test file caught each bug)
           if-no-files-found: warn
           retention-days: 7
       - name: Result guard (a step stopped by its time limit, a failure or a cancel still leaves a RESULT line)
@@ -535,11 +536,14 @@ jobs:
           print(f"GRAND TOTAL (observatory): {len(obs)} of 8 slice(s) reported; {otried} deliberate bug(s) tried, {ocaught} caught, {otried - ocaught} not caught or broken")
           if len(obs) < 8:
               print(f"  OBSERVATORY: {8 - len(obs)} slice(s) left NO counts (crashed or never started): their bugs are UNKNOWN, not zero; the totals above are partial and this run does not count as complete")
+          partial = [r for r in rows if r.get("finished") is False or (r.get("queued") or 0) > r["tried"]]          # ANSWERS G N20: a slice stopped by a time limit leaves the counts it had; they are named PARTIAL, never complete
           for r in rows:
-              print(f"  slice {r['slice']}: {r['caught']} of {r['tried']} caught" + ("" if r["started"] else " (PENDING / NO VERDICT: its checks had not started when the totals ran)"))
+              print(f"  slice {r['slice']}: {r['caught']} of {r['tried']} caught" + (f" of {r['queued']} queued: PARTIAL, {r['queued'] - r['tried']} not tried (time limit), NOT verified" if r in partial else "") + ("" if r["started"] else " (PENDING / NO VERDICT: its checks had not started when the totals ran)"))
+          if partial:
+              print(f"  MAIN PARTIAL: {len(partial)} slice(s) stopped before all their checks ran; the catch map those slices saved makes the next full run start each check at the file that caught it")
           if len(rows) < 12:
               print(f"  {12 - len(rows)} slice(s) left no counts at all: they did not get as far as the checks")
-          if never or len(rows) < 12 or caught != tried or len(obs) < 8 or ocaught != otried:
+          if never or partial or len(rows) < 12 or caught != tried or len(obs) < 8 or ocaught != otried:
               raise SystemExit(1)
           PY
       - name: Result guard (a step stopped by its time limit, a failure or a cancel still leaves a RESULT line)
