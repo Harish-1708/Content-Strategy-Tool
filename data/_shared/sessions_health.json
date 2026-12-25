@@ -1,7 +1,7 @@
 {
   "boss": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-24T12:51:52Z",
+    "checked_at": "2026-12-25T11:54:57Z",
     "days_left": "",
     "evidence": {},
     "expires_on": "",
@@ -13,11 +13,11 @@
   },
   "facebook": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-24T12:51:52Z",
-    "days_left": 359,
+    "checked_at": "2026-12-25T11:54:57Z",
+    "days_left": 358,
     "evidence": {
       "body_ids": [
-        "mount_0_0_e0",
+        "mount_0_0_3U",
         "caa_button_no_script__R_1kkqtmappb6am_",
         "caa_button_no_script__R_hlkqtmappb6am_",
         "ssr-finished-successfully",
@@ -51,7 +51,7 @@
         "xs"
       ],
       "fetched_with": "browser",
-      "html_chars": 393656,
+      "html_chars": 392913,
       "html_truncated": false,
       "landed": "https://www.facebook.com/",
       "logged_in_found": [],
@@ -87,23 +87,23 @@
   },
   "instagram": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-24T12:55:35Z",
-    "days_left": 364,
+    "checked_at": "2026-12-25T11:54:57Z",
+    "days_left": 362,
     "evidence": {
       "fetched_with": "browser (rendered page, stored cookies)",
       "landed": "https://www.instagram.com/"
     },
-    "expires_on": "2027-12-24",
-    "proved_on": "2026-12-24T12:55:35Z",
-    "proved_via": "browser",
-    "reason": "the rendered Instagram page, loaded with the stored cookies, showed a logged-in state (check 1) [session read from the secret INSTAGRAM_LOGIN_SESSION]",
-    "state": "ACCEPTED",
+    "expires_on": "2027-12-23",
+    "proved_on": "",
+    "proved_via": "",
+    "reason": "the rendered Instagram page, loaded with the stored cookies, showed its login wall: the stored session was not accepted; capture a new one [session read from the secret INSTAGRAM_SESSION_B64]",
+    "state": "REJECTED",
     "unconfirmed_streak": 0
   },
   "linkedin": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-24T12:51:52Z",
-    "days_left": 322,
+    "checked_at": "2026-12-25T11:54:57Z",
+    "days_left": 321,
     "evidence": {
       "body_ids": [],
       "cookies_back": [],
@@ -167,8 +167,8 @@
   },
   "reddit": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-24T12:51:52Z",
-    "days_left": 159,
+    "checked_at": "2026-12-25T11:54:57Z",
+    "days_left": 158,
     "evidence": {
       "body_ids": [
         "shreddit-skip-link",
@@ -221,7 +221,7 @@
         "token_v2"
       ],
       "fetched_with": "browser",
-      "html_chars": 428181,
+      "html_chars": 428143,
       "html_truncated": false,
       "landed": "https://www.reddit.com/settings/",
       "logged_in_found": [
@@ -249,7 +249,7 @@
       "worker_error": ""
     },
     "expires_on": "2027-06-02",
-    "proved_on": "2026-12-24T12:51:52Z",
+    "proved_on": "2026-12-25T11:54:57Z",
     "proved_via": "browser",
     "reason": "the platform's own page showed a logged-in state [session read from the secret REDDIT_SESSION_B64]",
     "state": "ACCEPTED",
@@ -257,14 +257,14 @@
   },
   "tiktok": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-24T12:51:52Z",
-    "days_left": 138,
+    "checked_at": "2026-12-25T11:54:57Z",
+    "days_left": 137,
     "evidence": {
       "fetched_with": "browser (rendered page, stored cookies)",
       "landed": "https://www.tiktok.com/"
     },
     "expires_on": "2027-05-11",
-    "proved_on": "2026-12-24T12:51:52Z",
+    "proved_on": "2026-12-25T11:54:57Z",
     "proved_via": "browser",
     "reason": "the rendered TikTok page, loaded with the stored cookies, showed a logged-in state (check 1) [session read from the secret TIKTOK_SESSION_B64]",
     "state": "ACCEPTED",
@@ -272,8 +272,8 @@
   },
   "x": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-24T12:51:52Z",
-    "days_left": 322,
+    "checked_at": "2026-12-25T11:54:57Z",
+    "days_left": 321,
     "evidence": {
       "body_ids": [
         "challenge-error-text"
@@ -306,7 +306,7 @@
         "twid"
       ],
       "fetched_with": "browser",
-      "html_chars": 47533,
+      "html_chars": 47540,
       "html_truncated": false,
       "landed": "https://x.com/home",
       "logged_in_found": [],
@@ -343,7 +343,7 @@
   },
   "xiaohongshu": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-24T12:51:52Z",
+    "checked_at": "2026-12-25T11:54:57Z",
     "days_left": "",
     "evidence": {},
     "expires_on": "",
