@@ -77,6 +77,13 @@
    "last_run": "2026-12-17",
    "runs": 1
   },
+  "build your own snack pack prompt where viewers comment their ideal flavor combo and the br": {
+   "angle": "Build-your-own snack pack prompt where viewers comment their ideal flavor combo and the brand assembles it on screen",
+   "gathered": 125,
+   "kept": 0,
+   "last_run": "2026-12-25",
+   "runs": 1
+  },
   "clean label crunch check show the defi ingredient list then a slow bite emphasizing no jun": {
    "angle": "Clean-label crunch check: show the DEFI ingredient list, then a slow bite, emphasizing no junk and fitness-friendly macr",
    "gathered": 40,
@@ -117,6 +124,13 @@
    "gathered": 0,
    "kept": 0,
    "last_run": "2026-12-18",
+   "runs": 1
+  },
+  "equates the snack with a satisfying micro action by pairing a bubble wrap pop with the bit": {
+   "angle": "Equates the snack with a satisfying micro-action by pairing a bubble-wrap pop with the bite's snap in ASMR style",
+   "gathered": 34,
+   "kept": 0,
+   "last_run": "2026-12-25",
    "runs": 1
   },
   "extreme macro asmr of a chocolate bite snapping in half": {
@@ -266,6 +280,13 @@
    "last_run": "2026-12-21",
    "runs": 1
   },
+  "lifestyle showcase of the snack in a cozy winter reading nook with soft light and calm pac": {
+   "angle": "Lifestyle showcase of the snack in a cozy winter reading nook with soft light and calm pacing",
+   "gathered": 36,
+   "kept": 0,
+   "last_run": "2026-12-25",
+   "runs": 1
+  },
   "longevity proof duderobe after repeated washes still soft shown side by side with a new ro": {
    "angle": "Longevity proof: DudeRobe after repeated washes still soft, shown side-by-side with a new robe.",
    "gathered": 39,
@@ -362,6 +383,13 @@
    "gathered": 155,
    "kept": 0,
    "last_run": "2026-12-19",
+   "runs": 1
+  },
+  "problem first hook showing an afternoon slump fixed by a quick snack bite in a three secon": {
+   "angle": "Problem-first hook showing an afternoon slump fixed by a quick snack bite in a three-second before-and-after",
+   "gathered": 38,
+   "kept": 0,
+   "last_run": "2026-12-25",
    "runs": 1
   },
   "quick taste test showdown influencer rates each defi flavor in 5 second bites": {
@@ -490,6 +518,13 @@
    "last_run": "2026-12-22",
    "runs": 1
   },
+  "stop motion holiday snack tower where bites stack into a winter scene with warm lighting a": {
+   "angle": "Stop-motion holiday snack tower where bites stack into a winter scene with warm lighting and no crunch focus",
+   "gathered": 29,
+   "kept": 0,
+   "last_run": "2026-12-25",
+   "runs": 1
+  },
   "stop motion sequence of duderobe fabric folding into a tiny house set to a whimsical sound": {
    "angle": "Stop-motion sequence of DudeRobe fabric folding into a tiny house, set to a whimsical soundtrack",
    "gathered": 39,
@@ -525,6 +560,13 @@
    "last_run": "2026-12-23",
    "runs": 1
   },
+  "unconventional job description a mock official crunch tester interview where the product i": {
+   "angle": "Unconventional job description: a mock 'Official Crunch Tester' interview where the product is evaluated like a serious ",
+   "gathered": 36,
+   "kept": 0,
+   "last_run": "2026-12-25",
+   "runs": 1
+  },
   "unconventional job posting professional couch tester wearing duderobe filmed like a corpor": {
    "angle": "Unconventional job posting: ‘Professional Couch Tester’ wearing DudeRobe, filmed like a corporate recruitment ad",
    "gathered": 0,
@@ -547,7 +589,7 @@
    "runs": 1
   }
  },
- "derived_at": "2026-12-24",
+ "derived_at": "2026-12-25",
  "refresh_days": 7,
  "runs": [
   {
@@ -692,6 +734,17 @@
     "Post-shower comparison: DudeRobe versus towel, timed dry-off and comfort reaction."
    ],
    "at": "2026-12-24"
+  },
+  {
+   "angles": [
+    "Build-your-own snack pack prompt where viewers comment their ideal flavor combo and the brand assembles it on screen",
+    "Problem-first hook showing an afternoon slump fixed by a quick snack bite in a three-second before-and-after",
+    "Unconventional job description: a mock 'Official Crunch Tester' interview where the product is evaluated like a serious ",
+    "Equates the snack with a satisfying micro-action by pairing a bubble-wrap pop with the bite's snap in ASMR style",
+    "Stop-motion holiday snack tower where bites stack into a winter scene with warm lighting and no crunch focus",
+    "Lifestyle showcase of the snack in a cozy winter reading nook with soft light and calm pacing"
+   ],
+   "at": "2026-12-25"
   }
  ]
 }

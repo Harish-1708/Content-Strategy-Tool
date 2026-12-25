@@ -359,5 +359,40 @@
     ]
    }
   }
+ },
+ {
+  "workflow": "inspiration",
+  "scope": "all",
+  "key": "2026-12-25T11:21:27Z",
+  "day": "2026-12-25",
+  "metrics": {
+   "kept": {
+    "taken": 48,
+    "kept": 0,
+    "examples": []
+   }
+  }
+ },
+ {
+  "workflow": "collect",
+  "scope": "all",
+  "key": "2026-12-25T09:51:42Z",
+  "day": "2026-12-25",
+  "metrics": {
+   "primary": {
+    "taken": 68,
+    "kept": 21,
+    "examples": [
+     "defi_snacks: He was so in love with her😭🤍#youngsheldon #big…",
+     "duderobe: comment “cozy” for the 🔗 to be sent to you! (must…",
+     "duderobe: Follow me and comment “COMFY” and i’ll send you t…"
+    ]
+   },
+   "ai": {
+    "taken": 0,
+    "kept": 0,
+    "examples": []
+   }
+  }
  }
 ]
