@@ -17860,6 +17860,11 @@
       "requests": 2,
       "tokens": 996
      },
+     "benchmark_check_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 959
+     },
      "brief_json": {
       "cost_usd": 0.0,
       "requests": 2,
@@ -17885,10 +17890,20 @@
       "requests": 2,
       "tokens": 1495
      },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1491
+     },
      "conflict_check_json": {
       "cost_usd": 0.0,
       "requests": 2,
       "tokens": 369
+     },
+     "creator_chain_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1394
      },
      "duplicate_judge_json": {
       "cost_usd": 0.0,
@@ -17905,10 +17920,45 @@
       "requests": 2,
       "tokens": 572
      },
+     "idea_decide_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 979
+     },
+     "idea_score_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 2372
+     },
+     "inspiration_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 791
+     },
+     "inspiration_scout_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1033
+     },
+     "listen_learn_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1635
+     },
      "seed_judge_json": {
       "cost_usd": 0.0,
       "requests": 2,
       "tokens": 1411
+     },
+     "seo_lens_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1659
+     },
+     "seo_terms_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 920
      },
      "story_extract_json": {
       "cost_usd": 0.0,
@@ -17920,26 +17970,36 @@
       "requests": 2,
       "tokens": 515
      },
+     "storyboard_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1802
+     },
      "voice_analyze_json": {
       "cost_usd": 0.0,
       "requests": 2,
       "tokens": 546
+     },
+     "voice_creative_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1542
      }
     },
     "by_model": {
      "aihorde/any": {
       "cost_usd": 0.0,
-      "requests": 30,
-      "tokens_in": 9557,
-      "tokens_out": 7735
+      "requests": 54,
+      "tokens_in": 18167,
+      "tokens_out": 15702
      }
     },
     "cost_usd": 0.0,
-    "failures": 17,
-    "latency_ms": 363925,
-    "requests": 30,
-    "tokens_in": 9557,
-    "tokens_out": 7735
+    "failures": 29,
+    "latency_ms": 968959,
+    "requests": 54,
+    "tokens_in": 18167,
+    "tokens_out": 15702
    },
    "anyapi": {
     "by_lane": {
@@ -18063,10 +18123,20 @@
       "requests": 2,
       "tokens": 11936
      },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1250
+     },
      "conflict_check_json": {
       "cost_usd": 0.0,
       "requests": 2,
       "tokens": 860
+     },
+     "creator_chain_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 5790
      },
      "duplicate_judge_json": {
       "cost_usd": 0.0,
@@ -18083,10 +18153,40 @@
       "requests": 2,
       "tokens": 605
      },
+     "idea_score_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 2452
+     },
+     "inspiration_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 926
+     },
+     "inspiration_scout_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1456
+     },
+     "listen_learn_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 10924
+     },
      "seed_judge_json": {
       "cost_usd": 0.0,
       "requests": 2,
       "tokens": 2016
+     },
+     "seo_lens_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 8138
+     },
+     "seo_terms_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 574
      },
      "story_extract_json": {
       "cost_usd": 0.0,
@@ -18098,26 +18198,36 @@
       "requests": 2,
       "tokens": 13710
      },
+     "storyboard_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
      "voice_analyze_json": {
       "cost_usd": 0.0,
       "requests": 2,
       "tokens": 1580
+     },
+     "voice_creative_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
      }
     },
     "by_model": {
      "bazaarlink/auto:free": {
       "cost_usd": 0.0,
-      "requests": 32,
-      "tokens_in": 10626,
-      "tokens_out": 41015
+      "requests": 52,
+      "tokens_in": 16716,
+      "tokens_out": 66435
      }
     },
     "cost_usd": 0.0,
-    "failures": 8,
-    "latency_ms": 423929,
-    "requests": 32,
-    "tokens_in": 10626,
-    "tokens_out": 41015
+    "failures": 14,
+    "latency_ms": 599759,
+    "requests": 52,
+    "tokens_in": 16716,
+    "tokens_out": 66435
    },
    "claude": {
     "by_lane": {
@@ -18141,26 +18251,41 @@
       "requests": 2,
       "tokens": 6479
      },
+     "competitor_intelligence": {
+      "cost_usd": 0.000557,
+      "requests": 2,
+      "tokens": 2060
+     },
      "framing_json": {
       "cost_usd": 0.000809,
       "requests": 2,
       "tokens": 2545
+     },
+     "idea_decide_json": {
+      "cost_usd": 0.000535,
+      "requests": 2,
+      "tokens": 1660
+     },
+     "seo_terms_json": {
+      "cost_usd": 0.000388,
+      "requests": 2,
+      "tokens": 1191
      }
     },
     "by_model": {
      "claude-haiku-5-5": {
-      "cost_usd": 0.006989,
-      "requests": 10,
-      "tokens_in": 7806,
-      "tokens_out": 12416
+      "cost_usd": 0.008469,
+      "requests": 16,
+      "tokens_in": 10244,
+      "tokens_out": 14889
      }
     },
-    "cost_usd": 0.006989,
+    "cost_usd": 0.008469,
     "failures": 0,
-    "latency_ms": 61750,
-    "requests": 10,
-    "tokens_in": 7806,
-    "tokens_out": 12416
+    "latency_ms": 74440,
+    "requests": 16,
+    "tokens_in": 10244,
+    "tokens_out": 14889
    },
    "cloudflare": {
     "by_lane": {
@@ -18168,6 +18293,11 @@
       "cost_usd": 0.0,
       "requests": 2,
       "tokens": 764
+     },
+     "benchmark_check_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 987
      },
      "brief_json": {
       "cost_usd": 0.0,
@@ -18194,10 +18324,20 @@
       "requests": 2,
       "tokens": 1985
      },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1260
+     },
      "conflict_check_json": {
       "cost_usd": 0.0,
       "requests": 2,
       "tokens": 742
+     },
+     "creator_chain_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1073
      },
      "duplicate_judge_json": {
       "cost_usd": 0.0,
@@ -18214,10 +18354,45 @@
       "requests": 2,
       "tokens": 1148
      },
+     "idea_decide_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 570
+     },
+     "idea_score_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1704
+     },
+     "inspiration_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 732
+     },
+     "inspiration_scout_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 578
+     },
+     "listen_learn_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1113
+     },
      "seed_judge_json": {
       "cost_usd": 0.0,
       "requests": 2,
       "tokens": 652
+     },
+     "seo_lens_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1093
+     },
+     "seo_terms_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 539
      },
      "story_extract_json": {
       "cost_usd": 0.0,
@@ -18229,26 +18404,36 @@
       "requests": 2,
       "tokens": 506
      },
+     "storyboard_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1845
+     },
      "voice_analyze_json": {
       "cost_usd": 0.0,
       "requests": 2,
       "tokens": 244
+     },
+     "voice_creative_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1232
      }
     },
     "by_model": {
      "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "cost_usd": 0.0,
-      "requests": 32,
-      "tokens_in": 11566,
-      "tokens_out": 2667
+      "requests": 56,
+      "tokens_in": 20670,
+      "tokens_out": 6289
      }
     },
     "cost_usd": 0.0,
-    "failures": 2,
-    "latency_ms": 85687,
-    "requests": 32,
-    "tokens_in": 11566,
-    "tokens_out": 2667
+    "failures": 6,
+    "latency_ms": 196336,
+    "requests": 56,
+    "tokens_in": 20670,
+    "tokens_out": 6289
    },
    "cohere": {
     "by_lane": {
@@ -18453,6 +18638,11 @@
       "requests": 4,
       "tokens": 2640
      },
+     "benchmark_check_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 3409
+     },
      "brief_json": {
       "cost_usd": 0.0,
       "requests": 4,
@@ -18478,10 +18668,20 @@
       "requests": 4,
       "tokens": 8233
      },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 4188
+     },
      "conflict_check_json": {
       "cost_usd": 0.0,
       "requests": 4,
       "tokens": 3233
+     },
+     "creator_chain_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2758
      },
      "duplicate_judge_json": {
       "cost_usd": 0.0,
@@ -18498,10 +18698,45 @@
       "requests": 4,
       "tokens": 1978
      },
+     "idea_decide_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2268
+     },
+     "idea_score_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 8300
+     },
+     "inspiration_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2810
+     },
+     "inspiration_scout_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 7069
+     },
+     "listen_learn_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2677
+     },
      "seed_judge_json": {
       "cost_usd": 0.0,
       "requests": 4,
       "tokens": 2858
+     },
+     "seo_lens_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 4242
+     },
+     "seo_terms_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 4002
      },
      "story_extract_json": {
       "cost_usd": 0.0,
@@ -18513,32 +18748,42 @@
       "requests": 4,
       "tokens": 3288
      },
+     "storyboard_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 3630
+     },
      "voice_analyze_json": {
       "cost_usd": 0.0,
       "requests": 4,
       "tokens": 1430
+     },
+     "voice_creative_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2302
      }
     },
     "by_model": {
      "openai/gpt-oss-120b": {
       "cost_usd": 0.0,
-      "requests": 32,
-      "tokens_in": 13664,
-      "tokens_out": 16121
+      "requests": 56,
+      "tokens_in": 24314,
+      "tokens_out": 30767
      },
      "openai/gpt-oss-20b": {
       "cost_usd": 0.0,
-      "requests": 32,
-      "tokens_in": 12674,
-      "tokens_out": 21148
+      "requests": 56,
+      "tokens_in": 21538,
+      "tokens_out": 34643
      }
     },
     "cost_usd": 0.0,
-    "failures": 2,
-    "latency_ms": 52833,
-    "requests": 64,
-    "tokens_in": 26338,
-    "tokens_out": 37269
+    "failures": 6,
+    "latency_ms": 94108,
+    "requests": 112,
+    "tokens_in": 45852,
+    "tokens_out": 65410
    },
    "kilo": {
     "by_lane": {
@@ -18546,6 +18791,11 @@
       "cost_usd": 0.0,
       "requests": 4,
       "tokens": 3231
+     },
+     "benchmark_check_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 4893
      },
      "brief_json": {
       "cost_usd": 0.0,
@@ -18572,10 +18822,20 @@
       "requests": 4,
       "tokens": 8364
      },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 6725
+     },
      "conflict_check_json": {
       "cost_usd": 0.0,
       "requests": 4,
       "tokens": 3465
+     },
+     "creator_chain_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 6835
      },
      "duplicate_judge_json": {
       "cost_usd": 0.0,
@@ -18592,10 +18852,45 @@
       "requests": 4,
       "tokens": 0
      },
+     "idea_decide_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 3339
+     },
+     "idea_score_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 15609
+     },
+     "inspiration_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 4348
+     },
+     "inspiration_scout_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 14523
+     },
+     "listen_learn_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 15560
+     },
      "seed_judge_json": {
       "cost_usd": 0.0,
       "requests": 4,
       "tokens": 3623
+     },
+     "seo_lens_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 13308
+     },
+     "seo_terms_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 8091
      },
      "story_extract_json": {
       "cost_usd": 0.0,
@@ -18607,36 +18902,51 @@
       "requests": 4,
       "tokens": 8265
      },
+     "storyboard_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 13724
+     },
      "voice_analyze_json": {
       "cost_usd": 0.0,
       "requests": 4,
       "tokens": 2045
+     },
+     "voice_creative_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 17500
      }
     },
     "by_model": {
      "kilo-auto/free": {
       "cost_usd": 0.0,
-      "requests": 32,
-      "tokens_in": 9373,
-      "tokens_out": 34080
+      "requests": 56,
+      "tokens_in": 19045,
+      "tokens_out": 108579
      },
      "nvidia/nemotron-3.5-super-vl:free": {
       "cost_usd": 0.0,
-      "requests": 32,
-      "tokens_in": 9700,
-      "tokens_out": 36573
+      "requests": 56,
+      "tokens_in": 17014,
+      "tokens_out": 69543
      }
     },
     "cost_usd": 0.0,
-    "failures": 19,
-    "latency_ms": 824967,
-    "requests": 64,
-    "tokens_in": 19073,
-    "tokens_out": 70653
+    "failures": 24,
+    "latency_ms": 1396414,
+    "requests": 112,
+    "tokens_in": 36059,
+    "tokens_out": 178122
    },
    "mistral": {
     "by_lane": {
      "account_verify_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "benchmark_check_json": {
       "cost_usd": 0.0,
       "requests": 4,
       "tokens": 0
@@ -18666,7 +18976,17 @@
       "requests": 4,
       "tokens": 0
      },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
      "conflict_check_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "creator_chain_json": {
       "cost_usd": 0.0,
       "requests": 4,
       "tokens": 0
@@ -18686,7 +19006,42 @@
       "requests": 4,
       "tokens": 0
      },
+     "idea_decide_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "idea_score_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "inspiration_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "inspiration_scout_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "listen_learn_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
      "seed_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "seo_lens_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "seo_terms_json": {
       "cost_usd": 0.0,
       "requests": 4,
       "tokens": 0
@@ -18701,7 +19056,17 @@
       "requests": 4,
       "tokens": 0
      },
+     "storyboard_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
      "voice_analyze_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "voice_creative_json": {
       "cost_usd": 0.0,
       "requests": 4,
       "tokens": 0
@@ -18710,21 +19075,21 @@
     "by_model": {
      "mistral-large-latest": {
       "cost_usd": 0.0,
-      "requests": 30,
+      "requests": 54,
       "tokens_in": 0,
       "tokens_out": 0
      },
      "mistral-small-latest": {
       "cost_usd": 0.0,
-      "requests": 30,
+      "requests": 54,
       "tokens_in": 0,
       "tokens_out": 0
      }
     },
     "cost_usd": 0.0,
-    "failures": 60,
+    "failures": 108,
     "latency_ms": 0,
-    "requests": 60,
+    "requests": 108,
     "tokens_in": 0,
     "tokens_out": 0
    },
@@ -18823,6 +19188,11 @@
       "requests": 12,
       "tokens": 0
      },
+     "benchmark_check_json": {
+      "cost_usd": 0.0,
+      "requests": 12,
+      "tokens": 0
+     },
      "brief_json": {
       "cost_usd": 0.0,
       "requests": 12,
@@ -18848,10 +19218,20 @@
       "requests": 12,
       "tokens": 0
      },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 12,
+      "tokens": 0
+     },
      "conflict_check_json": {
       "cost_usd": 0.0,
       "requests": 12,
       "tokens": 0
+     },
+     "creator_chain_json": {
+      "cost_usd": 0.0,
+      "requests": 12,
+      "tokens": 5771
      },
      "duplicate_judge_json": {
       "cost_usd": 0.0,
@@ -18868,7 +19248,42 @@
       "requests": 12,
       "tokens": 0
      },
+     "idea_decide_json": {
+      "cost_usd": 0.0,
+      "requests": 12,
+      "tokens": 0
+     },
+     "idea_score_json": {
+      "cost_usd": 0.0,
+      "requests": 12,
+      "tokens": 0
+     },
+     "inspiration_json": {
+      "cost_usd": 0.0,
+      "requests": 12,
+      "tokens": 0
+     },
+     "inspiration_scout_json": {
+      "cost_usd": 0.0,
+      "requests": 12,
+      "tokens": 0
+     },
+     "listen_learn_json": {
+      "cost_usd": 0.0,
+      "requests": 12,
+      "tokens": 0
+     },
      "seed_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 12,
+      "tokens": 0
+     },
+     "seo_lens_json": {
+      "cost_usd": 0.0,
+      "requests": 12,
+      "tokens": 0
+     },
+     "seo_terms_json": {
       "cost_usd": 0.0,
       "requests": 12,
       "tokens": 0
@@ -18883,7 +19298,17 @@
       "requests": 12,
       "tokens": 0
      },
+     "storyboard_json": {
+      "cost_usd": 0.0,
+      "requests": 12,
+      "tokens": 0
+     },
      "voice_analyze_json": {
+      "cost_usd": 0.0,
+      "requests": 12,
+      "tokens": 0
+     },
+     "voice_creative_json": {
       "cost_usd": 0.0,
       "requests": 12,
       "tokens": 0
@@ -18892,47 +19317,47 @@
     "by_model": {
      "DeepSeek-V4.1-Flash-1017": {
       "cost_usd": 0.0,
-      "requests": 31,
-      "tokens_in": 170,
-      "tokens_out": 58
+      "requests": 55,
+      "tokens_in": 567,
+      "tokens_out": 779
      },
      "Mistral-Small-3.2-24B-Instruct-2506": {
       "cost_usd": 0.0,
-      "requests": 30,
+      "requests": 54,
       "tokens_in": 0,
       "tokens_out": 0
      },
      "Olala-v1.0-mini-7A1B": {
       "cost_usd": 0.0,
-      "requests": 31,
-      "tokens_in": 442,
-      "tokens_out": 157
+      "requests": 55,
+      "tokens_in": 1107,
+      "tokens_out": 1245
      },
      "Olala-v1.0-summarise": {
       "cost_usd": 0.0,
-      "requests": 31,
-      "tokens_in": 442,
-      "tokens_out": 140
+      "requests": 55,
+      "tokens_in": 1107,
+      "tokens_out": 1238
      },
      "Qwen2.5-VL-72B-Instruct": {
       "cost_usd": 0.0,
-      "requests": 31,
-      "tokens_in": 152,
-      "tokens_out": 22
+      "requests": 55,
+      "tokens_in": 527,
+      "tokens_out": 165
      },
      "gpt-oss-20b": {
       "cost_usd": 0.0,
-      "requests": 31,
-      "tokens_in": 208,
-      "tokens_out": 81
+      "requests": 55,
+      "tokens_in": 641,
+      "tokens_out": 267
      }
     },
     "cost_usd": 0.0,
-    "failures": 180,
-    "latency_ms": 7207,
-    "requests": 185,
-    "tokens_in": 1414,
-    "tokens_out": 458
+    "failures": 319,
+    "latency_ms": 33326,
+    "requests": 329,
+    "tokens_in": 3949,
+    "tokens_out": 3694
    },
    "pollinations": {
     "by_lane": {
@@ -18940,6 +19365,11 @@
       "cost_usd": 0.0,
       "requests": 4,
       "tokens": 2206
+     },
+     "benchmark_check_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2124
      },
      "brief_json": {
       "cost_usd": 0.0,
@@ -18966,10 +19396,20 @@
       "requests": 4,
       "tokens": 2700
      },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2456
+     },
      "conflict_check_json": {
       "cost_usd": 0.0,
       "requests": 4,
       "tokens": 2242
+     },
+     "creator_chain_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2466
      },
      "duplicate_judge_json": {
       "cost_usd": 0.0,
@@ -18986,10 +19426,45 @@
       "requests": 4,
       "tokens": 2602
      },
+     "idea_decide_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 1764
+     },
+     "idea_score_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 13638
+     },
+     "inspiration_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 4350
+     },
+     "inspiration_scout_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 1816
+     },
+     "listen_learn_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2410
+     },
      "seed_judge_json": {
       "cost_usd": 0.0,
       "requests": 4,
       "tokens": 1962
+     },
+     "seo_lens_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2368
+     },
+     "seo_terms_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 1266
      },
      "story_extract_json": {
       "cost_usd": 0.0,
@@ -19001,32 +19476,42 @@
       "requests": 4,
       "tokens": 1504
      },
+     "storyboard_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2498
+     },
      "voice_analyze_json": {
       "cost_usd": 0.0,
       "requests": 4,
       "tokens": 762
+     },
+     "voice_creative_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2394
      }
     },
     "by_model": {
      "pollinations/mistral": {
       "cost_usd": 0.0,
-      "requests": 30,
-      "tokens_in": 17590,
+      "requests": 54,
+      "tokens_in": 31866,
       "tokens_out": 0
      },
      "pollinations/openai-fast": {
       "cost_usd": 0.0,
-      "requests": 30,
-      "tokens_in": 17664,
-      "tokens_out": 0
+      "requests": 54,
+      "tokens_in": 30574,
+      "tokens_out": 12364
      }
     },
     "cost_usd": 0.0,
-    "failures": 60,
-    "latency_ms": 16942,
-    "requests": 60,
-    "tokens_in": 35254,
-    "tokens_out": 0
+    "failures": 104,
+    "latency_ms": 27316,
+    "requests": 108,
+    "tokens_in": 62440,
+    "tokens_out": 12364
    },
    "requesty": {
     "by_lane": {
@@ -19065,6 +19550,11 @@
       "requests": 2,
       "tokens": 1586
      },
+     "creator_chain_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1934
+     },
      "duplicate_judge_json": {
       "cost_usd": 0.0,
       "requests": 4,
@@ -19080,10 +19570,25 @@
       "requests": 2,
       "tokens": 2052
      },
+     "listen_learn_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 2266
+     },
      "seed_judge_json": {
       "cost_usd": 0.0,
       "requests": 2,
       "tokens": 1418
+     },
+     "seo_lens_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 2316
+     },
+     "seo_terms_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1482
      },
      "story_extract_json": {
       "cost_usd": 0.0,
@@ -19095,30 +19600,45 @@
       "requests": 2,
       "tokens": 1312
      },
+     "storyboard_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
      "voice_analyze_json": {
       "cost_usd": 0.0,
       "requests": 2,
       "tokens": 606
+     },
+     "voice_creative_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 2666
      }
     },
     "by_model": {
      "requesty/google/gemma-4-31b-it": {
       "cost_usd": 0.0,
-      "requests": 32,
-      "tokens_in": 7286,
-      "tokens_out": 15590
+      "requests": 44,
+      "tokens_in": 10490,
+      "tokens_out": 23050
      }
     },
     "cost_usd": 0.0,
-    "failures": 4,
-    "latency_ms": 229526,
-    "requests": 32,
-    "tokens_in": 7286,
-    "tokens_out": 15590
+    "failures": 6,
+    "latency_ms": 338207,
+    "requests": 44,
+    "tokens_in": 10490,
+    "tokens_out": 23050
    },
    "siliconflow": {
     "by_lane": {
      "account_verify_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "benchmark_check_json": {
       "cost_usd": 0.0,
       "requests": 6,
       "tokens": 0
@@ -19148,7 +19668,17 @@
       "requests": 6,
       "tokens": 0
      },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
      "conflict_check_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "creator_chain_json": {
       "cost_usd": 0.0,
       "requests": 6,
       "tokens": 0
@@ -19168,7 +19698,42 @@
       "requests": 6,
       "tokens": 0
      },
+     "idea_decide_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "idea_score_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "inspiration_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "inspiration_scout_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "listen_learn_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
      "seed_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "seo_lens_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "seo_terms_json": {
       "cost_usd": 0.0,
       "requests": 6,
       "tokens": 0
@@ -19183,7 +19748,17 @@
       "requests": 6,
       "tokens": 0
      },
+     "storyboard_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
      "voice_analyze_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "voice_creative_json": {
       "cost_usd": 0.0,
       "requests": 6,
       "tokens": 0
@@ -19192,27 +19767,27 @@
     "by_model": {
      "Qwen/Qwen3-8B": {
       "cost_usd": 0.0,
-      "requests": 30,
+      "requests": 54,
       "tokens_in": 0,
       "tokens_out": 0
      },
      "THUDM/GLM-4-9B-0414": {
       "cost_usd": 0.0,
-      "requests": 30,
+      "requests": 54,
       "tokens_in": 0,
       "tokens_out": 0
      },
      "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": {
       "cost_usd": 0.0,
-      "requests": 30,
+      "requests": 54,
       "tokens_in": 0,
       "tokens_out": 0
      }
     },
     "cost_usd": 0.0,
-    "failures": 90,
+    "failures": 162,
     "latency_ms": 0,
-    "requests": 90,
+    "requests": 162,
     "tokens_in": 0,
     "tokens_out": 0
    },
@@ -19222,6 +19797,11 @@
       "cost_usd": 0.0,
       "requests": 6,
       "tokens": 2741
+     },
+     "benchmark_check_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 2860
      },
      "brief_json": {
       "cost_usd": 0.0,
@@ -19248,10 +19828,20 @@
       "requests": 6,
       "tokens": 2576
      },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 7097
+     },
      "conflict_check_json": {
       "cost_usd": 0.0,
       "requests": 6,
       "tokens": 2035
+     },
+     "creator_chain_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 3978
      },
      "duplicate_judge_json": {
       "cost_usd": 0.0,
@@ -19268,10 +19858,45 @@
       "requests": 6,
       "tokens": 0
      },
+     "idea_decide_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 3531
+     },
+     "idea_score_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 12946
+     },
+     "inspiration_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 5693
+     },
+     "inspiration_scout_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "listen_learn_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 4921
+     },
      "seed_judge_json": {
       "cost_usd": 0.0,
       "requests": 6,
       "tokens": 2252
+     },
+     "seo_lens_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 6324
+     },
+     "seo_terms_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 3095
      },
      "story_extract_json": {
       "cost_usd": 0.0,
@@ -19283,38 +19908,53 @@
       "requests": 6,
       "tokens": 1766
      },
+     "storyboard_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 4064
+     },
+     "visual_review_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 934
+     },
      "voice_analyze_json": {
       "cost_usd": 0.0,
       "requests": 6,
       "tokens": 1220
+     },
+     "voice_creative_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
      }
     },
     "by_model": {
      "glm-4.5-flash": {
       "cost_usd": 0.0,
-      "requests": 32,
-      "tokens_in": 4765,
-      "tokens_out": 9392
+      "requests": 56,
+      "tokens_in": 9676,
+      "tokens_out": 20804
      },
      "glm-4.6v-flash": {
       "cost_usd": 0.0,
-      "requests": 31,
-      "tokens_in": 4416,
-      "tokens_out": 10622
+      "requests": 57,
+      "tokens_in": 10702,
+      "tokens_out": 23394
      },
      "glm-4.7-flash": {
       "cost_usd": 0.0,
-      "requests": 30,
-      "tokens_in": 2384,
-      "tokens_out": 10677
+      "requests": 54,
+      "tokens_in": 6579,
+      "tokens_out": 26544
      }
     },
     "cost_usd": 0.0,
-    "failures": 51,
-    "latency_ms": 1059686,
-    "requests": 93,
-    "tokens_in": 11565,
-    "tokens_out": 30691
+    "failures": 85,
+    "latency_ms": 2202876,
+    "requests": 167,
+    "tokens_in": 26957,
+    "tokens_out": 70742
    }
   }
  }
