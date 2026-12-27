@@ -3866,8 +3866,8 @@
    "missing_required": [],
    "on_sale": true,
    "pocket_claims": "",
-   "price_max": 95.99,
-   "price_min": 95.99,
+   "price_max": 79.99,
+   "price_min": 79.99,
    "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Image19.jpg?v=1780965220",
    "product_id": "15023423750255",
    "readiness": "ready",
@@ -3907,7 +3907,7 @@
        "value": "Red/White"
       }
      ],
-     "price": 95.99,
+     "price": 79.99,
      "sku": "SWPANTS-RDW-S",
      "title": "S / Red/White"
     },
@@ -3925,7 +3925,7 @@
        "value": "Red/White"
       }
      ],
-     "price": 95.99,
+     "price": 79.99,
      "sku": "SWPANTS-RDW-M",
      "title": "M / Red/White"
     },
@@ -3943,7 +3943,7 @@
        "value": "Red/White"
       }
      ],
-     "price": 95.99,
+     "price": 79.99,
      "sku": "SWPANTS-RDW-L",
      "title": "L / Red/White"
     },
@@ -3961,7 +3961,7 @@
        "value": "Red/White"
       }
      ],
-     "price": 95.99,
+     "price": 79.99,
      "sku": "SWPANTS-RDW-XL",
      "title": "XL / Red/White"
     },
@@ -3979,7 +3979,7 @@
        "value": "Red/White"
       }
      ],
-     "price": 95.99,
+     "price": 79.99,
      "sku": "SWPANTS-RDW-2XL",
      "title": "2XL / Red/White"
     },
@@ -3997,7 +3997,7 @@
        "value": "Red/White"
       }
      ],
-     "price": 95.99,
+     "price": 79.99,
      "sku": "SWPANTS-RDW-3XL",
      "title": "3XL / Red/White"
     },
@@ -4015,7 +4015,7 @@
        "value": "Red/White"
       }
      ],
-     "price": 95.99,
+     "price": 79.99,
      "sku": "SWPANTS-RDW-4XL",
      "title": "4XL / Red/White"
     }
@@ -4082,7 +4082,8 @@
    "family": "Swoveralls",
    "flags": [
     "limited_edition",
-    "new"
+    "new",
+    "on_sale"
    ],
    "handle": "swoveralls-black-white-stripes",
    "image_count": 7,
@@ -4102,10 +4103,10 @@
     "pocket_claims"
    ],
    "missing_required": [],
-   "on_sale": false,
+   "on_sale": true,
    "pocket_claims": "",
-   "price_max": 110.0,
-   "price_min": 110.0,
+   "price_max": 89.99,
+   "price_min": 89.99,
    "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/g17.jpg?v=1793794268",
    "product_id": "15346069864559",
    "readiness": "ready",
@@ -4135,7 +4136,7 @@
    "variants": [
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 110.0,
      "id": 53753457868911,
      "options": [
       {
@@ -4147,13 +4148,13 @@
        "value": "Black/White"
       }
      ],
-     "price": 110.0,
+     "price": 89.99,
      "sku": "SWPANTS-686-S",
      "title": "S / Black/White"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 110.0,
      "id": 53753457901679,
      "options": [
       {
@@ -4165,13 +4166,13 @@
        "value": "Black/White"
       }
      ],
-     "price": 110.0,
+     "price": 89.99,
      "sku": "SWPANTS-686-M",
      "title": "M / Black/White"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 110.0,
      "id": 53753457934447,
      "options": [
       {
@@ -4183,13 +4184,13 @@
        "value": "Black/White"
       }
      ],
-     "price": 110.0,
+     "price": 89.99,
      "sku": "SWPANTS-686-L",
      "title": "L / Black/White"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 110.0,
      "id": 53753457967215,
      "options": [
       {
@@ -4201,13 +4202,13 @@
        "value": "Black/White"
       }
      ],
-     "price": 110.0,
+     "price": 89.99,
      "sku": "SWPANTS-686-XL",
      "title": "XL / Black/White"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 110.0,
      "id": 53753457999983,
      "options": [
       {
@@ -4219,13 +4220,13 @@
        "value": "Black/White"
       }
      ],
-     "price": 110.0,
+     "price": 89.99,
      "sku": "SWPANTS-686-2XL",
      "title": "2XL / Black/White"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 110.0,
      "id": 53753458032751,
      "options": [
       {
@@ -4237,13 +4238,13 @@
        "value": "Black/White"
       }
      ],
-     "price": 110.0,
+     "price": 89.99,
      "sku": "SWPANTS-686-3XL",
      "title": "3XL / Black/White"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 110.0,
      "id": 53753458065519,
      "options": [
       {
@@ -4255,7 +4256,7 @@
        "value": "Black/White"
       }
      ],
-     "price": 110.0,
+     "price": 89.99,
      "sku": "SWPANTS-686-4XL",
      "title": "4XL / Black/White"
     }
@@ -5580,7 +5581,9 @@
     }
    },
    "family": "Swoveralls",
-   "flags": [],
+   "flags": [
+    "on_sale"
+   ],
    "handle": "swoveralls-dark-athletic-grey",
    "image_count": 10,
    "images": [
@@ -5600,10 +5603,10 @@
    "materials": "cotton 95%; spandex 5%",
    "missing_expected": [],
    "missing_required": [],
-   "on_sale": false,
+   "on_sale": true,
    "pocket_claims": "6",
-   "price_max": 89.0,
-   "price_min": 89.0,
+   "price_max": 79.0,
+   "price_min": 79.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/SwagBraReplacement.jpg?v=1780854121",
    "product_id": "3223525392484",
    "readiness": "ready",
@@ -5632,7 +5635,7 @@
    "variants": [
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 32104703787119,
      "options": [
       {
@@ -5644,13 +5647,13 @@
        "value": "Dark Athletic Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-XXS-DGRY",
      "title": "XXS / Dark Athletic Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 26289349754980,
      "options": [
       {
@@ -5662,13 +5665,13 @@
        "value": "Dark Athletic Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-XS-DGRY",
      "title": "XS / Dark Athletic Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 26289352179812,
      "options": [
       {
@@ -5680,13 +5683,13 @@
        "value": "Dark Athletic Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-S-DGRY",
      "title": "S / Dark Athletic Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 26289325932644,
      "options": [
       {
@@ -5698,13 +5701,13 @@
        "value": "Dark Athletic Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-MED-DGRY",
      "title": "M / Dark Athletic Grey"
     },
     {
      "available": false,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 26289325965412,
      "options": [
       {
@@ -5716,13 +5719,13 @@
        "value": "Dark Athletic Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-LRG-DGRY",
      "title": "L / Dark Athletic Grey"
     },
     {
      "available": false,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 26289325998180,
      "options": [
       {
@@ -5734,13 +5737,13 @@
        "value": "Dark Athletic Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-XL-DGRY",
      "title": "XL / Dark Athletic Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 26289326030948,
      "options": [
       {
@@ -5752,13 +5755,13 @@
        "value": "Dark Athletic Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-2XL-DGRY",
      "title": "2XL / Dark Athletic Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 26289326063716,
      "options": [
       {
@@ -5770,13 +5773,13 @@
        "value": "Dark Athletic Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-3XL-DGRY",
      "title": "3XL / Dark Athletic Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 40859029045359,
      "options": [
       {
@@ -5788,7 +5791,7 @@
        "value": "Dark Athletic Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-4XL-DGRY",
      "title": "4XL / Dark Athletic Grey"
     }
@@ -6184,7 +6187,7 @@
    "variant_count": 8,
    "variants": [
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 67789194395759,
      "options": [
@@ -6407,7 +6410,7 @@
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/FLORA-Image33-4bc502ab.png?v=1767635833",
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/FLORA-CasualSwoverallsPose-e484bb52.png?v=1767635833"
    ],
-   "in_stock": true,
+   "in_stock": false,
    "ingredients": "",
    "materials": "cotton 65%; polyester 31%; spandex 4%",
    "missing_expected": [
@@ -6496,7 +6499,7 @@
      "title": "S / Dog Days Navy"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 43949671546991,
      "options": [
@@ -6908,7 +6911,9 @@
     }
    },
    "family": "Swoveralls",
-   "flags": [],
+   "flags": [
+    "on_sale"
+   ],
    "handle": "swoveralls-forest-green",
    "image_count": 13,
    "images": [
@@ -6931,10 +6936,10 @@
    "materials": "cotton 95%; spandex 5%",
    "missing_expected": [],
    "missing_required": [],
-   "on_sale": false,
+   "on_sale": true,
    "pocket_claims": "6",
-   "price_max": 89.0,
-   "price_min": 89.0,
+   "price_max": 79.0,
+   "price_min": 79.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/g0.jpg?v=1793794178",
    "product_id": "1509945606244",
    "readiness": "ready",
@@ -6966,7 +6971,7 @@
    "variants": [
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 32104704213103,
      "options": [
       {
@@ -6978,13 +6983,13 @@
        "value": "Forest Green"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-XXS-FGRN",
      "title": "XXS / Forest Green"
     },
     {
      "available": false,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 30250931847279,
      "options": [
       {
@@ -6996,13 +7001,13 @@
        "value": "Forest Green"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-XS-FGRN",
      "title": "XS / Forest Green"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 30250930733167,
      "options": [
       {
@@ -7014,13 +7019,13 @@
        "value": "Forest Green"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-S-FGRN",
      "title": "S / Forest Green"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 14333268263012,
      "options": [
       {
@@ -7032,13 +7037,13 @@
        "value": "Forest Green"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-MED-FGRN",
      "title": "M / Forest Green"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 14333268328548,
      "options": [
       {
@@ -7050,13 +7055,13 @@
        "value": "Forest Green"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-LRG-FGRN",
      "title": "L / Forest Green"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 14333268394084,
      "options": [
       {
@@ -7068,13 +7073,13 @@
        "value": "Forest Green"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-XL-FGRN",
      "title": "XL / Forest Green"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 14333268459620,
      "options": [
       {
@@ -7086,13 +7091,13 @@
        "value": "Forest Green"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-2XL-FGRN",
      "title": "2XL / Forest Green"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 14333268492388,
      "options": [
       {
@@ -7104,13 +7109,13 @@
        "value": "Forest Green"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-3XL-FGRN",
      "title": "3XL / Forest Green"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 41054494425199,
      "options": [
       {
@@ -7122,7 +7127,7 @@
        "value": "Forest Green"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-4XL-FGRN",
      "title": "4XL / Forest Green"
     }
@@ -7729,8 +7734,8 @@
    "missing_required": [],
    "on_sale": true,
    "pocket_claims": "",
-   "price_max": 89.99,
-   "price_min": 89.99,
+   "price_max": 79.99,
+   "price_min": 79.99,
    "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/g12_9b069908-de69-4ff8-bbc8-20ff3a509a44.jpg?v=1793795600",
    "product_id": "15114929307759",
    "readiness": "ready",
@@ -7771,7 +7776,7 @@
        "value": "Kammy Kubes"
       }
      ],
-     "price": 89.99,
+     "price": 79.99,
      "sku": "SWPANTSYGG-010-S",
      "title": "S / Kammy Kubes"
     },
@@ -7789,7 +7794,7 @@
        "value": "Kammy Kubes"
       }
      ],
-     "price": 89.99,
+     "price": 79.99,
      "sku": "SWPANTSYGG-010-M",
      "title": "M / Kammy Kubes"
     },
@@ -7807,7 +7812,7 @@
        "value": "Kammy Kubes"
       }
      ],
-     "price": 89.99,
+     "price": 79.99,
      "sku": "SWPANTSYGG-010-L",
      "title": "L / Kammy Kubes"
     },
@@ -7825,7 +7830,7 @@
        "value": "Kammy Kubes"
       }
      ],
-     "price": 89.99,
+     "price": 79.99,
      "sku": "SWPANTSYGG-010-XL",
      "title": "XL / Kammy Kubes"
     },
@@ -7843,7 +7848,7 @@
        "value": "Kammy Kubes"
       }
      ],
-     "price": 89.99,
+     "price": 79.99,
      "sku": "SWPANTSYGG-010-2XL",
      "title": "2XL / Kammy Kubes"
     },
@@ -7861,7 +7866,7 @@
        "value": "Kammy Kubes"
       }
      ],
-     "price": 89.99,
+     "price": 79.99,
      "sku": "SWPANTSYGG-010-3XL",
      "title": "3XL / Kammy Kubes"
     },
@@ -7879,7 +7884,7 @@
        "value": "Kammy Kubes"
       }
      ],
-     "price": 89.99,
+     "price": 79.99,
      "sku": "SWPANTSYGG-010-4XL",
      "title": "4XL / Kammy Kubes"
     }
@@ -7955,7 +7960,9 @@
     }
    },
    "family": "Swoveralls",
-   "flags": [],
+   "flags": [
+    "on_sale"
+   ],
    "handle": "swoveralls-heather-grey",
    "image_count": 11,
    "images": [
@@ -7976,10 +7983,10 @@
    "materials": "cotton 95%; spandex 5%",
    "missing_expected": [],
    "missing_required": [],
-   "on_sale": false,
+   "on_sale": true,
    "pocket_claims": "6",
-   "price_max": 89.0,
-   "price_min": 89.0,
+   "price_max": 79.0,
+   "price_min": 79.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/lhg_model.jpg?v=1793800255",
    "product_id": "4429779927151",
    "readiness": "ready",
@@ -8009,7 +8016,7 @@
    "variants": [
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 32104707358831,
      "options": [
       {
@@ -8021,13 +8028,13 @@
        "value": "Light Heather Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-XXS-HGRY",
      "title": "XXS / Light Heather Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 31461330518127,
      "options": [
       {
@@ -8039,13 +8046,13 @@
        "value": "Light Heather Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-XS-HGRY",
      "title": "XS / Light Heather Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 31461330550895,
      "options": [
       {
@@ -8057,13 +8064,13 @@
        "value": "Light Heather Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-S-HGRY",
      "title": "S / Light Heather Grey"
     },
     {
      "available": false,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 31461330583663,
      "options": [
       {
@@ -8075,13 +8082,13 @@
        "value": "Light Heather Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-MED-HGRY",
      "title": "M / Light Heather Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 31461330616431,
      "options": [
       {
@@ -8093,13 +8100,13 @@
        "value": "Light Heather Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-LRG-HGRY",
      "title": "L / Light Heather Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 31461330649199,
      "options": [
       {
@@ -8111,13 +8118,13 @@
        "value": "Light Heather Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-XL-HGRY",
      "title": "XL / Light Heather Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 31461330681967,
      "options": [
       {
@@ -8129,13 +8136,13 @@
        "value": "Light Heather Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-2XL-HGRY",
      "title": "2XL / Light Heather Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 31461330714735,
      "options": [
       {
@@ -8147,13 +8154,13 @@
        "value": "Light Heather Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-3XL-HGRY",
      "title": "3XL / Light Heather Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 40858868154479,
      "options": [
       {
@@ -8165,7 +8172,7 @@
        "value": "Light Heather Grey"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-4XL-HGRY",
      "title": "4XL / Light Heather Grey"
     }
@@ -8241,7 +8248,9 @@
     }
    },
    "family": "Swoveralls",
-   "flags": [],
+   "flags": [
+    "on_sale"
+   ],
    "handle": "swoveralls-midnight-black",
    "image_count": 12,
    "images": [
@@ -8263,10 +8272,10 @@
    "materials": "cotton 95%; spandex 5%",
    "missing_expected": [],
    "missing_required": [],
-   "on_sale": false,
+   "on_sale": true,
    "pocket_claims": "6",
-   "price_max": 89.0,
-   "price_min": 89.0,
+   "price_max": 79.0,
+   "price_min": 79.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/g2.jpg?v=1793794185",
    "product_id": "3223478698084",
    "readiness": "ready",
@@ -8298,7 +8307,7 @@
    "variants": [
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 32104704540783,
      "options": [
       {
@@ -8310,13 +8319,13 @@
        "value": "Midnight Black"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-XXS-BLK",
      "title": "XXS / Midnight Black"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 26289235263588,
      "options": [
       {
@@ -8328,13 +8337,13 @@
        "value": "Midnight Black"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-XS-BLK",
      "title": "XS / Midnight Black"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 26289244897380,
      "options": [
       {
@@ -8346,13 +8355,13 @@
        "value": "Midnight Black"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-S-BLK",
      "title": "S / Midnight Black"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 26289218617444,
      "options": [
       {
@@ -8364,13 +8373,13 @@
        "value": "Midnight Black"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-MED-BLK",
      "title": "M / Midnight Black"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 26289218650212,
      "options": [
       {
@@ -8382,13 +8391,13 @@
        "value": "Midnight Black"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-LRG-BLK",
      "title": "L / Midnight Black"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 26289218682980,
      "options": [
       {
@@ -8400,13 +8409,13 @@
        "value": "Midnight Black"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-XL-BLK",
      "title": "XL / Midnight Black"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 26289218715748,
      "options": [
       {
@@ -8418,13 +8427,13 @@
        "value": "Midnight Black"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-2XL-BLK",
      "title": "2XL / Midnight Black"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 26289218748516,
      "options": [
       {
@@ -8436,13 +8445,13 @@
        "value": "Midnight Black"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-3XL-BLK",
      "title": "3XL / Midnight Black"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 40858863566959,
      "options": [
       {
@@ -8454,7 +8463,7 @@
        "value": "Midnight Black"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-4XL-BLK",
      "title": "4XL / Midnight Black"
     }
@@ -8752,7 +8761,9 @@
     }
    },
    "family": "Swoveralls",
-   "flags": [],
+   "flags": [
+    "on_sale"
+   ],
    "handle": "swoveralls-navy",
    "image_count": 10,
    "images": [
@@ -8772,10 +8783,10 @@
    "materials": "cotton 95%; spandex 5%",
    "missing_expected": [],
    "missing_required": [],
-   "on_sale": false,
+   "on_sale": true,
    "pocket_claims": "6",
-   "price_max": 89.0,
-   "price_min": 89.0,
+   "price_max": 79.0,
+   "price_min": 79.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/AdjustImageFraming.jpg?v=1780854481",
    "product_id": "3223501733988",
    "readiness": "ready",
@@ -8807,7 +8818,7 @@
    "variants": [
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 32104704999535,
      "options": [
       {
@@ -8819,13 +8830,13 @@
        "value": "Navy"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-XXS-NVY",
      "title": "XXS / Navy"
     },
     {
      "available": false,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 26289291722852,
      "options": [
       {
@@ -8837,13 +8848,13 @@
        "value": "Navy"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-XS-NVY",
      "title": "XS / Navy"
     },
     {
      "available": false,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 26289294770276,
      "options": [
       {
@@ -8855,13 +8866,13 @@
        "value": "Navy"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-S-NVY",
      "title": "S / Navy"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 26289273045092,
      "options": [
       {
@@ -8873,13 +8884,13 @@
        "value": "Navy"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-MED-NVY",
      "title": "M / Navy"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 26289273143396,
      "options": [
       {
@@ -8891,13 +8902,13 @@
        "value": "Navy"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-LRG-NVY",
      "title": "L / Navy"
     },
     {
      "available": false,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 26289273208932,
      "options": [
       {
@@ -8909,13 +8920,13 @@
        "value": "Navy"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-XL-NVY",
      "title": "XL / Navy"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 26289273241700,
      "options": [
       {
@@ -8927,13 +8938,13 @@
        "value": "Navy"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-2XL-NVY",
      "title": "2XL / Navy"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 26289273307236,
      "options": [
       {
@@ -8945,13 +8956,13 @@
        "value": "Navy"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-3XL-NVY",
      "title": "3XL / Navy"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 89.0,
      "id": 40858868875375,
      "options": [
       {
@@ -8963,7 +8974,7 @@
        "value": "Navy"
       }
      ],
-     "price": 89.0,
+     "price": 79.0,
      "sku": "20-4XL-NVY",
      "title": "4XL / Navy"
     }
@@ -9831,8 +9842,8 @@
    "missing_required": [],
    "on_sale": true,
    "pocket_claims": "6",
-   "price_max": 95.99,
-   "price_min": 95.99,
+   "price_max": 79.99,
+   "price_min": 79.99,
    "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Image20.jpg?v=1780965192",
    "product_id": "15023423979631",
    "readiness": "ready",
@@ -9872,7 +9883,7 @@
        "value": "Blue/White"
       }
      ],
-     "price": 95.99,
+     "price": 79.99,
      "sku": "SWPANTS-NVW-S",
      "title": "S / Blue/White"
     },
@@ -9890,7 +9901,7 @@
        "value": "Blue/White"
       }
      ],
-     "price": 95.99,
+     "price": 79.99,
      "sku": "SWPANTS-NVW-M",
      "title": "M / Blue/White"
     },
@@ -9908,7 +9919,7 @@
        "value": "Blue/White"
       }
      ],
-     "price": 95.99,
+     "price": 79.99,
      "sku": "SWPANTS-NVW-L",
      "title": "L / Blue/White"
     },
@@ -9926,7 +9937,7 @@
        "value": "Blue/White"
       }
      ],
-     "price": 95.99,
+     "price": 79.99,
      "sku": "SWPANTS-NVW-XL",
      "title": "XL / Blue/White"
     },
@@ -9944,7 +9955,7 @@
        "value": "Blue/White"
       }
      ],
-     "price": 95.99,
+     "price": 79.99,
      "sku": "SWPANTS-NVW-2XL",
      "title": "2XL / Blue/White"
     },
@@ -9962,7 +9973,7 @@
        "value": "Blue/White"
       }
      ],
-     "price": 95.99,
+     "price": 79.99,
      "sku": "SWPANTS-NVW-3XL",
      "title": "3XL / Blue/White"
     },
@@ -9980,7 +9991,7 @@
        "value": "Blue/White"
       }
      ],
-     "price": 95.99,
+     "price": 79.99,
      "sku": "SWPANTS-NVW-4XL",
      "title": "4XL / Blue/White"
     }
@@ -10073,8 +10084,8 @@
    "missing_required": [],
    "on_sale": true,
    "pocket_claims": "",
-   "price_max": 95.99,
-   "price_min": 95.99,
+   "price_max": 79.99,
+   "price_min": 79.99,
    "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/ImageModificationRequest2.jpg?v=1780965209",
    "product_id": "15023423783023",
    "readiness": "ready",
@@ -10114,7 +10125,7 @@
        "value": "Yellow/Navy"
       }
      ],
-     "price": 95.99,
+     "price": 79.99,
      "sku": "SWPANTS-4AA-S",
      "title": "S / Yellow/Navy"
     },
@@ -10132,7 +10143,7 @@
        "value": "Yellow/Navy"
       }
      ],
-     "price": 95.99,
+     "price": 79.99,
      "sku": "SWPANTS-4AA-M",
      "title": "M / Yellow/Navy"
     },
@@ -10150,7 +10161,7 @@
        "value": "Yellow/Navy"
       }
      ],
-     "price": 95.99,
+     "price": 79.99,
      "sku": "SWPANTS-4AA-L",
      "title": "L / Yellow/Navy"
     },
@@ -10168,7 +10179,7 @@
        "value": "Yellow/Navy"
       }
      ],
-     "price": 95.99,
+     "price": 79.99,
      "sku": "SWPANTS-4AA-XL",
      "title": "XL / Yellow/Navy"
     },
@@ -10186,7 +10197,7 @@
        "value": "Yellow/Navy"
       }
      ],
-     "price": 95.99,
+     "price": 79.99,
      "sku": "SWPANTS-4AA-2XL",
      "title": "2XL / Yellow/Navy"
     },
@@ -10204,7 +10215,7 @@
        "value": "Yellow/Navy"
       }
      ],
-     "price": 95.99,
+     "price": 79.99,
      "sku": "SWPANTS-4AA-3XL",
      "title": "3XL / Yellow/Navy"
     },
@@ -10222,7 +10233,7 @@
        "value": "Yellow/Navy"
       }
      ],
-     "price": 95.99,
+     "price": 79.99,
      "sku": "SWPANTS-4AA-4XL",
      "title": "4XL / Yellow/Navy"
     }
@@ -10974,7 +10985,9 @@
     }
    },
    "family": "Swovie Shorts",
-   "flags": [],
+   "flags": [
+    "on_sale"
+   ],
    "handle": "swovie-shorts-dark-athletic-grey",
    "image_count": 8,
    "images": [
@@ -10994,10 +11007,10 @@
     "pocket_claims"
    ],
    "missing_required": [],
-   "on_sale": false,
+   "on_sale": true,
    "pocket_claims": "",
-   "price_max": 79.0,
-   "price_min": 79.0,
+   "price_max": 69.0,
+   "price_min": 69.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/g4.jpg?v=1793794192",
    "product_id": "4483781623919",
    "readiness": "ready",
@@ -11027,7 +11040,7 @@
    "variants": [
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 39352118247535,
      "options": [
       {
@@ -11039,13 +11052,13 @@
        "value": "Dark Athletic Grey"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-XXS-DGRY",
      "title": "XXS / Dark Athletic Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721332899951,
      "options": [
       {
@@ -11057,13 +11070,13 @@
        "value": "Dark Athletic Grey"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-XS-DGRY",
      "title": "XS / Dark Athletic Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721332932719,
      "options": [
       {
@@ -11075,13 +11088,13 @@
        "value": "Dark Athletic Grey"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-S-DGRY",
      "title": "S / Dark Athletic Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721332965487,
      "options": [
       {
@@ -11093,13 +11106,13 @@
        "value": "Dark Athletic Grey"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-MED-DGRY",
      "title": "M / Dark Athletic Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721332998255,
      "options": [
       {
@@ -11111,13 +11124,13 @@
        "value": "Dark Athletic Grey"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-LRG-DGRY",
      "title": "L / Dark Athletic Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721333031023,
      "options": [
       {
@@ -11129,13 +11142,13 @@
        "value": "Dark Athletic Grey"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-XL-DGRY",
      "title": "XL / Dark Athletic Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721333063791,
      "options": [
       {
@@ -11147,13 +11160,13 @@
        "value": "Dark Athletic Grey"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-2XL-DGRY",
      "title": "2XL / Dark Athletic Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721333096559,
      "options": [
       {
@@ -11165,13 +11178,13 @@
        "value": "Dark Athletic Grey"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-3XL-DGRY",
      "title": "3XL / Dark Athletic Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 40871851655279,
      "options": [
       {
@@ -11183,7 +11196,7 @@
        "value": "Dark Athletic Grey"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-4XL-DGRY",
      "title": "4XL / Dark Athletic Grey"
     }
@@ -11249,7 +11262,9 @@
     }
    },
    "family": "Swovie Shorts",
-   "flags": [],
+   "flags": [
+    "on_sale"
+   ],
    "handle": "swovie-shorts-forest-green",
    "image_count": 8,
    "images": [
@@ -11269,10 +11284,10 @@
     "pocket_claims"
    ],
    "missing_required": [],
-   "on_sale": false,
+   "on_sale": true,
    "pocket_claims": "",
-   "price_max": 79.0,
-   "price_min": 79.0,
+   "price_max": 69.0,
+   "price_min": 69.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/g5.jpg?v=1793794198",
    "product_id": "7208669970543",
    "readiness": "ready",
@@ -11300,7 +11315,7 @@
    "variants": [
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 41308458942575,
      "options": [
       {
@@ -11312,13 +11327,13 @@
        "value": "Forest Green"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-XXS-FGRN",
      "title": "XXS / Forest Green"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 41308458975343,
      "options": [
       {
@@ -11330,13 +11345,13 @@
        "value": "Forest Green"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-XS-FGRN",
      "title": "XS / Forest Green"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 41308459008111,
      "options": [
       {
@@ -11348,13 +11363,13 @@
        "value": "Forest Green"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-S-FGRN",
      "title": "S / Forest Green"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 41308459040879,
      "options": [
       {
@@ -11366,13 +11381,13 @@
        "value": "Forest Green"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-M-FGRN",
      "title": "M / Forest Green"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 41308459073647,
      "options": [
       {
@@ -11384,13 +11399,13 @@
        "value": "Forest Green"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-L-FGRN",
      "title": "L / Forest Green"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 41308459106415,
      "options": [
       {
@@ -11402,13 +11417,13 @@
        "value": "Forest Green"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-XL-FGRN",
      "title": "XL / Forest Green"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 41308459139183,
      "options": [
       {
@@ -11420,13 +11435,13 @@
        "value": "Forest Green"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-2XL-FGRN",
      "title": "2XL / Forest Green"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 41308459171951,
      "options": [
       {
@@ -11438,13 +11453,13 @@
        "value": "Forest Green"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-3XL-FGRN",
      "title": "3XL / Forest Green"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 41308459204719,
      "options": [
       {
@@ -11456,7 +11471,7 @@
        "value": "Forest Green"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-4XL-FGRN",
      "title": "4XL / Forest Green"
     }
@@ -11799,7 +11814,9 @@
     }
    },
    "family": "Swovie Shorts",
-   "flags": [],
+   "flags": [
+    "on_sale"
+   ],
    "handle": "swovie-shorts-light-heather-grey",
    "image_count": 10,
    "images": [
@@ -11821,10 +11838,10 @@
     "pocket_claims"
    ],
    "missing_required": [],
-   "on_sale": false,
+   "on_sale": true,
    "pocket_claims": "",
-   "price_max": 79.0,
-   "price_min": 79.0,
+   "price_max": 69.0,
+   "price_min": 69.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/sh3.jpg?v=1793796457",
    "product_id": "4483784441967",
    "readiness": "ready",
@@ -11854,7 +11871,7 @@
    "variants": [
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 40871850279023,
      "options": [
       {
@@ -11866,13 +11883,13 @@
        "value": "Light Heather Grey"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-XXS-HGRY",
      "title": "XXS / Light Heather Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721363079279,
      "options": [
       {
@@ -11884,13 +11901,13 @@
        "value": "Light Heather Grey"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-XS-HGRY",
      "title": "XS / Light Heather Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721363144815,
      "options": [
       {
@@ -11902,13 +11919,13 @@
        "value": "Light Heather Grey"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-S-HGRY",
      "title": "S / Light Heather Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721363210351,
      "options": [
       {
@@ -11920,13 +11937,13 @@
        "value": "Light Heather Grey"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-MED-HGRY",
      "title": "M / Light Heather Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721363243119,
      "options": [
       {
@@ -11938,13 +11955,13 @@
        "value": "Light Heather Grey"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-LRG-HGRY",
      "title": "L / Light Heather Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721363308655,
      "options": [
       {
@@ -11956,13 +11973,13 @@
        "value": "Light Heather Grey"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-XL-HGRY",
      "title": "XL / Light Heather Grey"
     },
     {
      "available": false,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721363374191,
      "options": [
       {
@@ -11974,13 +11991,13 @@
        "value": "Light Heather Grey"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-2XL-HGRY",
      "title": "2XL / Light Heather Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721363439727,
      "options": [
       {
@@ -11992,13 +12009,13 @@
        "value": "Light Heather Grey"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-3XL-HGRY",
      "title": "3XL / Light Heather Grey"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 40871850606703,
      "options": [
       {
@@ -12010,7 +12027,7 @@
        "value": "Light Heather Grey"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-4XL-HGRY",
      "title": "4XL / Light Heather Grey"
     }
@@ -12076,7 +12093,9 @@
     }
    },
    "family": "Swovie Shorts",
-   "flags": [],
+   "flags": [
+    "on_sale"
+   ],
    "handle": "swovie-shorts-midnight-black",
    "image_count": 9,
    "images": [
@@ -12097,10 +12116,10 @@
     "pocket_claims"
    ],
    "missing_required": [],
-   "on_sale": false,
+   "on_sale": true,
    "pocket_claims": "",
-   "price_max": 79.0,
-   "price_min": 79.0,
+   "price_max": 69.0,
+   "price_min": 69.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/sh1.jpg?v=1793796450",
    "product_id": "4483733913711",
    "readiness": "ready",
@@ -12129,7 +12148,7 @@
    "variants": [
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 39352119656559,
      "options": [
       {
@@ -12141,13 +12160,13 @@
        "value": "Midnight Black"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-XXS-BLK",
      "title": "XXS / Midnight Black"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721032286319,
      "options": [
       {
@@ -12159,13 +12178,13 @@
        "value": "Midnight Black"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-XS-BLK",
      "title": "XS / Midnight Black"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721032319087,
      "options": [
       {
@@ -12177,13 +12196,13 @@
        "value": "Midnight Black"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-S-BLK",
      "title": "S / Midnight Black"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721032351855,
      "options": [
       {
@@ -12195,13 +12214,13 @@
        "value": "Midnight Black"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-MED-BLK",
      "title": "M / Midnight Black"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721032384623,
      "options": [
       {
@@ -12213,13 +12232,13 @@
        "value": "Midnight Black"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-LRG-BLK",
      "title": "L / Midnight Black"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721032417391,
      "options": [
       {
@@ -12231,13 +12250,13 @@
        "value": "Midnight Black"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-XL-BLK",
      "title": "XL / Midnight Black"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721032450159,
      "options": [
       {
@@ -12249,13 +12268,13 @@
        "value": "Midnight Black"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-2XL-BLK",
      "title": "2XL / Midnight Black"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721032482927,
      "options": [
       {
@@ -12267,13 +12286,13 @@
        "value": "Midnight Black"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-3XL-BLK",
      "title": "3XL / Midnight Black"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 40871847362671,
      "options": [
       {
@@ -12285,7 +12304,7 @@
        "value": "Midnight Black"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-4XL-BLK",
      "title": "4XL / Midnight Black"
     }
@@ -12351,7 +12370,9 @@
     }
    },
    "family": "Swovie Shorts",
-   "flags": [],
+   "flags": [
+    "on_sale"
+   ],
    "handle": "swovie-shorts-navy",
    "image_count": 10,
    "images": [
@@ -12373,10 +12394,10 @@
     "pocket_claims"
    ],
    "missing_required": [],
-   "on_sale": false,
+   "on_sale": true,
    "pocket_claims": "",
-   "price_max": 79.0,
-   "price_min": 79.0,
+   "price_max": 69.0,
+   "price_min": 69.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/sh2.jpg?v=1793796455",
    "product_id": "4483773431919",
    "readiness": "ready",
@@ -12407,7 +12428,7 @@
    "variants": [
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 39352125227119,
      "options": [
       {
@@ -12419,13 +12440,13 @@
        "value": "Navy"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-XXS-NVY",
      "title": "XXS / Navy"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721258877039,
      "options": [
       {
@@ -12437,13 +12458,13 @@
        "value": "Navy"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-XS-NVY",
      "title": "XS / Navy"
     },
     {
      "available": true,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721258942575,
      "options": [
       {
@@ -12455,13 +12476,13 @@
        "value": "Navy"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-S-NVY",
      "title": "S / Navy"
     },
     {
      "available": false,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721258975343,
      "options": [
       {
@@ -12473,13 +12494,13 @@
        "value": "Navy"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-MED-NVY",
      "title": "M / Navy"
     },
     {
      "available": false,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721259008111,
      "options": [
       {
@@ -12491,13 +12512,13 @@
        "value": "Navy"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-LRG-NVY",
      "title": "L / Navy"
     },
     {
      "available": false,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721259040879,
      "options": [
       {
@@ -12509,13 +12530,13 @@
        "value": "Navy"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-XL-NVY",
      "title": "XL / Navy"
     },
     {
      "available": false,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721259073647,
      "options": [
       {
@@ -12527,13 +12548,13 @@
        "value": "Navy"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-2XL-NVY",
      "title": "2XL / Navy"
     },
     {
      "available": false,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 31721259106415,
      "options": [
       {
@@ -12545,13 +12566,13 @@
        "value": "Navy"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-3XL-NVY",
      "title": "3XL / Navy"
     },
     {
      "available": false,
-     "compare_at_price": null,
+     "compare_at_price": 79.0,
      "id": 40871848542319,
      "options": [
       {
@@ -12563,7 +12584,7 @@
        "value": "Navy"
       }
      ],
-     "price": 79.0,
+     "price": 69.0,
      "sku": "S20-4XL-NVY",
      "title": "4XL / Navy"
     }
@@ -13058,7 +13079,7 @@
    "variant_count": 7,
    "variants": [
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 53756013346927,
      "options": [

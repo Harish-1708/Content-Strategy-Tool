@@ -308,8 +308,8 @@
    "missing_required": [],
    "on_sale": false,
    "pocket_claims": "",
-   "price_max": 134.0,
-   "price_min": 134.0,
+   "price_max": 144.0,
+   "price_min": 144.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/2696/9530/files/indoorcamo-limited-edition-duderobe-mens-hooded-camouflage-bathrobe-best-seller.png?v=1773393898",
    "product_id": "9916033073438",
    "readiness": "ready",
@@ -336,7 +336,7 @@
        "value": "XS"
       }
      ],
-     "price": 134.0,
+     "price": 144.0,
      "sku": "ROBE1-GGC-XS",
      "title": "Green Camo / XS"
     },
@@ -354,7 +354,7 @@
        "value": "S-M"
       }
      ],
-     "price": 134.0,
+     "price": 144.0,
      "sku": "ROBE1-GNC-S/M",
      "title": "Green Camo / S-M"
     },
@@ -372,7 +372,7 @@
        "value": "L-XL"
       }
      ],
-     "price": 134.0,
+     "price": 144.0,
      "sku": "ROBE1-GNC-L/XL",
      "title": "Green Camo / L-XL"
     },
@@ -390,7 +390,7 @@
        "value": "2XL-3XL"
       }
      ],
-     "price": 134.0,
+     "price": 144.0,
      "sku": "ROBE1-GNC-2XL/3XL",
      "title": "Green Camo / 2XL-3XL"
     },
@@ -408,7 +408,7 @@
        "value": "XS"
       }
      ],
-     "price": 134.0,
+     "price": 144.0,
      "sku": "ROBE1-CAO-XS",
      "title": "Desert Camo / XS"
     },
@@ -426,7 +426,7 @@
        "value": "S-M"
       }
      ],
-     "price": 134.0,
+     "price": 144.0,
      "sku": "ROBE1-341-S/M",
      "title": "Desert Camo / S-M"
     },
@@ -444,7 +444,7 @@
        "value": "L-XL"
       }
      ],
-     "price": 134.0,
+     "price": 144.0,
      "sku": "ROBE1-341-L/XL",
      "title": "Desert Camo / L-XL"
     },
@@ -462,7 +462,7 @@
        "value": "2XL-3XL"
       }
      ],
-     "price": 134.0,
+     "price": 144.0,
      "sku": "ROBE1-341-2XL/3XL",
      "title": "Desert Camo / 2XL-3XL"
     }
@@ -2160,7 +2160,7 @@
      "title": "Sage Green / L-XL"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 59869788733726,
      "options": [
@@ -2312,8 +2312,8 @@
    "missing_required": [],
    "on_sale": false,
    "pocket_claims": "",
-   "price_max": 134.0,
-   "price_min": 134.0,
+   "price_max": 144.0,
+   "price_min": 144.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/2696/9530/files/Model_Front_White_Background.png?v=1780301522",
    "product_id": "9904126296350",
    "readiness": "ready",
@@ -2341,7 +2341,7 @@
        "value": "Burgundy"
       }
      ],
-     "price": 134.0,
+     "price": 144.0,
      "sku": "ROBE1-701-XS",
      "title": "XS / Burgundy"
     },
@@ -2359,7 +2359,7 @@
        "value": "Burgundy"
       }
      ],
-     "price": 134.0,
+     "price": 144.0,
      "sku": "ROBE1-BUR-S/M",
      "title": "S-M / Burgundy"
     },
@@ -2377,7 +2377,7 @@
        "value": "Burgundy"
       }
      ],
-     "price": 134.0,
+     "price": 144.0,
      "sku": "ROBE1-BUR-L/XL",
      "title": "L-XL / Burgundy"
     },
@@ -2395,7 +2395,7 @@
        "value": "Burgundy"
       }
      ],
-     "price": 134.0,
+     "price": 144.0,
      "sku": "ROBE1-BUR-2XL/3XL",
      "title": "2XL-3XL / Burgundy"
     }

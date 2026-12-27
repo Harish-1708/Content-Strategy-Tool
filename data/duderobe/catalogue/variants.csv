@@ -8,14 +8,14 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 7009053737041,Gift Card,40179152748625,$300,Denominations=$300,,300.00,,true
 7009053737041,Gift Card,40179152781393,$350,Denominations=$350,,350.00,,true
 7009053737041,Gift Card,40179152814161,$500,Denominations=$500,,500.00,,true
-9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310763577630,Green Camo / XS,Color=Green Camo; Size=XS,ROBE1-GGC-XS,134.00,,false
-9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722584862,Green Camo / S-M,Color=Green Camo; Size=S-M,ROBE1-GNC-S/M,134.00,,true
-9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722552094,Green Camo / L-XL,Color=Green Camo; Size=L-XL,ROBE1-GNC-L/XL,134.00,,true
-9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722617630,Green Camo / 2XL-3XL,Color=Green Camo; Size=2XL-3XL,ROBE1-GNC-2XL/3XL,134.00,,false
-9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310763610398,Desert Camo / XS,Color=Desert Camo; Size=XS,ROBE1-CAO-XS,134.00,,false
-9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722683166,Desert Camo / S-M,Color=Desert Camo; Size=S-M,ROBE1-341-S/M,134.00,,true
-9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722650398,Desert Camo / L-XL,Color=Desert Camo; Size=L-XL,ROBE1-341-L/XL,134.00,,true
-9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722715934,Desert Camo / 2XL-3XL,Color=Desert Camo; Size=2XL-3XL,ROBE1-341-2XL/3XL,134.00,,false
+9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310763577630,Green Camo / XS,Color=Green Camo; Size=XS,ROBE1-GGC-XS,144.00,,false
+9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722584862,Green Camo / S-M,Color=Green Camo; Size=S-M,ROBE1-GNC-S/M,144.00,,true
+9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722552094,Green Camo / L-XL,Color=Green Camo; Size=L-XL,ROBE1-GNC-L/XL,144.00,,true
+9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722617630,Green Camo / 2XL-3XL,Color=Green Camo; Size=2XL-3XL,ROBE1-GNC-2XL/3XL,144.00,,false
+9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310763610398,Desert Camo / XS,Color=Desert Camo; Size=XS,ROBE1-CAO-XS,144.00,,false
+9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722683166,Desert Camo / S-M,Color=Desert Camo; Size=S-M,ROBE1-341-S/M,144.00,,true
+9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722650398,Desert Camo / L-XL,Color=Desert Camo; Size=L-XL,ROBE1-341-L/XL,144.00,,true
+9916033073438,IndoorCamo™ Limited Edition DudeRobe,50310722715934,Desert Camo / 2XL-3XL,Color=Desert Camo; Size=2XL-3XL,ROBE1-341-2XL/3XL,144.00,,false
 8927175672094,Kids DudeRobe,47471190147358,Navy / Youth (5-9 Year Old),Color=Navy; Size=Youth (5-9 Year Old),ROBEYOUTH-NAVY-OS,68.00,,true
 8927175672094,Kids DudeRobe,47532988760350,Navy / XS (10-15 Year Old),Color=Navy; Size=XS (10-15 Year Old),ROBE1-NAVY-XS,68.00,,false
 8927175672094,Kids DudeRobe,47471189983518,Grey / Youth (5-9 Year Old),Color=Grey; Size=Youth (5-9 Year Old),ROBEYOUTH-GRAY-OS,68.00,,true
@@ -74,12 +74,12 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 1363889356843,The DudeRobe,59869788635422,Sage Green / XS,Color=Sage Green; Size=XS,ROBE1-100-XS,128.00,,false
 1363889356843,The DudeRobe,59869788668190,Sage Green / S-M,Color=Sage Green; Size=S-M,ROBE1-SGE-S/M,128.00,,false
 1363889356843,The DudeRobe,59869788700958,Sage Green / L-XL,Color=Sage Green; Size=L-XL,ROBE1-SGE-L/XL,128.00,,false
-1363889356843,The DudeRobe,59869788733726,Sage Green / 2XL-3XL,Color=Sage Green; Size=2XL-3XL,ROBE1-SGE-2XL/3XL,128.00,,true
+1363889356843,The DudeRobe,59869788733726,Sage Green / 2XL-3XL,Color=Sage Green; Size=2XL-3XL,ROBE1-SGE-2XL/3XL,128.00,,false
 15972926488862,The Family Bundle,60245613117726,Default Title,Title=Default Title,,269.00,324.00,true
-9904126296350,The Hef — A “Smoking Jacket” Robe,50310736380190,XS / Burgundy,Size=XS; Color=Burgundy,ROBE1-701-XS,134.00,,false
-9904126296350,The Hef — A “Smoking Jacket” Robe,50283802722590,S-M / Burgundy,Size=S-M; Color=Burgundy,ROBE1-BUR-S/M,134.00,,true
-9904126296350,The Hef — A “Smoking Jacket” Robe,50283802755358,L-XL / Burgundy,Size=L-XL; Color=Burgundy,ROBE1-BUR-L/XL,134.00,,true
-9904126296350,The Hef — A “Smoking Jacket” Robe,50283802788126,2XL-3XL / Burgundy,Size=2XL-3XL; Color=Burgundy,ROBE1-BUR-2XL/3XL,134.00,,false
+9904126296350,The Hef — A “Smoking Jacket” Robe,50310736380190,XS / Burgundy,Size=XS; Color=Burgundy,ROBE1-701-XS,144.00,,false
+9904126296350,The Hef — A “Smoking Jacket” Robe,50283802722590,S-M / Burgundy,Size=S-M; Color=Burgundy,ROBE1-BUR-S/M,144.00,,true
+9904126296350,The Hef — A “Smoking Jacket” Robe,50283802755358,L-XL / Burgundy,Size=L-XL; Color=Burgundy,ROBE1-BUR-L/XL,144.00,,true
+9904126296350,The Hef — A “Smoking Jacket” Robe,50283802788126,2XL-3XL / Burgundy,Size=2XL-3XL; Color=Burgundy,ROBE1-BUR-2XL/3XL,144.00,,false
 711287898155,The Pants,31947248533585,Navy / S-M,Color=Navy; Size=S-M,PANT1-NAVY-S/M,72.00,,true
 711287898155,The Pants,31947253940305,Navy / L-XL,Color=Navy; Size=L-XL,PANT1-NAVY-L/XL,72.00,,true
 711287898155,The Pants,31947261935697,Navy / 2XL-3XL,Color=Navy; Size=2XL-3XL,PANT1-NAVY-2XL/3XL,72.00,,true
