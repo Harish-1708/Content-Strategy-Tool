@@ -53,7 +53,7 @@
   "observatory_judge_calls": 80,
   "seed_judge_calls": 80,
   "serpapi": 131,
-  "serper_dev": 891,
+  "serper_dev": 957,
   "tavily": 168,
   "voice_apify_items": 1644
  },
@@ -96,7 +96,7 @@
    "observatory_judge_calls": 80,
    "seed_judge_calls": 79,
    "serpapi": 85,
-   "serper_dev": 755,
+   "serper_dev": 821,
    "tavily": 122,
    "voice_apify_items": 1136
   }
@@ -121,9 +121,9 @@
   "SERPER_API_KEY_4": {
    "first": "2026-12-28",
    "last": "2026-12-28",
-   "lifetime": 5.0,
+   "lifetime": 71.0,
    "months": {
-    "2026-12": 5.0
+    "2026-12": 71.0
    }
   }
  }
