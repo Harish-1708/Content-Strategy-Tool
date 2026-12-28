@@ -228,7 +228,10 @@ def test_mistral_and_siliconflow_are_switched_on_with_approved_free_models_in_th
     for pid, models in (("mistral", ("mistral-small-latest", "mistral-large-latest")), ("siliconflow", ("Qwen/Qwen3-8B", "THUDM/GLM-4-9B-0414", "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B"))):
         p = reg.provider(pid)
         assert p.enabled and not p.paid and p.credential_env and p.can_receive("public")
-        for m in models:
+        removed = {(r["provider"], r["model"]) for r in json.loads((ROOT / "ai_removed_models.json").read_text(encoding="utf-8"))}          # ANSWERS H12: the Provider health run removes a dead model by itself (it removed siliconflow's DeepSeek-R1-0528-Qwen3-8B on 28 Dec); that removal is the system working, not a broken pool
+        live = [m for m in models if (pid, m) not in removed]
+        assert live, pid
+        for m in live:
             assert reg.eligibility(pid, "public", model=m) == (True, "") and (pid, m) in pool
     lanes = L.load_lanes(ROOT / "ai_lanes.yaml", reg)
     assert any(r["provider"] == "mistral" for lane in lanes.values() for r in lane.chain)         # the Mistral routes already in the lanes now have their key and are no longer "disabled"

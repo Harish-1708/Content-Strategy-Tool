@@ -274,7 +274,7 @@ def test_n23_the_brief_writer_gives_the_free_pool_at_most_its_share_and_clears_i
     monkeypatch.setitem(BR._CLOCK, "repair", False)
     monkeypatch.setitem(BR._CLOCK, "hold", 0)
     assert BR.counted_json(routed, budget, "s", "u", 100) == {"ok": 1}
-    assert BR.MAX_CALL_SECONDS - BR.CLAUDE_RESERVE_SECONDS - 5 < seen["left"] <= BR.MAX_CALL_SECONDS - BR.CLAUDE_RESERVE_SECONDS     # 420 s for the call, 180 of it kept for Claude
+    assert BR.MAX_CALL_SECONDS - BR.CLAUDE_RESERVE_SECONDS - 5 < seen["left"] <= BR.MAX_CALL_SECONDS - BR.CLAUDE_RESERVE_SECONDS     # the call's time minus what is kept for Claude (ANSWERS H5: 540 s, 300 kept)
     assert routed.pool_stop_at is None                                                                 # only that one call is limited
 
 

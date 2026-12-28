@@ -740,10 +740,11 @@ class _MaskPage:
         return self.html
 
     def evaluate(self, script, *args):
-        self.calls.append(("unmask" if "removeAttribute" in script and not args else "mask", list(args[0]) if args else None))
+        verify = "covered" in script                                                       # ANSWERS H16: the blur check that runs after the blur, before the picture
+        self.calls.append(("unmask" if "removeAttribute" in script and not args else "verify" if verify else "mask", list(args[0]) if args else None))
         if self.fail and args:
             raise RuntimeError("page gone")
-        return 4
+        return 0 if verify else 4
 
     def screenshot(self, path, full_page):
         self.calls.append(("shot", None))
@@ -757,9 +758,9 @@ def test_14b_the_browser_blurs_the_account_just_for_the_picture_and_puts_the_pag
     b = BR.PlaywrightBrowser.__new__(BR.PlaywrightBrowser)
     b.page, b.debug_dir = page, tmp_path / "dbg"
     assert b.screenshot("unknown-state-instagram").endswith(".png")
-    assert [c[0] for c in page.calls] == ["mask", "shot", "unmask"] and page.calls[0][1] == ["dummy.reader"]
+    assert [c[0] for c in page.calls] == ["mask", "verify", "shot", "unmask"] and page.calls[0][1] == ["dummy.reader"]          # ANSWERS H16: the blur is checked before the picture
     rep = json.loads((tmp_path / "dbg" / "unknown-state-instagram.mask.json").read_text(encoding="utf-8"))
-    assert rep == {"masking": "on", "account_names_found": 1, "masked_elements": 4}
+    assert rep == {"masking": "on", "account_names_found": 1, "masked_elements": 4, "still_visible": 0}
     assert "dummy.reader" not in (tmp_path / "dbg" / "unknown-state-instagram.html").read_text(encoding="utf-8")
     plain = _MaskPage("<html><body>no results</body></html>")
     b.page = plain

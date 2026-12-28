@@ -161,7 +161,7 @@ def test_queue_watch_prints_its_result_before_the_list_and_starts_only_scheduled
     assert "actions: write" in text
     summary = text[text.index("Start a lost SCHEDULED run again"):]
     assert summary.index("RESULT:") < summary.index('cat "$RUNNER_TEMP/qw/lost.txt"')
-    assert '[ "$event" = "schedule" ] && echo "$name"' in text and "gh workflow run" in text and "[ \"$n\" -ge 1 ]" in text and "the cap of 1 restart per Queue watch run" in text          # AUDIT-FIX W04: one restart per run (was a cap of 2)
+    assert '[ "$event" = "schedule" ] && printf \'%s\\t%s\\n\' "$name" "$created"' in text and "gh workflow run" in text and "[ \"$n\" -ge 1 ]" in text and "the cap of 1 restart per Queue watch run" in text          # AUDIT-FIX W04: one restart per run (was a cap of 2); ANSWERS H2: each lost scheduled run is listed with when it was created
 
 
 # ---- more behaviour: provider health classification, own-brand words, fresh references, Tests step ---------------------------------------------------

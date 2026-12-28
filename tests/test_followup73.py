@@ -948,7 +948,7 @@ def test_two_slices_naming_different_catching_files_for_one_bug_are_a_conflict_a
     slices[1] = json.dumps({"bug-1": "tests/test_1.py", "shared": "tests/test_a.py"})
     slices[5] = json.dumps({"bug-5": "tests/test_5.py", "shared": "tests/test_b.py"})
     out, state, work = _merge73(tmp_path, slices)
-    assert state == "partial" and "1 CONFLICT(S)" in out and "shared: slice 2 says tests/test_a.py, slice 6 says tests/test_b.py" in out
+    assert state == "merged" and "CATCH MAP NOTE: 1 CONFLICT(S)" in out and "shared: slice 2 says tests/test_a.py, slice 6 says tests/test_b.py" in out          # ANSWERS H3: said as a note; it no longer turns the merge PARTLY (both files catch the check)
     assert json.loads((work / "tests/sabotage/catch_map.json").read_text())["shared"] == "tests/test_a.py"
 
 

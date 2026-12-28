@@ -65,7 +65,7 @@ def test_one_writer_or_reviser_call_is_capped_but_hook_repair_keeps_the_rest_of_
     try:
         brief._CLOCK.update({"deadline": time.monotonic() + 2000, "hold": 0, "repair": False, "step": "reviser 1"})
         brief.counted_json(SimpleNamespace(json_task=lambda *a, **k: {}), budget, "s", "u", 10)
-        assert brief.MAX_CALL_SECONDS == 420 and seen["left"] <= 420
+        assert brief.MAX_CALL_SECONDS == 540 and seen["left"] <= 540          # ANSWERS H5: 420 -> 540, the extra 120 s for Claude (the free pool keeps 240 s)
         brief._CLOCK["repair"] = True
         brief.counted_json(SimpleNamespace(json_task=lambda *a, **k: {}), budget, "s", "u", 10)
         assert seen["left"] > 1500
