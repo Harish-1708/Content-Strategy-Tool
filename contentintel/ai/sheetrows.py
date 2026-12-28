@@ -60,6 +60,18 @@ def secret_lines(registry, environ=None):
     return out
 
 
+def succeeded_lately(last_success, now, days=31):
+    """H7 check of the review fix: True when the health ledger's last success (UTC, ISO) is within `days` days before now. A rolling window, so a key that answered on 28 Dec still counts on 2 Jan, and one
+    that last answered in August does not. An unreadable time is not a success."""
+    from datetime import datetime, timedelta
+    try:
+        ok = datetime.fromisoformat(str(last_success).replace("Z", "+00:00"))
+        at = datetime.fromisoformat(str(now).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return False
+    return at - timedelta(days=days) <= ok <= at + timedelta(minutes=5)
+
+
 def rows(registry, usage, health_state, now, environ=None):
     """{provider id: row}. Order: Claude first, then the rest by name."""
     state = (health_state or {}).get("routes", {})
@@ -96,6 +108,10 @@ def rows(registry, usage, health_state, now, environ=None):
         if resting:
             note.append("resting: " + str(pause.get("message", ""))[:120])
         no_key = bool(p.enabled and not p.retired and keys_given and key_missing(p, environ))
+        worked = req_m > fail_m or succeeded_lately(entry.get("last_success"), now)          # REVIEW H7: not a success EVER (a key removed long ago would read "key set"); H7 check: not this calendar month either (Claude's first December call was on 10 Dec, so 1 to 9 Dec would read "no key" again)
+        if no_key and worked:                                                                # ANSWERS H7 (the AI Gateway Health tab read Claude "no key" on 25 to 28 Dec, though Claude answered calls those days): the run that wrote the tab
+            no_key = False                                                                   # was not given this key, but calls this month succeeded with it, so it is set; said as such, never "no key"
+            note.append("key set: calls with it succeeded in the last 31 days; this run (the one writing the sheet) was not given that secret, so it was not re-checked here")
         if no_key:
             note.append("no key: the secret " + " / ".join(p.credential_env) + " is empty in this run, so the router cannot call it until it is added")
         elif p.enabled and not p.retired and not keys_given and p.credential_env and not (p.direct or {}).get("keyless"):
@@ -108,6 +124,9 @@ def rows(registry, usage, health_state, now, environ=None):
                     "resting_until": resting, "terms": p.terms.get("status", ""), "note": "; ".join(note)}
         if no_key and out[pid]["status"] == "ready":                                          # AUDIT-FIX S08: switched on, but its key secret is empty: it cannot be called, so it is not "ready"
             out[pid]["status"] = "no key"
+        if out[pid]["status"] == "ready" and not out[pid]["approved_models"] and req_m <= fail_m and not p.direct:          # ANSWERS H7 (NVIDIA and xKiro read "ready" with 0 approved models); H7 check (28 Dec sheet: both show 3 calls this month, all failed): no ANSWERED call, not no call
+            out[pid]["status"] = "no model"
+            out[pid]["note"] += "; no model of this provider is approved in ai_providers.yaml and none answered a call this month, so nothing of it is in use"
         if skip:                                                                              # ANSWERS-12: the owner's decision, said as such (never "no key", "off" or broken)
             out[pid]["status"] = owner_skip_status(p)
             out[pid]["note"] = f"skipped by owner on {skip.get('date', '?')}: {skip.get('reason', '')}; its key ({' / '.join(p.credential_env) or 'none'}) is deliberately not set and is not asked for"

@@ -215,6 +215,16 @@ def probes():
             "foundation_json": [(FD.SYSTEM, foundation_user, _foundation_score)]}
 
 
+def keep_claude_last(ranking, lane):
+    """ANSWERS H6 (Pool retest #16/#17 saved Claude first for 8 jobs, so the saved file contradicted the owner rule the router follows): the measured order with every Claude route moved LAST, as the
+    router calls it, unless the lane leads with Claude on purpose. Where Claude measured is kept on its entry (measured_place, 1-based). A ranking that is only Claude is left as it is."""
+    ranking = list(ranking or [])
+    if getattr(lane, "claude_leads", False) or not any(r.get("provider") == "claude" for r in ranking[:-1]) or all(r.get("provider") == "claude" for r in ranking):
+        return ranking
+    place = next(i for i, r in enumerate(ranking) if r.get("provider") == "claude") + 1
+    return [r for r in ranking if r.get("provider") != "claude"] + [{**r, "measured_place": place} for r in ranking if r.get("provider") == "claude"]
+
+
 def run_ranking(router, lanes, jobs, *, now, runs=2, only_providers=None, progress=None, min_headroom=0.15, deadline=None, clock=None, on_job=None):
     """Measure every eligible route of each job. Returns {lane: {"ranking": [...], "excluded": [...], "routes_tried": n}}. Each probe is run `runs` times per route; every call goes through the router's own
     single-route call, so the pacing, the spending ledger and the provider rests apply exactly as they do in a real run.
@@ -234,6 +244,7 @@ def run_ranking(router, lanes, jobs, *, now, runs=2, only_providers=None, progre
             if only_providers and route["provider"] not in only_providers:
                 continue
             scores, latencies, failures, skipped = [], [], [], ""
+            parts = {}                                                                     # ANSWERS H13 (C12): how often each half of a multi-part probe was right, for the log
             prov = getattr(getattr(router, "registry", None), "providers", {}).get(route["provider"])
             if prov is not None and route["provider"] != "claude" and 1.0 - router.usage.load(prov, now) < min_headroom:
                 rows.append({"provider": route["provider"], "model": route["model"], "status": "not measured", "why": f"today's free allowance of {route['provider']} is {int(router.usage.load(prov, now) * 100)}% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"})
@@ -260,31 +271,39 @@ def run_ranking(router, lanes, jobs, *, now, runs=2, only_providers=None, progre
                         failures.append(failed)
                         continue
                     scores.append(score_fn(outs if isinstance(user, (list, tuple)) else outs[0]))
+                    for part, ok in (getattr(score_fn, "parts", None) or (lambda _o: {}))(outs).items():
+                        parts[part] = parts.get(part, 0) + bool(ok)
                 if skipped:
                     break
             if skipped:
                 rows.append({"provider": route["provider"], "model": route["model"], "status": "not measured", "why": skipped})
             else:
                 if progress:
-                    progress(f"rank: {name}: {route['provider']}/{route['model']}: {sum(s >= PASS_AT for s in scores)}/{len(scores)} passed" + (f" ({failures[0][:90]})" if failures else ""))
+                    progress(f"rank: {name}: {route['provider']}/{route['model']}: {sum(s >= PASS_AT for s in scores)}/{len(scores)} passed" + (f" ({failures[0][:90]})" if failures else "")
+                             + ("; " + ", ".join(f"{part} {n}/{len(scores)}" for part, n in parts.items()) if parts else ""))
                 rows.append({"provider": route["provider"], "model": route["model"], "status": "measured", "runs": len(scores), "passes": sum(s >= PASS_AT for s in scores),
-                             "mean_score": round(statistics.mean(scores), 3), "median_ms": int(statistics.median(latencies)) if latencies else 0, "failures": failures[:3]})
+                             "mean_score": round(statistics.mean(scores), 3), "median_ms": int(statistics.median(latencies)) if latencies else 0, "failures": failures[:3],
+                             **({"parts": {part: f"{n}/{len(scores)}" for part, n in parts.items()}} if parts else {})})
         measured = [r for r in rows if r["status"] == "measured"]
         ranking = sorted((r for r in measured if r["passes"] > 0), key=lambda r: (-r["passes"] / r["runs"], -r["mean_score"], r["median_ms"]))
+        ranking = keep_claude_last(ranking, lane)
         report[name] = {"ranking": ranking, "excluded": [r for r in measured if r["passes"] == 0], "not_measured": [r for r in rows if r["status"] != "measured"], "routes_tried": len(measured)}
         if on_job is not None:
             on_job(name, report[name])                                                     # ANSWERS-E2: written at once, so a stop later in the run loses nothing measured
     return report
 
 
-def oldest_first(jobs, previous):
+def oldest_first(jobs, previous, lanes=None):
     """ANSWERS N14: the jobs of an "all" retest in the order that measures the stalest first: jobs the retest never measured (in their usual order), then the measured ones from the oldest date.
     With a time budget that fits only part of the list, repeated runs now cover every job in turn instead of the same first ones every time."""
     kept = (previous or {}).get("jobs_retest") if isinstance(previous, dict) else None
     kept = kept if isinstance(kept, dict) else {}
     when = {n: str((kept.get(n) or {}).get("measured_at") or "") for n in jobs}
     pos = {n: i for i, n in enumerate(jobs)}
-    return sorted(jobs, key=lambda n: (when[n] != "", when[n], pos[n]))
+    # ANSWERS H9 (Pool retest #17, 26 Dec: visual_review_json came 11th of 13, and by then 19 of its 20 picture routes were "not measured: allowance nearly used"): among the jobs never measured, a job that needs
+    # a picture-capable model (needs: vision) goes FIRST, while the few free picture models still have their day's allowance
+    vision = {n for n in jobs if "vision" in tuple(getattr((lanes or {}).get(n) if isinstance(lanes, dict) else None, "needs", ()) or ())}
+    return sorted(jobs, key=lambda n: (when[n] != "", n not in vision, when[n], pos[n]))
 
 
 def retest_jobs(previous, report, now):

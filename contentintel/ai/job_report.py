@@ -18,27 +18,55 @@ def route_name(rank):
     return f"{provider}/{model}" if model else provider
 
 
+def _claude_led(lane, lanes_path=None):
+    """ANSWERS H6: True for a lane that leads with Claude on purpose (ai_lanes.yaml claude_leads: true); every other lane keeps Claude LAST, whatever it measured."""
+    try:
+        import yaml
+        path = Path(lanes_path) if lanes_path else Path(__file__).resolve().parents[2] / "ai_lanes.yaml"
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        return bool(((data.get("lanes") or data).get(lane) or {}).get("claude_leads"))
+    except Exception:                                                                    # noqa: BLE001 - the report never stops a run
+        return False
+
+
+def claude_last(ranking, lane, lanes_path=None):
+    """ANSWERS H6 (Collect #133, Acceptance #67 and Provider health #42 still printed "the measured order puts claude first" for framing_json, though the router calls Claude last): the measured order with
+    Claude moved to the end, as the router uses it, and the 1-based place Claude was measured at (None when Claude was not ahead of a free route or the lane leads with Claude)."""
+    ranking = list(ranking or [])
+    if _claude_led(lane, lanes_path) or not any(r.get("provider") == "claude" for r in ranking[:-1]) or all(r.get("provider") == "claude" for r in ranking):
+        return ranking, None
+    place = next(i for i, r in enumerate(ranking) if r.get("provider") == "claude") + 1
+    return [r for r in ranking if r.get("provider") != "claude"] + [r for r in ranking if r.get("provider") == "claude"], place
+
+
 def job_lines(shared_dir, now):
     """['AI job <lane>: answered by <provider> (N of M calls) ...'] for every lane that was called today, best-used provider first."""
     usage = (_read(Path(shared_dir) / "ai_usage.json").get("days") or {}).get(str(now)[:10]) or {}
     ranks = _read(Path(shared_dir) / "ai_rankings.json")
-    per = {}
+    per, lane_fail = {}, {}
     for provider, b in usage.items():
         for lane, lb in (b.get("by_lane") or {}).items():
             per.setdefault(lane, {})[provider] = (int(lb.get("requests", 0)), int(b.get("failures", 0)), int(b.get("requests", 0)))
+            if lane in (b.get("lane_failures") or {}):                              # ANSWERS H15: recorded since answers H; an older day has none, and its line stays as it was
+                lane_fail.setdefault(lane, {})[provider] = int(b["lane_failures"][lane] or 0)
     out = []
     for lane in sorted(per):
         rows = sorted(per[lane].items(), key=lambda kv: -kv[1][0])
         total = sum(v[0] for _p, v in rows)
         top = rows[0]
         job = (ranks.get("jobs") or {}).get(lane) or {}
-        order = [r.get("provider") for r in job.get("ranking") or []]
-        shown = [route_name(r) for r in job.get("ranking") or []]                           # AUDIT-FIX L10: provider/model, so two models of one provider no longer read as a duplicate ("kilo > cloudflare > kilo")
+        used, measured_place = claude_last(job.get("ranking") or [], lane)
+        order = [r.get("provider") for r in used]
+        shown = [route_name(r) for r in used]                           # AUDIT-FIX L10: provider/model, so two models of one provider no longer read as a duplicate ("kilo > cloudflare > kilo")
         why = (f"first in the order measured {str(job.get('generated_at') or ranks.get('measured_at') or '')[:10]} (" + " > ".join(shown[:3]) + ")") if order and order[0] == top[0] \
             else ("the measured order puts " + str(order[0]) + " first, but it did not answer most calls (a fallback took over)" if order else "no measured order for this job: the seeded order is used")
+        if measured_place:
+            why += f"; the measured order ranked Claude {measured_place} of {len(used)}; Claude is kept LAST (owner rule), so this is the order used"          # ANSWERS H6
         fell = [f"{p} {v[0]}" for p, v in rows[1:]]
         claude = per[lane].get("claude")
-        out.append(f"AI job {lane}: answered by {top[0]} ({top[1][0]} of {total} call(s)); why: {why}; others used: " + (", ".join(fell) if fell else "none")
+        known = lane_fail.get(lane) or {}
+        answers = ("; calls answered (W09, ANSWERS H15): " + ", ".join(f"{p} {v[0] - known[p]} of {v[0]}" for p, v in rows if p in known)) if known else ""
+        out.append(f"AI job {lane}: answered by {top[0]} ({top[1][0]} of {total} call(s)); why: {why}; others used: " + (", ".join(fell) if fell else "none") + answers
                    + (f"; Claude (the last resort, or the lane's own lead): {claude[0]} call(s)" if claude else "; Claude: not used"))
     return out
 

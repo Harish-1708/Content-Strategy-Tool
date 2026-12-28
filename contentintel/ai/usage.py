@@ -50,6 +50,8 @@ class UsageLedger:
             mb["cost_usd"] = round(mb["cost_usd"] + cost, 6)
         lane_b = b["by_lane"].setdefault(lane, {"requests": 0, "tokens": 0, "cost_usd": 0.0})
         lane_b["requests"] += 1
+        lane_f = b.setdefault("lane_failures", {})                                      # ANSWERS H15 (W09): failed calls per job too (beside by_lane, which keeps its shape), so the run summary can say which provider ANSWERED
+        lane_f[lane] = lane_f.get(lane, 0) + (0 if ok else 1)
         lane_b["tokens"] += int(tokens_in) + int(tokens_out)
         lane_b["cost_usd"] = round(lane_b["cost_usd"] + cost, 6)
         return cost
