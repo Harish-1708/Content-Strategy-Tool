@@ -1,28 +1,28 @@
 {
- "at": "2026-12-25T10:19:12Z",
+ "at": "2026-12-28T11:01:34Z",
  "label": "PUBLIC-ENGAGEMENT PROXY, a RESONANCE PROXY, NOT PERFORMANCE (reactions, comments and shares on public posts, weighted 1:2:3 in the engagement score, not adjusted for how big a Page's audience is; and how long ads have run in the public Ad Library): it says what people react to and what advertisers keep running, NOT what sold; no spend, conversion or sales figure is used or made up. A real Meta Ads Manager export is read when the owner uploads one to imports/<brand>-ad-results.csv",
  "lines": [
-  "Per-ad matching is too thin to learn from (0 of 1271 ads matched by the strict rules; nothing loose is used): the lesson below comes from page-level baselines instead.",
-  "Own Page (duderobe, 20 posts): median 2 reactions / 1 comments / 0 shares; the strongest compared Page (carpe, 3 posts) has a median of 31 reactions, so the own Page sits below it.",
-  "Weighted engagement per post (reactions + 2 x comments + 3 x shares, the median): own Page 6.5 against 58 for the strongest compared Page.",
+  "Per-ad matching is too thin to learn from (0 of 1341 ads matched by the strict rules; nothing loose is used): the lesson below comes from page-level baselines instead.",
+  "Own Page (duderobe, 20 posts): median 2 reactions / 1 comments / 0 shares; the strongest compared Page (carpe, 3 posts) has a median of 36 reactions, so the own Page sits below it.",
+  "Weighted engagement per post (reactions + 2 x comments + 3 x shares, the median): own Page 4 against 61 for the strongest compared Page.",
   "Lesson (a proxy): the compared Pages get more reactions per post: study their post format and caption shape before the next concepts.",
-  "Ad run duration (public Ad Library; a resonance proxy, not performance): 1271 of 1271 ads carry a run length; median 74 days; 1017 (80%) have run 30+ days, which advertisers tend to do with ads that work for them (no spend or sales is shown by the Library).",
-  "Own ads (DudeRobe, 65 with a run length): median 32 days, 34 long runner(s); compared Pages: Gymshark median 87 days (113 ads); The Oodie median 39.5 days (112 ads); Barefoot Dreams median 212 days (104 ads); Cozy Earth median 41 days (100 ads); Liquid Death median 138.5 days (98 ads); Chubbies median 77 days (91 ads); Amazon India median 48 days (65 ads); Pocket FM Stories median 47 days (36 ads); Amazon.co.uk median 23 days (25 ads); Mattel Creations median 146 days (25 ads); Lee Anne B",
+  "Ad run duration (public Ad Library; a resonance proxy, not performance): 1341 of 1341 ads carry a run length; median 74 days; 1075 (80%) have run 30+ days, which advertisers tend to do with ads that work for them (no spend or sales is shown by the Library).",
+  "Own ads (DudeRobe, 66 with a run length): median 32.5 days, 35 long runner(s); compared Pages: Gymshark median 88 days (119 ads); The Oodie median 39.5 days (116 ads); Barefoot Dreams median 214 days (109 ads); Cozy Earth median 45 days (105 ads); Liquid Death median 147 days (103 ads); Chubbies median 77 days (96 ads); Amazon India median 48 days (69 ads); Pocket FM Stories median 47 days (38 ads); Amazon.co.uk median 23 days (29 ads); Mattel Creations median 149 days (27 ads); Lee Anne Be",
   "Longest-running compared ads (study the format, never copy): Faribault Vacuum & Sewing Center 957 days: Industrial Strength For Home Use Multi-Needle Embroidery Machine; Faribault Vacuum & Sewing Center 956 days: Industrial Strength For Home Use Multi-Needle Embroidery Machine; Faribault Vacuum & Sewing Center 955 days: Industrial Strength For Home Use Multi-Needle Embroidery Machine"
  ],
  "others": [
   {
    "ads": 15,
    "median_comments": 7,
-   "median_engagement": 58,
-   "median_reactions": 31,
-   "median_shares": 0,
+   "median_engagement": 61,
+   "median_reactions": 36,
+   "median_shares": 1,
    "own": false,
    "page": "carpe",
    "posts": 3
   },
   {
-   "ads": 104,
+   "ads": 109,
    "median_comments": 1,
    "median_engagement": 16,
    "median_reactions": 11,
@@ -32,7 +32,7 @@
    "posts": 17
   },
   {
-   "ads": 100,
+   "ads": 105,
    "median_comments": 9.0,
    "median_engagement": 35.0,
    "median_reactions": 9.5,
@@ -42,7 +42,7 @@
    "posts": 12
   },
   {
-   "ads": 91,
+   "ads": 96,
    "median_comments": 0,
    "median_engagement": 7,
    "median_reactions": 6,
@@ -53,9 +53,9 @@
   }
  ],
  "own": {
-  "ads": 65,
+  "ads": 66,
   "median_comments": 1.0,
-  "median_engagement": 6.5,
+  "median_engagement": 4.0,
   "median_reactions": 2.0,
   "median_shares": 0.0,
   "own": true,
@@ -63,17 +63,17 @@
   "posts": 20
  },
  "per_ad": {
-  "ads": 1271,
+  "ads": 1341,
   "matched": 0,
   "share": 0.0,
   "thin": true
  },
  "retention": {},
  "run_duration": {
-  "ads": 1271,
+  "ads": 1341,
   "long_days": 30,
-  "long_runners": 1017,
-  "long_share": 0.8002,
+  "long_runners": 1075,
+  "long_share": 0.8016,
   "longest": [
    {
     "days": 957,
@@ -103,98 +103,98 @@
   ],
   "median_days": 74.0,
   "own": {
-   "ads": 65,
-   "long_runners": 34,
-   "median_days": 32.0,
+   "ads": 66,
+   "long_runners": 35,
+   "median_days": 32.5,
    "own": true,
    "page": "DudeRobe"
   },
   "pages": [
    {
-    "ads": 113,
-    "long_runners": 77,
-    "median_days": 87.0,
+    "ads": 119,
+    "long_runners": 83,
+    "median_days": 88.0,
     "own": false,
     "page": "Gymshark"
    },
    {
-    "ads": 112,
-    "long_runners": 69,
+    "ads": 116,
+    "long_runners": 71,
     "median_days": 39.5,
     "own": false,
     "page": "The Oodie"
    },
    {
-    "ads": 104,
-    "long_runners": 104,
-    "median_days": 212.0,
+    "ads": 109,
+    "long_runners": 109,
+    "median_days": 214.0,
     "own": false,
     "page": "Barefoot Dreams"
    },
    {
-    "ads": 100,
-    "long_runners": 71,
-    "median_days": 41.0,
+    "ads": 105,
+    "long_runners": 76,
+    "median_days": 45.0,
     "own": false,
     "page": "Cozy Earth"
    },
    {
-    "ads": 98,
-    "long_runners": 98,
-    "median_days": 138.5,
+    "ads": 103,
+    "long_runners": 103,
+    "median_days": 147.0,
     "own": false,
     "page": "Liquid Death"
    },
    {
-    "ads": 91,
-    "long_runners": 91,
+    "ads": 96,
+    "long_runners": 96,
     "median_days": 77.0,
     "own": false,
     "page": "Chubbies"
    },
    {
-    "ads": 65,
-    "long_runners": 52,
+    "ads": 69,
+    "long_runners": 55,
     "median_days": 48.0,
     "own": false,
     "page": "Amazon India"
    },
    {
-    "ads": 65,
-    "long_runners": 34,
-    "median_days": 32.0,
+    "ads": 66,
+    "long_runners": 35,
+    "median_days": 32.5,
     "own": true,
     "page": "DudeRobe"
    },
    {
-    "ads": 36,
-    "long_runners": 30,
+    "ads": 38,
+    "long_runners": 32,
     "median_days": 47.0,
     "own": false,
     "page": "Pocket FM Stories"
    },
    {
-    "ads": 25,
+    "ads": 29,
     "long_runners": 0,
     "median_days": 23.0,
     "own": false,
     "page": "Amazon.co.uk"
    },
    {
-    "ads": 25,
-    "long_runners": 25,
-    "median_days": 146.0,
+    "ads": 27,
+    "long_runners": 27,
+    "median_days": 149.0,
     "own": false,
     "page": "Mattel Creations"
    },
    {
-    "ads": 24,
-    "long_runners": 24,
-    "median_days": 62.0,
+    "ads": 26,
+    "long_runners": 26,
+    "median_days": 62.5,
     "own": false,
     "page": "Lee Anne Benjamin"
    }
   ],
-  "with_days": 1271
+  "with_days": 1341
  }
 }

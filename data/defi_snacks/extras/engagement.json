@@ -1,17 +1,17 @@
 {
- "ads": 1539,
- "at": "2026-12-25T10:19:12Z",
+ "ads": 1599,
+ "at": "2026-12-28T11:01:34Z",
  "by_basis": {
-  "words": 14
+  "words": 15
  },
  "lines": [
-  "Public engagement matched to 14 of 1539 ad(s) (1% coverage); a proxy only.",
-  "Page-level signal (not a per-ad match): 2 Page(s) have both ads and 3+ collected posts; chobani: 7 posts, median 99 reactions / 149 comments / 2 shares, 3 ad(s); theconsciousbar: 15 posts, median 28 reactions / 0 comments / 0 shares, 44 ad(s)",
+  "Public engagement matched to 15 of 1599 ad(s) (1% coverage); a proxy only.",
+  "Page-level signal (not a per-ad match): 2 Page(s) have both ads and 3+ collected posts; chobani: 7 posts, median 99 reactions / 149 comments / 2 shares, 3 ad(s); theconsciousbar: 15 posts, median 28 reactions / 0 comments / 0 shares, 54 ad(s)",
   "Public engagement is a PROXY for resonance (reactions, comments, shares), not for conversion: a post people like is not necessarily a post that sold.",
   "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be.",
   "Ad run duration (days an ad has run in the public Ad Library) is a resonance proxy, not performance: advertisers tend to keep ads that work for them, but the Library shows no spend, sales or results."
  ],
- "matched": 14,
+ "matched": 15,
  "own_keys": [
   "defisnacks"
  ],
@@ -27,7 +27,7 @@
    "posts": 7
   },
   {
-   "ads": 44,
+   "ads": 54,
    "median_comments": 0,
    "median_engagement": 33,
    "median_reactions": 28,
@@ -38,20 +38,20 @@
   },
   {
    "ads": 0,
-   "median_comments": 2,
-   "median_engagement": 69,
-   "median_reactions": 14,
-   "median_shares": 1,
+   "median_comments": 2.0,
+   "median_engagement": 67.0,
+   "median_reactions": 13.0,
+   "median_shares": 1.0,
    "own": true,
    "page": "defisnacks",
-   "posts": 61
+   "posts": 62
   }
  ],
  "run_duration": {
-  "ads": 1539,
+  "ads": 1599,
   "long_days": 30,
-  "long_runners": 1296,
-  "long_share": 0.8421,
+  "long_runners": 1346,
+  "long_share": 0.8418,
   "longest": [
    {
     "days": 1282,
@@ -79,13 +79,13 @@
     "title": "Direct Local Manufacturer of your Packaging Requirements. Industrial Crates, Jer"
    }
   ],
-  "median_days": 103.0,
+  "median_days": 105.0,
   "own": {},
   "pages": [
    {
-    "ads": 170,
-    "long_runners": 170,
-    "median_days": 122.5,
+    "ads": 174,
+    "long_runners": 174,
+    "median_days": 127.5,
     "own": false,
     "page": "Liquid Death"
    },
@@ -97,36 +97,36 @@
     "page": "Graza"
    },
    {
-    "ads": 96,
-    "long_runners": 96,
+    "ads": 101,
+    "long_runners": 101,
     "median_days": 286.0,
     "own": false,
     "page": "Troovy Foods"
    },
    {
-    "ads": 92,
-    "long_runners": 88,
+    "ads": 96,
+    "long_runners": 92,
     "median_days": 254.0,
     "own": false,
     "page": "SnackCrate"
    },
    {
-    "ads": 89,
+    "ads": 93,
     "long_runners": 75,
     "median_days": 59.0,
     "own": false,
     "page": "The Whole Truth Foods"
    },
    {
-    "ads": 79,
-    "long_runners": 79,
+    "ads": 83,
+    "long_runners": 83,
     "median_days": 349.0,
     "own": false,
     "page": "Hungryroot"
    },
    {
-    "ads": 44,
-    "long_runners": 44,
+    "ads": 54,
+    "long_runners": 54,
     "median_days": 125.0,
     "own": false,
     "page": "The Conscious Bar"
@@ -146,9 +146,9 @@
     "page": "Tropical Smoothie Cafe"
    },
    {
-    "ads": 29,
-    "long_runners": 29,
-    "median_days": 169.0,
+    "ads": 32,
+    "long_runners": 32,
+    "median_days": 178.0,
     "own": false,
     "page": "Howdysnax"
    },
@@ -167,7 +167,7 @@
     "page": "Meta for Business"
    }
   ],
-  "with_days": 1539
+  "with_days": 1599
  },
  "share": 0.01
 }

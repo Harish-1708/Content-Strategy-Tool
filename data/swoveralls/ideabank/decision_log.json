@@ -1028,6 +1028,87 @@
    ],
    "human": false
   },
+  "IB-0708": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "use",
+    "reason": "High comment count and views on a cozy winter set indicate strong audience interest for seasonal overalls content.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "use",
+     "reason": "High comment count and views on a cozy winter set indicate strong audience interest for seasonal overalls content.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0715": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "OOTD for older woman, no overalls mention.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "OOTD for older woman, no overalls mention.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0720": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Leggings focus, not overalls, low relevance.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Leggings focus, not overalls, low relevance.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0721": {
    "ai_decided": true,
    "current": {
@@ -1649,6 +1730,33 @@
    ],
    "human": false
   },
+  "IB-1045": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Color story, no overalls.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Color story, no overalls.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1064": {
    "ai_decided": true,
    "current": {
@@ -1730,6 +1838,33 @@
    ],
    "human": false
   },
+  "IB-1177": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Hoodie, not overalls.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Hoodie, not overalls.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1187": {
    "ai_decided": true,
    "current": {
@@ -1806,6 +1941,33 @@
      "confidence": 0.85,
      "decision": "skip",
      "reason": "Focuses on kids' hairstyles, not relevant to Swoveralls' adult-focused overalls brand.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1262": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Viral styling challenge with tens of thousands of views provides a proven format for quick outfit combos.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Viral styling challenge with tens of thousands of views provides a proven format for quick outfit combos.",
      "source": "ai"
     }
    ],
@@ -2184,6 +2346,33 @@
      "confidence": 0.85,
      "decision": "maybe",
      "reason": "Transparent niche review style builds trust and could be adapted.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1358": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Wardrobe overhaul narrative aligns with overalls revamp content.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Wardrobe overhaul narrative aligns with overalls revamp content.",
      "source": "ai"
     }
    ],
@@ -3026,6 +3215,33 @@
    ],
    "human": false
   },
+  "IB-1453": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.88,
+    "decision": "use",
+    "reason": "TikTok cabin‑vibe overalls video has strong reach and aligns with lifestyle aspiration branding.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.88,
+     "decision": "use",
+     "reason": "TikTok cabin‑vibe overalls video has strong reach and aligns with lifestyle aspiration branding.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1467": {
    "ai_decided": true,
    "current": {
@@ -3431,6 +3647,33 @@
    ],
    "human": false
   },
+  "IB-1601": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "Sensory comfort test highlights product suitability for sensitive wearers.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "Sensory comfort test highlights product suitability for sensitive wearers.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1606": {
    "ai_decided": true,
    "current": {
@@ -3566,6 +3809,33 @@
    ],
    "human": false
   },
+  "IB-1625": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "Direct overalls farm styling, high relevance.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "Direct overalls farm styling, high relevance.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1636": {
    "ai_decided": true,
    "current": {
@@ -3646,7 +3916,34 @@
     }
    ],
    "human": false
+  },
+  "IB-1669": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.87,
+    "decision": "use",
+    "reason": "High‑performing TikTok series hook demonstrates effective mini‑series format for fashion content.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.87,
+     "decision": "use",
+     "reason": "High‑performing TikTok series hook demonstrates effective mini‑series format for fashion content.",
+     "source": "ai"
+    }
+   ],
+   "human": false
   }
  },
- "updated": "2026-12-25T10:23:46Z"
+ "updated": "2026-12-28T11:06:19Z"
 }

@@ -5480,36 +5480,8 @@
   "ai:cloudflare|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 16,
+   "consecutive_successes": 20,
    "history": [
-    {
-     "at": "2026-12-24T14:27:20Z",
-     "code": "",
-     "items": 1,
-     "ms": 3582,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:20Z",
-     "code": "",
-     "items": 1,
-     "ms": 3385,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:23Z",
-     "code": "",
-     "items": 1,
-     "ms": 3155,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:24Z",
-     "code": "",
-     "items": 1,
-     "ms": 3082,
-     "ok": true
-    },
     {
      "at": "2026-12-24T14:27:24Z",
      "code": "",
@@ -6881,6 +6853,34 @@
      "items": 1,
      "ms": 1013,
      "ok": true
+    },
+    {
+     "at": "2026-12-28T10:57:47Z",
+     "code": "",
+     "items": 1,
+     "ms": 442,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T10:57:58Z",
+     "code": "",
+     "items": 1,
+     "ms": 392,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T10:58:41Z",
+     "code": "",
+     "items": 1,
+     "ms": 462,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T11:06:36Z",
+     "code": "",
+     "items": 1,
+     "ms": 813,
+     "ok": true
     }
    ],
    "last_error": {
@@ -6888,7 +6888,7 @@
     "code": "RATE_LIMITED",
     "message": "2 keys are paused by provider free limits, and the first comes back in under a minute. Add keys from more providers in Keys. This request pinned model '@cf/meta/llama-3.3-70b-instruct-fp8-fast'; use \"auto\" to allow other models."
    },
-   "last_success": "2026-12-25T12:13:43Z",
+   "last_success": "2026-12-28T11:06:36Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:cloudflare",
@@ -12366,50 +12366,8 @@
   "ai:groq|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 1,
+   "consecutive_successes": 6,
    "history": [
-    {
-     "at": "2026-12-21T03:09:24Z",
-     "code": "",
-     "items": 1,
-     "ms": 3220,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T03:11:07Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-21T03:12:22Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-21T03:12:22Z",
-     "code": "",
-     "items": 1,
-     "ms": 865,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T03:12:22Z",
-     "code": "",
-     "items": 1,
-     "ms": 956,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T03:12:22Z",
-     "code": "",
-     "items": 1,
-     "ms": 1130,
-     "ok": true
-    },
     {
      "at": "2026-12-21T03:15:03Z",
      "code": "",
@@ -13767,6 +13725,48 @@
      "items": 1,
      "ms": 1334,
      "ok": true
+    },
+    {
+     "at": "2026-12-28T10:40:39Z",
+     "code": "",
+     "items": 1,
+     "ms": 1935,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T10:47:01Z",
+     "code": "",
+     "items": 1,
+     "ms": 1476,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T10:56:57Z",
+     "code": "",
+     "items": 1,
+     "ms": 927,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T10:57:17Z",
+     "code": "BAD_INPUT",
+     "items": 0,
+     "ms": 0,
+     "ok": null
+    },
+    {
+     "at": "2026-12-28T10:57:17Z",
+     "code": "",
+     "items": 1,
+     "ms": 823,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T11:06:36Z",
+     "code": "",
+     "items": 1,
+     "ms": 656,
+     "ok": true
     }
    ],
    "last_error": {
@@ -13774,7 +13774,7 @@
     "code": "RATE_LIMITED",
     "message": "4 keys are paused by provider free limits, and the first comes back in under a minute. Add keys from more providers in Keys."
    },
-   "last_success": "2026-12-28T03:06:33Z",
+   "last_success": "2026-12-28T11:06:36Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:groq",
@@ -14502,16 +14502,9 @@
   },
   "ai:kilo|gateway": {
    "acceptance": null,
-   "consecutive_failures": 7,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 1,
    "history": [
-    {
-     "at": "2026-12-24T05:02:34Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
     {
      "at": "2026-12-24T05:02:34Z",
      "code": "RATE_LIMITED",
@@ -15904,6 +15897,13 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-28T10:44:40Z",
+     "code": "",
+     "items": 1,
+     "ms": 4079,
+     "ok": true
     }
    ],
    "last_error": {
@@ -15911,7 +15911,7 @@
     "code": "RATE_LIMITED",
     "message": "4 keys are paused by provider free limits, and the first comes back in under a minute. Add keys from more providers in Keys."
    },
-   "last_success": "2026-12-25T11:28:27Z",
+   "last_success": "2026-12-28T10:44:40Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:kilo",

@@ -110,6 +110,17 @@
    "reason": "SHEIN is a consumer apparel brand whose fast-fashion creative is worth scanning, though less craft-focused.",
    "verdict": "keep"
   },
+  "sheinmen": {
+   "by": "ai:kilo/kilo-auto/free",
+   "checked_at": "2026-12-28T10:31:33Z",
+   "confidence": 0.68,
+   "kind": "adjacent",
+   "name": "SHEIN MEN",
+   "page_id": "241728119797071",
+   "page_name": "SHEIN MEN",
+   "reason": "SHEIN is a large apparel consumer brand, and its men's offering is adjacent to DudeRobe's loungewear/apparel for competitive ad and pricing research.",
+   "verdict": "keep"
+  },
   "snuggie": {
    "by": "ai:bazaarlink/bazaarlink/auto:free",
    "checked_at": "2026-12-23T11:01:04Z",

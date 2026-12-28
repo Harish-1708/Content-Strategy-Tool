@@ -1,51 +1,50 @@
 {
- "generated_at": "2026-12-19T02:39:53Z",
+ "generated_at": "2026-12-28T10:31:33Z",
  "model": "claude-sonnet-5-5",
- "profile": "Brand: Swoveralls (swoveralls.com), a shopify store with 54 products on sale or coming soon.\ncore: 44 products, $59.99-$149. Families: Swoveralls, Swovie Shorts, Comfyalls, Corduroy Swoveralls, Grid Fleece Swoveralls, Thick Fleece Swoveralls. 28 limited edition, 26 new, 6 on sale.\nkids: 6 products, $43.99-$49. Families: Kids Swoveralls. 2 limited edition, 4 new, 2 on sale.\nmerch: 4 products, $36. Families: The Free Your Waistband Beanie, The Free Your Waistband Hat, The Good At Naps Hat. 4 new.\nMaterials seen: spandex, cotton, polyester.\nPocket claims: 2, 5, 6, 7.\nAudiences hinted: kids (6 products).",
- "profile_hash": "429ba2706708d7a3",
+ "profile": "Brand: Swoveralls (swoveralls.com), a shopify store with 54 products on sale or coming soon.\ncore: 44 products, $59.99-$149. Families: Swoveralls, Swovie Shorts, Comfyalls, Corduroy Swoveralls, Grid Fleece Swoveralls, Thick Fleece Swoveralls. 28 limited edition, 26 new, 17 on sale.\nkids: 6 products, $43.99-$49. Families: Kids Swoveralls. 2 limited edition, 4 new, 2 on sale.\nmerch: 4 products, $36. Families: The Free Your Waistband Beanie, The Free Your Waistband Hat, The Good At Naps Hat. 4 new.\nMaterials seen: spandex, cotton, polyester.\nPocket claims: 2, 5, 6, 7.\nAudiences hinted: kids (6 products).",
+ "profile_hash": "2eea035fc330e481",
  "seeds": {
   "benchmarks": [
-   "Gymshark",
+   "Madepants",
    "The Oodie",
    "SKIMS",
-   "SHEIN",
-   "Madepants",
+   "Gymshark",
    "lululemon",
    "Dollar Shave Club",
-   "Allbirds"
+   "Allbirds ME"
   ],
-  "context": "Swoveralls sells a range of overalls and jumpsuit-style apparel for adults and kids, with 54 products total. Prices range from $36 for accessories up to $149 for premium overalls, with most adult pieces priced between $59.99 and $149. The catalog includes many limited‑edition and new‑release items, and offers kid‑specific overalls. Materials used include spandex, cotton, and polyester, and products feature multiple pocket configurations.",
+  "context": "Swoveralls sells a range of unisex jumpsuits and shorts, with 44 adult products priced between $59.99 and $149 and 6 kids jumpsuits priced between $43.99 and $49. The collection includes limited‑edition, new‑release, and sale items, and features varied pocket counts (2‑7) made from spandex, cotton, and polyester. The brand also offers a small merch line of hats and beanies.",
   "instagram_hashtags": [
-   "overalls",
-   "cozyfashion",
-   "familystyle",
-   "limitededition",
-   "comfortwear"
+   "oversizedjumpsuit",
+   "comfortstyle",
+   "kidsfashion",
+   "streetwear",
+   "relaxwear"
   ],
   "keywords": {
    "adjacent": [
-    "loungewear",
-    "athleisure shorts"
+    "cozy loungewear",
+    "kids jumpsuits"
    ],
    "cross_industry": [
-    "limited edition drops",
-    "family matching outfits"
+    "limited edition hype",
+    "pocket utility"
    ],
    "direct": [
-    "overalls",
-    "jumpsuits"
+    "unisex jumpsuits",
+    "spandex loungewear"
    ]
   },
   "questions": [
-   "What ad hooks, formats, and storytelling angles are currently performing best across top consumer brands in any industry, and how could Swoveralls adapt those tactics to its overalls and family‑focused positioning?",
-   "Which direct competitors' (e.g., Madepants, The Oodie) recent Meta ad creatives generate the highest engagement, and what messaging or visual elements drive conversions for limited‑edition apparel?"
+   "Which ad hooks, formats, and angles are currently performing best across top consumer brands in any industry, and how could Swoveralls adapt those creative strategies to its jumpsuit and shorts product line and brand voice?",
+   "What audience segments (e.g., adult comfort seekers vs. kids apparel shoppers) respond most to limited‑edition drops and pocket‑focused messaging for Swoveralls, and what creative angles resonate within each segment?"
   ],
   "tiktok_hashtags": [
-   "overalls",
+   "swoveralls",
    "cozyfashion",
-   "familystyle",
+   "loungewear",
    "limitededition",
-   "comfortwear"
+   "spandex"
   ]
  },
  "version": 2

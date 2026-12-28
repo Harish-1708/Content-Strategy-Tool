@@ -1,29 +1,29 @@
 {
- "at": "2026-12-25T10:19:12Z",
+ "at": "2026-12-28T11:01:34Z",
  "label": "PUBLIC-ENGAGEMENT PROXY, a RESONANCE PROXY, NOT PERFORMANCE (reactions, comments and shares on public posts, weighted 1:2:3 in the engagement score, not adjusted for how big a Page's audience is; and how long ads have run in the public Ad Library): it says what people react to and what advertisers keep running, NOT what sold; no spend, conversion or sales figure is used or made up. A real Meta Ads Manager export is read when the owner uploads one to imports/<brand>-ad-results.csv",
  "lines": [
-  "Per-ad matching is too thin to learn from (0 of 1739 ads matched by the strict rules; nothing loose is used): the lesson below comes from page-level baselines instead.",
-  "Own Page (swoveralls, 64 posts): median 108 reactions / 4 comments / 2.5 shares; the strongest compared Page (lululemon, 6 posts) has a median of 1498 reactions, so the own Page sits below it.",
-  "Weighted engagement per post (reactions + 2 x comments + 3 x shares, the median): own Page 110.5 against 4579 for the strongest compared Page.",
+  "Per-ad matching is too thin to learn from (0 of 1808 ads matched by the strict rules; nothing loose is used): the lesson below comes from page-level baselines instead.",
+  "Own Page (swoveralls, 67 posts): median 108 reactions / 4 comments / 3 shares; the strongest compared Page (lululemon, 8 posts) has a median of 1436 reactions, so the own Page sits below it.",
+  "Weighted engagement per post (reactions + 2 x comments + 3 x shares, the median): own Page 112 against 3465.5 for the strongest compared Page.",
   "Lesson (a proxy): the compared Pages get more reactions per post: study their post format and caption shape before the next concepts.",
-  "Ad run duration (public Ad Library; a resonance proxy, not performance): 1709 of 1739 ads carry a run length; median 63 days; 1186 (69%) have run 30+ days, which advertisers tend to do with ads that work for them (no spend or sales is shown by the Library).",
-  "Own ads (Swoveralls, 318 with a run length): median 28 days, 154 long runner(s); compared Pages: Madepants median 452.5 days (158 ads); The Oodie median 26 days (145 ads); Gymshark median 76 days (136 ads); SKIMS median 30 days (131 ads); SHEIN median 113 days (117 ads); lululemon median 156 days (78 ads); Meesho median 69 days (37 ads); Temu median 106 days (33 ads); SHEIN CURVE median 88.5 days (26 ads); Mattel Creations median 150.5 days (24 ads); Italian Shoes Company median 58 days (21 a",
+  "Ad run duration (public Ad Library; a resonance proxy, not performance): 1769 of 1808 ads carry a run length; median 64 days; 1239 (70%) have run 30+ days, which advertisers tend to do with ads that work for them (no spend or sales is shown by the Library).",
+  "Own ads (Swoveralls, 329 with a run length): median 29 days, 164 long runner(s); compared Pages: Madepants median 453 days (163 ads); The Oodie median 26.5 days (150 ads); Gymshark median 80 days (141 ads); SKIMS median 31.5 days (136 ads); SHEIN median 113 days (117 ads); lululemon median 153 days (83 ads); Meesho median 69 days (37 ads); Temu median 106 days (33 ads); SHEIN CURVE median 88.5 days (26 ads); Mattel Creations median 150.5 days (24 ads); Italian Shoes Company median 58 days (21",
   "Longest-running compared ads (study the format, never copy): Green Power - Mobility Scooters 1148 days: ⚡️ Experience convenience with our Electric Foldable Scooter!🛴 Carry your belong; Madepants 1068 days: US Military OG-107 Fatigue Pants; Fitness 19 Palos Verdes 939 days: Fitness19 Palos Verdes is now open! Check out the brand new facility Located in ",
   "Retention read (one public video, 'Most replayed' graph, relative replay interest): opening 10%, middle 27%, end 29% of the peak; the weakest stretch is the opening; the hook is where to work."
  ],
  "others": [
   {
-   "ads": 78,
-   "median_comments": 1286.5,
-   "median_engagement": 4579.0,
-   "median_reactions": 1498.0,
-   "median_shares": 143.0,
+   "ads": 83,
+   "median_comments": 660.0,
+   "median_engagement": 3465.5,
+   "median_reactions": 1436.0,
+   "median_shares": 138.5,
    "own": false,
    "page": "lululemon",
-   "posts": 6
+   "posts": 8
   },
   {
-   "ads": 136,
+   "ads": 141,
    "median_comments": 0,
    "median_engagement": 61,
    "median_reactions": 44,
@@ -33,14 +33,14 @@
    "posts": 11
   },
   {
-   "ads": 158,
-   "median_comments": 15,
-   "median_engagement": 72,
-   "median_reactions": 23,
+   "ads": 163,
+   "median_comments": 18,
+   "median_engagement": 78,
+   "median_reactions": 29,
    "median_shares": 0,
    "own": false,
    "page": "madepants",
-   "posts": 3
+   "posts": 5
   },
   {
    "ads": 9,
@@ -54,17 +54,17 @@
   }
  ],
  "own": {
-  "ads": 333,
-  "median_comments": 4.0,
-  "median_engagement": 110.5,
-  "median_reactions": 108.0,
-  "median_shares": 2.5,
+  "ads": 344,
+  "median_comments": 4,
+  "median_engagement": 112,
+  "median_reactions": 108,
+  "median_shares": 3,
   "own": true,
   "page": "swoveralls",
-  "posts": 64
+  "posts": 67
  },
  "per_ad": {
-  "ads": 1739,
+  "ads": 1808,
   "matched": 0,
   "share": 0.0,
   "thin": true
@@ -77,10 +77,10 @@
   "peak_at": 95.7
  },
  "run_duration": {
-  "ads": 1739,
+  "ads": 1808,
   "long_days": 30,
-  "long_runners": 1186,
-  "long_share": 0.694,
+  "long_runners": 1239,
+  "long_share": 0.7004,
   "longest": [
    {
     "days": 1148,
@@ -108,47 +108,47 @@
     "title": "Floral Monogram Personalized Canvas Tote Bag"
    }
   ],
-  "median_days": 63.0,
+  "median_days": 64.0,
   "own": {
-   "ads": 318,
-   "long_runners": 154,
-   "median_days": 28.0,
+   "ads": 329,
+   "long_runners": 164,
+   "median_days": 29.0,
    "own": true,
    "page": "Swoveralls"
   },
   "pages": [
    {
-    "ads": 318,
-    "long_runners": 154,
-    "median_days": 28.0,
+    "ads": 329,
+    "long_runners": 164,
+    "median_days": 29.0,
     "own": true,
     "page": "Swoveralls"
    },
    {
-    "ads": 158,
-    "long_runners": 157,
-    "median_days": 452.5,
+    "ads": 163,
+    "long_runners": 162,
+    "median_days": 453.0,
     "own": false,
     "page": "Madepants"
    },
    {
-    "ads": 145,
-    "long_runners": 68,
-    "median_days": 26.0,
+    "ads": 150,
+    "long_runners": 71,
+    "median_days": 26.5,
     "own": false,
     "page": "The Oodie"
    },
    {
-    "ads": 136,
-    "long_runners": 72,
-    "median_days": 76.0,
+    "ads": 141,
+    "long_runners": 77,
+    "median_days": 80.0,
     "own": false,
     "page": "Gymshark"
    },
    {
-    "ads": 131,
-    "long_runners": 67,
-    "median_days": 30.0,
+    "ads": 136,
+    "long_runners": 72,
+    "median_days": 31.5,
     "own": false,
     "page": "SKIMS"
    },
@@ -160,9 +160,9 @@
     "page": "SHEIN"
    },
    {
-    "ads": 78,
-    "long_runners": 61,
-    "median_days": 156.0,
+    "ads": 83,
+    "long_runners": 66,
+    "median_days": 153.0,
     "own": false,
     "page": "lululemon"
    },
@@ -202,6 +202,6 @@
     "page": "Italian Shoes Company"
    }
   ],
-  "with_days": 1709
+  "with_days": 1769
  }
 }

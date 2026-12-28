@@ -1451,6 +1451,126 @@
    "key": "event:ob-0f423c59da81a50f",
    "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
    "title": "The Oodie: Collection page left the sitemap: https://theoodie.com/collections/20-off-black-friday-sale"
+  },
+  {
+   "at": "2026-12-11T05:40:25Z",
+   "key": "hot:agent_reach_research-v2ex-2f57c6c68c39",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "v2ex hot: 现在中国的网络环境很奇怪，评论区戾气极重"
+  },
+  {
+   "at": "2026-12-11T05:40:25Z",
+   "key": "hot:agent_reach_research-v2ex-1b770fffafd0",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "v2ex hot: 真是离了大谱了，我司要求 Redis 挂了的情况下应用必须正常运行"
+  },
+  {
+   "at": "2026-12-11T05:40:25Z",
+   "key": "hot:agent_reach_research-v2ex-70c5603ebc75",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "v2ex hot: 年后招聘市场行情会好一点吗？"
+  },
+  {
+   "at": "2026-12-11T05:40:25Z",
+   "key": "hot:agent_reach_research-v2ex-2b9fbd0ccce6",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "v2ex hot: 不降薪找不到工作了吗？"
+  },
+  {
+   "at": "2026-12-11T05:40:25Z",
+   "key": "hot:agent_reach_research-v2ex-e233de3496b3",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "v2ex hot: 三个年纪相仿的知名主播，却是截然不同的人生"
+  },
+  {
+   "at": "2026-12-11T05:40:25Z",
+   "key": "hot:agent_reach_research-v2ex-fc660c276315",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "v2ex hot: Orca 很好，但它太重了，我做了轻量开源的原生 App「Cove」，无 WebView 套壳，支持原生 iOS 和 Android"
+  },
+  {
+   "at": "2026-12-11T05:40:25Z",
+   "key": "hot:agent_reach_research-v2ex-924ebfb19e27",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "v2ex hot: 求助, 发现家里人在赌博该怎么办"
+  },
+  {
+   "at": "2026-12-11T05:40:25Z",
+   "key": "hot:agent_reach_research-v2ex-b4dc2efaa5be",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "v2ex hot: 请教一下海归入职地方国企的问题"
+  },
+  {
+   "at": "2026-12-11T05:40:25Z",
+   "key": "hot:agent_reach_research-v2ex-16c65d7c37ca",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "v2ex hot: 买断的 1password 7 停止开发和维护了"
+  },
+  {
+   "at": "2026-12-11T05:40:25Z",
+   "key": "hot:agent_reach_research-v2ex-935e3649dec3",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "v2ex hot: [macOS/iOS] 做了个可以带原文例句复习英语单词的 App (送 30 个 PRO 版 免费兑换码)"
+  },
+  {
+   "at": "2026-12-11T05:52:53Z",
+   "key": "hot:agent_reach_research-bilibili-a670bc69bc2f",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "bilibili hot: 《崩坏：星穹铁道》TGA参展视频：「两片星空，一场邂逅」"
+  },
+  {
+   "at": "2026-12-11T05:52:53Z",
+   "key": "hot:agent_reach_research-bilibili-ed165e7d3bab",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "bilibili hot: 《明日方舟：终末地》TGA2026宣传PV"
+  },
+  {
+   "at": "2026-12-11T05:52:53Z",
+   "key": "hot:agent_reach_research-bilibili-e8d21e2b58b6",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "bilibili hot: 《鸣潮》TGA2026宣传视频 | 隧铠充能已完毕"
+  },
+  {
+   "at": "2026-12-11T05:52:53Z",
+   "key": "hot:agent_reach_research-bilibili-4401d574ddf9",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "bilibili hot: 【纪录片】人生一串 第四季 06 相契相忘"
+  },
+  {
+   "at": "2026-12-11T05:52:53Z",
+   "key": "hot:agent_reach_research-bilibili-a335003ff513",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "bilibili hot: 【独家】《镇魂街 第五季》第1集 王国行动【12月国创】"
+  },
+  {
+   "at": "2026-12-11T05:52:53Z",
+   "key": "hot:agent_reach_research-bilibili-5671c065e3c5",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "bilibili hot: “如果不帮 他妈妈会很难过吧”"
+  },
+  {
+   "at": "2026-12-11T05:52:53Z",
+   "key": "hot:agent_reach_research-bilibili-7d7ca339dbc8",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "bilibili hot: 零门槛看懂《复联5》！两万字讲透《复联4》后33部影视剧！进影院前必看！"
+  },
+  {
+   "at": "2026-12-11T05:52:53Z",
+   "key": "hot:agent_reach_research-bilibili-98fae550cbdb",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "bilibili hot: 还原我车祸昏迷后做的梦"
+  },
+  {
+   "at": "2026-12-11T05:52:53Z",
+   "key": "hot:agent_reach_research-bilibili-865fca4ca198",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "bilibili hot: 我剪了个指甲，我家猫以为我的爪子被咬掉了"
+  },
+  {
+   "at": "2026-12-11T05:52:53Z",
+   "key": "hot:agent_reach_research-bilibili-acb64f17f357",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "bilibili hot: 【萌黄一槽】旗木卡卡西·宇智波带土[神威连结]全技能爆料！神威空间接力选手上线！"
   }
  ],
  "note": "findings older than the bring-in window: recorded here with the reason, never silently dropped"

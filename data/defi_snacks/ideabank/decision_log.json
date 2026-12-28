@@ -54,6 +54,33 @@
    ],
    "human": false
   },
+  "IB-0241": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "User‑generated repeat‑purchase testimonial shows viral snack appeal",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "User‑generated repeat‑purchase testimonial shows viral snack appeal",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0267": {
    "ai_decided": true,
    "current": {
@@ -81,6 +108,60 @@
    ],
    "human": false
   },
+  "IB-0307": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.88,
+    "decision": "use",
+    "reason": "Clear healthy‑snack recipe that aligns with snack‑as‑food content",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.88,
+     "decision": "use",
+     "reason": "Clear healthy‑snack recipe that aligns with snack‑as‑food content",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0310": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "use",
+    "reason": "Multiple easy‑recipe ideas for homemade snacks, good for content inspiration",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "use",
+     "reason": "Multiple easy‑recipe ideas for homemade snacks, good for content inspiration",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0315": {
    "ai_decided": true,
    "current": {
@@ -103,6 +184,114 @@
      "confidence": 0.86,
      "decision": "use",
      "reason": "Shows a clear healthy‑snack message that aligns with Defi Snacks' positioning.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0332": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Quick high‑protein snack recipe video format is highly relevant",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Quick high‑protein snack recipe video format is highly relevant",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0341": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "maybe",
+    "reason": "Brand‑driven freebie promotion shows influencer‑style tactics",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "maybe",
+     "reason": "Brand‑driven freebie promotion shows influencer‑style tactics",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0365": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Generic lifestyle copy with very low engagement offers little insight",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Generic lifestyle copy with very low engagement offers little insight",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0368": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Low‑engagement CTA post adds minimal strategic value",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Low‑engagement CTA post adds minimal strategic value",
      "source": "ai"
     }
    ],
@@ -1751,6 +1940,33 @@
    ],
    "human": false
   },
+  "IB-1244": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "User endorsement praising crunchiness and guilt-free nature provides strong social proof.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "User endorsement praising crunchiness and guilt-free nature provides strong social proof.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1287": {
    "ai_decided": true,
    "current": {
@@ -1832,6 +2048,60 @@
    ],
    "human": false
   },
+  "IB-1313": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "High relevance to real chocolate vs sugar messaging, directly aligns with Defi Snacks positioning.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "High relevance to real chocolate vs sugar messaging, directly aligns with Defi Snacks positioning.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1337": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "User daily protein shake with Defi shows routine usage.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "User daily protein shake with Defi shows routine usage.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1352": {
    "ai_decided": true,
    "current": {
@@ -1885,7 +2155,34 @@
     }
    ],
    "human": false
+  },
+  "IB-1391": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "High engagement TikTok post directly ties real chocolate and protein, ideal for viral content.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "High engagement TikTok post directly ties real chocolate and protein, ideal for viral content.",
+     "source": "ai"
+    }
+   ],
+   "human": false
   }
  },
- "updated": "2026-12-25T10:23:46Z"
+ "updated": "2026-12-28T11:06:19Z"
 }

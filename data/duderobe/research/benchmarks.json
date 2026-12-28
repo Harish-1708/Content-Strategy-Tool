@@ -323,6 +323,31 @@
    "source": "serper_review",
    "status": "resolved"
   },
+  "sheinmen": {
+   "candidates": [
+    {
+     "ads": 1,
+     "likes": 39871584,
+     "name": "SHEIN",
+     "page_id": "380039845369159"
+    },
+    {
+     "ads": 9,
+     "likes": 4924060,
+     "name": "SHEIN MEN",
+     "page_id": "241728119797071"
+    }
+   ],
+   "checked_at": "2026-12-28T10:31:33Z",
+   "kind": "benchmark",
+   "name": "SHEIN MEN",
+   "page_id": "241728119797071",
+   "page_likes": 4924060,
+   "page_name": "SHEIN MEN",
+   "reason": "the only advertiser page named exactly this",
+   "source": "auto",
+   "status": "resolved"
+  },
   "snuggie": {
    "candidates": [
     {

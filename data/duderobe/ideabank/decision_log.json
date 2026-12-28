@@ -27,6 +27,33 @@
    ],
    "human": false
   },
+  "IB-0171": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "Defiant, personal confession about a soft robe creates a relatable, playful tone for DudeRobe messaging",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "Defiant, personal confession about a soft robe creates a relatable, playful tone for DudeRobe messaging",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0311": {
    "ai_decided": true,
    "current": {
@@ -207,6 +234,33 @@
      "confidence": 1.0,
      "decision": "skip",
      "reason": "Focuses on sneakers and Gen X culture, unrelated to robes.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0355": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Shows a creator highlighting matching loungewear sets, a clear inspiration for DudeRobe's matching collections",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Shows a creator highlighting matching loungewear sets, a clear inspiration for DudeRobe's matching collections",
      "source": "ai"
     }
    ],
@@ -617,6 +671,33 @@
    ],
    "human": false
   },
+  "IB-0636": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "Strong engagement and cozy home vibe aligns with brand lifestyle",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "Strong engagement and cozy home vibe aligns with brand lifestyle",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0639": {
    "ai_decided": true,
    "current": {
@@ -833,6 +914,33 @@
    ],
    "human": false
   },
+  "IB-0761": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Influencer try‑on with direct shopping links demonstrates effective promotion tactics for lounge sets",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Influencer try‑on with direct shopping links demonstrates effective promotion tactics for lounge sets",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0769": {
    "ai_decided": true,
    "current": {
@@ -882,6 +990,33 @@
      "confidence": 0.9,
      "decision": "use",
      "reason": "Features a robe‑tying hack and family matching, directly relevant.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0785": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Focuses on a UFC‑branded men’s robe, unrelated to DudeRobe’s brand positioning",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Focuses on a UFC‑branded men’s robe, unrelated to DudeRobe’s brand positioning",
      "source": "ai"
     }
    ],
@@ -1260,6 +1395,33 @@
      "confidence": 0.88,
      "decision": "use",
      "reason": "Shows family matching loungewear transitions, directly relevant to product line",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0935": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "Early Black Friday sale format combines product feature and urgency, useful for DudeRobe promotions",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "Early Black Friday sale format combines product feature and urgency, useful for DudeRobe promotions",
      "source": "ai"
     }
    ],
@@ -2129,6 +2291,33 @@
    ],
    "human": false
   },
+  "IB-1010": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "Cozy rainy‑day home vibe aligns with DudeRobe’s cozy aesthetic.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "Cozy rainy‑day home vibe aligns with DudeRobe’s cozy aesthetic.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1017": {
    "ai_decided": true,
    "current": {
@@ -2151,6 +2340,114 @@
      "confidence": 0.9,
      "decision": "skip",
      "reason": "Heated robe concept is too niche and doesn't fit DudeRobe's current product line.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1033": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "POV rainy‑morning cozy hook provides a mood‑driven narrative that fits DudeRobe’s loungewear vibe",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "POV rainy‑morning cozy hook provides a mood‑driven narrative that fits DudeRobe’s loungewear vibe",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1044": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "High engagement heated blanket fits brand’s cozy theme",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "High engagement heated blanket fits brand’s cozy theme",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1048": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Holiday family‑matching theme aligns with seasonal campaigns for DudeRobe",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Holiday family‑matching theme aligns with seasonal campaigns for DudeRobe",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1066": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Showcases affordable, elastic loungewear that sells well, great for product positioning.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Showcases affordable, elastic loungewear that sells well, great for product positioning.",
      "source": "ai"
     }
    ],
@@ -2264,6 +2561,87 @@
    ],
    "human": false
   },
+  "IB-1083": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "Rainy‑day cozy therapy video offers a visual style and hook usable for DudeRobe content",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "Rainy‑day cozy therapy video offers a visual style and hook usable for DudeRobe content",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1087": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Aesthetic focus on a specific color (blue) highlights visual branding opportunities for DudeRobe",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Aesthetic focus on a specific color (blue) highlights visual branding opportunities for DudeRobe",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1105": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-28T11:06:19Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "User testimonial about softness highlights product feel, good for copy.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-28T11:06:19Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "User testimonial about softness highlights product feel, good for copy.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1117": {
    "ai_decided": true,
    "current": {
@@ -2319,5 +2697,5 @@
    "human": false
   }
  },
- "updated": "2026-12-25T10:23:46Z"
+ "updated": "2026-12-28T11:06:19Z"
 }
