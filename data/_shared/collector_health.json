@@ -12365,16 +12365,9 @@
   },
   "ai:groq|gateway": {
    "acceptance": null,
-   "consecutive_failures": 1,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 1,
    "history": [
-    {
-     "at": "2026-12-21T02:59:13Z",
-     "code": "",
-     "items": 1,
-     "ms": 1410,
-     "ok": true
-    },
     {
      "at": "2026-12-21T03:09:24Z",
      "code": "",
@@ -13767,6 +13760,13 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-28T03:06:33Z",
+     "code": "",
+     "items": 1,
+     "ms": 1334,
+     "ok": true
     }
    ],
    "last_error": {
@@ -13774,7 +13774,7 @@
     "code": "RATE_LIMITED",
     "message": "4 keys are paused by provider free limits, and the first comes back in under a minute. Add keys from more providers in Keys."
    },
-   "last_success": "2026-12-25T11:33:59Z",
+   "last_success": "2026-12-28T03:06:33Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:groq",

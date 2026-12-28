@@ -19956,6 +19956,31 @@
     "tokens_in": 26957,
     "tokens_out": 70742
    }
+  },
+  "2026-12-28": {
+   "groq": {
+    "by_lane": {
+     "general_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 1380
+     }
+    },
+    "by_model": {
+     "openai/gpt-oss-120b": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens_in": 671,
+      "tokens_out": 709
+     }
+    },
+    "cost_usd": 0.0,
+    "failures": 0,
+    "latency_ms": 1334,
+    "requests": 1,
+    "tokens_in": 671,
+    "tokens_out": 709
+   }
   }
  }
 }

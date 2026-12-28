@@ -1,0 +1,84 @@
+{
+ "allowed": [
+  "meta_ads",
+  "instagram",
+  "tiktok",
+  "web_search",
+  "deep_research"
+ ],
+ "apify_extra": false,
+ "brand": "swoveralls",
+ "changes": [],
+ "created": "2026-12-28T03:06:23Z",
+ "formats": [],
+ "id": "RQ-0005",
+ "occasion": "",
+ "plan": {
+  "audience": "Consumers looking for gift ideas – friends, partners, parents buying for kids, fashion‑savvy millennials",
+  "creator_angles": [
+   "unboxing my friend’s birthday Swoveralls",
+   "mix‑and‑match Swoveralls for a surprise holiday look",
+   "how I styled a kids’ jumpsuit as a gift for my niece",
+   "quick gift guide: 3 Swoveralls looks for under $150"
+  ],
+  "dropped": [],
+  "formats": [],
+  "goal": "Generate short, shareable gifting concepts that can be turned into posts, reels, or ads for Swoveralls",
+  "interpretation": "The request asks for quick, testable gifting‑idea concepts for Swoveralls content",
+  "notes": "Christmas has just passed; focus planning on nearer occasions such as New Year’s (Jan 1) and Valentine’s Day (Feb 14).",
+  "occasion": "",
+  "tools": {
+   "deep_research": {
+    "questions": [
+     "What are the emerging gifting trends for casual wear among Gen Z and Millennials?"
+    ],
+    "why": "Understand broader gifting behavior and seasonal trends"
+   },
+   "instagram": {
+    "hashtags": [
+     "giftguide",
+     "giftideas",
+     "fashiongift",
+     "holidaygift",
+     "giftedstyle"
+    ],
+    "why": "Identify popular gifting hashtags and visual trends"
+   },
+   "meta_ads": {
+    "keywords": [
+     "sustainable fashion gift ad",
+     "oversized jumpsuit gift campaign",
+     "kids jumpsuit holiday ad"
+    ],
+    "pages": [],
+    "why": "See how similar apparel brands frame gifting in paid social"
+   },
+   "tiktok": {
+    "hashtags": [
+     "giftunboxing",
+     "gifthaul",
+     "fashiongift",
+     "surprisegift"
+    ],
+    "why": "Find viral gifting formats and creator challenges"
+   },
+   "web_search": {
+    "queries": [
+     "unboxing my friend’s birthday Swoveralls site:tiktok.com",
+     "unboxing my friend’s birthday Swoveralls site:instagram.com",
+     "mix‑and‑match Swoveralls for a surprise holiday look site:tiktok.com",
+     "mix‑and‑match Swoveralls for a surprise holiday look site:instagram.com",
+     "best casual gifts for teens 2024",
+     "stylish jumpsuit gift ideas",
+     "eco‑friendly fashion gifts"
+    ],
+    "why": "Collect gift guide articles and trend reports for apparel gifting"
+   }
+  }
+ },
+ "region": "worldwide",
+ "run": {},
+ "status": "planned",
+ "text": "short gifting idea test",
+ "tools_mode": "auto"
+}
