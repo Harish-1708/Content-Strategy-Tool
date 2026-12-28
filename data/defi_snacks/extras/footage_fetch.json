@@ -6,6 +6,36 @@
  "failures": [
   {
    "account": "instagram DEFISnacks",
+   "at": "2026-12-28T16:27:40Z",
+   "post": "DgEY-xgsqBy",
+   "why": "There is no video in this post"
+  },
+  {
+   "account": "instagram DEFISnacks",
+   "at": "2026-12-28T16:27:40Z",
+   "post": "DhHCHxToEm7",
+   "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+  },
+  {
+   "account": "instagram DEFISnacks",
+   "at": "2026-12-28T16:27:40Z",
+   "post": "DgBkvCkGx1G",
+   "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+  },
+  {
+   "account": "instagram DEFISnacks",
+   "at": "2026-12-28T16:27:40Z",
+   "post": "Df3aDSCNXFT",
+   "why": "There is no video in this post"
+  },
+  {
+   "account": "instagram DEFISnacks",
+   "at": "2026-12-28T16:27:40Z",
+   "post": "DgnBQa8m15C",
+   "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
+  },
+  {
+   "account": "instagram DEFISnacks",
    "at": "2026-12-15T01:27:39Z",
    "why": "the browser read: careful mode: Instagram was last read at 16:52 UTC by acceptance (inside the 12 hour gap), so the profile was not read in a browser this run; Apify's profile read: ProviderConfigError: the month's shared Apify item cap is used up (1989 of 1900): no Apify read was made; the next route answers instead; yt-dlp's listing: ERROR: [instagram:user] DEFISnacks: Unable to download webpage: HTTP Error 429: Too Many Requests (caused by <HTTPError 429: Too Many Requests>)"
   },
@@ -151,36 +181,6 @@
    "at": "2026-12-06T02:36:15Z",
    "post": "Df3aDSCNXFT",
    "why": "There is no video in this post"
-  },
-  {
-   "account": "instagram DEFISnacks",
-   "at": "2026-12-06T02:36:15Z",
-   "post": "Dfp5V7wlF36",
-   "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
-  },
-  {
-   "account": "instagram DEFISnacks",
-   "at": "2026-12-05T06:00:43Z",
-   "post": "Df3aDSCNXFT",
-   "why": "There is no video in this post"
-  },
-  {
-   "account": "instagram DEFISnacks",
-   "at": "2026-12-05T06:00:43Z",
-   "post": "DgEY-xgsqBy",
-   "why": "There is no video in this post"
-  },
-  {
-   "account": "instagram DEFISnacks",
-   "at": "2026-12-05T06:00:43Z",
-   "post": "Dfp5V7wlF36",
-   "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
-  },
-  {
-   "account": "instagram DEFISnacks",
-   "at": "2026-12-05T06:00:43Z",
-   "post": "DgBkvCkGx1G",
-   "why": "No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U"
   }
  ],
  "fetched": {
@@ -260,6 +260,27 @@
    "seconds": null,
    "size_mb": 3.3,
    "url": "https://www.instagram.com/p/DgqBeofPYmc/"
+  },
+  "instagram:DhJIpOlya2c": {
+   "at": "2026-12-28T16:27:40Z",
+   "name": "instagram-DhJIpOlya2c.mp4",
+   "seconds": null,
+   "size_mb": 7.3,
+   "url": "https://www.instagram.com/p/DhJIpOlya2c/"
+  },
+  "instagram:DhTuG8WRLu7": {
+   "at": "2026-12-28T16:27:40Z",
+   "name": "instagram-DhTuG8WRLu7.mp4",
+   "seconds": null,
+   "size_mb": 4.8,
+   "url": "https://www.instagram.com/p/DhTuG8WRLu7/"
+  },
+  "instagram:Dhau8DwEv6a": {
+   "at": "2026-12-28T16:27:40Z",
+   "name": "instagram-Dhau8DwEv6a.mp4",
+   "seconds": null,
+   "size_mb": 0.4,
+   "url": "https://www.instagram.com/p/Dhau8DwEv6a/"
   },
   "tiktok:7667984228591602974": {
    "at": "2026-11-30T19:00:45Z",
@@ -351,7 +372,14 @@
    "seconds": 26,
    "size_mb": 1.6,
    "url": "https://www.tiktok.com/@defisnacks_/video/7716411835460750605"
+  },
+  "tiktok:7722388446559456526": {
+   "at": "2026-12-28T16:27:40Z",
+   "name": "tiktok-7722388446559456526-done-pretending-chalky-protein-bars-tast.mp4",
+   "seconds": 2,
+   "size_mb": 0.3,
+   "url": "https://www.tiktok.com/@defisnacks_/video/7722388446559456526"
   }
  },
- "updated": "2026-12-15T01:27:39Z"
+ "updated": "2026-12-28T16:27:40Z"
 }
