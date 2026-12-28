@@ -1,5 +1,5 @@
 {
- "at": "2026-12-28T03:05:32Z",
+ "at": "2026-12-28T14:42:50Z",
  "config": {
   "auto_update": true,
   "cost_guard_share": 0.1,
@@ -8,30 +8,25 @@
  },
  "discovered_passed": {
   "openrouter": [
-   "liquid/lfm-3-1.7b:free",
-   "nvidia/nemotron-3.5-lightning:free",
-   "nvidia/nemotron-3.5-super-vl:free",
-   "particle-ai/particle-1:free",
-   "prime-intellect/intellect-4:free",
-   "recursive/flint-v1.1:free"
+   "scaledown/toolcall:free",
+   "z-ai/glm-5.3:free",
+   "~recursive/flint-latest:free",
+   "~z-ai/glm-latest:free"
   ],
   "ovh": [
-   "Meta-Llama-3_3-70B-Instruct",
-   "Qwen3.5-397B-A17B",
-   "Qwen3.5-9B",
-   "Qwen3.6-27B",
-   "Qwen3.8-27B"
+   "DeepSeek-V4.1-Flash-1017",
+   "Olala-v1.0-mini-7A1B",
+   "Olala-v1.0-summarise",
+   "Qwen2.5-VL-72B-Instruct",
+   "gemma-4-26b-a4b"
   ]
  },
  "flagged": [],
  "guards_left_out": {
   "visual_review_json": {
    "aihorde/aihorde/any": "the model does not fit the job (capability guard)",
-   "anyapi/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": "the model does not fit the job (capability guard)",
-   "anyapi/nvidia/nemotron-3.5-lightning:free": "the model does not fit the job (capability guard)",
    "bazaarlink/bazaarlink/auto:free": "the model does not fit the job (capability guard)",
    "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast": "the model does not fit the job (capability guard)",
-   "google/gemma-4-26b-a4b-it": "the model does not fit the job (capability guard)",
    "groq/openai/gpt-oss-120b": "the model does not fit the job (capability guard)",
    "groq/openai/gpt-oss-20b": "the model does not fit the job (capability guard)",
    "kilo/kilo-auto/free": "the model does not fit the job (capability guard)",
@@ -54,16 +49,11 @@
    "openrouter/~recursive/flint-latest:free": "the model does not fit the job (capability guard)",
    "openrouter/~z-ai/glm-latest:free": "the model does not fit the job (capability guard)",
    "ovh/DeepSeek-V4.1-Flash-1017": "the model does not fit the job (capability guard)",
-   "ovh/Meta-Llama-3_3-70B-Instruct": "the model does not fit the job (capability guard)",
-   "ovh/Mistral-Small-3.2-24B-Instruct-2506": "the model does not fit the job (capability guard)",
    "ovh/Olala-v1.0-mini-7A1B": "the model does not fit the job (capability guard)",
    "ovh/Olala-v1.0-summarise": "the model does not fit the job (capability guard)",
    "ovh/Qwen2.5-VL-72B-Instruct": "the model does not fit the job (capability guard)",
-   "ovh/Qwen3.5-397B-A17B": "the model does not fit the job (capability guard)",
-   "ovh/Qwen3.5-9B": "the model does not fit the job (capability guard)",
-   "ovh/Qwen3.6-27B": "the model does not fit the job (capability guard)",
    "ovh/Qwen3.8-27B": "the model does not fit the job (capability guard)",
-   "ovh/gpt-oss-20b": "the model does not fit the job (capability guard)",
+   "ovh/gemma-4-26b-a4b": "the model does not fit the job (capability guard)",
    "pollinations/pollinations/mistral": "the model does not fit the job (capability guard)",
    "pollinations/pollinations/openai-fast": "the model does not fit the job (capability guard)",
    "requesty/requesty/google/gemma-4-31b-it": "the model does not fit the job (capability guard)",
@@ -72,65 +62,70 @@
  },
  "judge": {
   "accepted": {},
-  "called": false,
-  "lanes": [],
+  "called": true,
+  "lanes": [
+   "account_verify_json",
+   "conflict_check_json"
+  ],
   "reasoning": "",
-  "rejected": {},
-  "reply": ""
+  "rejected": {
+   "*": "its answer was not usable JSON: the rules decided"
+  },
+  "reply": "{\"jobs\": {\"account_verify_json\": [\"requesty/requesty/google/gemma-4-31b-it\", \"aihorde/aihorde/any\", \"cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast\", \"groq/openai/gpt-oss-20b\", \"groq/openai/gpt-oss-120b\", \"bazaarlink/bazaarlink/auto:free\"], \"conflict_check_json\": [\"groq/openai/gpt-oss-20b\", \"requesty/requesty/google/gemma-4-31b-it\", \"kilo/nvidia/nemotron-3.5-super-vl:free\", \"cloudflare/@cf/meta/llama-3.3-70b"
  },
- "judge_at": "2026-12-25",
+ "judge_at": "2026-12-28",
  "lanes": {
   "account_verify_json": {
    "top": [
-    "groq/openai/gpt-oss-20b",
-    "groq/openai/gpt-oss-120b",
-    "bazaarlink/bazaarlink/auto:free",
-    "anyapi/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+    "requesty/requesty/google/gemma-4-31b-it",
+    "aihorde/aihorde/any",
+    "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "groq/openai/gpt-oss-20b"
    ],
    "written": true
   },
   "benchmark_check_json": {
    "top": [
-    "groq/openai/gpt-oss-20b",
-    "groq/openai/gpt-oss-120b",
+    "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "kilo/kilo-auto/free",
-    "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+    "groq/openai/gpt-oss-20b",
+    "aihorde/aihorde/any"
    ],
    "written": true
   },
   "brief_json": {
    "top": [
+    "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "groq/openai/gpt-oss-20b",
     "groq/openai/gpt-oss-120b",
-    "bazaarlink/bazaarlink/auto:free",
-    "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+    "kilo/nvidia/nemotron-3.5-super-vl:free"
    ],
    "written": true
   },
   "brief_review_json": {
    "top": [
+    "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "requesty/requesty/google/gemma-4-31b-it",
     "groq/openai/gpt-oss-120b",
-    "groq/openai/gpt-oss-20b",
-    "bazaarlink/bazaarlink/auto:free",
-    "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+    "groq/openai/gpt-oss-20b"
    ],
    "written": true
   },
   "brief_revise_json": {
    "top": [
+    "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "kilo/kilo-auto/free",
     "groq/openai/gpt-oss-120b",
-    "groq/openai/gpt-oss-20b",
-    "bazaarlink/bazaarlink/auto:free",
-    "kilo/kilo-auto/free"
+    "kilo/nvidia/nemotron-3.5-super-vl:free"
    ],
    "written": true
   },
   "claim_verify_json": {
    "top": [
+    "requesty/requesty/google/gemma-4-31b-it",
     "groq/openai/gpt-oss-20b",
-    "groq/openai/gpt-oss-120b",
-    "bazaarlink/bazaarlink/auto:free",
-    "anyapi/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+    "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "groq/openai/gpt-oss-120b"
    ],
    "written": true
   },
@@ -139,25 +134,25 @@
     "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "kilo/nvidia/nemotron-3.5-super-vl:free",
     "groq/openai/gpt-oss-120b",
-    "groq/openai/gpt-oss-20b"
+    "requesty/requesty/google/gemma-4-31b-it"
    ],
    "written": true
   },
   "competitor_intelligence": {
    "top": [
+    "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "groq/openai/gpt-oss-20b",
-    "groq/openai/gpt-oss-120b",
-    "bazaarlink/bazaarlink/auto:free",
-    "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+    "kilo/kilo-auto/free",
+    "zhipu/glm-4.6v-flash"
    ],
    "written": true
   },
   "conflict_check_json": {
    "top": [
     "groq/openai/gpt-oss-20b",
-    "groq/openai/gpt-oss-120b",
-    "bazaarlink/bazaarlink/auto:free",
-    "anyapi/nvidia/nemotron-3.5-lightning:free"
+    "requesty/requesty/google/gemma-4-31b-it",
+    "kilo/nvidia/nemotron-3.5-super-vl:free",
+    "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
    ],
    "written": true
   },
@@ -172,82 +167,82 @@
   },
   "duplicate_judge_json": {
    "top": [
-    "groq/openai/gpt-oss-120b",
-    "groq/openai/gpt-oss-20b",
     "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-    "anyapi/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+    "requesty/requesty/google/gemma-4-31b-it",
+    "groq/openai/gpt-oss-120b",
+    "groq/openai/gpt-oss-20b"
    ],
    "written": true
   },
   "foundation_json": {
    "top": [
-    "groq/openai/gpt-oss-120b",
     "zhipu/glm-4.6v-flash",
-    "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-    "zhipu/glm-4.5-flash"
+    "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "groq/openai/gpt-oss-120b",
+    "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
    ],
    "written": true
   },
   "framing_json": {
    "top": [
-    "groq/openai/gpt-oss-120b",
     "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "requesty/requesty/google/gemma-4-31b-it",
-    "anyapi/nvidia/nemotron-3.5-lightning:free"
+    "groq/openai/gpt-oss-120b",
+    "aihorde/aihorde/any"
    ],
    "written": true
   },
   "idea_decide_json": {
    "top": [
-    "groq/openai/gpt-oss-20b",
-    "groq/openai/gpt-oss-120b",
     "kilo/kilo-auto/free",
-    "kilo/nvidia/nemotron-3.5-super-vl:free"
+    "kilo/nvidia/nemotron-3.5-super-vl:free",
+    "groq/openai/gpt-oss-20b",
+    "zhipu/glm-4.6v-flash"
    ],
    "written": true
   },
   "idea_score_json": {
    "top": [
+    "kilo/kilo-auto/free",
+    "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "groq/openai/gpt-oss-20b",
-    "groq/openai/gpt-oss-120b",
-    "bazaarlink/bazaarlink/auto:free",
-    "kilo/kilo-auto/free"
+    "aihorde/aihorde/any"
    ],
    "written": true
   },
   "inspiration_json": {
    "top": [
     "pollinations/pollinations/openai-fast",
-    "groq/openai/gpt-oss-20b",
-    "groq/openai/gpt-oss-120b",
-    "bazaarlink/bazaarlink/auto:free"
+    "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "kilo/kilo-auto/free",
+    "groq/openai/gpt-oss-20b"
    ],
    "written": true
   },
   "inspiration_scout_json": {
    "top": [
+    "kilo/kilo-auto/free",
     "groq/openai/gpt-oss-120b",
-    "groq/openai/gpt-oss-20b",
-    "bazaarlink/bazaarlink/auto:free",
-    "kilo/kilo-auto/free"
+    "requesty/requesty/google/gemma-4-31b-it",
+    "kilo/nvidia/nemotron-3.5-super-vl:free"
    ],
    "written": true
   },
   "listen_learn_json": {
    "top": [
-    "groq/openai/gpt-oss-120b",
     "kilo/kilo-auto/free",
     "kilo/nvidia/nemotron-3.5-super-vl:free",
-    "zhipu/glm-4.5-flash"
+    "zhipu/glm-4.6v-flash",
+    "groq/openai/gpt-oss-120b"
    ],
    "written": true
   },
   "seed_judge_json": {
    "top": [
-    "groq/openai/gpt-oss-20b",
-    "groq/openai/gpt-oss-120b",
-    "anyapi/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-    "kilo/kilo-auto/free"
+    "requesty/requesty/google/gemma-4-31b-it",
+    "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "kilo/kilo-auto/free",
+    "groq/openai/gpt-oss-20b"
    ],
    "written": true
   },
@@ -262,28 +257,28 @@
   },
   "seo_terms_json": {
    "top": [
+    "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "requesty/requesty/google/gemma-4-31b-it",
     "groq/openai/gpt-oss-120b",
-    "groq/openai/gpt-oss-20b",
-    "bazaarlink/bazaarlink/auto:free",
-    "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+    "kilo/kilo-auto/free"
    ],
    "written": true
   },
   "story_extract_json": {
    "top": [
-    "bazaarlink/bazaarlink/auto:free",
     "requesty/requesty/google/gemma-4-31b-it",
     "kilo/nvidia/nemotron-3.5-super-vl:free",
-    "kilo/kilo-auto/free"
+    "kilo/kilo-auto/free",
+    "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
    ],
    "written": true
   },
   "story_review_json": {
    "top": [
-    "groq/openai/gpt-oss-120b",
-    "groq/openai/gpt-oss-20b",
     "requesty/requesty/google/gemma-4-31b-it",
-    "zhipu/glm-4.6v-flash"
+    "zhipu/glm-4.6v-flash",
+    "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "groq/openai/gpt-oss-120b"
    ],
    "written": true
   },
@@ -292,32 +287,31 @@
     "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "kilo/kilo-auto/free",
     "zhipu/glm-4.6v-flash",
-    "google/gemini-3.5-flash"
+    "requesty/requesty/google/gemma-4-31b-it"
    ],
    "written": true
   },
   "visual_review_json": {
    "top": [
-    "google/gemini-3.5-flash",
     "zhipu/glm-4.6v-flash"
    ],
    "written": true
   },
   "voice_analyze_json": {
    "top": [
-    "groq/openai/gpt-oss-20b",
-    "groq/openai/gpt-oss-120b",
     "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-    "requesty/requesty/google/gemma-4-31b-it"
+    "requesty/requesty/google/gemma-4-31b-it",
+    "groq/openai/gpt-oss-20b",
+    "kilo/kilo-auto/free"
    ],
    "written": true
   },
   "voice_creative_json": {
    "top": [
-    "groq/openai/gpt-oss-120b",
     "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "requesty/requesty/google/gemma-4-31b-it",
     "kilo/kilo-auto/free",
-    "requesty/requesty/google/gemma-4-31b-it"
+    "groq/openai/gpt-oss-120b"
    ],
    "written": true
   }
@@ -337,7 +331,7 @@
   },
   "bazaarlink": {
    "added_free": 0,
-   "count": 636,
+   "count": 666,
    "kind": "gateway",
    "pinned_not_listed": [],
    "prune_candidates": [],
@@ -380,10 +374,10 @@
    "pinned_not_listed": [
     "gemma-4-26b-a4b-it"
    ],
-   "prune_candidates": [],
-   "still_answers": [
+   "prune_candidates": [
     "gemma-4-26b-a4b-it"
-   ]
+   ],
+   "still_answers": []
   },
   "groq": {
    "added_free": 0,
@@ -433,8 +427,8 @@
    "still_answers": []
   },
   "openrouter": {
-   "added_free": 6,
-   "count": 464,
+   "added_free": 4,
+   "count": 460,
    "kind": "direct",
    "pinned_not_listed": [
     "qwen/qwen3-coder:free",
@@ -456,7 +450,7 @@
   },
   "pollinations": {
    "added_free": 0,
-   "count": 636,
+   "count": 666,
    "kind": "gateway",
    "pinned_not_listed": [],
    "prune_candidates": [],
@@ -464,7 +458,7 @@
   },
   "requesty": {
    "added_free": 0,
-   "count": 636,
+   "count": 666,
    "kind": "gateway",
    "pinned_not_listed": [
     "requesty/google/gemma-4-31b-it"
@@ -483,14 +477,12 @@
     "THUDM/GLM-4-9B-0414",
     "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B"
    ],
-   "prune_candidates": [
-    "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B"
-   ],
+   "prune_candidates": [],
    "still_answers": []
   },
   "xkiro": {
    "added_free": 0,
-   "count": 636,
+   "count": 666,
    "kind": "gateway",
    "pinned_not_listed": [],
    "prune_candidates": [],
@@ -586,9 +578,9 @@
     "aihorde/any": {
      "class": "",
      "error": "",
-     "ms": 3905,
+     "ms": 23564,
      "ok": true,
-     "tokens": 8
+     "tokens": 474
     }
    }
   },
@@ -602,18 +594,18 @@
      "tokens": 0
     },
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
-     "class": "",
-     "error": "",
-     "ms": 2514,
-     "ok": true,
-     "tokens": 75
+     "class": "rate_limited",
+     "error": "Rate limit reached: free-tier daily cap is shared across users. Switch to a paid model for best performance.",
+     "ms": 0,
+     "ok": false,
+     "tokens": 0
     },
     "nvidia/nemotron-3.5-lightning:free": {
-     "class": "",
-     "error": "",
-     "ms": 2310,
-     "ok": true,
-     "tokens": 148
+     "class": "rate_limited",
+     "error": "Rate limit reached: free-tier daily cap is shared across users. Switch to a paid model for best performance.",
+     "ms": 0,
+     "ok": false,
+     "tokens": 0
     }
    }
   },
@@ -622,9 +614,9 @@
     "bazaarlink/auto:free": {
      "class": "",
      "error": "",
-     "ms": 4276,
+     "ms": 3780,
      "ok": true,
-     "tokens": 201
+     "tokens": 199
     }
    }
   },
@@ -633,7 +625,7 @@
     "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
      "class": "",
      "error": "",
-     "ms": 226,
+     "ms": 386,
      "not_in_live_list": true,
      "ok": true,
      "tokens": 44
@@ -679,19 +671,19 @@
   "google": {
    "models": {
     "gemini-3.5-flash": {
-     "class": "",
-     "error": "",
-     "ms": 8688,
-     "ok": true,
-     "tokens": 8
+     "class": "error",
+     "error": "All 1 routed attempt(s) failed with upstream provider errors (upstream_error ×1). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: googl",
+     "ms": 0,
+     "ok": false,
+     "tokens": 0
     },
     "gemma-4-26b-a4b-it": {
-     "class": "",
-     "error": "",
-     "ms": 1214,
+     "class": "error",
+     "error": "All 1 routed attempt(s) failed with upstream provider errors (upstream_error ×1). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: googl",
+     "ms": 0,
      "not_in_live_list": true,
-     "ok": true,
-     "tokens": 9
+     "ok": false,
+     "tokens": 0
     },
     "gemma-4-31b-it": {
      "class": "error",
@@ -707,7 +699,7 @@
     "openai/gpt-oss-120b": {
      "class": "",
      "error": "",
-     "ms": 525,
+     "ms": 159,
      "not_in_live_list": true,
      "ok": true,
      "tokens": 117
@@ -715,7 +707,7 @@
     "openai/gpt-oss-20b": {
      "class": "",
      "error": "",
-     "ms": 87,
+     "ms": 274,
      "not_in_live_list": true,
      "ok": true,
      "tokens": 109
@@ -727,15 +719,15 @@
     "kilo-auto/free": {
      "class": "",
      "error": "",
-     "ms": 1020,
+     "ms": 903,
      "not_in_live_list": true,
      "ok": true,
-     "tokens": 50
+     "tokens": 80
     },
     "nvidia/nemotron-3.5-super-vl:free": {
      "class": "",
      "error": "",
-     "ms": 1031,
+     "ms": 3821,
      "not_in_live_list": true,
      "ok": true,
      "tokens": 66
@@ -767,123 +759,123 @@
     "google/gemma-4-26b-a4b-it:free": {
      "class": "",
      "error": "",
-     "ms": 1606,
+     "ms": 1228,
      "ok": true,
-     "tokens": 75
+     "tokens": 76
     },
     "google/gemma-4-31b-it:free": {
      "class": "",
      "error": "",
-     "ms": 4971,
+     "ms": 647,
      "ok": true,
-     "tokens": 49
+     "tokens": 9
     },
     "liquid/lfm-3-1.7b:free": {
      "class": "",
      "error": "",
-     "ms": 1610,
+     "ms": 780,
      "ok": true,
      "tokens": 76
     },
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
      "class": "",
      "error": "",
-     "ms": 981,
+     "ms": 1358,
      "ok": true,
      "tokens": 80
     },
     "nvidia/nemotron-3-ultra-550b-a55b:free": {
      "class": "",
      "error": "",
-     "ms": 1403,
+     "ms": 1700,
      "ok": true,
-     "tokens": 84
+     "tokens": 76
     },
     "nvidia/nemotron-3.5-lightning:free": {
      "class": "",
      "error": "",
-     "ms": 1245,
+     "ms": 3438,
      "ok": true,
-     "tokens": 135
+     "tokens": 200
     },
     "nvidia/nemotron-3.5-super-vl:free": {
      "class": "",
      "error": "",
-     "ms": 726,
+     "ms": 1045,
      "ok": true,
-     "tokens": 57
+     "tokens": 63
     },
     "openrouter/free": {
      "class": "",
      "error": "",
-     "ms": 2701,
+     "ms": 8662,
      "ok": true,
-     "tokens": 42
+     "tokens": 214
     },
     "particle-ai/particle-1:free": {
      "class": "",
      "error": "",
-     "ms": 731,
+     "ms": 3106,
      "ok": true,
-     "tokens": 104
+     "tokens": 165
     },
     "prime-intellect/intellect-4:free": {
      "class": "",
      "error": "",
-     "ms": 3939,
+     "ms": 3166,
      "ok": true,
-     "tokens": 148
+     "tokens": 49
     },
     "qwen/qwen3-coder:free": {
      "class": "",
      "error": "",
-     "ms": 1842,
+     "ms": 1441,
      "not_in_live_list": true,
      "ok": true,
-     "tokens": 66
+     "tokens": 75
     },
     "recursive/flint-v1.1:free": {
      "class": "",
      "error": "",
-     "ms": 1633,
+     "ms": 2050,
      "ok": true,
-     "tokens": 51
+     "tokens": 49
     },
     "scaledown/toolcall:free": {
      "class": "",
      "error": "",
-     "ms": 1951,
+     "ms": 1538,
      "ok": true,
-     "tokens": 76
+     "tokens": 72
     },
     "z-ai/glm-4.5-air:free": {
      "class": "",
      "error": "",
-     "ms": 2472,
+     "ms": 1415,
      "not_in_live_list": true,
      "ok": true,
-     "tokens": 65
+     "tokens": 80
     },
     "z-ai/glm-5.3:free": {
      "class": "",
      "error": "",
-     "ms": 2333,
+     "ms": 2408,
      "ok": true,
-     "tokens": 144
+     "tokens": 123
     },
     "~recursive/flint-latest:free": {
      "class": "",
      "error": "",
-     "ms": 1567,
+     "ms": 1880,
      "ok": true,
-     "tokens": 42
+     "tokens": 49
     },
     "~z-ai/glm-latest:free": {
      "class": "",
      "error": "",
-     "ms": 2798,
+     "ms": 5095,
      "ok": true,
-     "tokens": 169
+     "tokens": 144
     }
    }
   },
@@ -892,35 +884,35 @@
     "DeepSeek-V4.1-Flash-1017": {
      "class": "",
      "error": "",
-     "ms": 752,
+     "ms": 619,
      "ok": true,
      "tokens": 50
     },
     "Meta-Llama-3_3-70B-Instruct": {
-     "class": "",
-     "error": "",
-     "ms": 673,
-     "ok": true,
-     "tokens": 44
+     "class": "rate_limited",
+     "error": "the provider answered 429: its free limit was reached",
+     "ms": 0,
+     "ok": false,
+     "tokens": 0
     },
     "Mistral-Small-3.2-24B-Instruct-2506": {
-     "class": "",
-     "error": "",
-     "ms": 745,
-     "ok": true,
-     "tokens": 12
+     "class": "rate_limited",
+     "error": "the provider answered 429: its free limit was reached",
+     "ms": 0,
+     "ok": false,
+     "tokens": 0
     },
     "Olala-v1.0-mini-7A1B": {
      "class": "",
      "error": "",
-     "ms": 919,
+     "ms": 1024,
      "ok": true,
-     "tokens": 355
+     "tokens": 358
     },
     "Olala-v1.0-summarise": {
      "class": "",
      "error": "",
-     "ms": 996,
+     "ms": 1084,
      "ok": true,
      "tokens": 363
     },
@@ -934,44 +926,51 @@
     "Qwen2.5-VL-72B-Instruct": {
      "class": "",
      "error": "",
-     "ms": 527,
+     "ms": 2070,
      "ok": true,
      "tokens": 28
     },
     "Qwen3.5-397B-A17B": {
-     "class": "",
-     "error": "",
-     "ms": 2165,
-     "ok": true,
-     "tokens": 210
+     "class": "rate_limited",
+     "error": "the provider answered 429: its free limit was reached",
+     "ms": 0,
+     "ok": false,
+     "tokens": 0
     },
     "Qwen3.5-9B": {
-     "class": "",
-     "error": "",
-     "ms": 1316,
-     "ok": true,
-     "tokens": 113
+     "class": "rate_limited",
+     "error": "the provider answered 429: its free limit was reached",
+     "ms": 0,
+     "ok": false,
+     "tokens": 0
     },
     "Qwen3.6-27B": {
-     "class": "",
-     "error": "",
-     "ms": 1034,
-     "ok": true,
-     "tokens": 131
+     "class": "rate_limited",
+     "error": "the provider answered 429: its free limit was reached",
+     "ms": 0,
+     "ok": false,
+     "tokens": 0
     },
     "Qwen3.8-27B": {
      "class": "",
      "error": "",
-     "ms": 875,
+     "ms": 1111,
      "ok": true,
-     "tokens": 85
+     "tokens": 96
     },
-    "gpt-oss-20b": {
+    "gemma-4-26b-a4b": {
      "class": "",
      "error": "",
-     "ms": 618,
+     "ms": 1338,
      "ok": true,
-     "tokens": 105
+     "tokens": 97
+    },
+    "gpt-oss-20b": {
+     "class": "rate_limited",
+     "error": "the provider answered 429: its free limit was reached",
+     "ms": 0,
+     "ok": false,
+     "tokens": 0
     }
    }
   },
@@ -980,14 +979,14 @@
     "pollinations/mistral": {
      "class": "",
      "error": "",
-     "ms": 210,
+     "ms": 303,
      "ok": true,
      "tokens": 75
     },
     "pollinations/openai-fast": {
      "class": "",
      "error": "",
-     "ms": 655,
+     "ms": 980,
      "ok": true,
      "tokens": 23
     }
@@ -998,7 +997,7 @@
     "requesty/google/gemma-4-31b-it": {
      "class": "",
      "error": "",
-     "ms": 1771,
+     "ms": 1958,
      "not_in_live_list": true,
      "ok": true,
      "tokens": 43
@@ -1024,12 +1023,7 @@
      "tokens": 0
     },
     "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B": {
-     "class": "dead",
-     "error": "Every routed provider reports the model as not found or removed upstream (1 attempt(s)). The catalog entry looks stale; pick another model or call /v1/models for the available list. Attempt trail: sil",
-     "ms": 0,
-     "not_in_live_list": true,
-     "ok": false,
-     "tokens": 0
+     "not_in_live_list": true
     }
    }
   },
@@ -1038,14 +1032,14 @@
     "glm-4.5-flash": {
      "class": "",
      "error": "",
-     "ms": 9507,
+     "ms": 34444,
      "ok": true,
-     "tokens": 143
+     "tokens": 155
     },
     "glm-4.6v-flash": {
      "class": "",
      "error": "",
-     "ms": 1190,
+     "ms": 866,
      "ok": true,
      "tokens": 48
     },
@@ -1059,7 +1053,5 @@
    }
   }
  },
- "swaps": [
-  "dropped dead siliconflow/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B (dead: Every routed provider reports the model as not found or remo)"
- ]
+ "swaps": []
 }
