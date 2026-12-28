@@ -394,5 +394,46 @@
     "examples": []
    }
   }
+ },
+ {
+  "workflow": "inspiration",
+  "scope": "all",
+  "key": "2026-12-28T12:54:34Z",
+  "day": "2026-12-28",
+  "metrics": {
+   "kept": {
+    "taken": 48,
+    "kept": 3,
+    "examples": [
+     "Create a cinematic Maxicorn Roasted Corn snack ...",
+     "Gifted PR 🎁 I tried both flavors of DEFI Snacks' Crispy ...",
+     "Rating Nigerian Snacks Over 10: Honest Taste Review"
+    ]
+   }
+  }
+ },
+ {
+  "workflow": "collect",
+  "scope": "all",
+  "key": "2026-12-28T10:31:30Z",
+  "day": "2026-12-28",
+  "metrics": {
+   "primary": {
+    "taken": 121,
+    "kept": 10,
+    "examples": [
+     "defi_snacks: This is a meal, not a protein shake",
+     "duderobe: Bringing cozy vibes back to your fyp 🍂 #cozytok #…",
+     "duderobe: Lesbians! The perfect robe for us! #mascsoftiktok…"
+    ]
+   },
+   "ai": {
+    "taken": 1,
+    "kept": 1,
+    "examples": [
+     "defi_snacks: Gifted PR 🎁 I tried both flavors of DEFI Snack…"
+    ]
+   }
+  }
  }
 ]

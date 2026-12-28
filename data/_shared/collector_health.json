@@ -3685,7 +3685,7 @@
   },
   "ai:bazaarlink|gateway": {
    "acceptance": null,
-   "consecutive_failures": 1,
+   "consecutive_failures": 2,
    "consecutive_successes": 0,
    "history": [
     {
@@ -4814,14 +4814,189 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-28T12:55:44Z",
+     "code": "",
+     "items": 1,
+     "ms": 10157,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:56:44Z",
+     "code": "",
+     "items": 1,
+     "ms": 68442,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:01:27Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:01:27Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:01:27Z",
+     "code": "TIMEOUT",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:01:27Z",
+     "code": "TIMEOUT",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:06:30Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:06:28Z",
+     "code": "",
+     "items": 1,
+     "ms": 60687,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:06:29Z",
+     "code": "TIMEOUT",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:08:04Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:08:05Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:08:04Z",
+     "code": "",
+     "items": 1,
+     "ms": 74352,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:08:03Z",
+     "code": "TIMEOUT",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:09:39Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:09:39Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:09:38Z",
+     "code": "",
+     "items": 1,
+     "ms": 4858,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:09:38Z",
+     "code": "TIMEOUT",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:11:17Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:11:17Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:11:15Z",
+     "code": "",
+     "items": 1,
+     "ms": 82605,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:11:15Z",
+     "code": "TIMEOUT",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:12:55Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:12:54Z",
+     "code": "",
+     "items": 1,
+     "ms": 3389,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:12:54Z",
+     "code": "TIMEOUT",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:14:32Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-25T03:18:52Z",
-    "code": "TIMEOUT",
-    "message": "the gateway could not be reached: timed out"
+    "at": "2026-12-28T13:14:32Z",
+    "code": "RATE_LIMITED",
+    "message": "[bazaarlink/auto:free] [429]: Too many concurrent free requests. Wait for your in-flight request to finish, or top up credits to use the paid version. (reset after 1m)"
    },
-   "last_success": "2026-12-25T02:26:41Z",
+   "last_success": "2026-12-28T13:12:54Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:bazaarlink",
@@ -5480,169 +5655,8 @@
   "ai:cloudflare|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 20,
+   "consecutive_successes": 43,
    "history": [
-    {
-     "at": "2026-12-24T14:27:24Z",
-     "code": "",
-     "items": 1,
-     "ms": 3175,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:24Z",
-     "code": "",
-     "items": 1,
-     "ms": 4096,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:26Z",
-     "code": "",
-     "items": 1,
-     "ms": 3272,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:27Z",
-     "code": "",
-     "items": 1,
-     "ms": 3029,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:28Z",
-     "code": "",
-     "items": 1,
-     "ms": 2444,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:27Z",
-     "code": "",
-     "items": 1,
-     "ms": 4059,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:30Z",
-     "code": "",
-     "items": 1,
-     "ms": 3212,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:30Z",
-     "code": "",
-     "items": 1,
-     "ms": 3533,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:31Z",
-     "code": "",
-     "items": 1,
-     "ms": 3018,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:30Z",
-     "code": "",
-     "items": 1,
-     "ms": 5590,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:34Z",
-     "code": "",
-     "items": 1,
-     "ms": 2853,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:33Z",
-     "code": "",
-     "items": 1,
-     "ms": 4843,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:34Z",
-     "code": "",
-     "items": 1,
-     "ms": 4397,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:36Z",
-     "code": "",
-     "items": 1,
-     "ms": 3239,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:36Z",
-     "code": "",
-     "items": 1,
-     "ms": 3058,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:38Z",
-     "code": "",
-     "items": 1,
-     "ms": 3447,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:38Z",
-     "code": "",
-     "items": 1,
-     "ms": 3154,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:39Z",
-     "code": "",
-     "items": 1,
-     "ms": 2913,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:39Z",
-     "code": "",
-     "items": 1,
-     "ms": 3445,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:41Z",
-     "code": "",
-     "items": 1,
-     "ms": 3317,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:42Z",
-     "code": "",
-     "items": 1,
-     "ms": 3009,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:42Z",
-     "code": "",
-     "items": 1,
-     "ms": 3136,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:27:45Z",
-     "code": "",
-     "items": 1,
-     "ms": 609,
-     "ok": true
-    },
     {
      "at": "2026-12-24T14:27:45Z",
      "code": "",
@@ -6881,6 +6895,167 @@
      "items": 1,
      "ms": 813,
      "ok": true
+    },
+    {
+     "at": "2026-12-28T13:06:31Z",
+     "code": "",
+     "items": 1,
+     "ms": 3644,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:06:30Z",
+     "code": "",
+     "items": 1,
+     "ms": 4736,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:06:29Z",
+     "code": "",
+     "items": 1,
+     "ms": 3596,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:08:04Z",
+     "code": "",
+     "items": 1,
+     "ms": 3858,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:08:05Z",
+     "code": "",
+     "items": 1,
+     "ms": 4277,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:08:09Z",
+     "code": "",
+     "items": 1,
+     "ms": 4871,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:08:09Z",
+     "code": "",
+     "items": 1,
+     "ms": 4950,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:08:03Z",
+     "code": "",
+     "items": 1,
+     "ms": 3921,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:09:39Z",
+     "code": "",
+     "items": 1,
+     "ms": 4430,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:09:39Z",
+     "code": "",
+     "items": 1,
+     "ms": 5542,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:09:43Z",
+     "code": "",
+     "items": 1,
+     "ms": 6317,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:09:44Z",
+     "code": "",
+     "items": 1,
+     "ms": 6125,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:09:38Z",
+     "code": "",
+     "items": 1,
+     "ms": 7098,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:11:17Z",
+     "code": "",
+     "items": 1,
+     "ms": 3772,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:11:17Z",
+     "code": "",
+     "items": 1,
+     "ms": 3791,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:11:21Z",
+     "code": "",
+     "items": 1,
+     "ms": 4343,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:11:21Z",
+     "code": "",
+     "items": 1,
+     "ms": 5592,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:11:26Z",
+     "code": "",
+     "items": 1,
+     "ms": 3650,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:11:15Z",
+     "code": "",
+     "items": 1,
+     "ms": 4552,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:12:55Z",
+     "code": "",
+     "items": 1,
+     "ms": 4918,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:12:54Z",
+     "code": "",
+     "items": 1,
+     "ms": 4367,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:14:32Z",
+     "code": "",
+     "items": 1,
+     "ms": 2818,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:14:34Z",
+     "code": "",
+     "items": 1,
+     "ms": 3617,
+     "ok": true
     }
    ],
    "last_error": {
@@ -6888,7 +7063,7 @@
     "code": "RATE_LIMITED",
     "message": "2 keys are paused by provider free limits, and the first comes back in under a minute. Add keys from more providers in Keys. This request pinned model '@cf/meta/llama-3.3-70b-instruct-fp8-fast'; use \"auto\" to allow other models."
    },
-   "last_success": "2026-12-28T11:06:36Z",
+   "last_success": "2026-12-28T13:14:34Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:cloudflare",
@@ -12365,632 +12540,9 @@
   },
   "ai:groq|gateway": {
    "acceptance": null,
-   "consecutive_failures": 0,
-   "consecutive_successes": 6,
+   "consecutive_failures": 1,
+   "consecutive_successes": 0,
    "history": [
-    {
-     "at": "2026-12-21T03:15:03Z",
-     "code": "",
-     "items": 1,
-     "ms": 989,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T03:15:03Z",
-     "code": "",
-     "items": 1,
-     "ms": 1099,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T03:16:04Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-21T03:16:04Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-21T03:16:04Z",
-     "code": "",
-     "items": 1,
-     "ms": 1032,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T03:16:04Z",
-     "code": "",
-     "items": 1,
-     "ms": 1101,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T03:18:24Z",
-     "code": "",
-     "items": 1,
-     "ms": 889,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T03:19:25Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-21T03:19:25Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-21T03:19:25Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-21T03:19:25Z",
-     "code": "",
-     "items": 1,
-     "ms": 2548,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T03:25:42Z",
-     "code": "",
-     "items": 1,
-     "ms": 843,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T03:26:43Z",
-     "code": "",
-     "items": 1,
-     "ms": 953,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T03:26:44Z",
-     "code": "",
-     "items": 1,
-     "ms": 726,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T03:26:45Z",
-     "code": "",
-     "items": 1,
-     "ms": 792,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T03:25:46Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-21T03:26:45Z",
-     "code": "",
-     "items": 1,
-     "ms": 887,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T03:28:15Z",
-     "code": "",
-     "items": 1,
-     "ms": 771,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T03:28:16Z",
-     "code": "",
-     "items": 1,
-     "ms": 2194,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T03:28:16Z",
-     "code": "",
-     "items": 1,
-     "ms": 2825,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T03:30:31Z",
-     "code": "",
-     "items": 1,
-     "ms": 1172,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T03:30:32Z",
-     "code": "",
-     "items": 1,
-     "ms": 1263,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T03:30:33Z",
-     "code": "",
-     "items": 1,
-     "ms": 1513,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T12:21:58Z",
-     "code": "BAD_INPUT",
-     "items": 0,
-     "ms": 0,
-     "ok": null
-    },
-    {
-     "at": "2026-12-21T12:22:47Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-21T12:25:51Z",
-     "code": "",
-     "items": 1,
-     "ms": 878,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T15:28:09Z",
-     "code": "",
-     "items": 1,
-     "ms": 3844,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T15:29:52Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-21T15:30:27Z",
-     "code": "",
-     "items": 1,
-     "ms": 1088,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T15:33:06Z",
-     "code": "",
-     "items": 1,
-     "ms": 834,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T15:34:29Z",
-     "code": "",
-     "items": 1,
-     "ms": 2802,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T15:34:29Z",
-     "code": "",
-     "items": 1,
-     "ms": 3212,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T15:38:44Z",
-     "code": "",
-     "items": 1,
-     "ms": 769,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T15:38:45Z",
-     "code": "",
-     "items": 1,
-     "ms": 947,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T15:38:45Z",
-     "code": "",
-     "items": 1,
-     "ms": 878,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T15:38:46Z",
-     "code": "",
-     "items": 1,
-     "ms": 802,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T15:38:47Z",
-     "code": "",
-     "items": 1,
-     "ms": 892,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T15:38:48Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-21T15:40:11Z",
-     "code": "",
-     "items": 1,
-     "ms": 2477,
-     "ok": true
-    },
-    {
-     "at": "2026-12-21T15:40:11Z",
-     "code": "",
-     "items": 1,
-     "ms": 2577,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T08:37:33Z",
-     "code": "",
-     "items": 1,
-     "ms": 1368,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T08:39:17Z",
-     "code": "BAD_INPUT",
-     "items": 0,
-     "ms": 0,
-     "ok": null
-    },
-    {
-     "at": "2026-12-22T08:44:04Z",
-     "code": "",
-     "items": 1,
-     "ms": 420,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T08:57:18Z",
-     "code": "",
-     "items": 1,
-     "ms": 1288,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T09:00:15Z",
-     "code": "",
-     "items": 1,
-     "ms": 5248,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T09:00:20Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-22T09:02:00Z",
-     "code": "",
-     "items": 1,
-     "ms": 4812,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T09:03:01Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-22T09:05:39Z",
-     "code": "",
-     "items": 1,
-     "ms": 5362,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T09:05:44Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-22T09:20:14Z",
-     "code": "",
-     "items": 1,
-     "ms": 3696,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T09:20:19Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-22T09:20:19Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-22T09:20:19Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-22T09:20:19Z",
-     "code": "",
-     "items": 1,
-     "ms": 1126,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T09:23:39Z",
-     "code": "",
-     "items": 1,
-     "ms": 772,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T09:23:59Z",
-     "code": "",
-     "items": 1,
-     "ms": 947,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T09:24:26Z",
-     "code": "",
-     "items": 1,
-     "ms": 2818,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T09:24:26Z",
-     "code": "",
-     "items": 1,
-     "ms": 2869,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T09:30:01Z",
-     "code": "",
-     "items": 1,
-     "ms": 732,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T09:30:02Z",
-     "code": "",
-     "items": 1,
-     "ms": 1050,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T09:30:03Z",
-     "code": "",
-     "items": 1,
-     "ms": 1084,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T09:30:04Z",
-     "code": "",
-     "items": 1,
-     "ms": 778,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T09:30:05Z",
-     "code": "",
-     "items": 1,
-     "ms": 928,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T09:30:06Z",
-     "code": "",
-     "items": 1,
-     "ms": 873,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T09:30:07Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-22T09:38:01Z",
-     "code": "",
-     "items": 1,
-     "ms": 853,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T09:39:02Z",
-     "code": "",
-     "items": 1,
-     "ms": 1074,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T09:39:03Z",
-     "code": "",
-     "items": 1,
-     "ms": 949,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T21:05:08Z",
-     "code": "",
-     "items": 1,
-     "ms": 1133,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T21:06:51Z",
-     "code": "",
-     "items": 1,
-     "ms": 1116,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T21:24:01Z",
-     "code": "",
-     "items": 1,
-     "ms": 5387,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T21:25:08Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-22T21:27:04Z",
-     "code": "",
-     "items": 1,
-     "ms": 4542,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T21:28:10Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-22T21:38:28Z",
-     "code": "",
-     "items": 1,
-     "ms": 4692,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T21:39:34Z",
-     "code": "",
-     "items": 1,
-     "ms": 3669,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T21:43:30Z",
-     "code": "",
-     "items": 1,
-     "ms": 4306,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T21:43:35Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-22T21:44:59Z",
-     "code": "",
-     "items": 1,
-     "ms": 4216,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T21:52:36Z",
-     "code": "",
-     "items": 1,
-     "ms": 3745,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T21:53:41Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-22T21:53:41Z",
-     "code": "",
-     "items": 1,
-     "ms": 3719,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T21:57:06Z",
-     "code": "",
-     "items": 1,
-     "ms": 3504,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T21:58:11Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-22T21:59:23Z",
-     "code": "",
-     "items": 1,
-     "ms": 2878,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T22:08:09Z",
-     "code": "",
-     "items": 1,
-     "ms": 3558,
-     "ok": true
-    },
-    {
-     "at": "2026-12-22T22:08:36Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-22T22:08:36Z",
-     "code": "",
-     "items": 1,
-     "ms": 2579,
-     "ok": true
-    },
     {
      "at": "2026-12-22T22:11:23Z",
      "code": "",
@@ -13767,14 +13319,637 @@
      "items": 1,
      "ms": 656,
      "ok": true
+    },
+    {
+     "at": "2026-12-28T12:58:31Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T12:58:31Z",
+     "code": "",
+     "items": 1,
+     "ms": 984,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:58:31Z",
+     "code": "",
+     "items": 1,
+     "ms": 987,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:58:31Z",
+     "code": "",
+     "items": 1,
+     "ms": 746,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:58:31Z",
+     "code": "",
+     "items": 1,
+     "ms": 1068,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:58:39Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T12:58:39Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T12:58:39Z",
+     "code": "",
+     "items": 1,
+     "ms": 772,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:58:39Z",
+     "code": "",
+     "items": 1,
+     "ms": 804,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:58:39Z",
+     "code": "",
+     "items": 1,
+     "ms": 963,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:58:39Z",
+     "code": "",
+     "items": 1,
+     "ms": 1019,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:00:27Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:00:27Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:00:27Z",
+     "code": "",
+     "items": 1,
+     "ms": 2013,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:00:27Z",
+     "code": "",
+     "items": 1,
+     "ms": 2212,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:00:27Z",
+     "code": "",
+     "items": 1,
+     "ms": 2468,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:00:27Z",
+     "code": "",
+     "items": 1,
+     "ms": 4001,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:04:59Z",
+     "code": "",
+     "items": 1,
+     "ms": 2232,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:05:37Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:05:37Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:05:37Z",
+     "code": "",
+     "items": 1,
+     "ms": 1162,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:05:37Z",
+     "code": "",
+     "items": 1,
+     "ms": 1231,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:05:37Z",
+     "code": "",
+     "items": 1,
+     "ms": 1267,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:05:37Z",
+     "code": "",
+     "items": 1,
+     "ms": 1573,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:06:21Z",
+     "code": "",
+     "items": 1,
+     "ms": 1628,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:06:28Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:06:28Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:06:28Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:06:28Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:06:28Z",
+     "code": "",
+     "items": 1,
+     "ms": 989,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:06:29Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:06:28Z",
+     "code": "",
+     "items": 1,
+     "ms": 1191,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:06:29Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:06:29Z",
+     "code": "",
+     "items": 1,
+     "ms": 1177,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:06:28Z",
+     "code": "",
+     "items": 1,
+     "ms": 2327,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:06:30Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:06:30Z",
+     "code": "",
+     "items": 1,
+     "ms": 1092,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:06:31Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:08:03Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:08:03Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:08:03Z",
+     "code": "",
+     "items": 1,
+     "ms": 773,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:08:03Z",
+     "code": "",
+     "items": 1,
+     "ms": 1055,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:08:03Z",
+     "code": "",
+     "items": 1,
+     "ms": 1010,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:09:38Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:09:38Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:09:38Z",
+     "code": "",
+     "items": 1,
+     "ms": 811,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:09:38Z",
+     "code": "",
+     "items": 1,
+     "ms": 940,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:09:38Z",
+     "code": "",
+     "items": 1,
+     "ms": 918,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:11:15Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:11:15Z",
+     "code": "",
+     "items": 1,
+     "ms": 1183,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:11:15Z",
+     "code": "",
+     "items": 1,
+     "ms": 1839,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:12:51Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:12:51Z",
+     "code": "",
+     "items": 1,
+     "ms": 771,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:12:51Z",
+     "code": "",
+     "items": 1,
+     "ms": 1284,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:12:52Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:12:51Z",
+     "code": "",
+     "items": 1,
+     "ms": 1189,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:12:51Z",
+     "code": "",
+     "items": 1,
+     "ms": 1488,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:12:51Z",
+     "code": "",
+     "items": 1,
+     "ms": 3308,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:12:52Z",
+     "code": "",
+     "items": 1,
+     "ms": 1470,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:12:54Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:12:54Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:12:54Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:12:54Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:12:54Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:12:54Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:12:54Z",
+     "code": "",
+     "items": 1,
+     "ms": 1064,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:12:54Z",
+     "code": "",
+     "items": 1,
+     "ms": 1072,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:12:55Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:12:55Z",
+     "code": "",
+     "items": 1,
+     "ms": 1244,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:14:28Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:14:28Z",
+     "code": "",
+     "items": 1,
+     "ms": 890,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:14:28Z",
+     "code": "",
+     "items": 1,
+     "ms": 1024,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:14:29Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:14:28Z",
+     "code": "",
+     "items": 1,
+     "ms": 1185,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:14:28Z",
+     "code": "",
+     "items": 1,
+     "ms": 1376,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:14:29Z",
+     "code": "",
+     "items": 1,
+     "ms": 1015,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:14:29Z",
+     "code": "",
+     "items": 1,
+     "ms": 1179,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:14:31Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:14:31Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:14:31Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:14:31Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:14:31Z",
+     "code": "",
+     "items": 1,
+     "ms": 1250,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:14:32Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:14:31Z",
+     "code": "",
+     "items": 1,
+     "ms": 1276,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:14:31Z",
+     "code": "",
+     "items": 1,
+     "ms": 1370,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:14:32Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:14:32Z",
+     "code": "",
+     "items": 1,
+     "ms": 1298,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:14:33Z",
+     "code": "",
+     "items": 1,
+     "ms": 919,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:14:34Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-25T11:33:59Z",
+    "at": "2026-12-28T13:14:34Z",
     "code": "RATE_LIMITED",
-    "message": "4 keys are paused by provider free limits, and the first comes back in under a minute. Add keys from more providers in Keys."
+    "message": "All available keys hit provider free limits right now. Add keys from more providers in Keys."
    },
-   "last_success": "2026-12-28T11:06:36Z",
+   "last_success": "2026-12-28T13:14:33Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:groq",
@@ -14502,730 +14677,9 @@
   },
   "ai:kilo|gateway": {
    "acceptance": null,
-   "consecutive_failures": 0,
-   "consecutive_successes": 1,
+   "consecutive_failures": 2,
+   "consecutive_successes": 0,
    "history": [
-    {
-     "at": "2026-12-24T05:02:34Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-24T05:02:34Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-24T05:04:58Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-24T05:04:58Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-24T05:04:58Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-24T05:04:58Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-24T14:24:47Z",
-     "code": "",
-     "items": 1,
-     "ms": 14873,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:29:18Z",
-     "code": "",
-     "items": 1,
-     "ms": 5561,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:29:10Z",
-     "code": "",
-     "items": 1,
-     "ms": 14824,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:29:24Z",
-     "code": "",
-     "items": 1,
-     "ms": 10825,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:29:28Z",
-     "code": "",
-     "items": 1,
-     "ms": 30198,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:29:34Z",
-     "code": "",
-     "items": 1,
-     "ms": 32673,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:30:11Z",
-     "code": "",
-     "items": 1,
-     "ms": 31246,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:30:43Z",
-     "code": "",
-     "items": 1,
-     "ms": 6342,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:30:50Z",
-     "code": "",
-     "items": 1,
-     "ms": 12030,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:30:50Z",
-     "code": "",
-     "items": 1,
-     "ms": 12346,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:30:50Z",
-     "code": "",
-     "items": 1,
-     "ms": 15054,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:30:50Z",
-     "code": "",
-     "items": 1,
-     "ms": 20286,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:31:10Z",
-     "code": "",
-     "items": 1,
-     "ms": 11935,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:31:10Z",
-     "code": "",
-     "items": 1,
-     "ms": 42922,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:31:10Z",
-     "code": "",
-     "items": 1,
-     "ms": 46744,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:31:10Z",
-     "code": "",
-     "items": 1,
-     "ms": 49052,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:32:01Z",
-     "code": "",
-     "items": 1,
-     "ms": 13024,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:32:01Z",
-     "code": "",
-     "items": 1,
-     "ms": 13563,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:32:01Z",
-     "code": "",
-     "items": 1,
-     "ms": 14406,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:32:01Z",
-     "code": "",
-     "items": 1,
-     "ms": 45999,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:32:47Z",
-     "code": "",
-     "items": 1,
-     "ms": 35082,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:32:47Z",
-     "code": "",
-     "items": 1,
-     "ms": 41888,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:32:47Z",
-     "code": "",
-     "items": 1,
-     "ms": 49381,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:32:47Z",
-     "code": "",
-     "items": 1,
-     "ms": 56775,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:33:44Z",
-     "code": "",
-     "items": 1,
-     "ms": 9828,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:33:44Z",
-     "code": "",
-     "items": 1,
-     "ms": 20257,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:33:44Z",
-     "code": "",
-     "items": 1,
-     "ms": 28739,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:33:44Z",
-     "code": "",
-     "items": 1,
-     "ms": 29490,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:34:13Z",
-     "code": "",
-     "items": 1,
-     "ms": 8292,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:34:13Z",
-     "code": "",
-     "items": 1,
-     "ms": 8311,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:34:13Z",
-     "code": "",
-     "items": 1,
-     "ms": 8555,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:34:22Z",
-     "code": "",
-     "items": 1,
-     "ms": 7003,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:34:22Z",
-     "code": "",
-     "items": 1,
-     "ms": 7067,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:34:22Z",
-     "code": "",
-     "items": 1,
-     "ms": 10873,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:34:33Z",
-     "code": "",
-     "items": 1,
-     "ms": 11252,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:34:13Z",
-     "code": "",
-     "items": 1,
-     "ms": 33586,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:34:47Z",
-     "code": "",
-     "items": 1,
-     "ms": 9502,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:34:29Z",
-     "code": "",
-     "items": 1,
-     "ms": 31964,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:34:29Z",
-     "code": "",
-     "items": 1,
-     "ms": 31965,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:34:44Z",
-     "code": "",
-     "items": 1,
-     "ms": 30807,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:35:16Z",
-     "code": "",
-     "items": 1,
-     "ms": 7965,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:35:16Z",
-     "code": "",
-     "items": 1,
-     "ms": 8856,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:35:16Z",
-     "code": "",
-     "items": 1,
-     "ms": 11158,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:35:25Z",
-     "code": "",
-     "items": 1,
-     "ms": 7324,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:35:27Z",
-     "code": "",
-     "items": 1,
-     "ms": 8659,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:35:36Z",
-     "code": "",
-     "items": 1,
-     "ms": 8387,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:35:24Z",
-     "code": "",
-     "items": 1,
-     "ms": 29640,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:35:16Z",
-     "code": "",
-     "items": 1,
-     "ms": 38553,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:35:44Z",
-     "code": "",
-     "items": 1,
-     "ms": 11928,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:35:32Z",
-     "code": "",
-     "items": 1,
-     "ms": 32514,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:35:53Z",
-     "code": "",
-     "items": 1,
-     "ms": 47824,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:35:55Z",
-     "code": "",
-     "items": 1,
-     "ms": 51230,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:36:46Z",
-     "code": "",
-     "items": 1,
-     "ms": 27379,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:36:46Z",
-     "code": "",
-     "items": 1,
-     "ms": 33441,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:36:46Z",
-     "code": "",
-     "items": 1,
-     "ms": 35831,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:36:46Z",
-     "code": "",
-     "items": 1,
-     "ms": 43958,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:37:20Z",
-     "code": "",
-     "items": 1,
-     "ms": 39515,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:37:23Z",
-     "code": "",
-     "items": 1,
-     "ms": 48873,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:37:14Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-24T14:37:31Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-24T14:38:11Z",
-     "code": "",
-     "items": 1,
-     "ms": 21041,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:38:33Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-24T14:37:14Z",
-     "code": "",
-     "items": 1,
-     "ms": 40238,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:37:59Z",
-     "code": "",
-     "items": 1,
-     "ms": 57368,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:37:31Z",
-     "code": "",
-     "items": 1,
-     "ms": 27241,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:39:58Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-24T14:39:58Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-24T14:40:03Z",
-     "code": "",
-     "items": 1,
-     "ms": 54462,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:40:03Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-24T14:40:20Z",
-     "code": "",
-     "items": 1,
-     "ms": 57240,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:41:18Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-24T14:40:57Z",
-     "code": "",
-     "items": 1,
-     "ms": 33482,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:41:32Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-24T14:40:44Z",
-     "code": "",
-     "items": 1,
-     "ms": 48624,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:40:03Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-24T14:41:18Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-24T14:43:32Z",
-     "code": "",
-     "items": 1,
-     "ms": 31752,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:43:32Z",
-     "code": "",
-     "items": 1,
-     "ms": 42567,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:43:32Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-24T14:43:32Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-24T14:57:53Z",
-     "code": "",
-     "items": 1,
-     "ms": 30899,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:58:24Z",
-     "code": "",
-     "items": 1,
-     "ms": 12178,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:58:37Z",
-     "code": "",
-     "items": 1,
-     "ms": 7497,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:58:44Z",
-     "code": "",
-     "items": 1,
-     "ms": 21797,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:59:06Z",
-     "code": "",
-     "items": 1,
-     "ms": 13638,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:59:20Z",
-     "code": "",
-     "items": 1,
-     "ms": 10284,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T14:59:31Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-24T14:59:31Z",
-     "code": "",
-     "items": 1,
-     "ms": 12319,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T15:00:43Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-24T15:01:55Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-24T15:01:59Z",
-     "code": "",
-     "items": 1,
-     "ms": 10866,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T15:02:12Z",
-     "code": "",
-     "items": 1,
-     "ms": 54722,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T15:03:07Z",
-     "code": "",
-     "items": 1,
-     "ms": 24945,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T15:03:32Z",
-     "code": "",
-     "items": 1,
-     "ms": 6224,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T15:03:38Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-24T15:03:38Z",
-     "code": "",
-     "items": 1,
-     "ms": 11124,
-     "ok": true
-    },
-    {
-     "at": "2026-12-24T15:04:50Z",
-     "code": "RATE_LIMITED",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
     {
      "at": "2026-12-24T15:05:13Z",
      "code": "",
@@ -15904,22 +15358,743 @@
      "items": 1,
      "ms": 4079,
      "ok": true
+    },
+    {
+     "at": "2026-12-28T12:58:33Z",
+     "code": "",
+     "items": 1,
+     "ms": 4943,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:58:33Z",
+     "code": "",
+     "items": 1,
+     "ms": 5051,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:58:33Z",
+     "code": "",
+     "items": 1,
+     "ms": 6143,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:58:33Z",
+     "code": "",
+     "items": 1,
+     "ms": 6650,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:58:40Z",
+     "code": "",
+     "items": 1,
+     "ms": 4950,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:58:40Z",
+     "code": "",
+     "items": 1,
+     "ms": 5733,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:58:40Z",
+     "code": "",
+     "items": 1,
+     "ms": 6900,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:58:40Z",
+     "code": "",
+     "items": 1,
+     "ms": 7162,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:58:48Z",
+     "code": "",
+     "items": 1,
+     "ms": 4146,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:58:48Z",
+     "code": "",
+     "items": 1,
+     "ms": 5898,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:58:48Z",
+     "code": "",
+     "items": 1,
+     "ms": 6754,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:58:48Z",
+     "code": "",
+     "items": 1,
+     "ms": 7411,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:58:55Z",
+     "code": "",
+     "items": 1,
+     "ms": 5347,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:58:55Z",
+     "code": "",
+     "items": 1,
+     "ms": 5630,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:58:55Z",
+     "code": "",
+     "items": 1,
+     "ms": 6173,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:58:55Z",
+     "code": "",
+     "items": 1,
+     "ms": 6217,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:01Z",
+     "code": "",
+     "items": 1,
+     "ms": 3647,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:01Z",
+     "code": "",
+     "items": 1,
+     "ms": 4501,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:01Z",
+     "code": "",
+     "items": 1,
+     "ms": 4905,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:01Z",
+     "code": "",
+     "items": 1,
+     "ms": 5123,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:06Z",
+     "code": "",
+     "items": 1,
+     "ms": 4155,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:06Z",
+     "code": "",
+     "items": 1,
+     "ms": 4778,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:06Z",
+     "code": "",
+     "items": 1,
+     "ms": 5509,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:06Z",
+     "code": "",
+     "items": 1,
+     "ms": 6327,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:13Z",
+     "code": "",
+     "items": 1,
+     "ms": 3631,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:13Z",
+     "code": "",
+     "items": 1,
+     "ms": 4309,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:13Z",
+     "code": "",
+     "items": 1,
+     "ms": 5799,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:13Z",
+     "code": "",
+     "items": 1,
+     "ms": 6307,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:19Z",
+     "code": "",
+     "items": 1,
+     "ms": 4367,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:19Z",
+     "code": "",
+     "items": 1,
+     "ms": 4571,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:19Z",
+     "code": "",
+     "items": 1,
+     "ms": 5318,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:19Z",
+     "code": "",
+     "items": 1,
+     "ms": 5702,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:25Z",
+     "code": "",
+     "items": 1,
+     "ms": 4709,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:25Z",
+     "code": "",
+     "items": 1,
+     "ms": 4856,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:25Z",
+     "code": "",
+     "items": 1,
+     "ms": 5134,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:25Z",
+     "code": "",
+     "items": 1,
+     "ms": 6110,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:31Z",
+     "code": "",
+     "items": 1,
+     "ms": 3614,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:31Z",
+     "code": "",
+     "items": 1,
+     "ms": 5690,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:31Z",
+     "code": "",
+     "items": 1,
+     "ms": 5092,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:31Z",
+     "code": "",
+     "items": 1,
+     "ms": 7078,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:38Z",
+     "code": "",
+     "items": 1,
+     "ms": 12839,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:38Z",
+     "code": "",
+     "items": 1,
+     "ms": 13099,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:38Z",
+     "code": "",
+     "items": 1,
+     "ms": 13996,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:38Z",
+     "code": "",
+     "items": 1,
+     "ms": 14226,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:52Z",
+     "code": "",
+     "items": 1,
+     "ms": 13058,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:52Z",
+     "code": "",
+     "items": 1,
+     "ms": 14180,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:52Z",
+     "code": "",
+     "items": 1,
+     "ms": 14994,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T12:59:52Z",
+     "code": "",
+     "items": 1,
+     "ms": 16063,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:00:09Z",
+     "code": "",
+     "items": 1,
+     "ms": 14960,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:00:09Z",
+     "code": "",
+     "items": 1,
+     "ms": 16639,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:00:09Z",
+     "code": "",
+     "items": 1,
+     "ms": 18261,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:00:09Z",
+     "code": "",
+     "items": 1,
+     "ms": 18545,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:00:31Z",
+     "code": "",
+     "items": 1,
+     "ms": 14670,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:00:31Z",
+     "code": "",
+     "items": 1,
+     "ms": 16092,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:00:31Z",
+     "code": "",
+     "items": 1,
+     "ms": 17863,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:00:31Z",
+     "code": "",
+     "items": 1,
+     "ms": 17645,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:00:49Z",
+     "code": "",
+     "items": 1,
+     "ms": 16068,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:00:49Z",
+     "code": "",
+     "items": 1,
+     "ms": 16261,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:00:49Z",
+     "code": "",
+     "items": 1,
+     "ms": 17808,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:00:49Z",
+     "code": "",
+     "items": 1,
+     "ms": 18718,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:01:08Z",
+     "code": "",
+     "items": 1,
+     "ms": 17028,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:01:08Z",
+     "code": "",
+     "items": 1,
+     "ms": 17343,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:01:08Z",
+     "code": "",
+     "items": 1,
+     "ms": 17609,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:01:08Z",
+     "code": "",
+     "items": 1,
+     "ms": 18479,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:01:27Z",
+     "code": "",
+     "items": 1,
+     "ms": 14270,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:01:27Z",
+     "code": "",
+     "items": 1,
+     "ms": 17132,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:01:27Z",
+     "code": "",
+     "items": 1,
+     "ms": 28156,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:01:27Z",
+     "code": "",
+     "items": 1,
+     "ms": 35673,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:03:32Z",
+     "code": "",
+     "items": 1,
+     "ms": 16359,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:03:32Z",
+     "code": "",
+     "items": 1,
+     "ms": 17310,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:03:32Z",
+     "code": "",
+     "items": 1,
+     "ms": 19810,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:03:32Z",
+     "code": "",
+     "items": 1,
+     "ms": 27390,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:04:00Z",
+     "code": "",
+     "items": 1,
+     "ms": 9929,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:04:00Z",
+     "code": "",
+     "items": 1,
+     "ms": 11173,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:04:00Z",
+     "code": "",
+     "items": 1,
+     "ms": 15963,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:04:00Z",
+     "code": "",
+     "items": 1,
+     "ms": 19569,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:04:20Z",
+     "code": "",
+     "items": 1,
+     "ms": 11332,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:04:20Z",
+     "code": "",
+     "items": 1,
+     "ms": 12072,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:04:20Z",
+     "code": "",
+     "items": 1,
+     "ms": 13584,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:04:20Z",
+     "code": "",
+     "items": 1,
+     "ms": 16284,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:04:36Z",
+     "code": "",
+     "items": 1,
+     "ms": 14133,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:04:36Z",
+     "code": "",
+     "items": 1,
+     "ms": 16027,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:04:36Z",
+     "code": "",
+     "items": 1,
+     "ms": 17374,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:04:36Z",
+     "code": "",
+     "items": 1,
+     "ms": 23301,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:05:02Z",
+     "code": "",
+     "items": 1,
+     "ms": 9820,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:05:02Z",
+     "code": "",
+     "items": 1,
+     "ms": 10355,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:05:02Z",
+     "code": "",
+     "items": 1,
+     "ms": 14025,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:05:02Z",
+     "code": "",
+     "items": 1,
+     "ms": 14637,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:05:12Z",
+     "code": "",
+     "items": 1,
+     "ms": 22805,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:05:12Z",
+     "code": "",
+     "items": 1,
+     "ms": 25181,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:05:38Z",
+     "code": "",
+     "items": 1,
+     "ms": 15704,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:05:38Z",
+     "code": "",
+     "items": 1,
+     "ms": 15807,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:05:38Z",
+     "code": "",
+     "items": 1,
+     "ms": 16245,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:05:38Z",
+     "code": "",
+     "items": 1,
+     "ms": 16573,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:05:54Z",
+     "code": "",
+     "items": 1,
+     "ms": 18376,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:06:12Z",
+     "code": "",
+     "items": 1,
+     "ms": 7522,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:06:12Z",
+     "code": "",
+     "items": 1,
+     "ms": 9383,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:06:21Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:06:12Z",
+     "code": "",
+     "items": 1,
+     "ms": 9626,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:06:12Z",
+     "code": "",
+     "items": 1,
+     "ms": 14197,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:06:20Z",
+     "code": "",
+     "items": 1,
+     "ms": 7948,
+     "ok": true
+    },
+    {
+     "at": "2026-12-28T13:08:03Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:08:03Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-25T11:33:59Z",
+    "at": "2026-12-28T13:08:03Z",
     "code": "RATE_LIMITED",
-    "message": "4 keys are paused by provider free limits, and the first comes back in under a minute. Add keys from more providers in Keys."
+    "message": "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'kilo-auto/free'; use \"auto\" to allow other models."
    },
-   "last_success": "2026-12-28T10:44:40Z",
+   "last_success": "2026-12-28T13:06:20Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:kilo",
-   "state": "degraded"
+   "state": "healthy"
   },
   "ai:kilo|model:kilo-auto/free": {
    "acceptance": null,
-   "consecutive_failures": 25,
+   "consecutive_failures": 63,
    "consecutive_successes": 0,
    "history": [
     {
@@ -16096,12 +16271,278 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-28T13:08:03Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:08:03Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:11:15Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:11:15Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:11:15Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:11:15Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:11:17Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:11:17Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:11:21Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:11:21Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:11:26Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:12:51Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:12:51Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:12:51Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:12:51Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:12:51Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:12:52Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:12:54Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:12:54Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:12:54Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:12:54Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:12:55Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:12:55Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:14:28Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:14:28Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:14:28Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:14:28Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:14:29Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:14:29Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:14:31Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:14:31Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:14:31Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:14:31Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:14:32Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:14:32Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:14:32Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:14:33Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:14:34Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-25T11:32:03Z",
+    "at": "2026-12-28T13:14:34Z",
     "code": "RATE_LIMITED",
-    "message": "3 keys are paused by provider free limits, and the first comes back in about 7 minutes. Add keys from more providers in Keys."
+    "message": "1 key is paused by provider free limits and comes back in about 3 minutes. Add keys from more providers in Keys."
    },
    "last_success": "",
    "pause": null,
@@ -20880,149 +21321,9 @@
   },
   "ai:pollinations|gateway": {
    "acceptance": null,
-   "consecutive_failures": 369,
+   "consecutive_failures": 389,
    "consecutive_successes": 0,
    "history": [
-    {
-     "at": "2026-12-16T12:15:16Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-16T12:52:51Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-16T12:52:51Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-16T12:54:37Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-16T12:54:37Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-16T13:02:14Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-16T13:02:14Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-16T13:04:03Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-16T13:04:03Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-16T13:05:49Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-16T13:05:49Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-16T13:08:57Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-16T13:08:57Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-16T13:10:43Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-16T13:10:43Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-16T13:21:10Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-16T13:21:10Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-16T13:23:12Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-16T13:23:12Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
-    {
-     "at": "2026-12-16T13:25:28Z",
-     "code": "UPSTREAM_BROKEN",
-     "items": 0,
-     "ms": 0,
-     "ok": false
-    },
     {
      "at": "2026-12-16T13:25:28Z",
      "code": "UPSTREAM_BROKEN",
@@ -22282,10 +22583,150 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-28T12:58:31Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T12:58:31Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T12:59:31Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T12:59:31Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:00:31Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:00:31Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:04:00Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:04:00Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:06:12Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:06:12Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:08:03Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:08:03Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:09:38Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:09:38Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:11:15Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:11:15Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:12:51Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:12:51Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:14:28Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-28T13:14:28Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-25T11:33:59Z",
+    "at": "2026-12-28T13:14:28Z",
     "code": "UPSTREAM_BROKEN",
     "message": "unusable answer: the answer is not valid JSON"
    },
