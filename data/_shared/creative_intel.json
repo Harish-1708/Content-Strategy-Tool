@@ -2,24 +2,24 @@
  "brands": {
   "defi_snacks": {
    "confidence": "high",
-   "kept_items": 327,
-   "tagged_with_a_formula": 114,
-   "winners": 72,
-   "with_signal": 237
+   "kept_items": 316,
+   "tagged_with_a_formula": 89,
+   "winners": 68,
+   "with_signal": 253
   },
   "duderobe": {
    "confidence": "high",
-   "kept_items": 207,
-   "tagged_with_a_formula": 58,
-   "winners": 50,
-   "with_signal": 149
+   "kept_items": 210,
+   "tagged_with_a_formula": 57,
+   "winners": 60,
+   "with_signal": 164
   },
   "swoveralls": {
    "confidence": "high",
-   "kept_items": 249,
-   "tagged_with_a_formula": 57,
-   "winners": 67,
-   "with_signal": 186
+   "kept_items": 285,
+   "tagged_with_a_formula": 61,
+   "winners": 82,
+   "with_signal": 224
   }
  },
  "cross_brand": {
@@ -86,12 +86,14 @@
       "IB-0184"
      ],
      "duderobe": [
-      "IB-0817"
+      "IB-0660",
+      "IB-0817",
+      "IB-0558"
      ],
      "swoveralls": [
-      "IB-1489",
-      "IB-0053",
-      "IB-0724"
+      "IB-0724",
+      "IB-0889",
+      "IB-0053"
      ]
     },
     "wins_in": [
@@ -113,15 +115,16 @@
     "unused_in": [],
     "winning_items": {
      "defi_snacks": [
+      "IB-1390",
       "IB-0557"
      ],
      "duderobe": [
       "IB-0149"
      ],
      "swoveralls": [
+      "IB-1496",
       "IB-1467",
-      "IB-0721",
-      "IB-1073"
+      "IB-0721"
      ]
     },
     "wins_in": [
@@ -143,17 +146,17 @@
     "unused_in": [],
     "winning_items": {
      "defi_snacks": [
-      "IB-0541"
+      "IB-0963",
+      "IB-0271",
+      "IB-0268"
      ],
      "duderobe": [
-      "IB-0890",
-      "IB-0708",
-      "IB-0990"
+      "IB-1080"
      ],
      "swoveralls": [
+      "IB-1601",
       "IB-1313",
-      "IB-1168",
-      "IB-1063"
+      "IB-1432"
      ]
     },
     "wins_in": [
@@ -175,7 +178,9 @@
     ],
     "winning_items": {
      "defi_snacks": [
-      "IB-0302"
+      "IB-0302",
+      "IB-0225",
+      "IB-0323"
      ],
      "swoveralls": [
       "IB-0412"
@@ -187,30 +192,29 @@
     ]
    },
    {
-    "adapt": "Every brand that has data already uses ig:2 Negative Command (it wins in defi_snacks/duderobe): nothing to adapt; compare how each brand's version performs and keep the stronger one",
+    "adapt": "Every brand that has data already uses ig:2 Negative Command (it wins in duderobe/swoveralls): nothing to adapt; compare how each brand's version performs and keep the stronger one",
     "adapt_by_brand": {
-     "defi_snacks": "Every brand that has data already uses ig:2 Negative Command (it wins in defi_snacks/duderobe): nothing to adapt; compare how each brand's version performs and keep the stronger one",
-     "duderobe": "Every brand that has data already uses ig:2 Negative Command (it wins in defi_snacks/duderobe): nothing to adapt; compare how each brand's version performs and keep the stronger one",
-     "swoveralls": "Every brand that has data already uses ig:2 Negative Command (it wins in defi_snacks/duderobe): nothing to adapt; compare how each brand's version performs and keep the stronger one"
+     "defi_snacks": "Every brand that has data already uses ig:2 Negative Command (it wins in duderobe/swoveralls): nothing to adapt; compare how each brand's version performs and keep the stronger one",
+     "duderobe": "Every brand that has data already uses ig:2 Negative Command (it wins in duderobe/swoveralls): nothing to adapt; compare how each brand's version performs and keep the stronger one",
+     "swoveralls": "Every brand that has data already uses ig:2 Negative Command (it wins in duderobe/swoveralls): nothing to adapt; compare how each brand's version performs and keep the stronger one"
     },
     "formula": "ig:2",
     "kind": "wins in several brands",
     "name": "Negative Command",
     "unused_in": [],
     "winning_items": {
-     "defi_snacks": [
-      "IB-1085",
-      "IB-0490"
-     ],
      "duderobe": [
-      "IB-0837",
-      "IB-0854",
-      "IB-0440"
+      "IB-1083"
+     ],
+     "swoveralls": [
+      "IB-1613",
+      "IB-0409",
+      "IB-0946"
      ]
     },
     "wins_in": [
-     "defi_snacks",
-     "duderobe"
+     "duderobe",
+     "swoveralls"
     ]
    },
    {
@@ -229,14 +233,12 @@
       "IB-0725"
      ],
      "duderobe": [
-      "IB-0250",
-      "IB-0897",
-      "IB-0678"
+      "IB-0250"
      ],
      "swoveralls": [
-      "IB-1395",
+      "IB-1390",
       "IB-0823",
-      "IB-1390"
+      "IB-0652"
      ]
     },
     "wins_in": [
@@ -282,8 +284,8 @@
     "winning_items": {
      "duderobe": [
       "IB-0402",
-      "IB-0244",
-      "IB-0048"
+      "IB-1071",
+      "IB-0244"
      ]
     },
     "wins_in": [
@@ -345,7 +347,7 @@
    "ig:26"
   ]
  },
- "generated_at": "2026-12-21T16:44:40Z",
+ "generated_at": "2026-12-28T17:29:35Z",
  "weights": {
   "evidence": 0.1,
   "feasibility": 0.15,

@@ -2,47 +2,47 @@
  "brand": "swoveralls",
  "coverage": {
   "by_field": {
-   "first sentence of the text": 11,
-   "hook_line": 42,
-   "title": 4
+   "first sentence of the text": 9,
+   "hook_line": 49,
+   "title": 3
   },
   "by_platform": {
    "ai_scout": [
-    11,
-    50
+    8,
+    41
    ],
    "facebook": [
-    0,
-    9
+    2,
+    18
    ],
    "instagram": [
-    12,
-    71
+    18,
+    101
    ],
    "meta_ads": [
-    5,
+    4,
     25
    ],
    "observatory": [
-    6,
-    10
+    5,
+    6
    ],
    "reddit": [
     1,
-    3
+    2
    ],
    "tiktok": [
-    17,
-    68
+    18,
+    79
    ],
    "web": [
     5,
     13
    ]
   },
-  "kept": 249,
-  "rate": 0.229,
-  "tagged": 57,
+  "kept": 285,
+  "rate": 0.214,
+  "tagged": 61,
   "untagged_sample": [
    {
     "id": "IB-0008",
@@ -87,46 +87,48 @@
   ]
  },
  "formula_items": {
+  "ig:10": [
+   "IB-1622"
+  ],
   "ig:11": [
-   "IB-1489",
-   "IB-0053",
    "IB-0724",
    "IB-0889",
-   "IB-0720"
+   "IB-0053",
+   "IB-1489",
+   "IB-1294"
   ],
   "ig:13": [
    "IB-0803"
   ],
   "ig:14": [
+   "IB-1496",
    "IB-1467",
    "IB-0721",
-   "IB-1073",
    "IB-0428",
-   "IB-0389"
+   "IB-1556"
   ],
   "ig:16": [
+   "IB-1601",
    "IB-1313",
-   "IB-1168",
-   "IB-1063",
-   "IB-1375",
-   "IB-1440"
+   "IB-1432",
+   "IB-1646",
+   "IB-1353"
   ],
   "ig:17": [
    "IB-0654"
   ],
   "ig:18": [
-   "IB-0412",
-   "IB-0835"
+   "IB-0412"
   ],
   "ig:2": [
+   "IB-1613",
    "IB-0409",
    "IB-0946",
    "IB-0845"
   ],
   "ig:26": [
-   "IB-1395",
-   "IB-0823",
    "IB-1390",
+   "IB-0823",
    "IB-0652"
   ],
   "ig:4": [
@@ -139,9 +141,18 @@
  "formulas": [
   {
    "confidence": "low",
+   "formula": "ig:18",
+   "items": 1,
+   "lift": 3.59,
+   "name": "Cold Open Demo",
+   "note": "",
+   "winners": 1
+  },
+  {
+   "confidence": "low",
    "formula": "ig:4",
    "items": 1,
-   "lift": 4.07,
+   "lift": 3.59,
    "name": "The Replacement",
    "note": "",
    "winners": 1
@@ -150,7 +161,7 @@
    "confidence": "low",
    "formula": "ig:17",
    "items": 1,
-   "lift": 4.07,
+   "lift": 3.59,
    "name": "Head To Head",
    "note": "",
    "winners": 1
@@ -158,56 +169,47 @@
   {
    "confidence": "low",
    "formula": "ig:26",
-   "items": 4,
-   "lift": 2.04,
+   "items": 3,
+   "lift": 2.39,
    "name": "The Superlative",
    "note": "",
    "winners": 2
   },
   {
-   "confidence": "low",
-   "formula": "ig:18",
-   "items": 2,
-   "lift": 2.04,
-   "name": "Cold Open Demo",
-   "note": "",
-   "winners": 1
-  },
-  {
    "confidence": "medium",
    "formula": "ig:14",
-   "items": 8,
-   "lift": 1.53,
+   "items": 12,
+   "lift": 1.2,
    "name": "The Callout",
    "note": "",
-   "winners": 3
+   "winners": 4
   },
   {
    "confidence": "medium",
    "formula": "ig:16",
-   "items": 13,
-   "lift": 0.94,
+   "items": 12,
+   "lift": 0.9,
    "name": "The Verbatim Question",
-   "note": "",
-   "winners": 3
-  },
-  {
-   "confidence": "medium",
-   "formula": "ig:11",
-   "items": 23,
-   "lift": 0.53,
-   "name": "Numbered With A Favourite",
    "note": "",
    "winners": 3
   },
   {
    "confidence": "low",
    "formula": "ig:2",
-   "items": 3,
-   "lift": 0.0,
+   "items": 4,
+   "lift": 0.9,
    "name": "Negative Command",
    "note": "",
-   "winners": 0
+   "winners": 1
+  },
+  {
+   "confidence": "medium",
+   "formula": "ig:11",
+   "items": 24,
+   "lift": 0.6,
+   "name": "Numbered With A Favourite",
+   "note": "",
+   "winners": 4
   },
   {
    "confidence": "low",
@@ -228,10 +230,10 @@
    "winners": 0
   }
  ],
- "generated_at": "2026-12-21T16:44:40Z",
+ "generated_at": "2026-12-28T17:29:35Z",
  "library": {
   "age_days": 0,
-  "checked_at": "2026-12-21T16:44:38Z",
+  "checked_at": "2026-12-28T17:29:33Z",
   "instagram": 26,
   "source": "snapshot in contentintel/data/formulas",
   "version": {
@@ -242,29 +244,27 @@
   "youtube": 21
  },
  "notes": [
-  "the library names a formula for only 57 of 249 kept item(s) (22%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks",
-  "63 kept item(s) carry no performance signal (no likes, comments, shares or days running), so they cannot be winners"
+  "the library names a formula for only 61 of 285 kept item(s) (21%): its patterns describe spoken hooks, so captions and ad copy match less; read the untagged sample to judge whether it is missing shapes or the items are not hooks",
+  "61 kept item(s) carry no performance signal (no likes, comments, shares or days running), so they cannot be winners"
  ],
  "opportunities": [
   {
-   "confidence": "medium",
-   "formula": "",
-   "handle": "Madepants",
-   "id": "IB-0148",
+   "confidence": "high",
+   "formula": "ig:14",
+   "handle": "Cozy Earth",
+   "id": "IB-1496",
    "parts": {
     "evidence": 1.0,
     "feasibility": 0.9,
-    "fit": 0.61,
+    "fit": 0.74,
     "momentum": 1.0,
-    "originality": 0.5,
+    "originality": 0.803,
     "strategic": 1.0
    },
    "platform": "meta_ads",
-   "score": 79.3,
-   "title": "Overalls you'll want to live in",
-   "unknown": [
-    "originality"
-   ]
+   "score": 87.7,
+   "title": "Cozy Earth",
+   "unknown": []
   },
   {
    "confidence": "medium",
@@ -275,56 +275,34 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.87,
-    "momentum": 0.911,
+    "momentum": 0.833,
     "originality": 0.5,
-    "strategic": 0.4
+    "strategic": 1.0
    },
    "platform": "instagram",
-   "score": 79.3,
+   "score": 83.8,
    "title": "Thinking of matching outfits for your next family memory?",
    "unknown": [
     "originality"
    ]
   },
   {
-   "confidence": "medium",
-   "formula": "",
-   "handle": "stylemommartha",
-   "id": "IB-1484",
+   "confidence": "high",
+   "formula": "ig:16",
+   "handle": "toren_wolf",
+   "id": "IB-1601",
    "parts": {
     "evidence": 1.0,
-    "feasibility": 0.9,
-    "fit": 0.82,
-    "momentum": 0.944,
-    "originality": 0.5,
-    "strategic": 0.4
-   },
-   "platform": "instagram",
-   "score": 78.5,
-   "title": "Family New Year's Eve outfit inspiration!",
-   "unknown": [
-    "originality"
-   ]
-  },
-  {
-   "confidence": "medium",
-   "formula": "",
-   "handle": "Must Have Finds",
-   "id": "IB-0181",
-   "parts": {
-    "evidence": 1.0,
-    "feasibility": 0.9,
-    "fit": 0.62,
-    "momentum": 0.883,
-    "originality": 0.5,
+    "feasibility": 0.6,
+    "fit": 0.74,
+    "momentum": 0.933,
+    "originality": 0.803,
     "strategic": 1.0
    },
-   "platform": "meta_ads",
-   "score": 77.3,
-   "title": "Overalls She'll Wear on Repeat All Fall",
-   "unknown": [
-    "originality"
-   ]
+   "platform": "tiktok",
+   "score": 81.9,
+   "title": "Is this comfortable enough for sensory-sensitive days?",
+   "unknown": []
   },
   {
    "confidence": "medium",
@@ -335,12 +313,12 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.87,
-    "momentum": 0.811,
+    "momentum": 0.733,
     "originality": 0.5,
-    "strategic": 0.4
+    "strategic": 1.0
    },
    "platform": "instagram",
-   "score": 77.3,
+   "score": 81.8,
    "title": "Some girls collect shoes, I collect Swoveralls 🫡",
    "unknown": [
     "originality"
@@ -355,69 +333,53 @@
     "evidence": 1.0,
     "feasibility": 0.9,
     "fit": 0.79,
-    "momentum": 0.911,
+    "momentum": 0.833,
     "originality": 0.5,
-    "strategic": 0.4
+    "strategic": 1.0
    },
    "platform": "instagram",
-   "score": 76.9,
+   "score": 81.4,
    "title": "Feels like pajamas, but looks polished on camera! ✨",
    "unknown": [
     "originality"
    ]
   },
   {
-   "confidence": "high",
-   "formula": "ig:14",
-   "handle": "wuaymiy2",
-   "id": "IB-1467",
+   "confidence": "medium",
+   "formula": "",
+   "handle": "Madepants",
+   "id": "IB-1597",
    "parts": {
     "evidence": 1.0,
     "feasibility": 0.6,
-    "fit": 0.74,
-    "momentum": 0.911,
-    "originality": 0.86,
-    "strategic": 0.4
+    "fit": 0.82,
+    "momentum": 1.0,
+    "originality": 0.5,
+    "strategic": 1.0
    },
-   "platform": "tiktok",
-   "score": 76.3,
-   "title": "Imagine your favorite sweatpants, but in overall form!",
-   "unknown": []
-  },
-  {
-   "confidence": "high",
-   "formula": "ig:14",
-   "handle": "rsquaredbakery",
-   "id": "IB-0721",
-   "parts": {
-    "evidence": 1.0,
-    "feasibility": 0.9,
-    "fit": 0.76,
-    "momentum": 0.633,
-    "originality": 0.86,
-    "strategic": 0.4
-   },
-   "platform": "instagram",
-   "score": 75.9,
-   "title": "Every Wednesday = free coffee when you rock Swoveralls",
-   "unknown": []
+   "platform": "meta_ads",
+   "score": 81.1,
+   "title": "Carver Canvas Overalls",
+   "unknown": [
+    "originality"
+   ]
   },
   {
    "confidence": "medium",
    "formula": "",
-   "handle": "taympala",
-   "id": "IB-1033",
+   "handle": "The Oodie",
+   "id": "IB-1307",
    "parts": {
     "evidence": 1.0,
-    "feasibility": 0.9,
-    "fit": 0.84,
-    "momentum": 0.778,
+    "feasibility": 0.6,
+    "fit": 0.81,
+    "momentum": 1.0,
     "originality": 0.5,
-    "strategic": 0.4
+    "strategic": 1.0
    },
-   "platform": "instagram",
-   "score": 75.8,
-   "title": "Feeling my best in these overalls",
+   "platform": "meta_ads",
+   "score": 80.8,
+   "title": "🩵 Discover the magic with, Harry Potter x The Oodie 🧙",
    "unknown": [
     "originality"
    ]
@@ -431,24 +393,62 @@
     "evidence": 1.0,
     "feasibility": 0.5,
     "fit": 0.88,
-    "momentum": 0.811,
-    "originality": 0.772,
-    "strategic": 0.4
+    "momentum": 0.733,
+    "originality": 0.803,
+    "strategic": 1.0
    },
    "platform": "tiktok",
-   "score": 75.7,
+   "score": 80.6,
    "title": "Which color are you choosing? 💙🩷",
    "unknown": [
     "feasibility"
    ]
+  },
+  {
+   "confidence": "medium",
+   "formula": "",
+   "handle": "taympala",
+   "id": "IB-1033",
+   "parts": {
+    "evidence": 1.0,
+    "feasibility": 0.9,
+    "fit": 0.84,
+    "momentum": 0.7,
+    "originality": 0.5,
+    "strategic": 1.0
+   },
+   "platform": "instagram",
+   "score": 80.2,
+   "title": "Feeling my best in these overalls",
+   "unknown": [
+    "originality"
+   ]
+  },
+  {
+   "confidence": "high",
+   "formula": "ig:14",
+   "handle": "wuaymiy2",
+   "id": "IB-1467",
+   "parts": {
+    "evidence": 1.0,
+    "feasibility": 0.6,
+    "fit": 0.74,
+    "momentum": 0.833,
+    "originality": 0.803,
+    "strategic": 1.0
+   },
+   "platform": "tiktok",
+   "score": 79.9,
+   "title": "Imagine your favorite sweatpants, but in overall form!",
+   "unknown": []
   }
  ],
  "sample": {
   "confidence": "high",
-  "kept_items": 249,
-  "tagged_with_a_formula": 57,
-  "winners": 67,
-  "with_signal": 186
+  "kept_items": 285,
+  "tagged_with_a_formula": 61,
+  "winners": 82,
+  "with_signal": 224
  },
  "weights": {
   "evidence": 0.1,
@@ -474,10 +474,21 @@
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 71,
+   "group_n": 101,
+   "handle": "mdzhanieva",
+   "id": "IB-1544",
+   "multiple": 6581.23,
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/DQ9bjVciH59/"
+  },
+  {
+   "confidence": "high",
+   "formula": "",
+   "formula_name": "",
+   "group_n": 101,
    "handle": "gracemweston",
    "id": "IB-0472",
-   "multiple": 10066.11,
+   "multiple": 3751.05,
    "platform": "instagram",
    "url": "https://www.instagram.com/reel/DfJWyf2vViC/"
   },
@@ -485,10 +496,10 @@
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 71,
+   "group_n": 101,
    "handle": "flipdaddie",
    "id": "IB-0275",
-   "multiple": 7673.11,
+   "multiple": 2859.32,
    "platform": "instagram",
    "url": "https://www.instagram.com/reel/DJruFhIx1bG/"
   },
@@ -496,21 +507,32 @@
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 71,
-   "handle": "aalam_by_sindhu",
-   "id": "IB-1408",
-   "multiple": 747.59,
+   "group_n": 101,
+   "handle": "blanca_navarretee",
+   "id": "IB-1548",
+   "multiple": 1610.31,
    "platform": "instagram",
-   "url": "https://www.instagram.com/reel/Dd327HaKC71/"
+   "url": "https://www.instagram.com/p/Df3m32CI9oZ/"
   },
   {
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 68,
+   "group_n": 101,
+   "handle": "film.witham",
+   "id": "IB-1600",
+   "multiple": 609.29,
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/DeJuj3JplSU/"
+  },
+  {
+   "confidence": "high",
+   "formula": "",
+   "formula_name": "",
+   "group_n": 79,
    "handle": "roamory",
    "id": "IB-0469",
-   "multiple": 549.99,
+   "multiple": 514.95,
    "platform": "tiktok",
    "url": "https://www.tiktok.com/@roamory/video/7690253230793641247"
   },
@@ -518,56 +540,34 @@
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 71,
-   "handle": "svgcreativeworld",
-   "id": "IB-1407",
-   "multiple": 449.0,
+   "group_n": 101,
+   "handle": "nocturne_robes",
+   "id": "IB-1550",
+   "multiple": 412.87,
    "platform": "instagram",
-   "url": "https://www.instagram.com/reel/Dfq0942SBfy/"
+   "url": "https://www.instagram.com/p/DdrAE_3oX-5/"
   },
   {
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 71,
-   "handle": "madysenbrikell",
-   "id": "IB-0687",
-   "multiple": 326.22,
-   "platform": "instagram",
-   "url": "https://www.instagram.com/p/DgGDLtgPm7o/"
-  },
-  {
-   "confidence": "high",
-   "formula": "",
-   "formula_name": "",
-   "group_n": 71,
+   "group_n": 101,
    "handle": "aalam_by_sindhu",
-   "id": "IB-1413",
-   "multiple": 287.44,
+   "id": "IB-1408",
+   "multiple": 278.58,
    "platform": "instagram",
-   "url": "https://www.instagram.com/reel/DfwLh8EKpyg/"
+   "url": "https://www.instagram.com/reel/Dd327HaKC71/"
   },
   {
    "confidence": "high",
    "formula": "",
    "formula_name": "",
-   "group_n": 68,
-   "handle": "ivonnecruz2525",
-   "id": "IB-1027",
-   "multiple": 276.83,
-   "platform": "tiktok",
-   "url": "https://www.tiktok.com/@ivonnecruz2525/video/7707711926247230733"
-  },
-  {
-   "confidence": "high",
-   "formula": "",
-   "formula_name": "",
-   "group_n": 68,
-   "handle": "cosyvera",
-   "id": "IB-0470",
-   "multiple": 265.98,
-   "platform": "tiktok",
-   "url": "https://www.tiktok.com/@cosyvera/video/7635561389922323734"
+   "group_n": 101,
+   "handle": "nirzfashion",
+   "id": "IB-1506",
+   "multiple": 273.85,
+   "platform": "instagram",
+   "url": "https://www.instagram.com/p/DeCOnopunD4/"
   }
  ]
 }

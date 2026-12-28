@@ -1,6 +1,6 @@
 {
- "at": "2026-12-21T16:44:41Z",
- "checked": 14,
+ "at": "2026-12-28T17:29:37Z",
+ "checked": 18,
  "month": "2026-12",
  "ok": true,
  "rows": [
@@ -10,8 +10,8 @@
    "ledger_usd": 0.0,
    "provider": "aihorde",
    "status": "ok",
-   "tokens_in": 208398,
-   "tokens_out": 56167,
+   "tokens_in": 388822,
+   "tokens_out": 144847,
    "why": ""
   },
   {
@@ -20,8 +20,8 @@
    "ledger_usd": 0.0,
    "provider": "anyapi",
    "status": "ok",
-   "tokens_in": 19415,
-   "tokens_out": 119221,
+   "tokens_in": 67292,
+   "tokens_out": 265974,
    "why": ""
   },
   {
@@ -30,18 +30,18 @@
    "ledger_usd": 0.0,
    "provider": "bazaarlink",
    "status": "ok",
-   "tokens_in": 141992,
-   "tokens_out": 415442,
+   "tokens_in": 270285,
+   "tokens_out": 585578,
    "why": ""
   },
   {
-   "expected_usd": 0.009029,
-   "lanes_usd": 0.009031,
-   "ledger_usd": 0.009031,
+   "expected_usd": 0.365216,
+   "lanes_usd": 0.365218,
+   "ledger_usd": 0.365218,
    "provider": "claude",
    "status": "ok",
-   "tokens_in": 13952,
-   "tokens_out": 14979,
+   "tokens_in": 205629,
+   "tokens_out": 98031,
    "why": ""
   },
   {
@@ -50,8 +50,8 @@
    "ledger_usd": 0.0,
    "provider": "cloudflare",
    "status": "ok",
-   "tokens_in": 1421709,
-   "tokens_out": 209636,
+   "tokens_in": 1823308,
+   "tokens_out": 269064,
    "why": ""
   },
   {
@@ -60,8 +60,8 @@
    "ledger_usd": 0.0,
    "provider": "cohere",
    "status": "ok",
-   "tokens_in": 26446,
-   "tokens_out": 6313,
+   "tokens_in": 244308,
+   "tokens_out": 92688,
    "why": ""
   },
   {
@@ -70,8 +70,8 @@
    "ledger_usd": 0.0,
    "provider": "google",
    "status": "ok",
-   "tokens_in": 23316,
-   "tokens_out": 4188,
+   "tokens_in": 72131,
+   "tokens_out": 5838,
    "why": ""
   },
   {
@@ -80,8 +80,8 @@
    "ledger_usd": 0.0,
    "provider": "groq",
    "status": "ok",
-   "tokens_in": 683875,
-   "tokens_out": 758310,
+   "tokens_in": 1019394,
+   "tokens_out": 1119793,
    "why": ""
   },
   {
@@ -90,8 +90,28 @@
    "ledger_usd": 0.0,
    "provider": "kilo",
    "status": "ok",
-   "tokens_in": 297940,
-   "tokens_out": 854723,
+   "tokens_in": 921143,
+   "tokens_out": 2544281,
+   "why": ""
+  },
+  {
+   "expected_usd": 0.0,
+   "lanes_usd": 0.0,
+   "ledger_usd": 0.0,
+   "provider": "mistral",
+   "status": "ok",
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "why": ""
+  },
+  {
+   "expected_usd": 0.0,
+   "lanes_usd": 0.0,
+   "ledger_usd": 0.0,
+   "provider": "nvidia",
+   "status": "ok",
+   "tokens_in": 0,
+   "tokens_out": 0,
    "why": ""
   },
   {
@@ -100,8 +120,8 @@
    "ledger_usd": 0.0,
    "provider": "openrouter",
    "status": "ok",
-   "tokens_in": 380501,
-   "tokens_out": 1116874,
+   "tokens_in": 537522,
+   "tokens_out": 1395093,
    "why": ""
   },
   {
@@ -110,8 +130,8 @@
    "ledger_usd": 0.0,
    "provider": "ovh",
    "status": "ok",
-   "tokens_in": 55096,
-   "tokens_out": 62920,
+   "tokens_in": 174268,
+   "tokens_out": 122463,
    "why": ""
   },
   {
@@ -120,8 +140,8 @@
    "ledger_usd": 0.0,
    "provider": "pollinations",
    "status": "ok",
-   "tokens_in": 690724,
-   "tokens_out": 184392,
+   "tokens_in": 1477974,
+   "tokens_out": 221584,
    "why": ""
   },
   {
@@ -130,8 +150,28 @@
    "ledger_usd": 0.0,
    "provider": "requesty",
    "status": "ok",
-   "tokens_in": 173225,
-   "tokens_out": 209227,
+   "tokens_in": 242859,
+   "tokens_out": 319164,
+   "why": ""
+  },
+  {
+   "expected_usd": 0.0,
+   "lanes_usd": 0.0,
+   "ledger_usd": 0.0,
+   "provider": "siliconflow",
+   "status": "ok",
+   "tokens_in": 15,
+   "tokens_out": 154,
+   "why": ""
+  },
+  {
+   "expected_usd": 0.0,
+   "lanes_usd": 0.0,
+   "ledger_usd": 0.0,
+   "provider": "xkiro",
+   "status": "ok",
+   "tokens_in": 0,
+   "tokens_out": 0,
    "why": ""
   },
   {
@@ -140,8 +180,8 @@
    "ledger_usd": 0.0,
    "provider": "zhipu",
    "status": "ok",
-   "tokens_in": 16880,
-   "tokens_out": 50760,
+   "tokens_in": 126785,
+   "tokens_out": 275159,
    "why": ""
   }
  ],
