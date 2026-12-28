@@ -111,6 +111,24 @@ def _shared_collected_path(args, brand):
     return Path(args.data_dir) / "_shared" / brand.shared_area / "collected.jsonl"
 
 
+def shared_rows_line(data_dir):
+    """ANSWERS H18 (N3: rows collected with no brand land in data/_shared/<area>/collected.jsonl and nothing showed them): one line counting them by area, read only; '' when there are none.
+    Which brand they belong to stays the owner's choice, so they are shown, never filed under a brand."""
+    counts = {}
+    for path in sorted(Path(data_dir, "_shared").glob("*/collected.jsonl")):
+        try:
+            with open(path, encoding="utf-8") as fh:
+                n = sum(len(json.loads(line).get("items") or []) or 1 for line in fh if line.strip())
+        except (OSError, ValueError):
+            continue
+        if n:
+            counts[path.parent.name] = n
+    if not counts:
+        return ""
+    return ("Rows collected with no brand (data/_shared, N3): " + ", ".join(f"{area} {n}" for area, n in counts.items())
+            + ". No brand uses them until you say which brand(s) they belong to; run the same search with a brand chosen to file it under that brand.")
+
+
 def _read_collected_for(store, args, brand):
     """AUDIT-FIX C01/C24: a brand's collected batches, or the shared area's when the rows belong to no brand."""
     if getattr(brand, "shared_area", None) is None:
@@ -169,6 +187,10 @@ def run(args, store, ledger, now):
                 continue                                                               # the line is printed for every action that reads the discovery file, and for any action that actually repaired it
             print(f"{brand.name}: discovery file checked: {rep['rows']} row(s), {rep['unique']} unique key(s), {rep['removed']} duplicate row(s) removed" + (" (repaired: the newest copy of each kept, fields only an older copy had are kept)" if rep["removed"] else " (already clean, nothing written)")
                   + (f"; {rep['keyless']} row(s) without a key kept as they are" if rep["keyless"] else "") + (f"; other top-level key(s) kept: {', '.join(rep['extra_keys'])}" if rep["extra_keys"] else ""))
+        if args.action in ("status", "report", "reddit", "agentreach"):
+            shared = shared_rows_line(args.data_dir)                                    # ANSWERS H18 (N3)
+            if shared:
+                print(shared)
         if args.action == "plan":
             return _show_plan(args, store, settings, brands)
         if args.action == "discover":
