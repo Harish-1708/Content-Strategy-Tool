@@ -706,4 +706,3 @@ pool:
   - {provider: mistral, model: mistral-large-latest}
   - {provider: siliconflow, model: Qwen/Qwen3-8B}
   - {provider: siliconflow, model: THUDM/GLM-4-9B-0414}
-  - {provider: siliconflow, model: deepseek-ai/DeepSeek-R1-0528-Qwen3-8B}

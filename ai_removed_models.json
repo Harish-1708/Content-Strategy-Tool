@@ -181,5 +181,24 @@
    "storyboard_json",
    "voice_creative_json"
   ]
+ },
+ {
+  "provider": "siliconflow",
+  "model": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+  "date": "2026-12-28",
+  "reason": "Every routed provider reports the model as not found or removed upstream (1 attempt(s)). The catalog entry looks stale; pick another model or call /v1/models fo",
+  "runs_dead": 2,
+  "places": [
+   {
+    "label": "pool",
+    "position": 36,
+    "line": "  - {provider: siliconflow, model: deepseek-ai/DeepSeek-R1-0528-Qwen3-8B}"
+   }
+  ],
+  "lanes": [
+   "pool"
+  ],
+  "unapproved": true,
+  "switched": []
  }
 ]
