@@ -241,6 +241,10 @@ def load_browser_settings(path="browser.yaml"):
     # changing. The block itself is also returned at the top level.
     for cfg in sites.values():
         cfg["stealth"] = stealth
+    for name, cfg in sites.items():                                                          # ANSWERS H10 (G6: the dummy account's name sat in browser.yaml for anyone to read): the secret <SITE>_PROFILE_USERNAME, when set, is the saved profile; browser.yaml's line counts only until that secret is added
+        secret_handle = os.environ.get(f"{name.upper()}_PROFILE_USERNAME", "").strip()
+        if secret_handle and re.fullmatch(r"[A-Za-z0-9_.]{2,30}", secret_handle):
+            cfg["saved_profile"] = secret_handle
     return {"pacing": pacing, "limits": limits, "sites": sites, "human": resolve_human(data.get("human")), "stealth": stealth,
             "debug_scrub": {k: dbg.get(k, v) for k, v in PICTURE_DEFAULTS.items()}}          # ANSWERS-14 follow-up: the switches as read (debug_scrub.scrub_settings reads the same block for the workflow's scrub step)
 
@@ -714,7 +718,7 @@ class PlaywrightBrowser:
         been masked and was not is left out of the artifact by the workflow's scrub step."""
         try:
             self.debug_dir.mkdir(parents=True, exist_ok=True)
-            from .debug_scrub import mask_plan, scrub_text, MASK_JS, UNMASK_JS          # ANSWERS-14: the page sample is scrubbed (cookie/token/session values, e-mails, account names) before it is written for the debug artifact
+            from .debug_scrub import mask_plan, scrub_text, MASK_JS, UNMASK_JS, VERIFY_JS          # ANSWERS-14: the page sample is scrubbed (cookie/token/session values, e-mails, account names) before it is written for the debug artifact
             raw = self.html()
             names, mask_on = mask_plan(raw)
             report = None
@@ -723,6 +727,10 @@ class PlaywrightBrowser:
                 if mask_on:
                     try:
                         report = {"masking": "on", "account_names_found": len(names), "masked_elements": int(self.page.evaluate(MASK_JS, names) or 0)}
+                        try:
+                            report["still_visible"] = int(self.page.evaluate(VERIFY_JS, names) or 0)          # ANSWERS H16 (W10): the blur checked by the browser itself; more than 0 and the picture is left out
+                        except Exception:                                                    # noqa: BLE001 - the check could not run: said as unknown, and the picture is left out
+                            report["still_visible"] = -1
                     except Exception as exc:                                                 # noqa: BLE001 - not masked: the scrub step leaves the picture out
                         report = {"masking": "failed", "account_names_found": len(names), "masked_elements": 0, "why": exc.__class__.__name__}
             try:

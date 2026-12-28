@@ -145,6 +145,7 @@ def build_parser():
     p.add_argument("--ask", default="", help="what the brief is for, in your own words")
     p.add_argument("--request", default="", help="only use items found by this request")
     p.add_argument("--include-maybe", action="store_true", help="also use rows marked Maybe")
+    p.add_argument("--ideas", default="", help="only these Idea Bank rows, for example IB-1017 or 'IB-1017, IB-1020' (each must be approved; blank uses every approved row)")          # ANSWERS H8
     p.add_argument("--kind", choices=["video", "static", "carousel", "cuts"], default="", help="what the concepts are: video (the default), static images for a designer, carousels of cards, or cuts (edits of the footage inventory); a revision keeps its brief's kind")
     p.add_argument("--for", dest="for_person", default="", help="who the brief is for (shown at the top of the document)")
     p.add_argument("--offer", default="", help="the ONE offer for this brief, as the brand's own site states it today (the tool reads the site fresh and prints the offer only when the site shows every number in it; otherwise it is dropped and reported as an error); blank means no offer is stated")
@@ -978,7 +979,8 @@ def _brief(args, store):
                 brand, store, brief_name=args.brief, ask=args.ask, ruleset=ruleset, decisions=decisions,
                 claude_for=lambda model: _job_client(_routed(_claude(csettings, model), "brief", args, store), "brief"), settings=settings,
                 budget=budget, now=now, drive=drive,
-                include_maybe=args.include_maybe, request_id=args.request.strip(), revise_of=previous, kind=args.kind, for_person=args.for_person, offer=args.offer)
+                include_maybe=args.include_maybe, request_id=args.request.strip(), revise_of=previous, kind=args.kind, for_person=args.for_person, offer=args.offer,
+                idea_ids=brief_mod.parse_idea_ids(getattr(args, "ideas", "")))          # ANSWERS H8
             if previous:
                 print(f"Revision round {round_no}: {previous['id']} -> {record['id']} ({record['status']})")
             if record["status"] == "ready" or not previous:

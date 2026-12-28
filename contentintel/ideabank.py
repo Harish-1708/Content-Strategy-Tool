@@ -13,7 +13,7 @@ import hashlib
 import re
 import tempfile
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import yaml
@@ -695,6 +695,15 @@ def link_expiry(url):
         return None
 
 
+def link_expires_soon(item, now, days=3):
+    """ANSWERS H14 (S03: Swoveralls IB-1187 was taken in on 8 Dec, its Instagram picture link stopped working on 10 Dec, and it was only scored on 12 Dec, so no file was ever saved; a file is saved only
+    for a scored, kept item): True for an item with no saved file whose picture link (Meta's and Instagram's links carry their end in `oe=`) ends within `days` days of now (and has not ended yet). An item with no end date is not soon."""
+    if item.get("assets") or not item.get("media_url"):
+        return False
+    ends, clock = link_expiry(item["media_url"]), _parse_time(now)
+    return bool(ends and clock and clock < ends <= clock + timedelta(days=days))          # a link already dead is not helped by scoring it first
+
+
 def needs_assets(item):
     """Only items that were judged relevant get a folder: nothing is saved for an item that is waiting to be scored or has been removed."""
     return state_of(item) == "kept" and bool(item["media_url"]) and not item["assets"] and item["asset_tries"] < ASSET_TRIES
@@ -1373,6 +1382,7 @@ def score_items(bank, ids, claude, brand, store, settings, budget, now, request=
     """Score unscored items in batches, most interesting first, within the call limits. Returns (scored count, lines)."""
     todo = [i for i in ids if needs_scoring(bank["items"][i])]
     todo.sort(key=lambda i: _interest(bank["items"][i]["metrics"]), reverse=True)
+    todo.sort(key=lambda i: not link_expires_soon(bank["items"][i], now))                   # ANSWERS H14 (S03): an item whose picture link stops working within 3 days is scored first, so its file can be saved before the link expires
     context = brand_context(brand, store)
     voice = _voice_of(store, brand)
     voice_block = ("\nWhat audiences say right now (real posts, with engagement): " + " ".join(VOICE.prompt_lines(voice, 8).split("\n- ")).strip("- ")) if voice else ""
@@ -1743,6 +1753,17 @@ def clean_visuals(raw, wanted):
 
 def vision_candidates(bank, settings):
     return [i for i, it in bank["items"].items() if state_of(it) == "kept" and it["assets"] and not it.get("visual_hook") and it.get("visual_tries", 0) < 2]
+
+
+def visual_skip_reason(bank, claude, settings, budget):
+    """ANSWERS H11 (Collect #133 printed no picture-review line at all, so Muse could not tell how many were looked at, by whom, or why none): why review_visuals looked at nothing, in plain words ('' when it would run)."""
+    if not settings.vision or not settings.vision_calls_per_run:
+        return "the picture look is switched off in the settings (vision / vision_calls_per_run)"
+    if claude is None or budget is None or not hasattr(claude, "json_task_with_images"):
+        return "no picture-capable model client in this run"
+    if not vision_candidates(bank, settings):
+        return "no saved picture waits for a look (every saved picture was looked at already, or none was saved)"
+    return ""
 
 
 def review_visuals(bank, claude, settings, budget, load_picture):
@@ -2304,8 +2325,12 @@ def run_ideabank(brand, store, *, settings, now, claude=None, drive=None, get=No
             lines += [f"{brand.slug}: {n}" for n in notes]
             if looked:
                 lines.append(f"{brand.slug}: {looked} saved picture(s) looked at (what the viewer sees, and whether it looks AI-made)")
+            elif not notes:
+                lines.append(f"{brand.slug}: 0 saved picture(s) looked at: {visual_skip_reason(bank, claude, settings, budget) or 'no model gave a usable answer about the pictures'}")          # ANSWERS H11
         except DriveError as exc:
             lines.append(f"{brand.slug}: Drive stopped the look at the saved pictures: {exc}")
+    else:
+        lines.append(f"{brand.slug}: 0 saved picture(s) looked at: " + ("no Drive folder is set up in this run" if drive is None else "no Claude client in this run" if claude is None else "no call budget in this run"))          # REVIEW H11: the line is also said when the look could not start at all
     if drive is not None:
         try:
             moved, notes = trash_folders(bank, drive)

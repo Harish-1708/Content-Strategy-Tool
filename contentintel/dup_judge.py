@@ -41,6 +41,16 @@ def probe_score_pair(outs):
     return round((probe_score(outs[0]) + (1.0 if _same(outs[1]) is False else 0.0)) / 2, 3)
 
 
+def probe_parts(outs):
+    """ANSWERS H13 (C12: Pool retest #11 left out every model that failed the probe, but its log never showed the different-pair answer on its own): each half of the pair probe, named, so the retest
+    can say how often a model got the identical pair right and how often it got the clearly different pair right."""
+    outs = list(outs) if isinstance(outs, (list, tuple)) else []
+    return {"same pair called same": bool(outs) and _same(outs[0]) is True, "different pair called different": len(outs) > 1 and _same(outs[1]) is False}
+
+
+probe_score_pair.parts = probe_parts
+
+
 def make_judge(client, max_pairs=15, report=None):
     """judge(item, other) -> True (same angle) / False (different execution) / None (not decided). `client` is the routed client for the duplicate_judge job; a client without a pool returns None always."""
     state = {"calls": 0}

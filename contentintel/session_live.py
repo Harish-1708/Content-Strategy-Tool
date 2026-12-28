@@ -87,8 +87,13 @@ class SessionLedger:
             except (OSError, ValueError):
                 self.data = {}
 
-    def record(self, platform, state, reason, now, via="browser", evidence=None, expires_on="", days_left="", twscrape=None):
+    def record(self, platform, state, reason, now, via="browser", evidence=None, expires_on="", days_left="", twscrape=None, secret="", checked=()):
         entry = self.data.setdefault(platform, {"state": "", "reason": "", "checked_at": "", "proved_on": ""})
+        kept = ""
+        if state in CLEARS_PROOF and entry.get("proved_on") and entry.get("proved_secret") and checked and entry["proved_secret"] not in set(checked):
+            kept = (f"; the proof of {str(entry['proved_on'])[:16]} from the secret {entry['proved_secret']} is KEPT: that secret was not checked in this run "
+                    f"(only {', '.join(checked)}), so this verdict says nothing about it")          # ANSWERS H1 (Acceptance #67: its login check read only the older secret and wiped the newer capture's proof)
+            reason = f"{reason}{kept}"
         entry.update(state=state, reason=" ".join(str(reason).split())[:REASON_LIMIT], checked_at=now, expires_on=expires_on or "", days_left=days_left, evidence=compact_evidence(evidence))
         entry["unconfirmed_streak"] = (entry.get("unconfirmed_streak", 0) + 1) if state == UNCONFIRMED else 0
         entry["cannot_check_streak"] = (entry.get("cannot_check_streak", 0) + 1) if state == CANNOT_CHECK else 0         # the password backup counts both kinds of "no sign"
@@ -98,8 +103,10 @@ class SessionLedger:
             entry.pop("twscrape", None)
         if state == ACCEPTED:
             entry["proved_on"], entry["proved_via"] = now, via
-        elif state in CLEARS_PROOF:
+            entry["proved_secret"] = str(secret or "")                                       # ANSWERS H1: which secret was proved (a NAME, never a value)
+        elif state in CLEARS_PROOF and not kept:
             entry["proved_on"], entry["proved_via"] = "", ""
+            entry.pop("proved_secret", None)
 
     def proved_on(self, platform):
         return (self.data.get(platform) or {}).get("proved_on", "")
@@ -446,7 +453,10 @@ def check_platform(platform, settings, contact, python, *, environ=None, runner=
         row.update(state=state, reason=reason, via=via)
         if ledger is not None:
             if record and not offline:
-                ledger.record(platform, state, reason, now, via=via, evidence=row.get("evidence"), expires_on=row.get("expires_on", ""), days_left=row.get("days_left", ""), twscrape=row.get("twscrape"))
+                checked = [a.get("secret_name") for a in row.get("proof_attempts") or [] if a.get("secret_name") and a.get("state") not in ("NOT USABLE", "NOT CHECKED")] or ([row["from_secret"]] if row.get("from_secret") else [])
+                ledger.record(platform, state, reason, now, via=via, evidence=row.get("evidence"), expires_on=row.get("expires_on", ""), days_left=row.get("days_left", ""), twscrape=row.get("twscrape"),
+                              secret=row.get("from_secret", ""), checked=checked)          # ANSWERS H1
+                row["reason"] = ledger.data.get(platform, {}).get("reason", row["reason"]) if ledger.data.get(platform) else row["reason"]
             row["proved_on"], row["proved_via"] = ledger.proved_on(platform), ledger.proved_via(platform)
         return row
 

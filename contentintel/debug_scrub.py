@@ -218,7 +218,7 @@ def scrub_tree(root, environ=None, out=print, settings_path="browser.yaml"):
             stem = path.with_suffix("")
             if stem in shows_account and path.suffix.lower() not in (".mp3", ".wav", ".m4a", ".ogg"):
                 rep = _mask_report(stem.parent / (stem.name + ".mask.json"))
-                if rep.get("masking") == "on" and int(rep.get("masked_elements") or 0) > 0:
+                if rep.get("masking") == "on" and int(rep.get("masked_elements") or 0) > 0 and int(rep.get("still_visible") or 0) == 0:          # ANSWERS H16: and nothing found left uncovered
                     counts["pictures_masked"] += 1
                     counts["pictures_kept"] += 1
                     continue
@@ -228,7 +228,7 @@ def scrub_tree(root, environ=None, out=print, settings_path="browser.yaml"):
                     except OSError:
                         pass
                     counts["account_pictures_left_out"] += 1
-                    left_pics.append(str(path.relative_to(root)))
+                    left_pics.append(str(path.relative_to(root)) + (f" (the blur left {int(rep.get('still_visible'))} place(s) uncovered)" if int(rep.get("still_visible") or 0) > 0 else ""))
                     continue
             counts["pictures_kept"] += 1
             continue
@@ -271,6 +271,23 @@ MASK_JS = """(names) => {
   let n = 0;
   els.forEach(e => { if (!e.style) return; e.setAttribute('data-ci-debug-mask', e.style.filter || '-'); e.style.filter = 'blur(18px)'; n++; });
   return n;
+}"""
+# ANSWERS H16 (W10: the blur was checked only by hand): after the blur, the same search again, counting every place that still shows a name or the account picture WITHOUT a blurred element around it.
+# 0 means every place found is covered; more than 0 and the scrub step leaves the picture out, as for an unmasked one.
+VERIFY_JS = """(names) => {
+  const low = names.map(n => String(n).toLowerCase()).filter(n => n.length >= 3);
+  const hit = s => { s = String(s || '').toLowerCase(); return low.some(n => s.includes(n)); };
+  const covered = e => { for (let x = e; x; x = x.parentElement) { if (x.hasAttribute && x.hasAttribute('data-ci-debug-mask')) return true; } return false; };
+  let left = 0;
+  const walk = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT);
+  let t;
+  while ((t = walk.nextNode())) { const p = t.parentElement; if (p && !/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(p.tagName) && hit(t.nodeValue) && !covered(p)) left++; }
+  document.querySelectorAll('[aria-label],[alt],[title]').forEach(e => { if ((hit(e.getAttribute('aria-label')) || hit(e.getAttribute('alt')) || hit(e.getAttribute('title'))) && !covered(e)) left++; });
+  document.querySelectorAll('img,image,picture,canvas,video,[style*="background-image"]').forEach(e => {
+    const src = [e.getAttribute('src'), e.getAttribute('href'), e.getAttribute('xlink:href'), e.getAttribute('style'), e.getAttribute('alt')].join(' ');
+    if (/-19\\/|t1\\.30497-1|t39\\.30808-1|avt-|avatar|profile/i.test(src) && !covered(e.closest('svg') || e)) left++;
+  });
+  return left;
 }"""
 UNMASK_JS = """() => { document.querySelectorAll('[data-ci-debug-mask]').forEach(e => { const v = e.getAttribute('data-ci-debug-mask'); e.style.filter = (v === '-' ? '' : v); e.removeAttribute('data-ci-debug-mask'); }); return true; }"""
 

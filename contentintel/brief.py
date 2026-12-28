@@ -107,15 +107,44 @@ def reconcile_used_items(record):
     return stray
 
 
-def approved_items(bank, decisions, include_maybe=False, request_id=""):
-    """The Idea Bank items a person approved, oldest first. Items with no decision are never used."""
+def parse_idea_ids(text):
+    """ANSWERS H8: 'IB-1017, ib-1020 IB-1021' -> ['IB-1017', 'IB-1020', 'IB-1021'] (upper case, each once, in the order given)."""
+    import re as _re
+    return list(dict.fromkeys(x.upper() for x in _re.findall(r"[A-Za-z]{2}-\d+", str(text or ""))))
+
+
+def approved_items(bank, decisions, include_maybe=False, request_id="", idea_ids=()):
+    """The Idea Bank items a person approved, oldest first. Items with no decision are never used.
+    ANSWERS H8 (Muse, 28 Dec: the Brief form had no way to use one Idea Bank row, so IB-1017 could not be tried alone): `idea_ids` keeps only those rows, and still only when they are approved."""
     wanted = {"use", "maybe"} if include_maybe else {"use"}
+    only = {str(i).upper() for i in idea_ids or ()}
     out = []
     for idea_id, item in sorted(bank["items"].items()):
         decision = normalise_decision((decisions.get(idea_id) or {}).get("decision"))
-        if decision in wanted and state_of(item) != "removed" and (not request_id or item.get("request_id") == request_id):
+        if decision in wanted and state_of(item) != "removed" and (not request_id or item.get("request_id") == request_id) and (not only or str(idea_id).upper() in only):
             out.append(item)
     return out
+
+
+def named_ideas_note(bank, decisions, idea_ids, used, include_maybe=False):
+    """ANSWERS H8: one line on the rows named with --ideas: which are used and, for each one left out, why (not in the Idea Bank, not approved, removed). '' when none was named."""
+    if not idea_ids:
+        return ""
+    used_ids = {str(i.get("id", "")).upper() for i in used}
+    items = {str(k).upper(): v for k, v in bank["items"].items()}
+    why = []
+    for i in idea_ids:
+        if i in used_ids:
+            continue
+        if i not in items:
+            why.append(f"{i} is not in the Idea Bank")
+        elif state_of(items[i]) == "removed":
+            why.append(f"{i} was removed from the Idea Bank")
+        else:
+            d = normalise_decision((decisions.get(i) or decisions.get(i.lower()) or {}).get("decision")) or "no decision"
+            why.append(f"{i} is not approved (Decision: {d}" + ("" if include_maybe else "; Maybe counts only with include_maybe") + ")")
+    return (f"Idea Bank rows named for this brief: {len(used_ids & set(idea_ids))} of {len(idea_ids)} used ({', '.join(sorted(used_ids & set(idea_ids))) or 'none'})"
+            + (f"; left out: {'; '.join(why)}" if why else ""))
 
 
 def product_table(store, slug, ruleset):
@@ -832,8 +861,9 @@ def _roles():
     return out
 
 
-MAX_CALL_SECONDS = 420
-CLAUDE_RESERVE_SECONDS = 180                                                                    # ANSWERS G N23: of a writer or reviser call's time, this much (at most 45% of it) is kept for Claude, the last route, when Claude may be asked
+MAX_CALL_SECONDS = 540                                                                          # ANSWERS H5 (Brief #74, 25 Dec: the free pool used its 240 s, Claude was asked and was still writing when the 420 s ran out): 120 s more, all of it for Claude
+CLAUDE_RESERVE_SECONDS = 300                                                                    # ANSWERS G N23 / H5: of a writer or reviser call's time, this much is kept for Claude, the last route, when Claude may be asked (at most 56% of a shorter call); the free pool keeps the same 240 s it had
+CLAUDE_RESERVE_SHARE = 0.56                                                                    # 56% of the 540 s call is 302 s, so the 300 s cap holds and the free pool keeps exactly its 240 s
 
 
 def lap(name, started):
@@ -857,7 +887,9 @@ def _call_within_budget(claude, system, user, max_tokens, left):
     worker.start()
     worker.join(timeout=max(1.0, left))
     if worker.is_alive():
-        raise BriefError(f"this brief's time budget ended while the {_CLOCK.get('step') or 'model'} call was still running (it was given up after {max(1, round(left))} second(s); work saved so far is kept)")
+        share = _CLOCK.get("share")
+        raise BriefError(f"this brief's time budget ended while the {_CLOCK.get('step') or 'model'} call was still running (it was given up after {max(1, round(left))} second(s); work saved so far is kept)"
+                         + (f" [time split: the free pool up to {share[0]} s, then Claude, the last route, about {share[1]} s]" if share else ""))
     if "error" in box:
         raise box["error"]
     return box.get("value")
@@ -881,11 +913,14 @@ def counted_json(claude, budget, system, user, max_tokens, per_call=None):
     claude_ok = budget.take()
     if not claude_ok and not pool:
         raise BriefError(getattr(budget, "stop_reason", lambda: "")() or f"the monthly Claude limit ({budget.cap} calls) is reached")          # ANSWERS-13: whichever limit hit first, said plainly
+    _CLOCK["share"] = None
     if pool:
         routed.allow_claude = claude_ok
         routed.last_route = ""
         if hasattr(routed, "pool_stop_at"):                                                     # ANSWERS G N23 (Brief #72/#73: the free routes used all 420 s, so Claude, the last route, was cut off and no brief came out)
-            routed.pool_stop_at = (time.monotonic() + max(30.0, left - min(CLAUDE_RESERVE_SECONDS, left * 0.45))) if (claude_ok and left is not None) else None
+            routed.pool_stop_at = (time.monotonic() + max(30.0, left - min(CLAUDE_RESERVE_SECONDS, left * CLAUDE_RESERVE_SHARE))) if (claude_ok and left is not None) else None
+            _CLOCK["share"] = ((round(max(30.0, left - min(CLAUDE_RESERVE_SECONDS, left * CLAUDE_RESERVE_SHARE))), round(min(CLAUDE_RESERVE_SECONDS, left * CLAUDE_RESERVE_SHARE)))
+                               if (claude_ok and left is not None) else None)                  # ANSWERS H5: said in the error if the call still runs out, so the next failure names who had how long
     answered_by_claude = lambda: str(getattr(routed, "last_route", "")).startswith("claude")       # noqa: E731
     try:
         try:
@@ -1897,7 +1932,7 @@ def _seo_client(claude):
 
 
 def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for, settings, budget, now, drive=None,
-               include_maybe=False, request_id="", revise_of=None, kind="", for_person="", offer="", offer_http=None):
+               include_maybe=False, request_id="", revise_of=None, kind="", for_person="", offer="", offer_http=None, idea_ids=()):
     """Write, check and save one brief from the approved items. Returns the saved record. Raises BriefError with the fix if it cannot."""
     minutes = getattr(settings, "brief_budget_minutes", 0) or 0
     _CLOCK["deadline"] = (time.monotonic() + minutes * 60) if minutes > 0 else None                # F27 2.4: the whole brief has a wall-clock budget; the job's own limit is never what ends it
@@ -1910,8 +1945,13 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
     if not " ".join(str(ask or "").split()):
         raise BriefError("say what the brief is for (the ask)")
     bank = store.read_ideabank(brand.slug)
-    items = approved_items(bank, decisions, include_maybe, request_id)
+    items = approved_items(bank, decisions, include_maybe, request_id, idea_ids)
+    named = named_ideas_note(bank, decisions, list(idea_ids or ()), items, include_maybe)
+    if named:
+        print(named)
     if not items:
+        if idea_ids:
+            raise BriefError(f"none of the Idea Bank rows named for this brief can be used: {named}; mark them Use in the Decision column, run the sheet update, then this again (or leave the ideas box blank to use every approved row)")
         raise BriefError("no Idea Bank item is approved: mark rows Use in the Decision column of the Idea Bank tab"
                          + (f" (for request {request_id})" if request_id else "") + ", then run the sheet update, then this again")
     products = product_table(store, brand.slug, ruleset)
@@ -2106,6 +2146,8 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
     images, picture_notes = saved_pictures(shown, drive, settings.brief_images_per_item)
     notes += picture_notes
     notes += reference_lines(items, shown, images, drive, kind, won["brief"])                       # FOLLOW-UP 51 (Harish: photos/posts check): exactly which posts and pictures this brief used, or why none
+    if named:
+        notes.append(named)                                                                         # ANSWERS H8: the rows named for this brief, used or left out with why
     record = {"id": store.next_brief_id(brand.slug), "brief": brief_name, "ask": " ".join(ask.split()), "created": now,
               "status": "needs review" if (errors_of(won["violations"]) or errors_of(bank_findings) or review["verdict"] == "revise") else "ready", "items": [i["id"] for i in items],
               "used_items": [i["id"] for i in shown], "violations": won["violations"], "models": [won.get("built_by", won["model"])]
