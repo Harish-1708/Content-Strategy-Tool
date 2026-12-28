@@ -56,7 +56,7 @@
    "variants": [
     {
      "available": true,
-     "compare_at_price": 196.0,
+     "compare_at_price": 206.0,
      "id": 60282235420958,
      "options": [
       {
@@ -712,7 +712,7 @@
    "variants": [
     {
      "available": true,
-     "compare_at_price": 196.0,
+     "compare_at_price": 206.0,
      "id": 51861463105822,
      "options": [
       {
@@ -1694,7 +1694,7 @@
    "variants": [
     {
      "available": true,
-     "compare_at_price": 226.0,
+     "compare_at_price": 236.0,
      "id": 60282238337310,
      "options": [
       {
@@ -1767,7 +1767,7 @@
    "variants": [
     {
      "available": true,
-     "compare_at_price": 256.0,
+     "compare_at_price": 276.0,
      "id": 51888822059294,
      "options": [
       {
@@ -1872,8 +1872,8 @@
    "missing_required": [],
    "on_sale": false,
    "pocket_claims": "",
-   "price_max": 128.0,
-   "price_min": 128.0,
+   "price_max": 138.0,
+   "price_min": 138.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/2696/9530/files/duderobe-mens-hooded-bathrobe-best-seller-modern-lounge-wear-shark-tank.png?v=1776157749",
    "product_id": "1363889356843",
    "readiness": "ready",
@@ -1903,7 +1903,7 @@
        "value": "XS"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "ROBE1-NAVY-XS",
      "title": "Navy / XS"
     },
@@ -1921,7 +1921,7 @@
        "value": "S-M"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "ROBE1-NAVY-S/M",
      "title": "Navy / S-M"
     },
@@ -1939,7 +1939,7 @@
        "value": "L-XL"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "ROBE1-NAVY-L/XL",
      "title": "Navy / L-XL"
     },
@@ -1957,7 +1957,7 @@
        "value": "2XL-3XL"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "ROBE1-NAVY-2XL/3XL",
      "title": "Navy / 2XL-3XL"
     },
@@ -1975,7 +1975,7 @@
        "value": "XS"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "ROBE1-GRAY-XS",
      "title": "Grey / XS"
     },
@@ -1993,7 +1993,7 @@
        "value": "S-M"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "ROBE1-Gray-S/M",
      "title": "Grey / S-M"
     },
@@ -2011,7 +2011,7 @@
        "value": "L-XL"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "ROBE1-Gray-L/XL",
      "title": "Grey / L-XL"
     },
@@ -2029,7 +2029,7 @@
        "value": "2XL-3XL"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "ROBE1-GRAY-2XL/3XL",
      "title": "Grey / 2XL-3XL"
     },
@@ -2047,7 +2047,7 @@
        "value": "XS"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "ROBE1-BLACK-XS",
      "title": "Black / XS"
     },
@@ -2065,7 +2065,7 @@
        "value": "S-M"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "ROBE1-Black-S/M",
      "title": "Black / S-M"
     },
@@ -2083,7 +2083,7 @@
        "value": "L-XL"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "ROBE1-Black-L/XL",
      "title": "Black / L-XL"
     },
@@ -2101,7 +2101,7 @@
        "value": "2XL-3XL"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "ROBE1-BLACK-2XL/3XL",
      "title": "Black / 2XL-3XL"
     },
@@ -2119,7 +2119,7 @@
        "value": "XS"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "ROBE1-100-XS",
      "title": "Sage Green / XS"
     },
@@ -2137,7 +2137,7 @@
        "value": "S-M"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "ROBE1-SGE-S/M",
      "title": "Sage Green / S-M"
     },
@@ -2155,7 +2155,7 @@
        "value": "L-XL"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "ROBE1-SGE-L/XL",
      "title": "Sage Green / L-XL"
     },
@@ -2173,7 +2173,7 @@
        "value": "2XL-3XL"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "ROBE1-SGE-2XL/3XL",
      "title": "Sage Green / 2XL-3XL"
     }
@@ -2233,7 +2233,7 @@
    "variants": [
     {
      "available": true,
-     "compare_at_price": 324.0,
+     "compare_at_price": 344.0,
      "id": 60245613117726,
      "options": [
       {
@@ -2703,8 +2703,8 @@
    ],
    "on_sale": false,
    "pocket_claims": "",
-   "price_max": 128.0,
-   "price_min": 128.0,
+   "price_max": 138.0,
+   "price_min": 138.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/2696/9530/files/hcXnnwXkf8KqI8bbKwX4.jpg?v=1775236337",
    "product_id": "10055698743582",
    "readiness": "needs_facts",
@@ -2733,7 +2733,7 @@
        "value": "Extra Small"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "SHEROBE-073-XS",
      "title": "Grey / Extra Small"
     },
@@ -2751,7 +2751,7 @@
        "value": "Small/Medium"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "SHEROBE-073-S/M",
      "title": "Grey / Small/Medium"
     },
@@ -2769,7 +2769,7 @@
        "value": "Large/Extra Large"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "SHEROBE-073-L/XL",
      "title": "Grey / Large/Extra Large"
     },
@@ -2787,7 +2787,7 @@
        "value": "XXL/3XL"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "SHEROBE-073-2XL/3XL",
      "title": "Grey / XXL/3XL"
     },
@@ -2805,7 +2805,7 @@
        "value": "Extra Small"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "SHEROBE-816-XS",
      "title": "Rose / Extra Small"
     },
@@ -2823,7 +2823,7 @@
        "value": "Small/Medium"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "SHEROBE-816-S/M",
      "title": "Rose / Small/Medium"
     },
@@ -2841,7 +2841,7 @@
        "value": "Large/Extra Large"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "SHEROBE-816-L/XL",
      "title": "Rose / Large/Extra Large"
     },
@@ -2859,7 +2859,7 @@
        "value": "XXL/3XL"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "SHEROBE-816-2XL/3XL",
      "title": "Rose / XXL/3XL"
     },
@@ -2877,7 +2877,7 @@
        "value": "Extra Small"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "SHEROBE-MVE-XS",
      "title": "Mauve / Extra Small"
     },
@@ -2895,12 +2895,12 @@
        "value": "Small/Medium"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "SHEROBE-MVE-S/M",
      "title": "Mauve / Small/Medium"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 50751974342942,
      "options": [
@@ -2913,7 +2913,7 @@
        "value": "Large/Extra Large"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "SHEROBE-MVE-L/XL",
      "title": "Mauve / Large/Extra Large"
     },
@@ -2931,7 +2931,7 @@
        "value": "XXL/3XL"
       }
      ],
-     "price": 128.0,
+     "price": 138.0,
      "sku": "SHEROBE-MVE-2XL/3XL",
      "title": "Mauve / XXL/3XL"
     }
@@ -3233,7 +3233,7 @@
    "variants": [
     {
      "available": true,
-     "compare_at_price": 422.0,
+     "compare_at_price": 442.0,
      "id": 60282221822238,
      "options": [
       {
