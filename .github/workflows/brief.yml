@@ -43,6 +43,10 @@ on:
         description: "Only use items found by this request, for example RQ-0001 (blank uses every approved item)"
         required: false
         default: ""
+      ideas:
+        description: "Only these Idea Bank rows, for example IB-1017 or IB-1017, IB-1020 (each must be marked Use; blank uses every approved row)"
+        required: false
+        default: ""
       include_maybe:
         description: "Also use rows marked Maybe"
         type: boolean
@@ -220,6 +224,7 @@ jobs:
           ROUNDS: ${{ inputs.rounds }}
           REQUEST_ID: ${{ inputs.request_id }}
           INCLUDE_MAYBE: ${{ inputs.include_maybe }}
+          IDEAS: ${{ inputs.ideas }}          # ANSWERS H8
           FRAMING_ONLY: ${{ inputs.framing_only }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           JINA_API_KEY: ${{ secrets.JINA_API_KEY }}          # FOLLOW-UP 34 §2.1: the offer read's third route (Brief #41 printed 'JINA_API_KEY is NOT SET' because this line was missing)
@@ -236,9 +241,10 @@ jobs:
           if [ -n "$OFFER" ]; then args+=(--offer "$OFFER"); fi
           if [ -n "$REVISE" ]; then args+=(--revise "$REVISE" --rounds "${ROUNDS:-2}"); fi
           if [ "$INCLUDE_MAYBE" = "true" ]; then args+=(--include-maybe); fi
+          if [ -n "$IDEAS" ]; then args+=(--ideas "$IDEAS"); fi          # ANSWERS H8: only the Idea Bank rows named
           if [ "$FRAMING_ONLY" = "true" ]; then args+=(--relabel); fi
           { echo "### Brief"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          { echo "Brief inputs: brand=$BRAND rules=${BRIEF:-default} kind=${KIND:-auto} ask=${#ASK} characters request=${REQUEST_ID:-none} revise=${REVISE:-no}"; python -m contentintel brief "${args[@]}"; } 2>&1 | bash .github/scripts/result-first-tee.sh          # FOLLOW-UP 60 item 12: the summary names the inputs the brief really ran with
+          { echo "Brief inputs: brand=$BRAND rules=${BRIEF:-default} kind=${KIND:-auto} ask=${#ASK} characters request=${REQUEST_ID:-none} ideas=${IDEAS:-all approved} revise=${REVISE:-no}"; python -m contentintel brief "${args[@]}"; } 2>&1 | bash .github/scripts/result-first-tee.sh          # FOLLOW-UP 60 item 12: the summary names the inputs the brief really ran with
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$code"

@@ -133,6 +133,7 @@ jobs:
         env:          # ANSWERS-14: the stored-session and login secrets are handed to the scrub so their VALUES are removed from every page sample (names only are printed)
           INSTAGRAM_SESSION_B64: ${{ secrets.INSTAGRAM_SESSION_B64 }}
           INSTAGRAM_LOGIN_SESSION: ${{ secrets.INSTAGRAM_LOGIN_SESSION }}
+          INSTAGRAM_PROFILE_USERNAME: ${{ secrets.INSTAGRAM_PROFILE_USERNAME }}          # ANSWERS H10: its value is redacted from the debug files like every *_USERNAME secret
           INSTAGRAM_COOKIES: ${{ secrets.INSTAGRAM_COOKIES }}
           INSTAGRAM_USERNAME: ${{ secrets.INSTAGRAM_USERNAME }}
           INSTAGRAM_PASSWORD: ${{ secrets.INSTAGRAM_PASSWORD }}

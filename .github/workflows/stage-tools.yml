@@ -172,6 +172,7 @@ jobs:
           LANGUAGE: ${{ inputs.language }}
           BAKEOFF_URLS: ${{ inputs.bakeoff_urls }}
           TRIAL_SITE: ${{ inputs.trial_site }}
+          INSTAGRAM_LOGIN_SESSION: ${{ secrets.INSTAGRAM_LOGIN_SESSION }}          # ANSWERS H1: the newer capture, tried first everywhere a stored Instagram session is read
           INSTAGRAM_SESSION_B64: ${{ secrets.INSTAGRAM_SESSION_B64 }}
           TIKTOK_SESSION_B64: ${{ secrets.TIKTOK_SESSION_B64 }}
           FACEBOOK_SESSION_B64: ${{ secrets.FACEBOOK_SESSION_B64 }}
@@ -185,7 +186,7 @@ jobs:
           # AUDIT-FIX W15: each secret stays only with the action that uses it. The bake-off and engine-proof read public pages with the outside engines (Obscura latest, Lightpanda nightly, agent-browser latest)
           # and keep none; the agent-browser trial keeps only the ONE stored session of the site it opens; transcription keeps only the transcriber keys. The engine processes themselves never get a secret
           # (contentintel/bakeoff.py outside_tool_env). Every action that needs a secret has it exactly as before.
-          if [ "$ACTION" != "agent-browser-trial" ]; then unset INSTAGRAM_SESSION_B64 TIKTOK_SESSION_B64 FACEBOOK_SESSION_B64; fi
+          if [ "$ACTION" != "agent-browser-trial" ]; then unset INSTAGRAM_LOGIN_SESSION INSTAGRAM_SESSION_B64 TIKTOK_SESSION_B64 FACEBOOK_SESSION_B64; fi
           if [ "$ACTION" = "agent-browser-trial" ]; then for s in INSTAGRAM TIKTOK FACEBOOK; do [ "${TRIAL_SITE^^}" = "$s" ] || unset "${s}_SESSION_B64"; done; fi
           if [ "$ACTION" != "transcribe" ] && [ "$ACTION" != "probe-transcribe" ]; then unset GROQ_API_KEY CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_API_TOKEN; fi
           kept=""; for n in INSTAGRAM TIKTOK FACEBOOK; do n="${n}_SESSION_B64"; [ -n "${!n:-}" ] && kept="$kept $n"; done; for n in GROQ_API_KEY CLOUDFLARE_ACCOUNT_ID CLOUDFLARE_API_TOKEN; do [ -n "${!n:-}" ] && kept="$kept $n"; done
@@ -203,6 +204,7 @@ jobs:
         env:          # ANSWERS-14: the stored-session and login secrets are handed to the scrub so their VALUES are removed from every page sample (names only are printed)
           INSTAGRAM_SESSION_B64: ${{ secrets.INSTAGRAM_SESSION_B64 }}
           INSTAGRAM_LOGIN_SESSION: ${{ secrets.INSTAGRAM_LOGIN_SESSION }}
+          INSTAGRAM_PROFILE_USERNAME: ${{ secrets.INSTAGRAM_PROFILE_USERNAME }}          # ANSWERS H10: its value is redacted from the debug files like every *_USERNAME secret
           INSTAGRAM_COOKIES: ${{ secrets.INSTAGRAM_COOKIES }}
           INSTAGRAM_USERNAME: ${{ secrets.INSTAGRAM_USERNAME }}
           INSTAGRAM_PASSWORD: ${{ secrets.INSTAGRAM_PASSWORD }}

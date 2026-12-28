@@ -175,7 +175,9 @@ jobs:
           have = sorted(good)
           missing = [i for i in range(expected) if i not in have]
           folders_without_file = sorted({int(m.group(1)) for d in glob.glob("obs-slices/*") for m in [re.search(r"sabotage-obs-slice-(\d+)$", d)] if m} - {int(m.group(1)) for f in files for m in [re.search(r"sabotage-obs-slice-(\d+)/", f)] if m})
-          problems = ([f"corrupt slice file(s): {', '.join(corrupt)}"] if corrupt else []) + ([f"EXTRA slice(s) outside the {expected} of the matrix (not merged): {', '.join(extra)}"] if extra else []) + ([f"slice folder(s) with NO catch_map.json: {', '.join(str(i + 1) for i in folders_without_file)}"] if folders_without_file else []) + ([f"{len(conflicts)} CONFLICT(S) (the lowest slice kept): {'; '.join(conflicts[:5])}"] if conflicts else [])
+          problems = ([f"corrupt slice file(s): {', '.join(corrupt)}"] if corrupt else []) + ([f"EXTRA slice(s) outside the {expected} of the matrix (not merged): {', '.join(extra)}"] if extra else []) + ([f"slice folder(s) with NO catch_map.json: {', '.join(str(i + 1) for i in folders_without_file)}"] if folders_without_file else [])
+          if conflicts:                                                                          # ANSWERS H3: a CONFLICT is two slices naming different files that catch one check: both files catch it, the map keeps one; it is said, but it is not a missing or broken slice, so it no longer turns the merge PARTLY
+              print(f"CATCH MAP NOTE: {len(conflicts)} CONFLICT(S) (the lowest slice kept; both files catch the check, so nothing is lost): {'; '.join(conflicts[:5])}")
           old_map = json.load(open("tests/sabotage/catch_map.json")) if glob.glob("tests/sabotage/catch_map.json") else {}
           src = {"run_id": os.environ["RUN_ID"], "run_number": os.environ["RUN_NUM"], "slice_files": len(files), "bugs": len(merged)}
           unchanged = bool(files) and merged == old_map and {k: last.get(k) for k in src} == src          # FOLLOW-UP 67: the same maps from the same run again must not rewrite the files only to move a timestamp (it made a save commit that changed nothing)

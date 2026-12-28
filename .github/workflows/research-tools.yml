@@ -211,6 +211,7 @@ jobs:
           INSTAGRAM_COOKIES: ${{ secrets.INSTAGRAM_COOKIES }}
           INSTAGRAM_SESSION_B64: ${{ secrets.INSTAGRAM_SESSION_B64 }}          # the stored session capture: the collectors prefer it and fall back to the cookies secret above (and the other way round when it meets the login wall)
           INSTAGRAM_LOGIN_SESSION: ${{ secrets.INSTAGRAM_LOGIN_SESSION }}          # the new login session (tried first, then the saved-profile click, then the captures above)
+          INSTAGRAM_PROFILE_USERNAME: ${{ secrets.INSTAGRAM_PROFILE_USERNAME }}          # ANSWERS H10: the saved profile the login page may be clicked for, kept out of the public browser.yaml once this secret is added
           TIKTOK_COOKIES: ${{ secrets.TIKTOK_COOKIES }}
           REDDIT_SESSION_B64: ${{ secrets.REDDIT_SESSION_B64 }}          # the stored Reddit session: its reddit_session cookie is the sessionToken the Reddit actor asks for
           TIKTOK_SESSION_B64: ${{ secrets.TIKTOK_SESSION_B64 }}          # the stored session capture: the collectors prefer it and fall back to the cookies secret above (and the other way round when it meets the login wall)

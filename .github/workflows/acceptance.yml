@@ -146,6 +146,7 @@ jobs:
           INSTAGRAM_COOKIES: ${{ secrets.INSTAGRAM_COOKIES }}
           INSTAGRAM_SESSION_B64: ${{ secrets.INSTAGRAM_SESSION_B64 }}          # the stored session capture: the collectors prefer it and fall back to the cookies secret above (and the other way round when it meets the login wall)
           INSTAGRAM_LOGIN_SESSION: ${{ secrets.INSTAGRAM_LOGIN_SESSION }}          # the new login session (tried first, then the saved-profile click, then the captures above)
+          INSTAGRAM_PROFILE_USERNAME: ${{ secrets.INSTAGRAM_PROFILE_USERNAME }}          # ANSWERS H10: the saved profile the login page may be clicked for, kept out of the public browser.yaml once this secret is added
           INSTAGRAM_USERNAME: ${{ secrets.INSTAGRAM_USERNAME }}
           INSTAGRAM_PASSWORD: ${{ secrets.INSTAGRAM_PASSWORD }}
           TIKTOK_COOKIES: ${{ secrets.TIKTOK_COOKIES }}
@@ -199,6 +200,8 @@ jobs:
         env:
           OBSERVATORY_CONTACT: ${{ secrets.OBSERVATORY_CONTACT }}
           # DUMMY accounts only, captured by hand (docs/platform/session-capture-guide.md). A platform without its secret is simply 'not set up': it is not a failure.
+          INSTAGRAM_LOGIN_SESSION: ${{ secrets.INSTAGRAM_LOGIN_SESSION }}          # ANSWERS H1 (Acceptance #67, 25 Dec: this step read only the older capture below and reported it REJECTED, minutes after the Sessions check accepted the newer one): tried first, as in Sessions and Collect
+          INSTAGRAM_PROFILE_USERNAME: ${{ secrets.INSTAGRAM_PROFILE_USERNAME }}          # ANSWERS H10: the saved profile the login page may be clicked for, kept out of the public browser.yaml once this secret is added
           INSTAGRAM_SESSION_B64: ${{ secrets.INSTAGRAM_SESSION_B64 }}
           X_SESSION_B64: ${{ secrets.X_SESSION_B64 }}
           TIKTOK_SESSION_B64: ${{ secrets.TIKTOK_SESSION_B64 }}
@@ -210,7 +213,7 @@ jobs:
         run: |
           set +e
           { echo "### Stored login sessions"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          if [ -n "$INSTAGRAM_SESSION_B64$X_SESSION_B64$TIKTOK_SESSION_B64$REDDIT_SESSION_B64$FACEBOOK_SESSION_B64$LINKEDIN_SESSION_B64$XIAOHONGSHU_SESSION_B64$BOSS_SESSION_B64" ]; then
+          if [ -n "$INSTAGRAM_LOGIN_SESSION$INSTAGRAM_SESSION_B64$X_SESSION_B64$TIKTOK_SESSION_B64$REDDIT_SESSION_B64$FACEBOOK_SESSION_B64$LINKEDIN_SESSION_B64$XIAOHONGSHU_SESSION_B64$BOSS_SESSION_B64" ]; then
             python -m venv "$RUNNER_TEMP/scrapling-env"
             "$RUNNER_TEMP/scrapling-env/bin/pip" install -q -r requirements-scrapling.txt
             "$RUNNER_TEMP/scrapling-env/bin/python" -m patchright install --with-deps chromium
@@ -234,6 +237,7 @@ jobs:
         env:          # ANSWERS-14: the stored-session and login secrets are handed to the scrub so their VALUES are removed from every page sample (names only are printed)
           INSTAGRAM_SESSION_B64: ${{ secrets.INSTAGRAM_SESSION_B64 }}
           INSTAGRAM_LOGIN_SESSION: ${{ secrets.INSTAGRAM_LOGIN_SESSION }}
+          INSTAGRAM_PROFILE_USERNAME: ${{ secrets.INSTAGRAM_PROFILE_USERNAME }}          # ANSWERS H10: its value is redacted from the debug files like every *_USERNAME secret
           INSTAGRAM_COOKIES: ${{ secrets.INSTAGRAM_COOKIES }}
           INSTAGRAM_USERNAME: ${{ secrets.INSTAGRAM_USERNAME }}
           INSTAGRAM_PASSWORD: ${{ secrets.INSTAGRAM_PASSWORD }}
