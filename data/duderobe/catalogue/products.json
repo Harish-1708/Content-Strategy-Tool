@@ -41,8 +41,8 @@
    ],
    "on_sale": true,
    "pocket_claims": "",
-   "price_max": 175.0,
-   "price_min": 175.0,
+   "price_max": 185.0,
+   "price_min": 185.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/2696/9530/files/dad-and-littledude-bundle.png?v=1792387968",
    "product_id": "15979789844766",
    "readiness": "needs_facts",
@@ -64,7 +64,7 @@
        "value": "Default Title"
       }
      ],
-     "price": 175.0,
+     "price": 185.0,
      "sku": null,
      "title": "Default Title"
     }
@@ -697,8 +697,8 @@
    ],
    "on_sale": true,
    "pocket_claims": "",
-   "price_max": 175.0,
-   "price_min": 175.0,
+   "price_max": 185.0,
+   "price_min": 185.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/2696/9530/files/mom-and-littledude-bundle.png?v=1792387968",
    "product_id": "10109410443550",
    "readiness": "needs_facts",
@@ -720,7 +720,7 @@
        "value": "Default Title"
       }
      ],
-     "price": 175.0,
+     "price": 185.0,
      "sku": null,
      "title": "Default Title"
     }
@@ -1679,8 +1679,8 @@
    ],
    "on_sale": true,
    "pocket_claims": "",
-   "price_max": 199.0,
-   "price_min": 199.0,
+   "price_max": 209.0,
+   "price_min": 209.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/2696/9530/files/couch-setup-bundle.png?v=1792387968",
    "product_id": "15979792367902",
    "readiness": "needs_facts",
@@ -1702,7 +1702,7 @@
        "value": "Default Title"
       }
      ],
-     "price": 199.0,
+     "price": 209.0,
      "sku": null,
      "title": "Default Title"
     }
@@ -1752,8 +1752,8 @@
    ],
    "on_sale": true,
    "pocket_claims": "",
-   "price_max": 229.0,
-   "price_min": 229.0,
+   "price_max": 249.0,
+   "price_min": 249.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/2696/9530/files/couple-bundle.png?v=1792387969",
    "product_id": "10114039054622",
    "readiness": "needs_facts",
@@ -1775,7 +1775,7 @@
        "value": "Default Title"
       }
      ],
-     "price": 229.0,
+     "price": 249.0,
      "sku": null,
      "title": "Default Title"
     }
@@ -2218,8 +2218,8 @@
    ],
    "on_sale": true,
    "pocket_claims": "",
-   "price_max": 269.0,
-   "price_min": 269.0,
+   "price_max": 289.0,
+   "price_min": 289.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/2696/9530/files/family-bundle.png?v=1792387969",
    "product_id": "15972926488862",
    "readiness": "needs_facts",
@@ -2241,7 +2241,7 @@
        "value": "Default Title"
       }
      ],
-     "price": 269.0,
+     "price": 289.0,
      "sku": null,
      "title": "Default Title"
     }
@@ -3218,8 +3218,8 @@
    ],
    "on_sale": true,
    "pocket_claims": "",
-   "price_max": 339.0,
-   "price_min": 339.0,
+   "price_max": 359.0,
+   "price_min": 359.0,
    "primary_image": "https://cdn.shopify.com/s/files/1/2696/9530/files/whole-house-bundle.png?v=1792387968",
    "product_id": "15979780702494",
    "readiness": "needs_facts",
@@ -3241,7 +3241,7 @@
        "value": "Default Title"
       }
      ],
-     "price": 339.0,
+     "price": 359.0,
      "sku": null,
      "title": "Default Title"
     }

@@ -1,5 +1,5 @@
 product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_price,available
-15979789844766,Dad & LittleDude,60282235420958,Default Title,Title=Default Title,,175.00,196.00,true
+15979789844766,Dad & LittleDude,60282235420958,Default Title,Title=Default Title,,185.00,196.00,true
 7009053737041,Gift Card,40179104284753,$50,Denominations=$50,,50.00,,true
 7009053737041,Gift Card,40179152617553,$100,Denominations=$100,,100.00,,true
 7009053737041,Gift Card,40179152650321,$150,Denominations=$150,,150.00,,true
@@ -22,7 +22,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 8927175672094,Kids DudeRobe,47532988727582,Grey / XS (10-15 Year Old),Color=Grey; Size=XS (10-15 Year Old),ROBE1-GRAY-XS,68.00,,false
 8927175672094,Kids DudeRobe,47471190311198,Black / Youth (5-9 Year Old),Color=Black; Size=Youth (5-9 Year Old),ROBEYOUTH-BLACK-OS,68.00,,true
 8927175672094,Kids DudeRobe,47532988793118,Black / XS (10-15 Year Old),Color=Black; Size=XS (10-15 Year Old),ROBE1-BLACK-XS,68.00,,false
-10109410443550,Mom & LittleDude,51861463105822,Default Title,Title=Default Title,,175.00,196.00,true
+10109410443550,Mom & LittleDude,51861463105822,Default Title,Title=Default Title,,185.00,196.00,true
 15945149186334,Personalization,60146552209694,Default Title,Title=Default Title,,9.00,,true
 9747382927646,Reversible DudeHoodie,49738913382686,Navy / S,Color=Navy; Size=S,F25HOODIE-NAVY-S,98.00,,false
 9747382927646,Reversible DudeHoodie,49738913415454,Navy / M,Color=Navy; Size=M,F25HOODIE-NAVY-M,98.00,,true
@@ -57,8 +57,8 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 9984465994014,The 1-Second Flannel,50541309264158,Indigo / 3XL,Color=Indigo; Size=3XL,FLANNEL1-YBD-3XL,98.00,,true
 9984465994014,The 1-Second Flannel,50541309296926,Indigo / 4XL,Color=Indigo; Size=4XL,FLANNEL1-YBD-4XL,98.00,,false
 10084653662494,The BroThrow,51787292049694,Default Title,Title=Default Title,BROTHROW-BLX-OS,98.00,,true
-15979792367902,The Couch Setup,60282238337310,Default Title,Title=Default Title,,199.00,226.00,true
-10114039054622,The Couple Bundle,51888822059294,Default Title,Title=Default Title,,229.00,256.00,true
+15979792367902,The Couch Setup,60282238337310,Default Title,Title=Default Title,,209.00,226.00,true
+10114039054622,The Couple Bundle,51888822059294,Default Title,Title=Default Title,,249.00,256.00,true
 1363889356843,The DudeRobe,47315787940126,Navy / XS,Color=Navy; Size=XS,ROBE1-NAVY-XS,128.00,,false
 1363889356843,The DudeRobe,31947168907345,Navy / S-M,Color=Navy; Size=S-M,ROBE1-NAVY-S/M,128.00,,true
 1363889356843,The DudeRobe,31947175198801,Navy / L-XL,Color=Navy; Size=L-XL,ROBE1-NAVY-L/XL,128.00,,true
@@ -75,7 +75,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 1363889356843,The DudeRobe,59869788668190,Sage Green / S-M,Color=Sage Green; Size=S-M,ROBE1-SGE-S/M,128.00,,false
 1363889356843,The DudeRobe,59869788700958,Sage Green / L-XL,Color=Sage Green; Size=L-XL,ROBE1-SGE-L/XL,128.00,,false
 1363889356843,The DudeRobe,59869788733726,Sage Green / 2XL-3XL,Color=Sage Green; Size=2XL-3XL,ROBE1-SGE-2XL/3XL,128.00,,false
-15972926488862,The Family Bundle,60245613117726,Default Title,Title=Default Title,,269.00,324.00,true
+15972926488862,The Family Bundle,60245613117726,Default Title,Title=Default Title,,289.00,324.00,true
 9904126296350,The Hef — A “Smoking Jacket” Robe,50310736380190,XS / Burgundy,Size=XS; Color=Burgundy,ROBE1-701-XS,144.00,,false
 9904126296350,The Hef — A “Smoking Jacket” Robe,50283802722590,S-M / Burgundy,Size=S-M; Color=Burgundy,ROBE1-BUR-S/M,144.00,,true
 9904126296350,The Hef — A “Smoking Jacket” Robe,50283802755358,L-XL / Burgundy,Size=L-XL; Color=Burgundy,ROBE1-BUR-L/XL,144.00,,true
@@ -110,4 +110,4 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 711295500331,The Shorts,31947534139473,Grey / S/M,Color=Grey; Size=S/M,SHORT1-GRAY-S/M,61.00,,true
 711295500331,The Shorts,31947535286353,Grey / L/XL,Color=Grey; Size=L/XL,SHORT1-GRAY-L/XL,61.00,,true
 711295500331,The Shorts,31947535974481,Grey / 2X/3X,Color=Grey; Size=2X/3X,SHORT1-GRAY-2XL/3XL,61.00,,true
-15979780702494,The Whole House,60282221822238,Default Title,Title=Default Title,,339.00,422.00,true
+15979780702494,The Whole House,60282221822238,Default Title,Title=Default Title,,359.00,422.00,true
