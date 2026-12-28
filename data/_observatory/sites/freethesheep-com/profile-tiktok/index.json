@@ -62,6 +62,15 @@
    "count": 1,
    "file": "20261214T222139Z.json.gz",
    "hash": "a8d38ada60eb08f94426"
+  },
+  {
+   "bytes": 340,
+   "captured_at": "2026-12-28T13:48:40Z",
+   "complete": true,
+   "confirmed_at": "2026-12-28T13:48:40Z",
+   "count": 1,
+   "file": "20261228T134840Z.json.gz",
+   "hash": "1cab59f0f5dcd57aea02"
   }
  ],
  "version": 1

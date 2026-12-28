@@ -1,36 +1,103 @@
 {
  "catalogue": {
   "missing": {
-   "10010815529208": {
+   "15420718416120": {
     "count": 1,
-    "first_missing_at": "2026-12-14T22:21:39Z",
-    "handle": "troovy-potato-chips-masala-copy",
-    "id": 10010815529208,
-    "price": 180.0,
-    "title": "Troovy Potato Chips Masala",
-    "url": "https://troovyfoods.com/products/troovy-potato-chips-masala-copy"
+    "first_missing_at": "2026-12-28T13:48:40Z",
+    "handle": "troovy-diwali-hamper",
+    "id": 15420718416120,
+    "price": 799.0,
+    "title": "Troovy Diwali Hamper",
+    "url": "https://troovyfoods.com/products/troovy-diwali-hamper"
    },
-   "10010817954040": {
+   "15627517034744": {
     "count": 1,
-    "first_missing_at": "2026-12-14T22:21:39Z",
-    "handle": "troovy-potato-chips-tangy-tomato-copy",
-    "id": 10010817954040,
-    "price": 160.0,
-    "title": "Troovy Potato Chips Tangy Tomato",
-    "url": "https://troovyfoods.com/products/troovy-potato-chips-tangy-tomato-copy"
+    "first_missing_at": "2026-12-28T13:48:40Z",
+    "handle": "troovy-ketchup-chocospread-combo-copy",
+    "id": 15627517034744,
+    "price": 480.0,
+    "title": "The Good Ketchup & Choco Spread Combo",
+    "url": "https://troovyfoods.com/products/troovy-ketchup-chocospread-combo-copy"
    },
-   "9870153482488": {
+   "7899418525944": {
     "count": 1,
-    "first_missing_at": "2026-12-14T22:21:39Z",
-    "handle": "healthy-pizza-pasta-sauce-copy",
-    "id": 9870153482488,
-    "price": 234.4,
+    "first_missing_at": "2026-12-28T13:48:40Z",
+    "handle": "the-healthy-pizza-pasta-sauce",
+    "id": 7899418525944,
+    "price": 210.0,
     "title": "Troovy Pizza Pasta Sauce",
-    "url": "https://troovyfoods.com/products/healthy-pizza-pasta-sauce-copy"
+    "url": "https://troovyfoods.com/products/the-healthy-pizza-pasta-sauce"
+   },
+   "9416174829816": {
+    "count": 1,
+    "first_missing_at": "2026-12-28T13:48:40Z",
+    "handle": "healthy-potato-chips-lemon",
+    "id": 9416174829816,
+    "price": 90.0,
+    "title": "Troovy Potato Chips - Lemon",
+    "url": "https://troovyfoods.com/products/healthy-potato-chips-lemon"
+   },
+   "9416299479288": {
+    "count": 1,
+    "first_missing_at": "2026-12-28T13:48:40Z",
+    "handle": "healthy-potato-chips-tangy-tomato",
+    "id": 9416299479288,
+    "price": 90.0,
+    "title": "Troovy Potato Chips - Tangy Tomato",
+    "url": "https://troovyfoods.com/products/healthy-potato-chips-tangy-tomato"
+   },
+   "9416348598520": {
+    "count": 1,
+    "first_missing_at": "2026-12-28T13:48:40Z",
+    "handle": "healthy-tangy-potato-chips-masala",
+    "id": 9416348598520,
+    "price": 90.0,
+    "title": "Troovy Potato Chips - Masala",
+    "url": "https://troovyfoods.com/products/healthy-tangy-potato-chips-masala"
+   },
+   "9482319790328": {
+    "count": 1,
+    "first_missing_at": "2026-12-28T13:48:40Z",
+    "handle": "kids-snack-play-mini-combo",
+    "id": 9482319790328,
+    "price": 499.0,
+    "title": "Troovy Kids Snack Play Mini Combo",
+    "url": "https://troovyfoods.com/products/kids-snack-play-mini-combo"
+   },
+   "9482330472696": {
+    "count": 1,
+    "first_missing_at": "2026-12-28T13:48:40Z",
+    "handle": "healthy-kids-snack-play-large-combo",
+    "id": 9482330472696,
+    "price": 999.0,
+    "title": "Troovy Kids Snack Play Large Combo",
+    "url": "https://troovyfoods.com/products/healthy-kids-snack-play-large-combo"
+   },
+   "9908741832952": {
+    "count": 1,
+    "first_missing_at": "2026-12-28T13:48:40Z",
+    "handle": "troovy-potato-chips-combo",
+    "id": 9908741832952,
+    "price": 160.0,
+    "title": "Troovy Potato Chips Combo",
+    "url": "https://troovyfoods.com/products/troovy-potato-chips-combo"
    }
   },
-  "removed": {},
-  "updated_at": "2026-12-14T22:21:39Z"
+  "removed": {
+   "10010815529208": {
+    "at": "2026-12-28T13:48:40Z",
+    "title": "Troovy Potato Chips Masala"
+   },
+   "10010817954040": {
+    "at": "2026-12-28T13:48:40Z",
+    "title": "Troovy Potato Chips Tangy Tomato"
+   },
+   "9870153482488": {
+    "at": "2026-12-28T13:48:40Z",
+    "title": "Troovy Pizza Pasta Sauce"
+   }
+  },
+  "updated_at": "2026-12-28T13:48:40Z"
  },
  "shopify": {
   "checked_at": "2026-12-07T16:31:54Z",

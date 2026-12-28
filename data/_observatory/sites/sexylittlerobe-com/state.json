@@ -1,8 +1,18 @@
 {
  "catalogue": {
-  "missing": {},
+  "missing": {
+   "15084268060832": {
+    "count": 1,
+    "first_missing_at": "2026-12-28T13:48:40Z",
+    "handle": "sl-slip-dress-pre-order-1",
+    "id": 15084268060832,
+    "price": 35.0,
+    "title": "SL Slip Dress",
+    "url": "https://sexylittlerobe.com/products/sl-slip-dress-pre-order-1"
+   }
+  },
   "removed": {},
-  "updated_at": "2026-12-14T22:21:39Z"
+  "updated_at": "2026-12-28T13:48:40Z"
  },
  "shopify": {
   "checked_at": "2026-12-07T16:31:54Z",

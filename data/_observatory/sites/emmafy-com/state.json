@@ -1,23 +1,17 @@
 {
  "catalogue": {
-  "missing": {
-   "8015256322134": {
-    "count": 1,
-    "first_missing_at": "2026-12-14T22:21:39Z",
-    "handle": "trinky-the-tiny-treasure-case",
-    "id": 8015256322134,
-    "price": 19.97,
-    "title": "Trinky \u2013 The Tiny Treasure Case",
-    "url": "https://emmafy.com/products/trinky-the-tiny-treasure-case"
-   }
-  },
+  "missing": {},
   "removed": {
    "10332532736086": {
     "at": "2026-11-30T16:28:07Z",
     "title": "Shelly \u2013 The Clear Hard Shell Cases"
+   },
+   "8015256322134": {
+    "at": "2026-12-28T13:48:40Z",
+    "title": "Trinky \u2013 The Tiny Treasure Case"
    }
   },
-  "updated_at": "2026-12-14T22:21:39Z"
+  "updated_at": "2026-12-28T13:48:40Z"
  },
  "shopify": {
   "checked_at": "2026-12-14T22:21:39Z",

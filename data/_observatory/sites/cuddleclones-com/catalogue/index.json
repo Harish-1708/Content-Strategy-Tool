@@ -17,6 +17,15 @@
    "count": 732,
    "file": "20261214T222139Z.json.gz",
    "hash": "70f6736bce3a0bb14d77"
+  },
+  {
+   "bytes": 344196,
+   "captured_at": "2026-12-28T13:48:40Z",
+   "complete": false,
+   "confirmed_at": "2026-12-28T13:48:40Z",
+   "count": 732,
+   "file": "20261228T134840Z.json.gz",
+   "hash": "cfacc85e38dd75ba1771"
   }
  ],
  "version": 1

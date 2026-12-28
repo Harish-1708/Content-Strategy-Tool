@@ -1,18 +1,59 @@
 {
  "catalogue": {
   "missing": {
-   "8806925271252": {
+   "15661561381076": {
     "count": 1,
-    "first_missing_at": "2026-12-14T22:21:39Z",
-    "handle": "xjacket-5-0-tuxedo-shawl-lapel",
-    "id": 8806925271252,
-    "price": 199.0,
-    "title": "xJacket 5.0 Tuxedo - Shawl Lapel",
-    "url": "https://xsuit.com/products/xjacket-5-0-tuxedo-shawl-lapel"
+    "first_missing_at": "2026-12-28T13:48:40Z",
+    "handle": "test-gcflow-card",
+    "id": 15661561381076,
+    "price": 1.0,
+    "title": "TEST gift card discount check - card (do not buy)",
+    "url": "https://xsuit.com/products/test-gcflow-card"
+   },
+   "15661561413844": {
+    "count": 1,
+    "first_missing_at": "2026-12-28T13:48:40Z",
+    "handle": "test-gcflow-item",
+    "id": 15661561413844,
+    "price": 1.0,
+    "title": "TEST gift card discount check - other item (do not buy)",
+    "url": "https://xsuit.com/products/test-gcflow-item"
+   },
+   "8803239100628": {
+    "count": 1,
+    "first_missing_at": "2026-12-28T13:48:40Z",
+    "handle": "xsuit-5-0-tuxedo-peak-lapel",
+    "id": 8803239100628,
+    "price": 599.0,
+    "title": "xSuit 5.0 Tuxedo - Peak Lapel",
+    "url": "https://xsuit.com/products/xsuit-5-0-tuxedo-peak-lapel"
+   },
+   "8807302496468": {
+    "count": 1,
+    "first_missing_at": "2026-12-28T13:48:40Z",
+    "handle": "xsuit-5-0-tuxedo-shawl-lapel",
+    "id": 8807302496468,
+    "price": 469.0,
+    "title": "xSuit 5.0 Tuxedo - Shawl Lapel",
+    "url": "https://xsuit.com/products/xsuit-5-0-tuxedo-shawl-lapel"
+   },
+   "8856327684308": {
+    "count": 1,
+    "first_missing_at": "2026-12-28T13:48:40Z",
+    "handle": "xsuit-5-0-taupe",
+    "id": 8856327684308,
+    "price": 499.0,
+    "title": "xSuit 5.0 - Taupe",
+    "url": "https://xsuit.com/products/xsuit-5-0-taupe"
    }
   },
-  "removed": {},
-  "updated_at": "2026-12-14T22:21:39Z"
+  "removed": {
+   "8806925271252": {
+    "at": "2026-12-28T13:48:40Z",
+    "title": "xJacket 5.0 Tuxedo - Shawl Lapel"
+   }
+  },
+  "updated_at": "2026-12-28T13:48:40Z"
  },
  "shopify": {
   "checked_at": "2026-12-07T16:31:54Z",
