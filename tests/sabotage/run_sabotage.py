@@ -2010,7 +2010,7 @@ MUTATIONS = [
      'a brief is written on an unconfirmed catalogue'),
     ('u20-br-no-ask', 'contentintel/brief.py', '    if not " ".join(str(ask or "").split()):', '    if False:',
      'a brief is written for nothing'),
-    ('u20-br-no-items', 'contentintel/brief.py', '    if not items:\n        raise BriefError("no Idea Bank item is approved', '    if False:\n        raise BriefError("no Idea Bank item is approved',
+    ('u20-br-no-items', 'contentintel/brief.py', '    if not items:\n        if idea_ids:\n            raise BriefError(f"none of the Idea Bank rows named', '    if False:\n        if idea_ids:\n            raise BriefError(f"none of the Idea Bank rows named',
      'a brief is written with no approved idea'),
     ('u20-br-status', 'contentintel/brief.py', '"status": "needs review" if errors_of(won["violations"]) else "ready",', '"status": "ready",',
      'a brief that breaks rules is marked ready'),
@@ -4408,6 +4408,7 @@ def prepare_copy(dest):
 
 
 _TEST_TEXTS = {}
+_TEST_TEXTS_LOCK = __import__("threading").Lock()          # ANSWERS H4 (Tests #1708 slice 3: "dictionary changed size during iteration": two checks filled this cache at once while a third read it): filled once, under a lock
 CATCH_MAP_FILE = Path(__file__).with_name("catch_map.json")
 
 
@@ -4436,8 +4437,7 @@ def word_tests(workdir, old, limit=6):
     """ANSWERS G N20 (Tests #1705: 21 of slice 1's 93 checks ran the whole suite past their 30 minutes): the test files that name the distinctive identifiers of the text being broken (a word of 8 or more
     letters that appears in at most 15 test files), most hits first. They run right after the module's own tests, so a check is caught by the test that names what it breaks instead of after the whole suite."""
     import re as _re
-    if not _TEST_TEXTS:
-        related_tests(workdir, "contentintel/x_placeholder.py")
+    _fill_test_texts(workdir)
     words = {w for w in _re.findall(r"[A-Za-z_][A-Za-z0-9_]{7,}", str(old or ""))}
     score = {}
     for w in words:
@@ -4448,12 +4448,21 @@ def word_tests(workdir, old, limit=6):
     return [f"tests/{name}" for name, _n in sorted(score.items(), key=lambda kv: (-kv[1], kv[0]))[:limit]]
 
 
+def _fill_test_texts(workdir):
+    """ANSWERS H4: the test files' text, read ONCE: built in a local dict and published in one step under the lock, so no check ever iterates a half-filled cache."""
+    if _TEST_TEXTS:
+        return
+    with _TEST_TEXTS_LOCK:
+        if _TEST_TEXTS:
+            return
+        texts = {f.name: f.read_text(encoding="utf-8", errors="replace") for f in sorted(Path(workdir).glob("tests/test_*.py"))}
+        _TEST_TEXTS.update(texts)
+
+
 def related_tests(workdir, rel):
     """The test files that mention the module being broken (by its file name), most likely first: a break is almost always caught by the tests of its own module, so they run FIRST and the first failure ends the run (F19 M9: a check that walked the whole suite before reaching the right file is why three checks timed out)."""
     stem = Path(rel).stem
-    if not _TEST_TEXTS:
-        for f in sorted(Path(workdir).glob("tests/test_*.py")):
-            _TEST_TEXTS[f.name] = f.read_text(encoding="utf-8", errors="replace")
+    _fill_test_texts(workdir)
     if rel.startswith("tests/") or len(stem) < 4:
         return []
     hits = [(text.count(stem), name) for name, text in _TEST_TEXTS.items() if stem in text]
@@ -4554,6 +4563,12 @@ def _slice_summary(label, tried, caught, started, note="", queued=None, finished
             Path(out).with_name("catch_map.json").write_text(json.dumps(catch, indent=1, sort_keys=True), encoding="utf-8")
 
 
+def mapped_order(todo, catch_map):
+    """ANSWERS H17 (W11: in Tests #1708 179 checks ran into the 30-minute whole-suite limit while 696 never started): the checks whose catching test file is known start FIRST, in their usual order, then
+    the rest. A known catcher usually ends a check in minutes, so far more checks finish inside the same runner time; the slow ones still run if time is left, and none is dropped."""
+    return sorted(todo, key=lambda m: m[0] not in catch_map)
+
+
 DEADLINE_MINUTES = float(os.environ.get("SABOTAGE_DEADLINE_MINUTES", "0") or 0)        # ANSWERS G N20: no new check starts after this many minutes from the runner's start (the clean copy included; 0 = no limit); the workflow sets it below the job's limit
 import time as _start_time
 STARTED = _start_time.monotonic()
@@ -4601,7 +4616,8 @@ def main():
     stop_at = STARTED + DEADLINE_MINUTES * 60 if DEADLINE_MINUTES > 0 else None
     new_catch, not_started = {}, []
     workers = int(os.environ.get("SABOTAGE_WORKERS", "4"))
-    queue = list(todo)
+    queue = mapped_order(todo, CATCH_MAP)                                            # ANSWERS H17 (W11: Tests #1708 left 696 checks never started)
+    print(f"order: the {mapped_first} check(s) with a known catching file start first (each usually ends in minutes); the {len(todo) - mapped_first} without one follow (they may need the whole suite)", flush=True)
     with ThreadPoolExecutor(max_workers=workers) as pool:
         running = set()
         while queue or running:
