@@ -9,10 +9,17 @@
    "at": "2026-12-29T04:43:09Z",
    "by": "sheet",
    "change": "services.ai_gateway.channels.groq: off -> on"
+  },
+  {
+   "at": "2026-12-29T15:51:22Z",
+   "by": "sheet",
+   "change": "services.ai_gateway.channels.groq: on -> off"
   }
  ],
- "updated_at": "2026-12-29T15:06:45Z",
- "values": {},
+ "updated_at": "2026-12-29T15:51:22Z",
+ "values": {
+  "services.ai_gateway.channels.groq": false
+ },
  "written": {
   "defi_snacks": {
    "access_controls.account_cookies": "on",
@@ -574,7 +581,7 @@
    "services.ai_gateway.channels.cloudflare": "on",
    "services.ai_gateway.channels.cohere": "on",
    "services.ai_gateway.channels.google": "on",
-   "services.ai_gateway.channels.groq": "on",
+   "services.ai_gateway.channels.groq": "off",
    "services.ai_gateway.channels.kilo": "on",
    "services.ai_gateway.channels.mistral": "on",
    "services.ai_gateway.channels.nvidia": "on",
