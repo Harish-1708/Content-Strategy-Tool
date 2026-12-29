@@ -32,17 +32,17 @@
  "fashion": {
   "dropped": 0,
   "kept": 0,
-  "last": "2026-12-24"
+  "last": "2026-12-29"
  },
  "femalefashionadvice": {
-  "dropped": 49,
+  "dropped": 50,
   "kept": 0,
-  "last": "2026-12-28"
+  "last": "2026-12-29"
  },
  "malefashionadvice": {
-  "dropped": 70,
+  "dropped": 75,
   "kept": 0,
-  "last": "2026-12-28"
+  "last": "2026-12-29"
  },
  "overalls": {
   "dropped": 0,
@@ -52,7 +52,7 @@
  "streetwear": {
   "dropped": 35,
   "kept": 0,
-  "last": "2026-12-28"
+  "last": "2026-12-29"
  },
  "sustainablefashion": {
   "dropped": 0,

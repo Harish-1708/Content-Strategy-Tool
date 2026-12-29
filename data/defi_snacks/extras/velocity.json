@@ -1,135 +1,126 @@
 {
  "combined": {
-  "direction": "unknown",
-  "enough": false,
-  "events": 197,
-  "momentum": null,
-  "note": "only 3 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
-  "score": 0.5,
+  "direction": "steady",
+  "enough": true,
+  "events": 374,
+  "momentum": 0.899,
+  "note": "steady: 177 event(s) in the last 2 weeks against 197 in the 2 before, over 4 week(s) of history",
+  "score": 0.458,
   "sites": 14,
-  "velocity": null,
-  "weeks": 3
+  "velocity": 31.6,
+  "weeks": 4
  },
  "note": "weekly activity on the watched competitor sites: velocity (change per week) and momentum (last 2 weeks against the 2 before); the score is 0.5 until 4 weeks of history exist",
  "sites": {
   "Ahead France": {
-   "direction": "unknown",
-   "enough": false,
-   "momentum": null,
-   "note": "only 3 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "direction": "steady",
+   "enough": true,
+   "momentum": 1.0,
+   "note": "steady: 1 event(s) in the last 2 weeks against 1 in the 2 before, over 4 week(s) of history",
    "score": 0.5,
-   "velocity": null,
-   "weeks": 3
+   "velocity": 0.0,
+   "weeks": 4
   },
   "Bootylicious Muffins": {
-   "direction": "unknown",
-   "enough": false,
-   "momentum": null,
-   "note": "only 3 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
-   "score": 0.5,
-   "velocity": null,
-   "weeks": 3
+   "direction": "steady",
+   "enough": true,
+   "momentum": 0.588,
+   "note": "steady: 9 event(s) in the last 2 weeks against 16 in the 2 before, over 4 week(s) of history",
+   "score": 0.3,
+   "velocity": 0.9,
+   "weeks": 4
   },
   "Eryn Carroll": {
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 3 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 2
+   "weeks": 3
   },
   "Grapes From California": {
-   "direction": "unknown",
-   "enough": false,
-   "momentum": null,
-   "note": "only 3 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "direction": "steady",
+   "enough": true,
+   "momentum": 1.0,
+   "note": "steady: 3 event(s) in the last 2 weeks against 3 in the 2 before, over 4 week(s) of history",
    "score": 0.5,
-   "velocity": null,
-   "weeks": 3
+   "velocity": 0.4,
+   "weeks": 4
   },
   "Graza": {
-   "direction": "unknown",
-   "enough": false,
-   "momentum": null,
-   "note": "only 3 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
-   "score": 0.5,
-   "velocity": null,
-   "weeks": 3
+   "direction": "steady",
+   "enough": true,
+   "momentum": 0.92,
+   "note": "steady: 22 event(s) in the last 2 weeks against 24 in the 2 before, over 4 week(s) of history",
+   "score": 0.467,
+   "velocity": 4.0,
+   "weeks": 4
   },
   "Howdysnax": {
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 3 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 2
+   "weeks": 3
   },
   "Hu Kitchen": {
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 3 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 2
+   "weeks": 3
   },
   "Hungryroot": {
-   "direction": "unknown",
-   "enough": false,
-   "momentum": null,
-   "note": "only 3 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
-   "score": 0.5,
-   "velocity": null,
-   "weeks": 3
+   "direction": "speeding up",
+   "enough": true,
+   "momentum": 2.0,
+   "note": "speeding up: 3 event(s) in the last 2 weeks against 1 in the 2 before, over 4 week(s) of history",
+   "score": 0.752,
+   "velocity": 0.6,
+   "weeks": 4
   },
   "KiddiKind": {
-   "direction": "unknown",
-   "enough": false,
-   "momentum": null,
-   "note": "only 3 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
-   "score": 0.5,
-   "velocity": null,
-   "weeks": 3
+   "direction": "speeding up",
+   "enough": true,
+   "momentum": 1.333,
+   "note": "speeding up: 23 event(s) in the last 2 weeks against 17 in the 2 before, over 4 week(s) of history",
+   "score": 0.613,
+   "velocity": 5.0,
+   "weeks": 4
   },
   "Liquid Death": {
-   "direction": "unknown",
-   "enough": false,
-   "momentum": null,
-   "note": "only 3 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "direction": "steady",
+   "enough": true,
+   "momentum": 1.0,
+   "note": "steady: 24 event(s) in the last 2 weeks against 24 in the 2 before, over 4 week(s) of history",
    "score": 0.5,
-   "velocity": null,
-   "weeks": 3
+   "velocity": 4.6,
+   "weeks": 4
   },
   "Purposefuel Foods": {
-   "direction": "unknown",
-   "enough": false,
-   "momentum": null,
-   "note": "only 3 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
-   "score": 0.5,
-   "velocity": null,
-   "weeks": 3
+   "direction": "steady",
+   "enough": true,
+   "momentum": 0.889,
+   "note": "steady: 7 event(s) in the last 2 weeks against 8 in the 2 before, over 4 week(s) of history",
+   "score": 0.453,
+   "velocity": 1.1,
+   "weeks": 4
   },
   "Semveta": {
    "direction": "unknown",
    "enough": false,
    "momentum": null,
-   "note": "only 0 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
+   "note": "only 1 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
    "score": 0.5,
    "velocity": null,
-   "weeks": 0
+   "weeks": 1
   },
   "Zomato": {
-   "direction": "unknown",
-   "enough": false,
-   "momentum": null,
-   "note": "only 2 week(s) of history: 4 are needed before a trend is read, so the momentum score stays neutral (0.5)",
-   "score": 0.5,
-   "velocity": null,
-   "weeks": 2
-  },
-  "troovyfoods": {
    "direction": "unknown",
    "enough": false,
    "momentum": null,
@@ -137,7 +128,16 @@
    "score": 0.5,
    "velocity": null,
    "weeks": 3
+  },
+  "troovyfoods": {
+   "direction": "steady",
+   "enough": true,
+   "momentum": 0.621,
+   "note": "steady: 40 event(s) in the last 2 weeks against 65 in the 2 before, over 4 week(s) of history",
+   "score": 0.318,
+   "velocity": 5.3,
+   "weeks": 4
   }
  },
- "updated": "2026-12-28T11:06:18Z"
+ "updated": "2026-12-29T11:48:19Z"
 }

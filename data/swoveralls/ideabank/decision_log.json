@@ -1811,6 +1811,33 @@
    ],
    "human": false
   },
+  "IB-1111": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-29T11:48:20Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Content focuses on hair and personal story, not directly relevant.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-29T11:48:20Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Content focuses on hair and personal story, not directly relevant.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1147": {
    "ai_decided": true,
    "current": {
@@ -3350,6 +3377,33 @@
    ],
    "human": false
   },
+  "IB-1489": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-29T11:48:20Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.95,
+    "decision": "skip",
+    "reason": "Post about hoodie and sports pants, not overalls.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-29T11:48:20Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.95,
+     "decision": "skip",
+     "reason": "Post about hoodie and sports pants, not overalls.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1496": {
    "ai_decided": true,
    "current": {
@@ -3512,6 +3566,33 @@
    ],
    "human": false
   },
+  "IB-1533": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-29T11:48:20Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Shows multiple styling options for overalls and invites engagement.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-29T11:48:20Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Shows multiple styling options for overalls and invites engagement.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1544": {
    "ai_decided": true,
    "current": {
@@ -3561,6 +3642,33 @@
      "confidence": 0.88,
      "decision": "use",
      "reason": "High-engagement German post showcasing multiple outfit combinations with clear call-to-action.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1574": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-29T11:48:20Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "Highlights pairing overalls with classic shoes, useful for pairing inspiration.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-29T11:48:20Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "Highlights pairing overalls with classic shoes, useful for pairing inspiration.",
      "source": "ai"
     }
    ],
@@ -3945,5 +4053,5 @@
    "human": false
   }
  },
- "updated": "2026-12-28T11:06:19Z"
+ "updated": "2026-12-29T11:48:20Z"
 }

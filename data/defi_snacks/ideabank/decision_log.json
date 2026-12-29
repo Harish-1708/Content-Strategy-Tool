@@ -351,6 +351,33 @@
    ],
    "human": false
   },
+  "IB-0444": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-29T11:48:20Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Protein‑boosted gingerbread cookies align with festive protein snack theme.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-29T11:48:20Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Protein‑boosted gingerbread cookies align with festive protein snack theme.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0521": {
    "ai_decided": true,
    "current": {
@@ -432,6 +459,33 @@
    ],
    "human": false
   },
+  "IB-0654": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-29T11:48:20Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.93,
+    "decision": "use",
+    "reason": "Meta ad for healthy protein bar matches brand focus.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-29T11:48:20Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.93,
+     "decision": "use",
+     "reason": "Meta ad for healthy protein bar matches brand focus.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0672": {
    "ai_decided": true,
    "current": {
@@ -481,6 +535,33 @@
      "confidence": 0.9,
      "decision": "skip",
      "reason": "The post is about a viral challenge format that doesn't relate to Defi Snacks' product positioning or messaging.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0760": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-29T11:48:20Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.91,
+    "decision": "use",
+    "reason": "Protein‑snickers recipe fits protein snack niche.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-29T11:48:20Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.91,
+     "decision": "use",
+     "reason": "Protein‑snickers recipe fits protein snack niche.",
      "source": "ai"
     }
    ],
@@ -1967,6 +2048,33 @@
    ],
    "human": false
   },
+  "IB-1248": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-29T11:48:20Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.92,
+    "decision": "use",
+    "reason": "Showcases protein‑rich snack bites, directly relevant.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-29T11:48:20Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.92,
+     "decision": "use",
+     "reason": "Showcases protein‑rich snack bites, directly relevant.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1287": {
    "ai_decided": true,
    "current": {
@@ -2182,7 +2290,61 @@
     }
    ],
    "human": false
+  },
+  "IB-1411": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-29T11:48:20Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "Superfood bite recipe aligns with Defi Snacks' healthy snack positioning.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-29T11:48:20Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "Superfood bite recipe aligns with Defi Snacks' healthy snack positioning.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1415": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-29T11:48:20Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "Clear all-in-one nutrition messaging that aligns with snack positioning.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-29T11:48:20Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "Clear all-in-one nutrition messaging that aligns with snack positioning.",
+     "source": "ai"
+    }
+   ],
+   "human": false
   }
  },
- "updated": "2026-12-28T11:06:19Z"
+ "updated": "2026-12-29T11:48:20Z"
 }

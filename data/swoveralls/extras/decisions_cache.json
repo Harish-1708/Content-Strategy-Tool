@@ -1,5 +1,5 @@
 {
- "saved_at": "2026-12-29T07:15Z",
+ "saved_at": "2026-12-29T13:13Z",
  "decisions": {
   "IB-0053": {
    "decision": "use",
@@ -643,8 +643,9 @@
    "notes": ""
   },
   "IB-1111": {
-   "decision": "",
-   "notes": ""
+   "decision": "skip",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-20b"
   },
   "IB-1187": {
    "decision": "skip",
@@ -1024,8 +1025,9 @@
    "notes": ""
   },
   "IB-1489": {
-   "decision": "",
-   "notes": ""
+   "decision": "skip",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-20b"
   },
   "IB-1491": {
    "decision": "",
@@ -1066,8 +1068,9 @@
    "notes": ""
   },
   "IB-1533": {
-   "decision": "",
-   "notes": ""
+   "decision": "use",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-20b"
   },
   "IB-1530": {
    "decision": "",
@@ -1087,8 +1090,9 @@
    "decided_by": "AI: groq/openai/gpt-oss-120b"
   },
   "IB-1574": {
-   "decision": "",
-   "notes": ""
+   "decision": "use",
+   "notes": "",
+   "decided_by": "AI: groq/openai/gpt-oss-20b"
   },
   "IB-1561": {
    "decision": "",
@@ -1290,6 +1294,34 @@
    "notes": ""
   },
   "IB-1700": {
+   "decision": "",
+   "notes": ""
+  },
+  "IB-1740": {
+   "decision": "",
+   "notes": ""
+  },
+  "IB-1715": {
+   "decision": "",
+   "notes": ""
+  },
+  "IB-1745": {
+   "decision": "",
+   "notes": ""
+  },
+  "IB-1762": {
+   "decision": "",
+   "notes": ""
+  },
+  "IB-1734": {
+   "decision": "",
+   "notes": ""
+  },
+  "IB-1725": {
+   "decision": "",
+   "notes": ""
+  },
+  "IB-1744": {
    "decision": "",
    "notes": ""
   }
