@@ -1,6 +1,8 @@
 {
  "10012139094302": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T21:55:26Z",
   "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-10-19T17:09:22Z",
   "handle": "u-michigan-duderobe",
@@ -317,7 +319,7 @@
    ],
    "vendor": "DudeRobe"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:20Z",
@@ -391,6 +393,8 @@
  },
  "15979805180190": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T21:55:26Z",
   "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-10-19T17:09:22Z",
   "handle": "the-full-kit-bundle",
@@ -471,7 +475,7 @@
    ],
    "vendor": "DudeRobe"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:20Z",
@@ -485,6 +489,8 @@
  },
  "15987017416990": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T21:55:26Z",
   "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-10-19T17:09:22Z",
   "handle": "best-seat-in-the-house-tee-oxford-blue",
@@ -636,7 +642,7 @@
    ],
    "vendor": "DudeRobe"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:20Z",
@@ -650,6 +656,8 @@
  },
  "15987017482526": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T21:55:26Z",
   "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-10-19T17:09:22Z",
   "handle": "best-seat-in-the-house-tee-olive-branch",
@@ -792,7 +800,7 @@
    ],
    "vendor": "DudeRobe"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:20Z",
@@ -806,6 +814,8 @@
  },
  "15987017548062": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T21:55:26Z",
   "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-10-19T17:09:22Z",
   "handle": "best-seat-in-the-house-tee-ash-black",
@@ -970,7 +980,7 @@
    ],
    "vendor": "DudeRobe"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:20Z",
@@ -984,6 +994,8 @@
  },
  "15987017646366": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T21:55:26Z",
   "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-10-19T17:09:22Z",
   "handle": "just-chillin-tee-oxford-blue",
@@ -1135,7 +1147,7 @@
    ],
    "vendor": "DudeRobe"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:20Z",
@@ -1149,6 +1161,8 @@
  },
  "15987017679134": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T21:55:26Z",
   "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-10-19T17:09:22Z",
   "handle": "just-chillin-tee-olive-branch",
@@ -1300,7 +1314,7 @@
    ],
    "vendor": "DudeRobe"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:20Z",
@@ -1314,6 +1328,8 @@
  },
  "15987017744670": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T21:55:26Z",
   "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-10-19T17:09:22Z",
   "handle": "just-chillin-tee-ash-black",
@@ -1478,7 +1494,7 @@
    ],
    "vendor": "DudeRobe"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:20Z",
@@ -1492,6 +1508,8 @@
  },
  "15987538559262": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T21:55:26Z",
   "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-10-19T17:09:22Z",
   "handle": "welcome-home-tee-hazy-days",
@@ -1652,7 +1670,7 @@
    ],
    "vendor": "DudeRobe"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:20Z",
@@ -1666,6 +1684,8 @@
  },
  "16084160708894": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T21:55:26Z",
   "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-11-24T22:26:13Z",
   "handle": "the-whole-outfit",
@@ -1746,7 +1766,7 @@
    ],
    "vendor": "DudeRobe"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:20Z",
@@ -1784,6 +1804,8 @@
  },
  "9503606833438": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T21:55:26Z",
   "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-10-19T17:09:22Z",
   "handle": "the-ufc-duderobe-navy",
@@ -2072,7 +2094,7 @@
    ],
    "vendor": "DudeRobe"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:20Z",
@@ -2086,6 +2108,8 @@
  },
  "9503607030046": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T21:55:26Z",
   "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-10-19T17:09:22Z",
   "handle": "the-ufc-duderobe-grey",
@@ -2365,7 +2389,7 @@
    ],
    "vendor": "DudeRobe"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:20Z",
@@ -2379,6 +2403,8 @@
  },
  "9503608013086": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T21:55:26Z",
   "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-10-19T17:09:22Z",
   "handle": "the-ufc-duderobe-black",
@@ -2658,7 +2684,7 @@
    ],
    "vendor": "DudeRobe"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:20Z",
@@ -2678,6 +2704,8 @@
  },
  "9885198549278": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T21:55:26Z",
   "dormant_since": "2026-12-23T08:10:20Z",
   "first_seen": "2026-10-19T17:09:22Z",
   "handle": "usa-duderobe",
@@ -3018,7 +3046,7 @@
    ],
    "vendor": "DudeRobe"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:20Z",

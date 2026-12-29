@@ -61,6 +61,8 @@
  },
  "9386378559726": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T21:55:19Z",
   "dormant_since": "2026-12-23T08:10:14Z",
   "first_seen": "2026-10-19T17:10:36Z",
   "handle": "4-flavor-variety-pack",
@@ -300,7 +302,7 @@
    ],
    "vendor": "DEFI Snacks Store"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:14Z",

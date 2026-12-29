@@ -130,7 +130,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 15345957273711,Swoveralls - Buffalo Plaid,53753142083695,3XL / Buffalo Plaid,Size=3XL; Color=Buffalo Plaid,SWPANTS2-Z05-3XL,110.00,,true
 15345957273711,Swoveralls - Buffalo Plaid,53753142116463,4XL / Buffalo Plaid,Size=4XL; Color=Buffalo Plaid,SWPANTS2-Z05-4XL,110.00,,true
 15023021490287,Swoveralls - Campfire Rust,53165462716527,S / Campfire,Size=S; Color=Campfire,SWPANTS-199-S,110.00,,false
-15023021490287,Swoveralls - Campfire Rust,53165462749295,M / Campfire,Size=M; Color=Campfire,SWPANTS-199-M,110.00,,true
+15023021490287,Swoveralls - Campfire Rust,53165462749295,M / Campfire,Size=M; Color=Campfire,SWPANTS-199-M,110.00,,false
 15023021490287,Swoveralls - Campfire Rust,53165462782063,L / Campfire,Size=L; Color=Campfire,SWPANTS-199-L,110.00,,false
 15023021490287,Swoveralls - Campfire Rust,53165462814831,XL / Campfire,Size=XL; Color=Campfire,SWPANTS-199-XL,110.00,,false
 15023021490287,Swoveralls - Campfire Rust,53165462847599,2XL / Campfire,Size=2XL; Color=Campfire,SWPANTS-199-2XL,110.00,,false
@@ -157,7 +157,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 3223525392484,Swoveralls - Dark Athletic Grey,26289352179812,S / Dark Athletic Grey,Size=S; Color=Dark Athletic Grey,20-S-DGRY,79.00,89.00,true
 3223525392484,Swoveralls - Dark Athletic Grey,26289325932644,M / Dark Athletic Grey,Size=M; Color=Dark Athletic Grey,20-MED-DGRY,79.00,89.00,true
 3223525392484,Swoveralls - Dark Athletic Grey,26289325965412,L / Dark Athletic Grey,Size=L; Color=Dark Athletic Grey,20-LRG-DGRY,79.00,89.00,false
-3223525392484,Swoveralls - Dark Athletic Grey,26289325998180,XL / Dark Athletic Grey,Size=XL; Color=Dark Athletic Grey,20-XL-DGRY,79.00,89.00,true
+3223525392484,Swoveralls - Dark Athletic Grey,26289325998180,XL / Dark Athletic Grey,Size=XL; Color=Dark Athletic Grey,20-XL-DGRY,79.00,89.00,false
 3223525392484,Swoveralls - Dark Athletic Grey,26289326030948,2XL / Dark Athletic Grey,Size=2XL; Color=Dark Athletic Grey,20-2XL-DGRY,79.00,89.00,false
 3223525392484,Swoveralls - Dark Athletic Grey,26289326063716,3XL / Dark Athletic Grey,Size=3XL; Color=Dark Athletic Grey,20-3XL-DGRY,79.00,89.00,true
 3223525392484,Swoveralls - Dark Athletic Grey,40859029045359,4XL / Dark Athletic Grey,Size=4XL; Color=Dark Athletic Grey,20-4XL-DGRY,79.00,89.00,true
@@ -312,7 +312,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 3303528693860,Swoveralls Gift Card,26528524009572,$100,Title=$100,,100.00,,true
 3303528693860,Swoveralls Gift Card,40624415015023,$200,Title=$200,,200.00,,true
 14938100531311,Swovie Shorts - Color Riot,52831692390511,XXS / Color Riot,Size=XXS; Color=Color Riot,SWSHORTS2-RWP-XXS,89.00,,false
-14938100531311,Swovie Shorts - Color Riot,52831692423279,XS / Color Riot,Size=XS; Color=Color Riot,SWSHORTS2-RWP-XS,89.00,,false
+14938100531311,Swovie Shorts - Color Riot,52831692423279,XS / Color Riot,Size=XS; Color=Color Riot,SWSHORTS2-RWP-XS,89.00,,true
 14938100531311,Swovie Shorts - Color Riot,52831692456047,S / Color Riot,Size=S; Color=Color Riot,SWSHORTS2-RWP-S,89.00,,true
 14938100531311,Swovie Shorts - Color Riot,52831692488815,M / Color Riot,Size=M; Color=Color Riot,SWSHORTS2-RWP-M,89.00,,true
 14938100531311,Swovie Shorts - Color Riot,52831692521583,L / Color Riot,Size=L; Color=Color Riot,SWSHORTS2-RWP-L,89.00,,true
