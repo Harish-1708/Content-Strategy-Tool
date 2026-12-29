@@ -652,7 +652,12 @@ def test_a_blocked_claim_in_the_brief_makes_it_need_review_and_a_checkable_state
     bad = good_brief(concepts=[concept(script="Swoveralls won several awards for its design. Show the zip, then the pockets.")])
     record = make(store, swov, ruleset, {"claude-sonnet-5-5": claude_with(bad)})
     gate = [v for v in record["violations"] if v["rule"] == "claims-gate"]
-    assert record["status"] == "needs review" and any(v["severity"] == "error" and v["message"].startswith("BLOCKED:") and "script" in v["where"] for v in gate)
+    # ANSWERS I9 (owner rule 29 Dec 2026: check a blocked claim against a source; drop it if it cannot be proven): the store's catalogue cannot prove an award, so the sentence is DROPPED from the script
+    # and listed as held, instead of leaving the brief blocked on it; nothing in the brief still states it
+    assert not any(v["severity"] == "error" and "awards" in v["message"].lower() for v in gate)
+    content = record.get("content") or {}
+    assert all("won several awards" not in str(c.get("script", "")) for c in content.get("concepts", [])) and content.get("concepts")
+    assert any("won several awards" in h["sentence"] and "dropped" in h["why"] for h in content.get("held_claims", []))
     viol = BR.gate_violations({"title": "T", "concepts": [{"name": "n", "hook": "Clinically proven to be comfy.", "script": "", "visual_direction": "", "cta": ""}]}, reg)
     assert viol and all(v["severity"] == "warning" and v["message"].startswith("NEEDS_REVIEW:") for v in viol)
     assert BR.gate_violations({"title": "Soft overalls", "concepts": []}, reg) == []

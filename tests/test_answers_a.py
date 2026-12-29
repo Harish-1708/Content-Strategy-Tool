@@ -219,6 +219,7 @@ def test_a10_status_available_out_of_stock_dormant_and_a_page_that_still_opens_s
 
 
 def test_a10_the_sync_command_records_dormant_keeps_every_product_and_stops_listing_dormant_ones(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("CATALOGUE_AUTO_ARCHIVE", "off")          # ANSWERS I8: the switched-off path (removals wait for a person), as before
     from contentintel import cli, research_tools
     swov, store = _baselined(tmp_path)
     navy, dino = _pid(store, "swoveralls-navy"), _pid(store, "swoveralls-midnight-black")
@@ -277,7 +278,8 @@ def test_a10_a_blocked_sync_or_the_owner_switch_off_changes_no_status(tmp_path, 
     assert store.load_registry("swoveralls") == before                                             # nothing left the feed: the registry is not rewritten
 
 
-def test_a10_the_products_tab_shows_the_status_and_the_status_tab_counts_dormant_instead_of_repeating_the_list(tmp_path):
+def test_a10_the_products_tab_shows_the_status_and_the_status_tab_counts_dormant_instead_of_repeating_the_list(tmp_path, monkeypatch):
+    monkeypatch.setenv("CATALOGUE_AUTO_ARCHIVE", "off")          # ANSWERS I8: the switched-off path (removals wait for a person), as before
     from fake_sheets import FakeClient, read
     from contentintel import sheets
     from contentintel import sync as S

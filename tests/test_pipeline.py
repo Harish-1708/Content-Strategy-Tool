@@ -79,7 +79,8 @@ def sync_swov(run):
     return run("sync", "--brand", "swoveralls", "--sitemap")
 
 
-def test_a_week_in_the_life_of_the_scheduled_sync(world, capsys):
+def test_a_week_in_the_life_of_the_scheduled_sync(world, capsys, monkeypatch):
+    monkeypatch.setenv("CATALOGUE_AUTO_ARCHIVE", "off")          # ANSWERS I8: the person-confirmation path, kept for when the owner switches the automatic archive off
     site, clock, data, run = world
     root = data / "swoveralls"
 

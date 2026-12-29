@@ -228,7 +228,8 @@ def test_new_products_go_to_the_bottom_and_existing_rows_stay_put(swov, store):
     assert report.rows_added == 1 + len(raw_products("swoveralls_full_72.json")[0]["variants"])
 
 
-def test_a_removed_product_keeps_its_row_and_is_marked_then_restored(swov, store):
+def test_a_removed_product_keeps_its_row_and_is_marked_then_restored(swov, store, monkeypatch):
+    monkeypatch.setenv("CATALOGUE_AUTO_ARCHIVE", "off")          # ANSWERS I8: the person-confirmation path, kept for when the owner switches the automatic archive off
     baselined(swov, store, "swoveralls_full_72.json", 72)
     client = FakeClient()
     one(swov, store, client)

@@ -133,7 +133,8 @@ def test_a_live_style_fetch_is_judged_on_its_own_metadata(swov, store):
     assert run_sync(swov, store, fetcher=never_ends, now=T1).state == "blocked"
 
 
-def test_a_moderate_drop_is_accepted_with_a_warning_and_suspected_removals(swov, store):
+def test_a_moderate_drop_is_accepted_with_a_warning_and_suspected_removals(swov, store, monkeypatch):
+    monkeypatch.setenv("CATALOGUE_AUTO_ARCHIVE", "off")                 # ANSWERS I8: with the owner's automatic archive switched off, removals wait for a person as before
     baselined(swov, store)
     raw = raw_products("swoveralls_full_72.json")
     gone = {p["id"] for p in raw[:8]}                                    # 8 of 72 = 11%
@@ -144,7 +145,8 @@ def test_a_moderate_drop_is_accepted_with_a_warning_and_suspected_removals(swov,
     assert "Suspected removals awaiting confirmation" in format_report(result)
 
 
-def test_removals_can_be_confirmed_through_the_sync_layer(swov, store):
+def test_removals_can_be_confirmed_through_the_sync_layer(swov, store, monkeypatch):
+    monkeypatch.setenv("CATALOGUE_AUTO_ARCHIVE", "off")                 # ANSWERS I8: the person's confirmation path, kept for when the owner switches the automatic archive off
     baselined(swov, store)
     raw = raw_products("swoveralls_full_72.json")
     run_sync(swov, store, raw_products=raw[1:] , now=T1)                 # one product disappears

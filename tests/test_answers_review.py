@@ -71,6 +71,7 @@ def test_a_serper_key_past_its_own_lifetime_cap_is_never_asked_even_when_borrowi
 
 
 def test_a_410_from_the_stores_own_page_makes_a_product_dormant_like_a_404(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("CATALOGUE_AUTO_ARCHIVE", "off")          # ANSWERS I8: the store's-own-page check of a suspected removal, the path kept for when the owner switches the automatic archive off
     from conftest import raw_products
     from contentintel import cli, research_tools
     from contentintel.brands import load_brand

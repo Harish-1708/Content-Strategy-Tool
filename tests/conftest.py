@@ -10,6 +10,10 @@ ROOT = Path(__file__).resolve().parent.parent
 os.environ.setdefault("CONTENTINTEL_LEGACY_GUARDS", "1")       # the existing tests were written for the guards-on behaviour; tests of the shipped (OFF) default run in a clean process
 os.environ.setdefault("CONTENTINTEL_ROUTE_REASON", "off")      # FOLLOW-UP 58: tests of other things do not declare a route reason; the tests of the ladder itself turn it back on
 os.environ.setdefault("CONTENTINTEL_EMBEDDINGS", "off")      # FOLLOW-UP 58: no test calls an embedding service; the embedding tests inject their own
+# ANSWERS I11 (29 Dec 2026): the built-in Apify cap (collectors.DEFAULT_COLLECTORS) is worked out when the package is IMPORTED, and it reads the repository's last-known pool file
+# (data/_shared/apify_pool_last.json). Collect #134 saved 30 dollars there instead of 25, so 7 tests read 4350 instead of 3625 on the next Tests run, whatever the update. The test
+# process now never reads that live file, at import or later (each test still gets its own file from _reset_the_live_apify_pool); the tool's own behaviour is unchanged.
+os.environ["CONTENTINTEL_POOL_FILE"] = str(Path(__import__("tempfile").gettempdir()) / f"contentintel-tests-no-pool-{os.getpid()}.json")
 sys.path.insert(0, str(ROOT))
 
 from contentintel.brands import load_all  # noqa: E402
