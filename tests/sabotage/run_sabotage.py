@@ -4485,10 +4485,25 @@ LAST_OUTPUT = {}
 
 
 def run_tests(workdir, rel="", timeout=None, mid="", old=""):
+    """ANSWERS I7 (Tests #1711, 28 Dec 2026: 216 checks ran into the 30-minute limit although the file that catches each one finishes in seconds): pytest collects a file named before its own folder as part
+    of that folder, in the folder's order, so 'pytest -x <first files> tests' never ran the first files first (cache-never-expires: 727 other tests passed before its catching file was reached). The first files
+    now run ON THEIR OWN first; only when none of them fails does the whole suite run, in the time that is left. Nothing is weakened: a check that the first files miss still meets every test."""
+    limit = int(timeout or os.environ.get("SABOTAGE_TIMEOUT", "1800"))
     first = first_tests(workdir, rel, mid, old)
+    base = [sys.executable, "-m", "pytest", "-x", "-q", "-p", "no:cacheprovider"]
+    if first:
+        import time as _t
+        began = _t.monotonic()
+        proc = subprocess.run(base + first, cwd=workdir, capture_output=True, text=True, timeout=limit)
+        if proc.returncode not in (0, 5):                                                  # 5: nothing collected, never a catch
+            tail = (proc.stdout.strip().splitlines() or [""])[-1]
+            if mid:
+                LAST_OUTPUT[mid] = caught_by(proc.stdout)
+            return proc.returncode, tail
+        limit = max(60, int(limit - (_t.monotonic() - began)))
     proc = subprocess.run(
-        [sys.executable, "-m", "pytest", "-x", "-q", "-p", "no:cacheprovider", *first, *(os.environ.get("SABOTAGE_TESTS", "").split() or ["tests"])],
-        cwd=workdir, capture_output=True, text=True, timeout=int(timeout or os.environ.get("SABOTAGE_TIMEOUT", "1800")))
+        base + (os.environ.get("SABOTAGE_TESTS", "").split() or ["tests"]),
+        cwd=workdir, capture_output=True, text=True, timeout=limit)
     tail = (proc.stdout.strip().splitlines() or [""])[-1]
     if mid:
         LAST_OUTPUT[mid] = caught_by(proc.stdout) if proc.returncode != 0 else ""          # ANSWERS G N20: which file caught it, for the next run's catch map
@@ -4569,6 +4584,34 @@ def mapped_order(todo, catch_map):
     return sorted(todo, key=lambda m: m[0] not in catch_map)
 
 
+SLOW_FILE = Path(__file__).with_name("slow_checks.json")
+
+
+def load_slow_checks(path=None):
+    """ANSWERS I6: the checks that ran out of time (TIMEOUT) in an earlier full run and have no known catching file since, as merged by Sabotage catch map. [] when there is none or it cannot be read."""
+    try:
+        data = json.loads(Path(path or SLOW_FILE).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    return [str(x) for x in data if isinstance(x, str)] if isinstance(data, list) else []
+
+
+def slow_last(queue, slow, catch_map):
+    """ANSWERS I6 (Tests #1711, 28 Dec 2026: 216 checks ran into the 30-minute limit, each holding a worker for the full 30 minutes, and 729 never started): a check that timed out last time and still has no
+    known catching file goes LAST, after every other check, in the same order otherwise. None is dropped: it still runs if time is left, and one that is caught later leaves the list by itself."""
+    slow = set(slow or ())
+    return sorted(queue, key=lambda m: m[0] in slow and m[0] not in catch_map)
+
+
+def write_slow_checks(results, path):
+    """ANSWERS I6: this slice's TIMEOUT and CAUGHT ids, beside its catch map, for Sabotage catch map to merge into tests/sabotage/slow_checks.json."""
+    if not path:
+        return
+    out = Path(path).with_name("slow_checks.json")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({"timeout": sorted(r[0] for r in results if r[1] == "TIMEOUT"), "caught": sorted(r[0] for r in results if r[1] == "CAUGHT")}, indent=1), encoding="utf-8")
+
+
 DEADLINE_MINUTES = float(os.environ.get("SABOTAGE_DEADLINE_MINUTES", "0") or 0)        # ANSWERS G N20: no new check starts after this many minutes from the runner's start (the clean copy included; 0 = no limit); the workflow sets it below the job's limit
 import time as _start_time
 STARTED = _start_time.monotonic()
@@ -4617,6 +4660,9 @@ def main():
     new_catch, not_started = {}, []
     workers = int(os.environ.get("SABOTAGE_WORKERS", "4"))
     queue = mapped_order(todo, CATCH_MAP)                                            # ANSWERS H17 (W11: Tests #1708 left 696 checks never started)
+    slow = load_slow_checks()
+    queue = slow_last(queue, slow, CATCH_MAP)                                         # ANSWERS I6: the checks that ran out of time last time go last
+    print(f"order: {sum(1 for m in queue if m[0] in set(slow) and m[0] not in CATCH_MAP)} check(s) that ran out of time last time (tests/sabotage/slow_checks.json) go last; none is dropped", flush=True)
     print(f"order: the {mapped_first} check(s) with a known catching file start first (each usually ends in minutes); the {len(todo) - mapped_first} without one follow (they may need the whole suite)", flush=True)
     with ThreadPoolExecutor(max_workers=workers) as pool:
         running = set()
@@ -4652,6 +4698,7 @@ def main():
     print(f"GRAND TOTAL (this slice): {len(results)} deliberate bug(s) tried, {caught} caught, {len(results) - caught} not caught or broken" + (f"; {len(not_started)} NOT STARTED (the slice's time limit of {DEADLINE_MINUTES:g} minutes came first; they are NOT verified, see the catch map for the next run)" if not_started else ""))
     catch = {**{k: v for k, v in CATCH_MAP.items() if k in {m[0] for m in chosen}}, **new_catch}
     print(f"catch map: {len(new_catch)} caught check(s) named the file that caught them this run; the slice's catch_map.json is merged by Sabotage catch map so the next run starts each check there", flush=True)
+    write_slow_checks(results, os.environ.get("SABOTAGE_SLICE_JSON"))                  # ANSWERS I6
     _slice_summary(label, len(results), caught, bool(results), (f"PARTIAL: {len(not_started)} of {len(chosen)} not started before the slice's time limit" if not_started else ""), queued=len(chosen), catch=catch)
     bad = [r for r in results if r[1] != "CAUGHT"]
     if bad:
