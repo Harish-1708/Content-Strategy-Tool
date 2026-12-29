@@ -187,8 +187,20 @@ def with_discovered(registry, discovered):
     return dataclasses.replace(registry, providers=providers)
 
 
+_SEES_PICTURES = re.compile(r"(?:^|[-_/.:])(?:vl|vision)(?:[-_/.:]|$)|\d(?:vl|v)(?:[-_/.:]|$)", re.I)
+
+
+def sees_pictures(mid):
+    """ANSWERS I4 (Pool retest #18, 28 Dec 2026: the picture job had only 2 models to measure because models whose own name says they read pictures, such as Qwen2.5-VL, were listed as text only): True when the
+    model's own id names a vision model (a 'VL' or 'vision' part, or a version ending in 'v' such as glm-4.6v). Only lets the model be MEASURED on pictures: the pool retest's real picture prompts decide
+    whether it is kept, and one that fails is left out as before."""
+    return bool(_SEES_PICTURES.search(str(mid or "")))
+
+
 def R_model(mid):
     from .registry import Model
+    if sees_pictures(mid):
+        return Model(id=mid, approved=True, capabilities=("text", "vision"), price={}, note="discovered live by the daily provider health run (free; its name says it reads pictures, so it may be measured for picture jobs; the retest decides)")
     return Model(id=mid, approved=True, capabilities=("text",), price={}, note="discovered live by the daily provider health run (free; text only is assumed)")
 
 

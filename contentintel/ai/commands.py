@@ -74,8 +74,25 @@ def load_all(args):
     return registry, lanes_mod.load_lanes(args.lanes_config, registry)
 
 
+def owner_switched_off(data_dir):
+    """ANSWERS I3: the providers the owner switched off in the Controls tab (services.ai_gateway.channels.<provider> = off), read the same way as every data job reads them. An unreadable settings file
+    switches nothing off (it is said in the note), so a broken file can never silently stop the pool."""
+    try:
+        from .. import services
+        channels = services.load_settings(data_dir=str(data_dir))["services"]["ai_gateway"].get("channels", {}) or {}
+    except Exception as exc:                                                                 # noqa: BLE001 - said, never silent
+        print(f"  NOTE: the owner's provider switches could not be read ({exc.__class__.__name__}); none is applied in this run")
+        return frozenset()
+    return frozenset(pid for pid, on in channels.items() if on is False)
+
+
 def build_stack(args, store, health, *, mode, clients):
     registry, lanes = load_all(args)
+    if mode == "live" and getattr(args, "action", "") != "connect":            # ANSWERS I3: the health run, the pool retest and the checks honour the owner's switches too (the connection test tries every provider by design)
+        off = owner_switched_off(store.data_dir) & set(registry.providers)
+        if off:
+            import dataclasses
+            registry = dataclasses.replace(registry, owner_off=frozenset(off))
     pool = lanes_mod.load_pool(args.lanes_config, registry)                                  # the shared pool: every approved model, available to every lane that draws on it
     lanes = {**lanes, "canary": canary_lane()}
     shared = Path(store.data_dir) / "_shared" if mode == "live" else Path(args.workdir) / "mock-state"     # a mock run never touches the real spending ledger
@@ -375,6 +392,9 @@ def run_ai(args, store, health, now):
         else:
             clients, side = live_clients(registry, environ, args.gateway_dir, workdir, notes)
         registry2, lanes2, usage, review, router = build_stack(args, store, health, mode=mode, clients=clients)
+        for pid in sorted(getattr(registry2, "owner_off", ()) or ()):                   # ANSWERS I3: named in the run's notes and its provider table (DISABLED: switched off by the owner)
+            notes.append(f"SKIPPED: {pid}: switched off by the owner (services.ai_gateway.channels.{pid})")
+            print(f"  SKIPPED: {pid}: switched off by the owner (services.ai_gateway.channels.{pid}): never called in this run")
         if action == "connect":
             router.registry.providers.update(all_providers_on(router.registry).providers)
         if action == "ask":

@@ -79,6 +79,7 @@ class Registry:
     daily_usd: float
     monthly_usd: float
     pacing: dict = field(default_factory=lambda: dict(DEFAULT_PACING))
+    owner_off: frozenset = frozenset()                       # ANSWERS I3: providers the owner switched off (services.ai_gateway.channels.<provider> = off, from the Controls tab); never routed to
 
     def provider(self, pid):
         try:
@@ -101,6 +102,8 @@ class Registry:
         p = self.provider(pid)
         if p.retired:
             return False, f"RETIRED: {p.label} was withdrawn by its provider on {p.retired['date']}; it is never called"
+        if pid in self.owner_off:                                                          # ANSWERS I3 (Provider health #48, 29 Dec 2026: groq answered twice right after the Controls tab switched it off)
+            return False, f"switched off by the owner (services.ai_gateway.channels.{pid})"
         if not p.enabled:
             return False, "disabled (a person has not approved it)"
         if model is not None and not self.model_ok(pid, model):
