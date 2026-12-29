@@ -1,4 +1,18 @@
 {
+ "facebook": {
+  "fingerprint_preset": null,
+  "locale": "en-US",
+  "os": "macos",
+  "profile_dir": ".stealth-profiles/facebook",
+  "proxy_secret": "STEALTH_PROXY_FACEBOOK",
+  "site": "facebook",
+  "timezone_id": "America/Los_Angeles",
+  "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:133.0) Gecko/20100101 Firefox/133.0",
+  "viewport": [
+   2560,
+   1440
+  ]
+ },
  "gemini": {
   "fingerprint_preset": null,
   "locale": "en-US",
