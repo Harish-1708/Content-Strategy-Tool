@@ -1,260 +1,187 @@
 {
  "brief": {
-  "audience": "Adults shopping for their own everyday wear who are new to Swoveralls and have not bought yet.",
-  "concepts": [
+  "audience": "First-time buyers who want comfortable, practical clothing for the new year and have not yet tried Swoveralls.",
+  "claims_checked": [
    {
-    "alt_hook": "If you can't pick a color, watch this.",
-    "angle": "First-time buyers hesitate between colors and sizes.",
-    "awareness": "Cold",
-    "clips": [],
-    "cta": "Pick your color and check the size chart.",
-    "format": "30 second vertical video",
-    "framing": "self",
-    "hook": "Nobody tells you your first pair starts with three colors.",
-    "name": "Color Choice Plus Size Chart",
-    "never": [
-     "Do not claim the fit is guaranteed.",
-     "Do not invent measurements or size chart numbers."
-    ],
-    "product": "swoveralls-midnight-black",
-    "quote": {
-     "attribution": "Kevin N, last month (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-80297374)",
-     "review_id": "RV-80297374",
-     "text": "The color is great.... The color is great. I love corduroy. Comfy."
-    },
-    "reference_links": [
-     {
-      "id": "IB-0053",
-      "url": "https://www.facebook.com/ads/library/?id=1549823193850928"
-     }
-    ],
-    "references": [
-     "IB-0053"
-    ],
-    "script": "Open on three folded pairs in Dark Athletic Grey, Midnight Black and Navy.\nSay you couldn't pick between Dark Athletic Grey, Navy and Midnight Black.\nShow the three colors side by side.\nCut to a size chart callout on screen.\nEnd on one pair being chosen and worn out the door.",
-    "size": "9:16 1080x1920",
-    "tests": "Whether a color-choice hook plus a size chart callout reduces first-purchase hesitation.",
-    "visual_direction": "Natural light, single-take talking head, minimal editing, product colors clearly visible, no classic bib look in the first two seconds."
+    "claim": "cl-e43e5a69a1",
+    "sentence": "They are $79.",
+    "source": "the store's own catalogue (live feed)",
+    "where": "concept New Year, New Comfort script",
+    "why": "every figure and name in it ($79) is in the store's own catalogue"
    },
    {
-    "alt_hook": "Nobody tells you one pair can cover a whole New Year week.",
-    "angle": "A no-trend staple for daily wear.",
+    "claim": "cl-e43e5a69a1",
+    "sentence": "They are $79.",
+    "source": "the store's own catalogue (live feed)",
+    "where": "concept The Dad Gift Reframe script",
+    "why": "every figure and name in it ($79) is in the store's own catalogue"
+   },
+   {
+    "claim": "cl-e43e5a69a1",
+    "sentence": "They are $79.",
+    "source": "the store's own catalogue (live feed)",
+    "where": "concept The Sweatpants Swap script",
+    "why": "every figure and name in it ($79) is in the store's own catalogue"
+   }
+  ],
+  "concepts": [
+   {
+    "alt_hook": "Stop buying clothes that do not feel good. Start with Swoveralls.",
+    "angle": "A first-time buyer's search for comfortable clothing for the new year.",
     "awareness": "Cold",
     "clips": [],
-    "cta": "See the three staple colors.",
+    "cta": "Get your Swoveralls today.",
     "format": "30 second vertical video",
     "framing": "self",
-    "hook": "This New Year, your first pair takes the sweatpants slot.",
-    "name": "Made To Live In",
+    "hook": "Nobody tells you your sweatpants are not the answer for the new year.",
+    "name": "New Year, New Comfort",
     "never": [
-     "Do not call the product the comfiest or best.",
-     "Do not imply trend-proof quality without proof needed: durability and wear over time."
+     "Never say Swoveralls are the comfiest or better than sweatpants.",
+     "Never show a denim-style overalls look or crossed straps in the first two seconds."
     ],
     "product": "swoveralls-dark-athletic-grey",
     "quote": {
-     "attribution": "Shann S, last month (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-b2e4dcaa)",
-     "review_id": "RV-b2e4dcaa",
-     "text": "Love It! I like the feel of it a lot. It's also nice and warm. It's a great fall/winter vibe."
-    },
-    "reference_links": [
-     {
-      "id": "IB-0148",
-      "url": "https://www.facebook.com/ads/library/?id=2295672337557508"
-     }
-    ],
-    "references": [
-     "IB-0148"
-    ],
-    "script": "Open on a closet with weekend sweatpants.\nSay this pair took their place.\nShow Dark Athletic Grey, Midnight Black and Navy as staples.\nShow the 95% cotton, 5% spandex and 6 pockets as on-screen facts.\nEnd on the same pair worn across three simple moments.",
-    "size": "9:16 1080x1920",
-    "tests": "Whether a daily-wear framing holds attention for first-time buyers.",
-    "visual_direction": "Natural light, single-take talking head, minimal editing, no trend styling, no classic bib look in the first two seconds."
-   },
-   {
-    "alt_hook": "You are dressing for New Year comfort wrong.",
-    "angle": "Reframe the default comfort choice.",
-    "awareness": "Cold",
-    "clips": [],
-    "cta": "Try the swap for yourself.",
-    "format": "15 second vertical video",
-    "framing": "self",
-    "hook": "Steal this New Year sweatpants swap for your first pair.",
-    "name": "Sweatpants Slot Swap",
-    "never": [
-     "Do not claim softness or comfort.",
-     "Do not compare to unnamed competitors."
-    ],
-    "product": "swoveralls-navy",
-    "quote": {
-     "attribution": "Dylan L, last month (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-c2d995ee)",
-     "review_id": "RV-c2d995ee",
-     "text": "My granddaughters love them... My granddaughters love them !"
+     "attribution": "Anthony M, last month (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-f3ff79cb)",
+     "review_id": "RV-f3ff79cb",
+     "text": "Nice and warm… Nice and warm with all the comforts of the normal pair!"
     },
     "reference_links": [
      {
       "id": "IB-1467",
       "url": "https://www.tiktok.com/@wuaymiy2/video/7718818406442536205"
-     },
-     {
-      "id": "IB-1556",
-      "url": "https://www.instagram.com/p/DT7_TDpiNWH/"
      }
     ],
     "references": [
-     "IB-1467",
-     "IB-1556"
+     "IB-1467"
     ],
-    "script": "Open on a drawer full of sweatpants.\nCut to the same person wearing Swoveralls.\nShow the 6 pockets in close-up.\nEnd on a simple walk out the door.",
+    "script": "Nobody tells you your sweatpants are not the answer for the new year.\nI am a first-time buyer and I wanted something comfortable for the year ahead.\nI found Swoveralls.\nThey are a sweatpant-overall hybrid with 6 pockets.\nMade of 95% cotton and 5% spandex.\nThey are $79.\nThey are a comfortable alternative to heavier denim or canvas material for all-day comfort, whether lounging at home or out on the town.\nI am wearing the Dark Athletic Grey pair.\nProof needed: real customer feedback on comfort and fit.",
     "size": "9:16 1080x1920",
-    "tests": "Whether a before-and-after swap hook drives first-time clicks.",
-    "visual_direction": "Fast but clean cuts, product-first framing, no classic bib look in the first two seconds."
+    "tests": "Whether a problem-first hook about sweatpants and the new year drives first-time buyers to consider Swoveralls.",
+    "visual_direction": "Single-take talking head, natural light, minimal editing. The person speaks directly to camera in a plain room. No cuts. No classic overalls look (crossed straps, denim-style) in the first two seconds. Show the Swoveralls Dark Athletic Grey product only after the first two seconds, as a simple on-body shot from the waist up."
    },
    {
-    "alt_hook": "Nobody tells you New Year lazy days need pockets.",
-    "angle": "Comfort wear for quiet nights at home.",
+    "alt_hook": "\"I do not need anything for the new year.\" Fine. Here is the answer.",
+    "angle": "A buyer looking for a practical gift for a dad who says he needs nothing.",
     "awareness": "Unaware",
     "clips": [],
-    "cta": "See the pocket layout.",
-    "format": "30 second vertical video",
-    "framing": "self",
-    "hook": "If your January nights are all couch, this pick is for you.",
-    "name": "January Couch Pockets",
+    "cta": "Get Swoveralls for your dad this new year.",
+    "format": "15 second vertical video",
+    "framing": "buyer",
+    "hook": "If your dad says he does not need anything, watch this.",
+    "name": "The Dad Gift Reframe",
     "never": [
-     "Do not make warmth or insulation claims.",
-     "Do not stage a fake reaction."
-    ],
-    "product": "swoveralls-navy",
-    "quote": {
-     "attribution": "Maya G, last month (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-d939957f)",
-     "review_id": "RV-d939957f",
-     "text": "SO HAPPY for this Restock! 🐶 LOVE this pattern so much! Anything with lil animals, but dog momma here and 🤩. The color scheme is fantastic (I really prefer darker Swovies). Keep em coming, please!"
-    },
-    "reference_links": [
-     {
-      "id": "IB-1416",
-      "url": "https://www.instagram.com/p/DefyVMOovVY/"
-     }
-    ],
-    "references": [
-     "IB-1416"
-    ],
-    "script": "Open on a soft-lit living room and a couch.\nShow a phone, remote and snack within reach.\nShow the 6 pockets being used.\nShow Navy as the featured color.\nEnd on the person staying in the same pair.",
-    "size": "9:16 1080x1920",
-    "tests": "Whether a cozy-night scenario attracts first-time buyers.",
-    "visual_direction": "Warm home lighting, slow pacing, product details in close-up, no classic bib look in the first two seconds."
-   },
-   {
-    "alt_hook": "You are dressing for New Year comfort wrong.",
-    "angle": "A personal timeline that frames the product as a new staple.",
-    "awareness": "Cold",
-    "clips": [],
-    "cta": "Start your own timeline.",
-    "format": "30 second vertical video",
-    "framing": "self",
-    "hook": "Nobody tells you your first pair ends the sweatpants search.",
-    "name": "Sweatpants Timeline",
-    "never": [
-     "Do not claim the product is better than sweatpants.",
-     "Do not use a staged testimonial."
+     "Never say Swoveralls are the perfect gift or that dads will love them.",
+     "Never show a staged reaction or a dad opening a gift."
     ],
     "product": "swoveralls-midnight-black",
     "quote": {
-     "attribution": "Lindsey H, last month (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-e6191048)",
-     "review_id": "RV-e6191048",
-     "text": "Love them This fabric is so soft and comfortable. I wore the overalls to work (business casual office), with a sweater over them. It was my most comfortable day at work ever. I want these overalls in every single color."
+     "attribution": "Danielle D, last month (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-fcad8e50)",
+     "review_id": "RV-fcad8e50",
+     "text": "My New Favorite for Winter! These sweaters are so cozyN I put them on and didn't want to take them off."
     },
     "reference_links": [
      {
-      "id": "IB-1525",
-      "url": "https://www.instagram.com/p/DdU-ZzAgnaA/"
+      "id": "IB-0429",
+      "url": "https://www.instagram.com/reel/DZt09TSzoC2/"
      }
     ],
     "references": [
-     "IB-1525"
+     "IB-0429"
     ],
-    "script": "Open on old sweatpants from different years.\nSay the search ended with this pair.\nShow Midnight Black in a simple everyday setting.\nShow the 95% cotton, 5% spandex and 6 pockets as facts.\nEnd on the person keeping the pair on all day.",
-    "size": "9:16 1080x1920",
-    "tests": "Whether a personal timeline hook earns trust from first-time buyers.",
-    "visual_direction": "Documentary feel, natural light, minimal editing, no classic bib look in the first two seconds."
+    "script": "If your dad says he does not need anything, watch this.\nI am buying for my dad this new year.\nHe does not want more stuff.\nSo I got him Swoveralls.\nThey are a sweatpant-overall hybrid with 6 pockets.\nMade of 95% cotton and 5% spandex.\nThey are $79.\nThey are a comfortable alternative to heavier denim or canvas material for all-day comfort, whether lounging at home or out on the town.\nProof needed: a real dad's reaction to receiving Swoveralls.",
+    "size": "4:5 1080x1350",
+    "tests": "Whether a POV hook about a dad who says he needs nothing resonates with buyers looking for a new year gift.",
+    "visual_direction": "Single-take talking head, natural light, minimal editing. The buyer speaks directly to camera, holding the Midnight Black Swoveralls folded in their hands but not showing the classic overalls look (crossed straps, denim-style) in the first two seconds. No cuts. Check with John before commissioning new footage."
    },
    {
-    "alt_hook": "Steal this 15-second New Year sound check.",
-    "angle": "Let product sounds carry the first impression.",
-    "awareness": "Unaware",
+    "alt_hook": "Before and after, on screen: my closet in December, and my closet now.",
+    "angle": "A first-time buyer replacing everyday sweatpants with one pair for the new year.",
+    "awareness": "Warm",
     "clips": [],
-    "cta": "Hear it for yourself.",
-    "format": "15 second vertical video",
+    "cta": "Make the swap. Get your Swoveralls today.",
+    "format": "30 second vertical video",
     "framing": "self",
-    "hook": "Five sounds. One New Year pair. Zero words.",
-    "name": "Sound Check",
+    "hook": "This replaced my sweatpants, because this is the year I stop wearing them everywhere.",
+    "name": "The Sweatpants Swap",
     "never": [
-     "Do not add comfort or quality claims in voiceover.",
-     "Do not use a denim-overalls visual in the first two seconds."
+     "Never say Swoveralls are better than sweatpants or that they will replace all your clothes.",
+     "Never show a messy or unflattering shot of the product."
     ],
-    "product": "swoveralls-dark-athletic-grey",
+    "product": "swoveralls-navy",
     "quote": {
-     "attribution": "Dani M, last month (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-e7334605)",
-     "review_id": "RV-e7334605",
-     "text": "Wonderful winter standard! Love the Bordeaux corduroy Swoveralls! Comfy, warm and a great color for winter!"
+     "attribution": "Shelley C, 9 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-1a2eb5c4)",
+     "review_id": "RV-1a2eb5c4",
+     "text": "** !!SWOVIES FOR PRESIDENT!! ** Swovies are the best uniforms EVER, for both kids AND adults! Classy enough to vamp up with a cute sweater underneath, or just throw on your favorite sweatshirt instead, and \"slouch on the couch\", as our little family likes to call it!"
     },
     "reference_links": [
      {
-      "id": "IB-1431",
-      "url": "https://www.tiktok.com/tag/stopmotioncooking"
+      "id": "IB-1617",
+      "url": "https://www.tiktok.com/@prettypickedd/video/7720141699271478542"
      }
     ],
     "references": [
-     "IB-1431"
+     "IB-1617"
     ],
-    "script": "Show a close-up of fabric unfolding.\nShow a zipper closing.\nShow a pocket snapping shut.\nShow a buckle clicking into place.\nEnd on Dark Athletic Grey being worn.",
+    "script": "This is the year I stop wearing sweatpants everywhere. Here is what I swapped them for.\nI am a first-time buyer and I wanted one pair for the new year.\nI chose Swoveralls in Navy.\nThey are a sweatpant-overall hybrid with 6 pockets.\nMade of 95% cotton and 5% spandex.\nThey are $79.\nThey are a comfortable alternative to heavier denim or canvas material for all-day comfort, whether lounging at home or out on the town.\nProof needed: a real before and after of a first-time buyer's daily wear.",
     "size": "9:16 1080x1920",
-    "tests": "Whether a sound-led video can introduce the product without claims.",
-    "visual_direction": "Stop-motion style, crisp sound design, close-ups only, no classic bib look in the first two seconds."
+    "tests": "Whether a before and after swap format increases first-time purchases among sweatpants wearers.",
+    "visual_direction": "Show a before shot of a pile of sweatpants, then an after shot of the person wearing the Navy Swoveralls. Keep the classic overalls look (crossed straps, denim-style) out of the first two seconds. Use natural light and a simple home setting."
    }
   ],
   "deliverables": [
-   "Six 9:16 1080x1920 vertical videos, one per concept, with the hook, script and CTA as written.",
-   "One alt hook recorded for each concept as a test variant.",
-   "On-screen fact cards for the 95% cotton, 5% spandex blend and 6 pockets.",
-   "Written proof gaps logged for any fit, warmth or size claim not yet supported."
+   "Three videos, one per concept, each in its specified size and length.",
+   "Each concept delivered with its main hook and its alt hook as separate versions to test.",
+   "All on-screen text checked against the rules and the claims gate."
   ],
   "done_when": [
-   "All 6 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
-   "Every concept is delivered at its own size: 9:16 1080x1920",
+   "All 3 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 9:16 1080x1920, 4:5 1080x1350",
    "Nothing is said or shown that a concept's own Never list rules out",
    "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
    "Each video is cut to the length its format names, with the hook in the first two seconds"
   ],
   "donts": [
-   "Do not use an em dash.",
-   "Do not use an exclamation point.",
-   "Do not use the word 'overalls'.",
-   "Do not state any offer, discount, code, free shipping or guarantee.",
-   "Do not describe the product with any quality, benefit, comfort, style, fit, suitability or occasion claim.",
-   "Do not invent prices, claims, results or quotes."
+   "Never use an em dash.",
+   "Never use an exclamation point.",
+   "Never use the word 'overalls'.",
+   "Never state any price, offer, discount, code, free shipping or guarantee other than the $79 price.",
+   "Never make a quality, benefit, comfort, style, fit, suitability or occasion claim beyond the approved claim.",
+   "Never show the classic overalls look (crossed straps, denim-style) in the first two seconds.",
+   "Never use the word 'overalls' or a denim-overalls visual in the first two seconds of video.",
+   "Never copy someone else's content; write the brand's own version."
   ],
   "dos": [
-   "Speak to the person buying for themselves.",
-   "Use only the three product handles and the catalogue facts given.",
-   "State the price as $89 only where it appears in the facts.",
-   "Write the proof gap as 'proof needed: <what>' wherever a proof would belong.",
-   "Keep the first two seconds free of the classic bib look and the banned word."
+   "Use only the product handles provided: swoveralls-dark-athletic-grey, swoveralls-midnight-black, swoveralls-navy.",
+   "State only the catalogue facts: materials 95% cotton and 5% spandex, 6 pockets, price $79.",
+   "Use the approved claim word for word: 'a comfortable alternative to heavier denim or canvas material for all-day comfort, whether lounging at home or out on the town.'",
+   "Write 'proof needed: <what>' where a proof would belong instead of inventing it.",
+   "Keep hooks to 14 words or fewer and follow one of the listed hook formulas.",
+   "Use natural speech with normal apostrophes in contractions.",
+   "For concepts 1 and 2, use a yapper-style, single-take talking head with minimal editing and natural light.",
+   "Check with John before commissioning new footage for concept 2."
   ],
   "framing": {
    "alternatives": [
-    "buyer buying a gift for someone else"
+    "buyer"
    ],
-   "confidence": 0.75,
+   "confidence": 0.8,
    "decision": "self",
-   "who": "The adult buying their first pair for their own everyday wear at the New Year.",
-   "why": "The ask says first-time buyers and the brand's audience material describes people seeking everyday wear for themselves, so the hooks speak to the person deciding for their own wardrobe."
+   "who": "First-time buyers shopping for themselves, plus one concept for a buyer shopping for a dad.",
+   "why": "The ask says 'first-time buyers' and 'New Year comfort push', which points to people buying for themselves; the Father's Day reference idea (IB-0429) supports a buyer-for-dad reading for one concept."
   },
   "held_back": [],
-  "held_claims": [],
-  "key_message": "Swoveralls are a sweatpant and bib hybrid in Dark Athletic Grey, Midnight Black and Navy at $89, with 95% cotton, 5% spandex and 6 pockets.",
+  "held_claims": [
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "Swoveralls are a sweatpant-overall hybrid with 6 pockets, made of 95% cotton and 5% spandex, priced at $79, and they are a comfortable alternative to heavier denim or canvas material for all-day comfo",
+    "where": "key_message",
+    "why": "the ledger says conflicted: a source supports it (page at swoveralls.com and 1 more), but every supporting source may ha; checked against the store's own catalogue: the store's own catalogue does not "
+   }
+  ],
+  "key_message": "[claim held for the owner: this line named a claim that is not cleared yet]",
   "kind": "video",
-  "notes_for_creators": "Concepts 1 and 2 are yapper-style, single-take talking head, minimal editing, natural light. Check with John before commissioning new footage for Concept 2. No product claim is approved for this brief, so carry each idea with the viewer's problem and the moment, and write 'proof needed: <what>' where a proof would belong. Keep the first two seconds clear of the classic bib look and the banned word.",
-  "objective": "Introduce Swoveralls to first-time buyers at the New Year with concepts that carry the viewer's own moment and problem, using only catalogue facts and the price, and flagging every proof gap instead of filling it.",
+  "notes_for_creators": "These concepts speak to first-time buyers (self) and to a buyer shopping for a dad. Keep the tone conversational and plain. Do not add any claim beyond the catalogue facts and the one approved claim. Where a proof would belong, write 'proof needed: <what>' and do not invent it. Concepts 1 and 2 must be single-take talking heads with no cuts. Check with John before commissioning new footage for concept 2.",
+  "objective": "Drive first-time purchases of Swoveralls during the New Year by addressing the buyer's problem of finding comfortable, practical clothing for the year ahead, using the reference mechanisms and stating only catalogue facts.",
   "offer": "",
   "offer_placement": "",
   "seo": {
@@ -275,19 +202,12 @@
    ],
    "title": "Father's Day Gift: Comfy Bib Overalls for Dad"
   },
-  "title": "New Year Comfort Push for First-Time Buyers",
-  "tone": "Conversational, warm and direct, plain language, no filler words."
+  "title": "New Year Comfort for First-Time Buyers",
+  "tone": "Conversational, warm, direct, plain."
  },
- "created": "2026-12-25T03:19:50Z",
- "id": "BR-0011",
+ "created": "2026-12-29T14:23:23Z",
+ "id": "BR-0012",
  "status": "needs review",
- "title": "New Year Comfort Push for First-Time Buyers",
- "violations": [
-  {
-   "message": "BLOCKED: \"Swoveralls are a sweatpant and bib hybrid in Dark Athletic Grey, Midnight Black and Navy at $89, with 95% cotton, 5% spa\": the ledger says conflicted: a source supports it (page at swoveralls.com and 1 more), but every supporting source may have a reason to exaggerate this claim: only the owner can verify it (open the source, then Decision = verified)",
-   "rule": "claims-gate",
-   "severity": "error",
-   "where": "key_message"
-  }
- ]
+ "title": "New Year Comfort for First-Time Buyers",
+ "violations": []
 }

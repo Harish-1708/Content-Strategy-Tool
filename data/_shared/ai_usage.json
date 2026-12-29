@@ -22130,7 +22130,7 @@
      },
      "story_extract_json": {
       "cost_usd": 0.0,
-      "requests": 1,
+      "requests": 2,
       "tokens": 12696
      },
      "voice_analyze_json": {
@@ -22142,22 +22142,22 @@
     "by_model": {
      "bazaarlink/auto:free": {
       "cost_usd": 0.0,
-      "requests": 10,
+      "requests": 11,
       "tokens_in": 11504,
       "tokens_out": 8371
      }
     },
     "cost_usd": 0.0,
-    "failures": 5,
+    "failures": 6,
     "lane_failures": {
      "canary": 0,
      "conflict_check_json": 1,
      "inspiration_json": 3,
-     "story_extract_json": 0,
+     "story_extract_json": 1,
      "voice_analyze_json": 1
     },
     "latency_ms": 93587,
-    "requests": 10,
+    "requests": 11,
     "tokens_in": 11504,
     "tokens_out": 8371
    },
@@ -22189,6 +22189,11 @@
    },
    "cloudflare": {
     "by_lane": {
+     "brief_json": {
+      "cost_usd": 0.0,
+      "requests": 1,
+      "tokens": 13600
+     },
      "canary": {
       "cost_usd": 0.0,
       "requests": 2,
@@ -22198,20 +22203,21 @@
     "by_model": {
      "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "cost_usd": 0.0,
-      "requests": 2,
-      "tokens_in": 42,
-      "tokens_out": 2
+      "requests": 3,
+      "tokens_in": 12902,
+      "tokens_out": 742
      }
     },
     "cost_usd": 0.0,
     "failures": 1,
     "lane_failures": {
+     "brief_json": 0,
      "canary": 1
     },
-    "latency_ms": 319,
-    "requests": 2,
-    "tokens_in": 42,
-    "tokens_out": 2
+    "latency_ms": 24961,
+    "requests": 3,
+    "tokens_in": 12902,
+    "tokens_out": 742
    },
    "google": {
     "by_lane": {
@@ -22316,13 +22322,23 @@
      },
      "conflict_check_json": {
       "cost_usd": 0.0,
-      "requests": 2,
-      "tokens": 9353
+      "requests": 7,
+      "tokens": 23797
      },
      "inspiration_json": {
       "cost_usd": 0.0,
       "requests": 72,
       "tokens": 52300
+     },
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 26219
+     },
+     "story_review_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 9846
      },
      "voice_analyze_json": {
       "cost_usd": 0.0,
@@ -22333,29 +22349,31 @@
     "by_model": {
      "kilo-auto/free": {
       "cost_usd": 0.0,
-      "requests": 61,
-      "tokens_in": 11606,
-      "tokens_out": 41310
+      "requests": 66,
+      "tokens_in": 15496,
+      "tokens_out": 51291
      },
      "nvidia/nemotron-3.5-super-vl:free": {
       "cost_usd": 0.0,
-      "requests": 22,
-      "tokens_in": 3202,
-      "tokens_out": 6288
+      "requests": 30,
+      "tokens_in": 24889,
+      "tokens_out": 21239
      }
     },
     "cost_usd": 0.0,
-    "failures": 36,
+    "failures": 38,
     "lane_failures": {
      "canary": 0,
-     "conflict_check_json": 0,
+     "conflict_check_json": 1,
      "inspiration_json": 32,
+     "story_extract_json": 1,
+     "story_review_json": 0,
      "voice_analyze_json": 4
     },
-    "latency_ms": 1171858,
-    "requests": 83,
-    "tokens_in": 14808,
-    "tokens_out": 47598
+    "latency_ms": 1493304,
+    "requests": 96,
+    "tokens_in": 40385,
+    "tokens_out": 72530
    },
    "mistral": {
     "by_lane": {
@@ -22678,8 +22696,8 @@
      },
      "story_extract_json": {
       "cost_usd": 0.0,
-      "requests": 1,
-      "tokens": 4262
+      "requests": 2,
+      "tokens": 8561
      },
      "story_review_json": {
       "cost_usd": 0.0,
@@ -22695,9 +22713,9 @@
     "by_model": {
      "requesty/google/gemma-4-31b-it": {
       "cost_usd": 0.0,
-      "requests": 14,
-      "tokens_in": 7082,
-      "tokens_out": 8476
+      "requests": 15,
+      "tokens_in": 9420,
+      "tokens_out": 10437
      }
     },
     "cost_usd": 0.0,
@@ -22710,10 +22728,10 @@
      "story_review_json": 0,
      "voice_analyze_json": 1
     },
-    "latency_ms": 241179,
-    "requests": 14,
-    "tokens_in": 7082,
-    "tokens_out": 8476
+    "latency_ms": 299628,
+    "requests": 15,
+    "tokens_in": 9420,
+    "tokens_out": 10437
    },
    "siliconflow": {
     "by_lane": {

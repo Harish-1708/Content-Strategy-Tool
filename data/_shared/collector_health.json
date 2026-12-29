@@ -3776,7 +3776,7 @@
   },
   "ai:bazaarlink|gateway": {
    "acceptance": null,
-   "consecutive_failures": 2,
+   "consecutive_failures": 3,
    "consecutive_successes": 0,
    "history": [
     {
@@ -5136,10 +5136,17 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-29T14:19:39Z",
+     "code": "TIMEOUT",
+     "items": 0,
+     "ms": 0,
+     "ok": false
     }
    ],
    "last_error": {
-    "at": "2026-12-29T13:32:21Z",
+    "at": "2026-12-29T14:19:39Z",
     "code": "TIMEOUT",
     "message": "the gateway could not be reached: timed out"
    },
@@ -5802,15 +5809,8 @@
   "ai:cloudflare|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 43,
+   "consecutive_successes": 44,
    "history": [
-    {
-     "at": "2026-12-24T14:27:45Z",
-     "code": "",
-     "items": 1,
-     "ms": 643,
-     "ok": true
-    },
     {
      "at": "2026-12-24T14:27:45Z",
      "code": "",
@@ -7203,6 +7203,13 @@
      "items": 1,
      "ms": 3617,
      "ok": true
+    },
+    {
+     "at": "2026-12-29T14:23:33Z",
+     "code": "",
+     "items": 1,
+     "ms": 24642,
+     "ok": true
     }
    ],
    "last_error": {
@@ -7210,7 +7217,7 @@
     "code": "RATE_LIMITED",
     "message": "2 keys are paused by provider free limits, and the first comes back in under a minute. Add keys from more providers in Keys. This request pinned model '@cf/meta/llama-3.3-70b-instruct-fp8-fast'; use \"auto\" to allow other models."
    },
-   "last_success": "2026-12-28T13:14:34Z",
+   "last_success": "2026-12-29T14:23:33Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:cloudflare",
@@ -14824,100 +14831,9 @@
   },
   "ai:kilo|gateway": {
    "acceptance": null,
-   "consecutive_failures": 16,
-   "consecutive_successes": 0,
+   "consecutive_failures": 0,
+   "consecutive_successes": 2,
    "history": [
-    {
-     "at": "2026-12-25T11:27:04Z",
-     "code": "",
-     "items": 1,
-     "ms": 4371,
-     "ok": true
-    },
-    {
-     "at": "2026-12-25T11:27:04Z",
-     "code": "",
-     "items": 1,
-     "ms": 4511,
-     "ok": true
-    },
-    {
-     "at": "2026-12-25T11:27:04Z",
-     "code": "",
-     "items": 1,
-     "ms": 5253,
-     "ok": true
-    },
-    {
-     "at": "2026-12-25T11:27:04Z",
-     "code": "",
-     "items": 1,
-     "ms": 5407,
-     "ok": true
-    },
-    {
-     "at": "2026-12-25T11:27:10Z",
-     "code": "",
-     "items": 1,
-     "ms": 4308,
-     "ok": true
-    },
-    {
-     "at": "2026-12-25T11:27:10Z",
-     "code": "",
-     "items": 1,
-     "ms": 4793,
-     "ok": true
-    },
-    {
-     "at": "2026-12-25T11:27:10Z",
-     "code": "",
-     "items": 1,
-     "ms": 4882,
-     "ok": true
-    },
-    {
-     "at": "2026-12-25T11:27:10Z",
-     "code": "",
-     "items": 1,
-     "ms": 5365,
-     "ok": true
-    },
-    {
-     "at": "2026-12-25T11:27:15Z",
-     "code": "",
-     "items": 1,
-     "ms": 8701,
-     "ok": true
-    },
-    {
-     "at": "2026-12-25T11:27:15Z",
-     "code": "",
-     "items": 1,
-     "ms": 9127,
-     "ok": true
-    },
-    {
-     "at": "2026-12-25T11:27:15Z",
-     "code": "",
-     "items": 1,
-     "ms": 15954,
-     "ok": true
-    },
-    {
-     "at": "2026-12-25T11:27:15Z",
-     "code": "",
-     "items": 1,
-     "ms": 19235,
-     "ok": true
-    },
-    {
-     "at": "2026-12-25T11:27:34Z",
-     "code": "",
-     "items": 1,
-     "ms": 13724,
-     "ok": true
-    },
     {
      "at": "2026-12-25T11:27:34Z",
      "code": "",
@@ -16226,18 +16142,109 @@
      "items": 0,
      "ms": 0,
      "ok": false
+    },
+    {
+     "at": "2026-12-29T14:14:26Z",
+     "code": "",
+     "items": 1,
+     "ms": 48199,
+     "ok": true
+    },
+    {
+     "at": "2026-12-29T14:15:15Z",
+     "code": "",
+     "items": 1,
+     "ms": 13742,
+     "ok": true
+    },
+    {
+     "at": "2026-12-29T14:15:28Z",
+     "code": "",
+     "items": 1,
+     "ms": 18256,
+     "ok": true
+    },
+    {
+     "at": "2026-12-29T14:15:47Z",
+     "code": "",
+     "items": 1,
+     "ms": 54861,
+     "ok": true
+    },
+    {
+     "at": "2026-12-29T14:16:42Z",
+     "code": "",
+     "items": 1,
+     "ms": 8341,
+     "ok": true
+    },
+    {
+     "at": "2026-12-29T14:16:50Z",
+     "code": "",
+     "items": 1,
+     "ms": 39257,
+     "ok": true
+    },
+    {
+     "at": "2026-12-29T14:17:30Z",
+     "code": "",
+     "items": 1,
+     "ms": 42657,
+     "ok": true
+    },
+    {
+     "at": "2026-12-29T14:18:13Z",
+     "code": "",
+     "items": 1,
+     "ms": 11603,
+     "ok": true
+    },
+    {
+     "at": "2026-12-29T14:18:24Z",
+     "code": "UPSTREAM_BROKEN",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-29T14:18:24Z",
+     "code": "",
+     "items": 1,
+     "ms": 14641,
+     "ok": true
+    },
+    {
+     "at": "2026-12-29T14:19:39Z",
+     "code": "RATE_LIMITED",
+     "items": 0,
+     "ms": 0,
+     "ok": false
+    },
+    {
+     "at": "2026-12-29T14:22:08Z",
+     "code": "",
+     "items": 1,
+     "ms": 16459,
+     "ok": true
+    },
+    {
+     "at": "2026-12-29T14:22:24Z",
+     "code": "",
+     "items": 1,
+     "ms": 53430,
+     "ok": true
     }
    ],
    "last_error": {
-    "at": "2026-12-29T13:30:18Z",
-    "code": "UPSTREAM_BROKEN",
-    "message": "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: kilo/nvidia/nemotron-3.5-super-vl:free key1: timeout. Last error: The operation was aborted (kilo, chat, 60s). F"
+    "at": "2026-12-29T14:19:39Z",
+    "code": "RATE_LIMITED",
+    "message": "1 key is paused by provider free limits and comes back in about 1 minute. Add keys from more providers in Keys."
    },
-   "last_success": "2026-12-29T13:21:57Z",
+   "last_success": "2026-12-29T14:22:24Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:kilo",
-   "state": "degraded"
+   "state": "healthy"
   },
   "ai:kilo|model:kilo-auto/free": {
    "acceptance": null,
@@ -23026,15 +23033,8 @@
   "ai:requesty|gateway": {
    "acceptance": null,
    "consecutive_failures": 0,
-   "consecutive_successes": 1,
+   "consecutive_successes": 2,
    "history": [
-    {
-     "at": "2026-12-13T11:55:26Z",
-     "code": "",
-     "items": 1,
-     "ms": 85637,
-     "ok": true
-    },
     {
      "at": "2026-12-13T11:57:02Z",
      "code": "",
@@ -24427,6 +24427,13 @@
      "items": 1,
      "ms": 58603,
      "ok": true
+    },
+    {
+     "at": "2026-12-29T14:19:39Z",
+     "code": "",
+     "items": 1,
+     "ms": 58449,
+     "ok": true
     }
    ],
    "last_error": {
@@ -24434,11 +24441,11 @@
     "code": "RATE_LIMITED",
     "message": "All credentials for model google/gemma-4-31b-it are cooling down"
    },
-   "last_success": "2026-12-29T13:32:21Z",
+   "last_success": "2026-12-29T14:19:39Z",
    "pause": null,
    "route": "gateway",
    "source": "ai:requesty",
-   "state": "degraded"
+   "state": "healthy"
   },
   "ai:siliconflow|gateway": {
    "acceptance": null,
