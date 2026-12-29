@@ -2615,7 +2615,7 @@
      "title": "Black / S-M"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": null,
      "id": 39369896656977,
      "options": [
@@ -2900,7 +2900,7 @@
      "title": "Mauve / Small/Medium"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 50751974342942,
      "options": [
