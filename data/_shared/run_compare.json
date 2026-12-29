@@ -435,5 +435,40 @@
     ]
    }
   }
+ },
+ {
+  "workflow": "inspiration",
+  "scope": "all",
+  "key": "2026-12-29T13:13:41Z",
+  "day": "2026-12-29",
+  "metrics": {
+   "kept": {
+    "taken": 48,
+    "kept": 0,
+    "examples": []
+   }
+  }
+ },
+ {
+  "workflow": "collect",
+  "scope": "all",
+  "key": "2026-12-29T11:06:16Z",
+  "day": "2026-12-29",
+  "metrics": {
+   "primary": {
+    "taken": 100,
+    "kept": 12,
+    "examples": [
+     "duderobe: My WFH wardrobe really saving me from myself late…",
+     "swoveralls: the sendiya set in dark coffee… sorry about the…",
+     "defi_snacks: Best healthy snack. Or best healthy snack I ma…"
+    ]
+   },
+   "ai": {
+    "taken": 0,
+    "kept": 0,
+    "examples": []
+   }
+  }
  }
 ]

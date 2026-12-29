@@ -1,5 +1,12 @@
 {
  "angle_stats": {
+  "3 pm winter slump solved in 5 seconds with a defi bite": {
+   "angle": "3‑pm winter slump solved in 5 seconds with a DEFI bite",
+   "gathered": 131,
+   "kept": 0,
+   "last_run": "2026-12-29",
+   "runs": 1
+  },
   "30 second study break grab a defi bite to boost focus and reset the brain": {
    "angle": "30‑second study break: grab a DEFI bite to boost focus and reset the brain",
    "gathered": 36,
@@ -96,6 +103,20 @@
    "gathered": 30,
    "kept": 0,
    "last_run": "2026-12-24",
+   "runs": 1
+  },
+  "cozy couch upgrade duderobe drapes over you like a warm hug": {
+   "angle": "Cozy couch upgrade: DudeRobe drapes over you like a warm hug",
+   "gathered": 35,
+   "kept": 0,
+   "last_run": "2026-12-29",
+   "runs": 1
+  },
+  "create your 2027 fitness snack combo viewers vote their perfect defi mix": {
+   "angle": "Create your 2027 fitness snack combo – viewers vote their perfect DEFI mix",
+   "gathered": 40,
+   "kept": 0,
+   "last_run": "2026-12-29",
    "runs": 1
   },
   "crowd designed packaging contest fans submit artwork for limited edition defi wrapper": {
@@ -245,6 +266,20 @@
    "last_run": "2026-12-22",
    "runs": 1
   },
+  "grandma s secret defi bites hidden in holiday cookies nostalgic montage": {
+   "angle": "Grandma’s secret: DEFI bites hidden in holiday cookies – nostalgic montage",
+   "gathered": 39,
+   "kept": 0,
+   "last_run": "2026-12-29",
+   "runs": 1
+  },
+  "hiring chief crunch officer interview style ad for defi bites": {
+   "angle": "Hiring: Chief Crunch Officer – interview‑style ad for DEFI bites",
+   "gathered": 37,
+   "kept": 0,
+   "last_run": "2026-12-29",
+   "runs": 1
+  },
   "holiday travel snack pack hack fit a custom defi box into your carry on for stress free tr": {
    "angle": "Holiday travel snack pack hack: fit a custom DEFI box into your carry‑on for stress‑free trips",
    "gathered": 38,
@@ -383,6 +418,13 @@
    "gathered": 36,
    "kept": 0,
    "last_run": "2026-12-23",
+   "runs": 1
+  },
+  "pop and crunch defi bite syncs with bubble wrap pop in asmr split screen": {
+   "angle": "Pop‑and‑crunch: DEFI bite syncs with bubble‑wrap pop in ASMR split‑screen",
+   "gathered": 40,
+   "kept": 0,
+   "last_run": "2026-12-29",
    "runs": 1
   },
   "post shower comparison duderobe versus towel timed dry off and comfort reaction": {
@@ -631,7 +673,7 @@
    "runs": 1
   }
  },
- "derived_at": "2026-12-28",
+ "derived_at": "2026-12-29",
  "refresh_days": 7,
  "runs": [
   {
@@ -798,6 +840,17 @@
     "Wistful and carefree: a slow, quiet winter afternoon with a snack and no schedule — a serene lifestyle moment the bank l"
    ],
    "at": "2026-12-28"
+  },
+  {
+   "angles": [
+    "3‑pm winter slump solved in 5 seconds with a DEFI bite",
+    "Create your 2027 fitness snack combo – viewers vote their perfect DEFI mix",
+    "Hiring: Chief Crunch Officer – interview‑style ad for DEFI bites",
+    "Pop‑and‑crunch: DEFI bite syncs with bubble‑wrap pop in ASMR split‑screen",
+    "Grandma’s secret: DEFI bites hidden in holiday cookies – nostalgic montage",
+    "Cozy couch upgrade: DudeRobe drapes over you like a warm hug"
+   ],
+   "at": "2026-12-29"
   }
  ]
 }
