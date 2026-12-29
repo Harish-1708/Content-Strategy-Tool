@@ -1682,6 +1682,7 @@ providers:
       approved: true
       capabilities:
       - text
+      - vision          # ANSWERS I4 (Pool retest #18): a vision-language model by its own name; the picture job may now measure it, and the retest decides
       note: 'approved 2026-11-14 as a CANDIDATE: listed in Kilo''s own model list (473 models) in the catalog run of 2026-11-14. Not in the pinned gateway''s catalogue, so the gateway''s add-model call adds it. It has NOT answered live yet; the next live check decides, and a model that is gone rests alone while its provider keeps working'
   pollinations:
     label: "Pollinations"
