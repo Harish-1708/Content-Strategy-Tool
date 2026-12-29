@@ -44,11 +44,13 @@ _ACCOUNT_NAME = (
     re.compile(r'"aymh_user_fields"\s*:\s*\{[^{}]{0,3000}?"(?:name|username)"\s*:\s*"(?P<n>[^"\\]{2,80})"'),
     re.compile(r'aria-label="Continue as (?P<n>[^"<>]{2,80})"'),
     re.compile(r'aria-label="Continue (?P<n>[A-Za-z0-9._]{2,40})"'),
+    re.compile(r'aria-label="Continue (?!(?:as|with|to|using|reading|anyway)\b)(?P<n>[^"<>]{2,80})"', re.I),     # ANSWERS I REVIEW: a saved Facebook profile is a full name WITH spaces ("Continue Jane Doe")
     re.compile(r'>\s*Continue as (?P<n>[^<>]{2,80}?)\s*<'),
     re.compile(r'"viewer"\s*:\s*\{[^{}]{0,2000}?"username"\s*:\s*"(?P<n>[^"\\]{2,80})"'),
     re.compile(r'"(?:logged_in_user|current_user|viewer_user)"\s*:\s*\{[^{}]{0,2000}?"(?:username|full_name)"\s*:\s*"(?P<n>[^"\\]{2,80})"'),
 )
 _NOT_A_NAME = {"with", "to", "using", "reading", "as", "guest", "anyway", "null", "undefined", "false", "true", "instagram", "facebook", "tiktok", "google"}
+_SAVED_PROFILE_PAGE = re.compile(r"Use another profile", re.I)           # ANSWERS I CHECK (29 Dec 2026): Meta's saved-profile page always shows its saved account; if no name on it is recognised, it cannot be blurred, so it is not uploaded
 PICTURE_DEFAULTS = {"redact_account_names": True, "mask_account_in_pictures": True, "leave_out_unmasked_account_pictures": True}          # ANSWERS-14 follow-up: owner switches, all ON (browser.yaml debug_scrub:)
 _BEARER = re.compile(r'(?i)\b(bearer|basic)\s+[A-Za-z0-9._~+/=-]{12,}')
 _JWT = re.compile(r'\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{6,}')
@@ -202,6 +204,7 @@ def scrub_tree(root, environ=None, out=print, settings_path="browser.yaml"):
     left, left_pics = [], []
     files = sorted(p for p in root.rglob("*") if p.is_file())
     shows_account = set()                                                                        # pages (path without suffix) that show the account, read BEFORE they are scrubbed
+    unnamed_profile_pages = set()                                                                # ANSWERS I CHECK: saved-profile pages on which no account name was recognised (the name may be one no pattern knows)
     texts = {}
     for path in files:
         if path.suffix.lower() in MEDIA:
@@ -213,9 +216,19 @@ def scrub_tree(root, environ=None, out=print, settings_path="browser.yaml"):
             continue
         if path.suffix.lower() in (".html", ".htm") and account_names(texts[path], environ):
             shows_account.add(path.with_suffix(""))
+        elif path.suffix.lower() in (".html", ".htm") and _SAVED_PROFILE_PAGE.search(texts[path]):
+            unnamed_profile_pages.add(path.with_suffix(""))
     for path in files:
         if path.suffix.lower() in MEDIA:
             stem = path.with_suffix("")
+            if stem in unnamed_profile_pages and path.suffix.lower() not in (".mp3", ".wav", ".m4a", ".ogg"):          # ANSWERS I CHECK: never kept, whatever the switch says: nothing on it could be blurred
+                try:
+                    path.unlink()
+                except OSError:
+                    pass
+                counts["account_pictures_left_out"] += 1
+                left_pics.append(str(path.relative_to(root)) + " (a saved-profile page whose account name was not recognised, so it could not be blurred)")
+                continue
             if stem in shows_account and path.suffix.lower() not in (".mp3", ".wav", ".m4a", ".ogg"):
                 rep = _mask_report(stem.parent / (stem.name + ".mask.json"))
                 if rep.get("masking") == "on" and int(rep.get("masked_elements") or 0) > 0 and int(rep.get("still_visible") or 0) == 0:          # ANSWERS H16: and nothing found left uncovered
@@ -234,13 +247,15 @@ def scrub_tree(root, environ=None, out=print, settings_path="browser.yaml"):
             continue
         counts["files"] += 1
         text = texts.get(path)
+        if path.with_suffix("") in unnamed_profile_pages and path.suffix.lower() in (".html", ".htm"):          # ANSWERS I CHECK: its text may hold the unrecognised name, so the page sample is left out too
+            text = None
         if text is None:
             try:
                 path.unlink()
             except OSError:
                 pass
             counts["left_out"] += 1
-            left.append(str(path.relative_to(root)))
+            left.append(str(path.relative_to(root)) + (" (a saved-profile page whose account name was not recognised)" if path.with_suffix("") in unnamed_profile_pages else ""))
             continue
         clean = scrub_text(text, environ=environ, counts=counts, values=vals, settings=sets)
         if clean != text:
@@ -251,7 +266,7 @@ def scrub_tree(root, environ=None, out=print, settings_path="browser.yaml"):
         f"{counts.get('secret_values', 0)} value(s) of this run's own secrets ({len(vals)} secret value(s) known, by name only) replaced; "
         f"{counts['pictures_kept']} picture/video file(s) kept ({counts['pictures_masked']} of a page that showed the account, with its name and picture blurred before it was taken; a picture cannot be scrubbed as text)"
         + (f"; {counts['account_pictures_left_out']} picture(s) of a page that showed the account and were NOT masked, LEFT OUT (browser.yaml debug_scrub.leave_out_unmasked_account_pictures): {', '.join(left_pics[:10])}" if left_pics else "")
-        + (f"; LEFT OUT of the artifact (not readable as text, so not checkable): {', '.join(left[:10])}" if left else ""))
+        + (f"; LEFT OUT of the artifact (not readable as text, so not checkable, or a page that could show an unrecognised account name): {', '.join(left[:10])}" if left else ""))
     return counts
 
 

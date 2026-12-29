@@ -9,7 +9,6 @@ What it does, in plain words:
 
 No search-volume or ranking number is ever used: none is measured (Search Console and GA4 are not connected).
 """
-import json
 import re
 from collections import Counter
 
@@ -112,5 +111,3 @@ def stamp_brief(brief, info):
     return brief
 
 
-def dumps(info):
-    return json.dumps(info, sort_keys=True)

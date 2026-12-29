@@ -153,9 +153,6 @@ def read_site(domain, http=None, now=""):
     return out
 
 
-def _numbers(text, pattern):
-    return {re.sub(r"[^\d.]", "", m) for m in re.findall(pattern, str(text or ""))}
-
 
 _STOP = {"a", "an", "the", "on", "your", "all", "any", "of", "to", "and", "or", "for", "off", "when", "you", "our", "this", "that", "is", "are", "at", "in", "from", "orders", "order", "items", "item", "sitewide", "everything", "storewide", "site", "wide", "entire", "store"}
 _CONDITION_WORDS = {"with", "over", "above", "minimum", "min", "spend", "spending", "first", "new", "customers", "customer", "code", "subscribers", "subscriber", "members", "member", "email", "newsletter", "select", "selected", "some", "bundle", "bundles", "only", "if", "when", "buy", "plus", "more", "least", "than", "under", "below", "excludes", "except", "exclusions"}

@@ -18,6 +18,23 @@ FEATURE_TRACES = {                                                              
     "gap_matrix": ("{brand}/extras/decisions_cache.json", "the owner's Use/Skip read from the Sheet"),
     "method_rollup": ("{brand}/extras/decisions_cache.json", "the Decision column the Methods tab counts"),
     "inspiration": ("_shared/inspiration.json", "the references judged and kept"),
+    # ANSWERS I12 (29 Dec 2026: the 10 'untraced' modules all have a live caller; their real data files were not the ones the audit looked for): the file each one's live run really leaves in data/
+    "collectors": ("_shared/collector_health.json", "every Collect read's route health (Collect writes it through the store, so the audit could not see it from collectors.py)"),
+    "voice": ("{brand}/extras/voice.json", "the brand's kept audience voice (written through the store's helper)"),
+}
+REPO_TRACES = {                                                                     # ANSWERS I12: module -> (trace file in the REPOSITORY, not under data/, what a live run writes there)
+    "formulas": ("contentintel/data/formulas/VERSION.json", "which commit each formula file came from (Creative intelligence commits it)"),
+}
+ELSEWHERE_NAMES = {                                                                 # ANSWERS I12: files a module writes that never go to data/ BY DESIGN: their trace is the run's artifact or a temporary folder, so they are not counted as missing in data/
+    "read-log.jsonl": "the run's debug artifact (debug/<site>/read-log.jsonl; both debug files of 28 Dec hold one)",
+    "engine-proof.json": "the Stage tools engine-proof-debug artifact",
+    "-network.json": "the Collect recon debug folder",
+    "-page-data.json": "the Collect recon debug folder",
+    "-props.json": "the rendered storyboard artifact (out/storyboard/, Batch 3 tools)",
+    "-remotion-credits.json": "the rendered storyboard artifact (out/storyboard/, Batch 3 tools)",
+    "-credits.json": "the rendered storyboard artifact (out/storyboard/, Batch 3 tools)",
+    "plan.json": "a temporary folder deleted when the last30days read ends",
+    "audio_minutes.json": "data/_shared, but only after a call to Groq Whisper; Cloudflare Whisper is first in the measured order, so no file until Groq is needed",
 }
 
 
@@ -706,7 +723,28 @@ def _walk_live(scope, live_scope, exclude=None):
     return out
 
 
+def _elsewhere(fn):
+    """ANSWERS I12: True for a file name that is written outside data/ by design (ELSEWHERE_NAMES)."""
+    return fn in ELSEWHERE_NAMES
+
+
+def elsewhere_writers(rows):
+    """ANSWERS I12: {module: [where...]} for the modules whose only written files go outside data/ by design (their trace is an artifact or a temporary folder)."""
+    out = {}
+    for r in rows:
+        name = r[0]
+        raw = _derived_trace_names_all(name)
+        if raw and not (raw - set(ELSEWHERE_NAMES)) and name not in FEATURE_TRACES and name not in REPO_TRACES:
+            out[name] = sorted({ELSEWHERE_NAMES[f] for f in raw})
+    return out
+
+
 def _derived_trace_names(name):
+    """The data files a module writes that a live run leaves in data/ (ANSWERS I12: files written elsewhere by design are left out; see ELSEWHERE_NAMES)."""
+    return {fn for fn in _derived_trace_names_all(name) if not _elsewhere(fn)}
+
+
+def _derived_trace_names_all(name):
     """FOLLOW-UP 72 item 18 / 73 item 18: REAL WRITER ATTRIBUTION BY THE ACTUAL WRITE. A module is the writer of a .json/.jsonl file only when a call that WRITES (write_text, dump, open for writing, a save/write helper) is AIMED at that file name: the name is quoted in the write call itself, or in a module-level name or a local variable the call uses. A file name that merely sits in the same function as some write (a read of one file next to the write of another) is not attributed."""
     import ast
     path = PKG.joinpath(*name.split(".")).with_suffix(".py")
@@ -830,9 +868,23 @@ def trace_status(name, data_dir=None, now=None, max_age_days=None):
     names |= _derived_trace_names(name)
     cands = []
     for fn in names:
-        for f in data.rglob(fn):
+        for f in data.rglob(("*" + fn) if fn[:1] in "-_" else fn):                     # ANSWERS I12: a name built at run time ("<stem>_history.jsonl") is matched by its fixed end, not as a whole name
             if f.is_file() and f.stat().st_size >= 3 and _trace_path_ok(f, data):
                 cands.append(f)
+    if name in REPO_TRACES:                                                                     # ANSWERS I12: a trace the module keeps in the repository itself (not under data/)
+        f = ROOT / REPO_TRACES[name][0]
+        if f.is_file() and f.stat().st_size >= 3:
+            n, why = _trace_schema(f)
+            if not n:
+                return "INVALID", f"{REPO_TRACES[name][0]}: {why}", None
+            import datetime as _dt
+            mt = _dt.datetime.fromtimestamp(f.stat().st_mtime, _dt.timezone.utc)
+            row = (REPO_TRACES[name][0], mt.strftime("%Y-%m-%d %H:%MZ"), n)
+            if now + dt.timedelta(minutes=10) < mt:
+                return "INVALID", f"{row[0]} is dated in the future ({row[1]}): its age cannot be trusted", None
+            if max_age < (now - mt).days:
+                return "STALE", f"{row[0]} was last written {(now - mt).days} day(s) ago (older than {max_age})", row
+            return "TRACED", "", row
     if not cands:
         return "NONE", "no file of the expected name at an accepted path", None
     cands.sort(key=lambda f: f.stat().st_mtime, reverse=True)
@@ -857,14 +909,14 @@ def trace_content(name, data_dir=None, now=None):
 
 def trace_counts(rows, data_dir=None):
     """FOLLOW-UP 72 item 18: (traced, untraced, measured). `measured` is False when this checkout has no data/ folder: then nothing can be said about traces (NOT MEASURED), and it is never read as 'all traced'."""
-    claimed = [r[0] for r in rows if r[0] in FEATURE_TRACES or _derived_trace_names(r[0])]
+    claimed = [r[0] for r in rows if r[0] in FEATURE_TRACES or r[0] in REPO_TRACES or _derived_trace_names(r[0])]
     traced = [n for n in claimed if trace_content(n, data_dir)]
     return traced, [n for n in claimed if n not in traced], (Path(data_dir or ROOT / "data")).is_dir()
 
 
 def trace_summary(rows, data_dir=None):
     """One line: how many modules that WRITE a data file have a real trace (content, not only a file date) in data/, and which have none yet. Read-only."""
-    claimed = [r[0] for r in rows if r[0] in FEATURE_TRACES or _derived_trace_names(r[0])]
+    claimed = [r[0] for r in rows if r[0] in FEATURE_TRACES or r[0] in REPO_TRACES or _derived_trace_names(r[0])]
     traced = [n for n in claimed if trace_content(n, data_dir)]
     untraced = [n for n in claimed if n not in traced]
     kinds = {}
@@ -873,7 +925,8 @@ def trace_summary(rows, data_dir=None):
         kinds.setdefault(k, []).append(n)
     detail = "; ".join(f"{k}: {', '.join(v[:12])}" for k, v in sorted(kinds.items()) if k in ("STALE", "INVALID"))
     return (f"wiring audit (live traces: path, schema and freshness proved, content counted): {len(traced)} traced, {len(untraced)} untraced of {len(claimed)} module(s) that write a data file ({len(FEATURE_TRACES)} registered explicitly, the rest registered from their own source); "
-            f"untraced: {', '.join(untraced[:40]) or 'none'}" + (f" [{detail}]" if detail else "") + (" (no data/ folder in this checkout: the live runs supply the traces)" if not (Path(data_dir or ROOT / 'data')).is_dir() else ""))
+            f"untraced: {', '.join(untraced[:40]) or 'none'}" + (f" [{detail}]" if detail else "")
+            + ("; written outside data/ by design (not counted): " + "; ".join(f"{m} ({', '.join(w)})" for m, w in sorted(elsewhere_writers(rows).items())) if elsewhere_writers(rows) else "") + (" (no data/ folder in this checkout: the live runs supply the traces)" if not (Path(data_dir or ROOT / 'data')).is_dir() else ""))
 
 
 def audit(data_dir=None):

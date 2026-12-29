@@ -287,6 +287,7 @@ PROOF_ROUTE = "rendered page, stored cookies"
 EVIDENCE_DEFAULTS = {"fetched_with": "", "status": None, "landed": "", "title": "", "logged_in_found": [], "logged_in_missing": [], "logged_in_text_found": [], "logged_in_text_missing": [], "visible_text_available": False,
                      "logged_out_in_text": [], "logged_out_only_in_code": [], "cookies_sent": [], "cookies_back": [], "password_field": False, "login_word_in_address": "", "text_starts": "", "html_chars": 0, "scripts": 0, "noscript": 0, "body_ids": [], "worker_error": "", "browser_proof": ""}
 BROWSER_PROOF = ("tiktok", "instagram")                      # platforms whose proof is the RENDERED page loaded with the stored cookies through the collectors' own browser (Acceptance read both that way: "login ok, 3 items"); the Scrapling worker's 3 second one-shot load kept giving half-drawn pages (TikTok) and a redirect loop (Instagram)
+CONTINUE_CLICK_WORKER = ("facebook",)                       # ANSWERS I2: platforms judged by the worker whose refusal page is Meta's saved-profile page; the click runs in the collectors' own browser
 PROOF_WAITS = (3, 3, 6, 9)                                   # seconds waited before each look at the SAME page: a half-drawn page is given time, a challenge page is never asked again
 
 
@@ -379,7 +380,12 @@ def browser_proof(platform, spec, session, *, cfg_path="browser.yaml", opener=No
             if state == "ok":
                 return looked(ACCEPTED, f"the rendered {spec['label']} page, loaded with the stored cookies, showed a logged-in state (check {ev['polls']})")
             if state == "login_wall":
-                return looked(REJECTED, f"the rendered {spec['label']} page, loaded with the stored cookies, showed its login wall: the stored session was not accepted; capture a new one")
+                tried = continue_click(platform, browser, site_cfg, ev, sleep, lambda b: C.session_state(b, site_cfg))          # ANSWERS I2: the saved profile's blue Continue is tried before any REJECTED
+                if tried and tried["state"] == "ok":
+                    return looked(ACCEPTED, f"the rendered {spec['label']} page, loaded with the stored cookies, showed the saved-profile page; {tried['said']} and the site let it in (no password typed)")
+                if tried and tried["state"] == "challenge":
+                    return looked(BLOCKED, f"{spec['label']} showed its saved-profile page; {tried['said']} and the site then showed a security check: the owner clears it (the session was not judged)")
+                return looked(REJECTED, f"the rendered {spec['label']} page, loaded with the stored cookies, showed its login wall" + (f"; {tried['said']}" if tried else "") + ": the stored session was not accepted; capture a new one")
             if attempt == len(PROOF_WAITS) - 2 and not ev["reloaded"]:                   # a half-drawn page: one reload, then the last look
                 try:
                     browser.open(site_cfg["home"])
@@ -392,6 +398,104 @@ def browser_proof(platform, spec, session, *, cfg_path="browser.yaml", opener=No
             manager.__exit__(None, None, None)
         except Exception:                                                                # noqa: BLE001
             pass
+
+
+CONTINUE_CLICK_ENV = "CONTENTINTEL_SESSIONS_CONTINUE_CLICK"                     # ANSWERS I2: ON by default; "0" switches the saved-profile Continue click off in the Sessions check (and in Acceptance, which runs it)
+FACEBOOK_SITE = {"home": "https://www.facebook.com/", "saved_profile": ""}            # ANSWERS I2: Facebook's check keeps the Scrapling worker's verdict; only its saved-profile page is opened in the collectors' own browser. No name: the one-profile route
+
+
+def continue_click(platform, browser, site_cfg, ev, sleep, judge):
+    """ANSWERS I2 (Muse, 29 Dec: 'no new capture until blue Continue is tried and still refused with evidence'): on the saved-profile page, click the ONE saved profile's blue Continue once (browser.click_saved_profile:
+    never 'Use another profile', never 'Create new account', never a password), wait, and judge the page again. Returns None when the click is switched off or this browser cannot click, else
+    {'state': 'ok' | 'login_wall' | 'challenge' | 'unknown' | 'not_clicked', 'said': words for the verdict}. ev['continue_click'] keeps what happened for the debug file and the log (names never)."""
+    if os.environ.get(CONTINUE_CLICK_ENV, "1") == "0":
+        ev["continue_click"] = {"tried": False, "why": f"switched off by the owner ({CONTINUE_CLICK_ENV}=0)"}
+        return None
+    click = getattr(browser, "click_saved_profile", None)
+    if not callable(click):
+        return None
+    try:
+        clicked = bool(click(str(site_cfg.get("saved_profile") or "")))
+    except Exception:                                                                    # noqa: BLE001 - a failed click keeps today's verdict
+        clicked = False
+    if not clicked:
+        ev["continue_click"] = {"tried": True, "clicked": "nothing (the saved profile's Continue button was not found on the page)"}
+        return {"state": "not_clicked", "said": "the saved profile's Continue button was not found on the page, so nothing was clicked"}
+    try:
+        sleep(6)
+        after = judge(browser)
+    except Exception:                                                                    # noqa: BLE001
+        after = "unknown"
+    what = str(getattr(browser, "last_profile_click", "") or "the saved profile's Continue button")
+    seen = str(getattr(browser, "last_profile_after", "") or "")
+    ev["continue_click"] = {"tried": True, "clicked": what, "after": seen or "not looked at", "state_after": after}
+    words = {"ok": "a logged-in page", "login_wall": "its login page again", "challenge": "a security check", "unknown": "no clear sign either way"}.get(after, after)
+    return {"state": after, "said": f"{what} was clicked and the site then showed {words}" + (f" ({seen})" if seen and after != "ok" else "")}
+
+
+def facebook_continue_check(platform, spec, session, *, cfg_path="browser.yaml", opener=None, sleep=None):
+    """ANSWERS I2: Facebook's stored session was refused by the worker's read (its own Meta saved-profile 'Continue' page, Harish's screenshot of 29 Dec). Before that REJECTED stands, the same page is
+    opened in the collectors' own browser with the SAME stored cookies and the one saved profile's blue Continue is clicked once (no password, no other button). Returns None when it cannot be tried here
+    (switched off, Tests, no browser, no cookies): the worker's verdict then stands exactly as before; else {'state', 'said', 'evidence'}."""
+    import time
+    from . import browser as B
+    if os.environ.get(CONTINUE_CLICK_ENV, "1") == "0":
+        return {"state": "off", "said": f"the Continue click is switched off ({CONTINUE_CLICK_ENV}=0)", "evidence": {}}
+    if opener is None and os.environ.get("CONTENTINTEL_SESSIONS_BROWSER_PROOF", "1") == "0":
+        return None
+    sleep = sleep or time.sleep
+    cookies_text = session.browser_cookies_json() if session is not None else ""
+    if not cookies_text.strip():
+        return None
+    try:
+        cfg = B.load_browser_settings(cfg_path)
+    except Exception:                                                                    # noqa: BLE001
+        return None
+    site_cfg = {**FACEBOOK_SITE, **((cfg.get("sites") or {}).get(platform) or {})}
+    ev = {"route": "rendered page, stored cookies, saved-profile Continue click"}
+    try:
+        manager = (opener or B.open_browser)(platform, cfg, dict(cfg.get("pacing") or {}), cookies_text, "debug/sessions-proof", headless=True)
+        browser = manager.__enter__()
+    except Exception as exc:                                                             # noqa: BLE001
+        return {"state": "cannot", "said": f"the Continue click could not be tried (the browser could not start: {type(exc).__name__})", "evidence": ev}
+    try:
+        try:
+            browser.open(site_cfg["home"])
+            sleep(6)
+        except Exception as exc:                                                         # noqa: BLE001
+            return {"state": "cannot", "said": f"the Continue click could not be tried (the page did not open: {str(exc)[:120]})", "evidence": ev}
+
+        def judge(b):
+            url = str(getattr(b, "url", "") or "")
+            if account_check_landing(url):
+                return "challenge"
+            ok, _why = S.check_logged_in(platform, url, b.html() if callable(getattr(b, "html", None)) else "", 200)
+            return "ok" if ok else "login_wall"
+        if judge(browser) == "ok":
+            return {"state": "ok", "said": "the rendered page, loaded with the same stored cookies, was already logged in (nothing needed clicking)", "evidence": ev}
+        tried = continue_click(platform, browser, site_cfg, ev, sleep, judge)
+        try:
+            browser.screenshot(f"sessions-check-{platform}-after-continue")
+        except Exception:                                                                # noqa: BLE001
+            pass
+        if tried is None:
+            return {"state": "cannot", "said": "the Continue click could not be tried (this browser cannot click)", "evidence": ev}
+        return {**tried, "evidence": ev}
+    finally:
+        try:
+            manager.__exit__(None, None, None)
+        except Exception:                                                                # noqa: BLE001
+            pass
+
+
+def continue_click_lines(platform, ev):
+    """The log line of the Continue click (ANSWERS I2), the proof the next Sessions and Acceptance runs print."""
+    cc = (ev or {}).get("continue_click")
+    if not cc:
+        return []
+    if not cc.get("tried"):
+        return [f"{platform} Continue click: not tried ({cc.get('why', '')})"]
+    return [f"{platform} Continue click: clicked {cc.get('clicked')}" + (f"; after the click the page showed {cc.get('after')}" if cc.get("after") else "") + (f"; then judged: {cc.get('state_after')}" if cc.get("state_after") else "")]
 
 
 SESSIONS_DEBUG_DIR = Path("debug") / "sessions-check"
@@ -410,7 +514,8 @@ def _proof_attempt(secret, session, got):
     except Exception:                                                                    # noqa: BLE001
         expires = ""
     return {"secret_name": secret or "unnamed", "state": got.get("state", ""), "reason": " ".join(str(got.get("reason", "")).split())[:300], "expires_on": expires, "cookie_names": names,
-            **{k: ev[k] for k in _ATTEMPT_KEEP if k in ev}, **(ev.get("look") or {"landed": ev.get("landed", "")} if ("look" in ev or "landed" in ev) else {})}
+            **{k: ev[k] for k in _ATTEMPT_KEEP if k in ev}, **(ev.get("look") or {"landed": ev.get("landed", "")} if ("look" in ev or "landed" in ev) else {}),
+            **({"continue_click": ev["continue_click"]} if ev.get("continue_click") else {})}
 
 
 def proof_debug_lines(platform, attempts):
@@ -422,6 +527,7 @@ def proof_debug_lines(platform, attempts):
         out.append(f"{platform} debug {n}: secret {a['secret_name']}: {a['state']}; capture expires {a.get('expires_on') or 'unknown'}; cookie names {', '.join(a.get('cookie_names') or []) or 'none'}")
         if "landed" in a or "title" in a:
             out.append(f"{platform} debug {n}: landed on {a.get('landed') or 'no address'}; title '{a.get('title') or ''}'; {a.get('polls', 0)} look(s){'; reloaded once' if a.get('reloaded') else ''}; signs on the page: {seen}; picture {a.get('picture') or 'none'}")
+        out.extend(f"{platform} debug {n}: {line}" for line in continue_click_lines(platform, a))
     return out
 
 
@@ -439,7 +545,7 @@ def _write_proof_debug(platform, got, attempts):
         return f"{platform} debug: the debug file could not be written ({exc.__class__.__name__})"
 
 
-def check_platform(platform, settings, contact, python, *, environ=None, runner=subprocess.run, now="", ledger=None, offline=False, proof=None):
+def check_platform(platform, settings, contact, python, *, environ=None, runner=subprocess.run, now="", ledger=None, offline=False, proof=None, continue_check=None):
     """One platform's result as a dict: state (ACCEPTED, REJECTED, EXPIRED, BAD CAPTURE, CANNOT CHECK, UNCONFIRMED, NOT SET UP or OFF), why, expiry and the day it was last proved.
     `offline` makes no request (status only). Never raises."""
     environ = os.environ if environ is None else environ
@@ -574,6 +680,17 @@ def check_platform(platform, settings, contact, python, *, environ=None, runner=
         return done(UNCONFIRMED, f"{reason}; but the page was read over plain HTTP because {why_plain}, and this site may only show its logged-in state in a browser")
     if reason.startswith(AMBIGUOUS):                                                      # nothing says logged in, and nothing says logged out either: an error page, a half-drawn page, an empty one
         return _ambiguous(done, ledger, platform, reason)
+    if platform in CONTINUE_CLICK_WORKER:                                                  # ANSWERS I2: no REJECTED before the saved profile's blue Continue was tried; anything that stops the click keeps today's verdict
+        tried = (continue_check or facebook_continue_check)(platform, spec, session)
+        if tried is not None:
+            ev = tried.get("evidence") or {}
+            row["evidence"] = {**row.get("evidence", {}), "continue_click": ev.get("continue_click") or {"tried": False, "why": tried.get("said", "")}}
+            row["debug_lines"] = continue_click_lines(platform, {"continue_click": row["evidence"]["continue_click"]}) or [f"{platform} Continue click: {tried.get('said', '')}"]
+            if tried.get("state") == "ok":
+                return done(ACCEPTED, f"the worker's read showed the saved-profile page; in the collectors' own browser with the same stored cookies {tried['said']}, so the stored session works with one Continue click (no password typed)")
+            if tried.get("state") == "challenge":
+                return done(BLOCKED, f"{reason}; {tried['said']}: the owner clears the security check (the session was not judged)")
+            return done(REJECTED, f"{reason}; {tried['said']}: the stored session was not accepted; capture a new one")
     return done(REJECTED, f"{reason}: the stored session was not accepted; capture a new one")
 
 

@@ -879,6 +879,14 @@ def _brief_preflight(args, store, brand, key, config):
     print(f"{brand.slug}: brief pre-flight: {len(approved)} approved (Use) Idea Bank item(s); {marked} of {len(bank['items'])} row(s) carry any decision")
     from . import idea_decisions as _IDS
     print(_IDS.approved_by_line(brand.slug, decisions, [i["id"] for i in approved]))          # ANSWERS-5: an AI's Use is labelled as the AI's, never passed off as a person's
+    named_ids = brief_mod.parse_idea_ids(getattr(args, "ideas", "") or "")
+    if approved and named_ids:                                                              # ANSWERS I5 (Brief #76, 29 Dec 2026: the named row was checked only after 7.5 minutes of story refresh): the rows named in the ideas box are checked here, in seconds
+        named = brief_mod.approved_items(bank, decisions, bool(getattr(args, "include_maybe", False)), getattr(args, "request", "") or "", named_ids)
+        print(f"{brand.slug}: brief pre-flight: " + brief_mod.named_ideas_note(bank, decisions, named_ids, named, bool(getattr(args, "include_maybe", False))))
+        if not named:
+            print(f"{brand.slug}: brief pre-flight: STOPPED before anything was spent: none of the Idea Bank rows named in the ideas box can be used (see the line above). Name a row marked Use, or leave the ideas box blank to use every approved row ({len(approved)} now).")
+            return 1
+        approved = named
     if approved:
         print(f"{brand.slug}: brief pre-flight: OK, the brief can be written from {len(approved)} item(s): " + ", ".join(i["id"] for i in approved[:8]) + (" ..." if len(approved) > 8 else ""))
         return 0

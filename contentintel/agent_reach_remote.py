@@ -7,7 +7,6 @@ sends only the declared inputs, and turns the answer into the platform's own res
 Nothing here is live-tested: the service is built but not used yet (docs/deferred-live-checks.md)."""
 from __future__ import annotations
 
-import json
 import socket
 from urllib.parse import urlsplit
 
@@ -79,5 +78,3 @@ def configured(environ):
     return (url, token) if url and token else ("", "")
 
 
-def dumps(envelope):
-    return json.dumps(envelope, ensure_ascii=False)

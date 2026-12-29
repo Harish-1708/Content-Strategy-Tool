@@ -52,6 +52,7 @@ class SyncResult:
     fact_conflicts: list = field(default_factory=list)
     wrote: list = field(default_factory=list)       # what changed on disk this run
     archive: dict = field(default_factory=dict)     # FOLLOW-UP 58: archived / restored / refreshed product ids this sync
+    auto_archived: list = field(default_factory=list)   # ANSWERS I8: products archived automatically this sync because the store no longer shows them (owner rule, 29 Dec 2026)
 
     @property
     def generation_allowed(self):
@@ -171,6 +172,7 @@ def run_sync(brand, store, *, raw_products=None, fetch_meta=None, fetcher=None,
     prev = latest["products"] if latest else {}
     events, registry = diff_mod.diff_snapshots(
         prev, records, store.load_registry(brand.slug), now, initial=False)
+    auto = auto_archive(registry, now) if auto_archive_on() else []                      # ANSWERS I8: only a complete, accepted fetch reaches this line, so a failed fetch can never archive anything
     wrote = []
     path = None
     content_changed = catalogue_fingerprint(prev, False) != catalogue_fingerprint(records, False)
@@ -200,7 +202,30 @@ def run_sync(brand, store, *, raw_products=None, fetch_meta=None, fetcher=None,
     return SyncResult(
         state="warn" if gate.status == "warn" else "ok", gate=gate, events=events,
         snapshot_path=path, pending_removals=diff_mod.pending_removals(registry),
-        wrote=wrote, archive=arch, **common)
+        wrote=wrote, archive=arch, auto_archived=auto, **common)
+
+
+AUTO_ARCHIVE_ENV = "CATALOGUE_AUTO_ARCHIVE"                                                  # ANSWERS I8: the owner's switch, ON unless set to off/false
+AUTO_ARCHIVE_BY = "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)"
+
+
+def auto_archive_on():
+    import os
+    return os.environ.get(AUTO_ARCHIVE_ENV, "on").strip().lower() not in ("0", "off", "false", "no")
+
+
+def auto_archive(registry, now):
+    """ANSWERS I8 (owner decision, 29 Dec 2026, on Dino Navy: "Yes"): a product the store no longer shows is archived automatically, with no person's confirmation awaited; it is restored automatically the
+    moment the store shows it again (diff_snapshots does that for every removed product), and it is never deleted. Changes the registry in place; returns [{product_id, title}] for what it archived now."""
+    done = []
+    for pid, entry in sorted((registry or {}).items()):
+        if entry.get("presence") != "suspected_removed":
+            continue
+        entry["presence"] = "confirmed_removed"
+        entry["confirmed_removed_at"] = now
+        entry["confirmed_by"] = AUTO_ARCHIVE_BY
+        done.append({"product_id": pid, "title": entry.get("title", "")})
+    return done
 
 
 def confirm_baseline(slug, store, confirmed_count, confirmed_by, now=None):
@@ -358,7 +383,7 @@ def update_catalogue_status(registry, records, probes, now):
             if old in (STATUS_DORMANT, STATUS_MISSING):
                 e["restored_at"] = now
         elif e.get("presence") == "confirmed_removed":
-            new, why = STATUS_DORMANT, f"removal confirmed by {e.get('confirmed_by') or 'a person'} (Catalogue admin)"
+            new, why = (STATUS_DORMANT, "archived " + str(e.get("confirmed_by"))) if str(e.get("confirmed_by") or "").startswith("automatic:") else (STATUS_DORMANT, f"removal confirmed by {e.get('confirmed_by') or 'a person'} (Catalogue admin)")
         elif e.get("presence") == "suspected_removed":
             _word, code = probes.get(pid, ("", None))
             if code in (404, 410):
@@ -445,6 +470,8 @@ def format_report(result, probes=None, now="", registry=None):
             lines.append(f"  - {ev['title']}: {describe_event(ev)}")
         if len(result.events) > 25:
             lines.append(f"  ... and {len(result.events) - 25} more")
+    for p in getattr(result, "auto_archived", None) or []:                                     # ANSWERS I8: said every time it happens, never silent
+        lines.append(f"archived automatically: {p['title']} (id {p['product_id']}): the store no longer shows it; kept, never deleted, restored automatically if it is shown again (owner rule 29 Dec 2026; {AUTO_ARCHIVE_ENV}=off turns this off)")
     if getattr(result, "archive", None) is not None and result.state in ("ok", "warn"):
         lines.append(archive_mod.line(result.brand, result.archive) or "catalogue archive: nothing archived or restored this sync")
     dormant = [p for p in result.pending_removals if ((registry or {}).get(p["product_id"]) or {}).get("catalogue_status") == STATUS_DORMANT]          # ANSWERS-10: a product already recorded as dormant is not listed again every sync

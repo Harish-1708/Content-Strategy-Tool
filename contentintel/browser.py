@@ -249,6 +249,9 @@ def load_browser_settings(path="browser.yaml"):
             "debug_scrub": {k: dbg.get(k, v) for k, v in PICTURE_DEFAULTS.items()}}          # ANSWERS-14 follow-up: the switches as read (debug_scrub.scrub_settings reads the same block for the workflow's scrub step)
 
 
+_CONTINUE_NAME = re.compile(r"^\s*Continue\b(?!.*\b(?:another|new account|with)\b)", re.I)     # ANSWERS I1: a button named "Continue" or "Continue <name>", never "Use another profile", "Create new account" or "Continue with ..."
+
+
 def site_pacing(cfg, site):
     """The pauses for one site. From weakest to strongest: the general ones; the site's own `scroll_pause_seconds` (how long a
     slow-drawing page is given after each scroll); the site's `pacing` block, which is what Careful Mode writes and so always wins."""
@@ -396,24 +399,70 @@ def _short(exc):
 class PlaywrightBrowser:
     """The only code that talks to Playwright. Written from its documentation, not yet run live."""
 
-    def click_saved_profile(self, handle):
-        """On the login chooser ('Log into Instagram' with the saved profiles, or the newer 'Continue' page with 'Use another profile'), click the row whose visible name is EXACTLY `handle`, and nothing else: no other saved profile, no 'Use another profile', no password. True only when exactly one such row was found and clicked."""
+    def click_saved_profile(self, handle=""):
+        """On the login chooser ('Log into Instagram' with the saved profiles, or the newer 'Continue' page with 'Use another profile'), click the saved profile's own button, and nothing else: no other saved profile,
+        no 'Use another profile', no 'Create new account', no password. True only when exactly one such element was found and clicked. An empty `handle` (Facebook: no name is configured) uses only the
+        one-profile route below."""
         try:
-            rows = self.page.get_by_text(handle, exact=True)
-            if rows.count() != 1:
+            handle = str(handle or "").strip()
+            rows = self.page.get_by_text(handle, exact=True) if handle else None
+            if handle and rows.count() != 1:
                 return False
+            locate = getattr(self.page, "locator", None)
             # ANSWERS-E1 (Collect #126, 23 Dec 2026): Instagram's newer saved-account page shows the name as a heading and a separate "Continue" button whose label is "Continue <name>"; the heading
             # itself does nothing when clicked. When exactly one such button carries EXACTLY this name, that button is the row to click (still the one saved profile, no password, nothing else).
-            locate = getattr(self.page, "locator", None)
-            if callable(locate):
+            if handle and callable(locate):
                 button = locate(f'[role="button"][aria-label="Continue {handle}"]')
                 if button.count() == 1:
-                    button.first.click(timeout=8000)
-                    return True
-            rows.first.click(timeout=8000)
-            return True
+                    return self._profile_clicked(button.first, "the 'Continue <saved name>' button")
+            # ANSWERS I1, corrected from the debug files of Collect #134 and Acceptance #68 (28 Dec 2026): the saved-account page holds ONE saved profile, its name as a heading, ONE blue button whose
+            # visible word is "Continue" and whose label is "Continue <name>", "Use another profile" and "Create new account". Its accessible name is the whole label, so a match on exactly "Continue"
+            # never finds it. When the page holds exactly one "Use another profile", its one button whose label or name STARTS with "Continue" is that profile's button (Facebook shows the same Meta
+            # page). Never "Use another profile", never "Create new account", never a password.
+            if callable(locate) and self.page.get_by_text("Use another profile", exact=True).count() == 1:
+                labelled = locate('[role="button"][aria-label^="Continue"]')
+                if labelled.count() == 1 and _CONTINUE_NAME.search(str(getattr(labelled.first, "get_attribute", lambda _n: "Continue")("aria-label") or "")):
+                    return self._profile_clicked(labelled.first, "the blue 'Continue' button of the one saved profile")
+                by_role = getattr(self.page, "get_by_role", None)
+                if callable(by_role):
+                    named = by_role("button", name=_CONTINUE_NAME)
+                    if named.count() == 1:
+                        return self._profile_clicked(named.first, "the blue 'Continue' button of the one saved profile")
+            if handle:
+                return self._profile_clicked(rows.first, "the row showing the saved profile's name")
+            return False
         except Exception:                                                                    # noqa: BLE001 - not clickable: the caller says so
             return False
+
+    def _profile_clicked(self, element, what):
+        """Click the saved profile's element once, say which element in the log (never the name), then say what the page showed after the click and keep a masked picture of it (ANSWERS I1)."""
+        element.click(timeout=8000)
+        self.last_profile_click = what
+        print(f"saved profile: clicked {what} (ANSWERS I1)", flush=True)          # said in the log (Muse, 29 Dec: the log did not say which element was clicked); the login chain line follows as before
+        self.last_profile_after = self.after_profile_click()
+        return True
+
+    def after_profile_click(self, seconds=5):
+        """ANSWERS I1 (Muse, 29 Dec: 'name the after-click state'): what the page shows a few seconds after the saved profile was clicked: a password box (the site asks for the password, which the tool
+        never types), the same saved-profile page, the site's security check, or none of these. A masked picture 'after-profile-click' goes to the debug folder. Only a real browser page is looked at."""
+        if not callable(getattr(self.page, "locator", None)) or not callable(getattr(self.page, "wait_for_timeout", None)):
+            return ""
+        try:
+            self.page.wait_for_timeout(int(seconds * 1000))
+            url = str(getattr(self.page, "url", "") or "")
+            if re.search(r"/(checkpoint|challenge)", url):
+                after = "the site's own security check (a code or 'confirm it's you'): the owner clears it"
+            elif self.page.locator('input[type="password"]').count():
+                after = "a password box: the site asks for the password, which the tool never types; the stored session alone is not accepted, so a new capture is needed"
+            elif self.page.get_by_text("Use another profile", exact=True).count():
+                after = "the same saved-profile page: the click changed nothing; the stored session is not accepted, so a new capture is needed"
+            else:
+                after = "a different page with no password box and no saved-profile page (the login check that follows decides)"
+        except Exception as exc:                                                             # noqa: BLE001 - the look never changes what happens next
+            after = f"could not be read ({exc.__class__.__name__})"
+        picture = self.screenshot("after-profile-click")
+        print(f"saved profile: after the click the page showed {after}" + (f" (picture {Path(picture).name}, account name blurred)" if picture else ""), flush=True)
+        return after
 
     def swap_cookies(self, cookies):
         """Replace the browser's cookies with another capture's (a Playwright cookie list), in the same context: used once, when the preferred capture met the login wall and the other capture is to be tried."""

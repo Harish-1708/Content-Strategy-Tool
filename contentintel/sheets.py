@@ -941,6 +941,29 @@ def _catalogue_status_cells(entry, record):
     return {"catalogue_status": catalogue_status_of(entry, record), "status_since": (entry or {}).get("status_since") or ""}
 
 
+def shared_rows_review(data_dir, show=5):
+    """ANSWERS I10 (owner decision, 29 Dec 2026: "show no-brand rows to Harish, don't auto-assign wrong client"): the rows collected with no brand (data/_shared/<area>/collected.jsonl), for the owner's review
+    on every brand's Status tab. Read only: nothing here files a row under a brand. Returns '' when there are none, else the count by area and the first few rows as 'handle: title'."""
+    import json as _json
+    areas, shown, total = {}, [], 0
+    for path in sorted(Path(data_dir, "_shared").glob("*/collected.jsonl")):
+        try:
+            with open(path, encoding="utf-8") as fh:
+                batches = [_json.loads(line) for line in fh if line.strip()]
+        except (OSError, ValueError):
+            continue
+        for batch in batches:
+            for item in batch.get("items") or []:
+                total += 1
+                areas[path.parent.name] = areas.get(path.parent.name, 0) + 1
+                if len(shown) < show:
+                    shown.append(f"{str(item.get('handle') or 'unknown').strip()[:40]}: {' '.join(str(item.get('title') or item.get('url') or '').split())[:70]}")
+    if not total:
+        return ""
+    return (f"{total} waiting for your review (" + ", ".join(f"{a} {n}" for a, n in areas.items()) + "): " + "; ".join(shown) + ("; ..." if total > len(shown) else "")
+            + ". No brand uses them, and none is filed under a brand by itself: to keep a row for a brand, run the same search again with that brand chosen (Actions > Observatory)")
+
+
 def _status_rows(brand, store, latest, registry, now):
     state = catalogue_state(brand.slug, store, now)
     records = (latest or {}).get("products", {})
@@ -957,6 +980,7 @@ def _status_rows(brand, store, latest, registry, now):
         ["Products needing facts", f"{len(needs)}: {', '.join(needs)}" if needs else 0],
         ["Suspected removals", f"{len(gone)}: {', '.join(gone)}" if gone else 0],
         ["Dormant products", f"{len(dormant)} (gone from the store; status recorded in the Products tab's catalogue_status column; kept, never deleted)" if dormant else 0],          # ANSWERS-10
+        ["Rows with no brand", shared_rows_review(store.data_dir) or 0],                                     # ANSWERS I10: shown to the owner for review, never filed under a brand by itself
         ["This sheet updated (UTC)", now],
         ["Source of truth", "The data folder in the GitHub repository. This sheet is a copy: "
                             "use only the extra columns you added."],

@@ -213,9 +213,6 @@ class Session:
                 out.append(datetime.fromtimestamp(c["expires"], tz=timezone.utc))
         return out
 
-    def _key_names(self):
-        return set(self.spec["required"]) | set(self.spec["any_of"])
-
     def _bound(self):
         """The date after which the session surely stops working: the earliest expiry among the cookies that are ALL needed, and the latest among the either-or ones (any one of them keeps it alive, so
         a short token that the platform renews from a long cookie does not set the date). An either-or cookie with no expiry written down lasts as long as the browser session would: it sets no date."""

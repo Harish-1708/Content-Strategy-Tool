@@ -1670,7 +1670,67 @@ def licence_pending_claims(claims):
     return out
 
 
-def hold_unverified_claims(brief, reg, enabled=True, pending=()):
+_FACT_NUMBER = re.compile(r"\$?\s?\d+(?:[.,]\d+)?\s?%?")
+_CAP_WORD = re.compile(r"\b[A-Z][a-z]+\b")
+
+
+def catalogue_blob(products):
+    """ANSWERS I9: the store's own catalogue as one lower-case text (titles, product type, tags, description, every variant's options and price), the source a blocked claim is checked against."""
+    parts = []
+    for rec in (products or {}).values():
+        if not isinstance(rec, dict):
+            continue
+        parts += [str(rec.get(k) or "") for k in ("title", "product_type", "body_text", "vendor", "category")] + [str(t) for t in rec.get("tags") or []]
+        for v in rec.get("variants") or []:
+            if isinstance(v, dict):
+                parts += [str(x) for x in (v.get("options") or {}).values()]
+                if v.get("price") is not None:
+                    try:
+                        price = float(v["price"])
+                        parts += [f"${price:g}", f"${price:.2f}", f"{price:g}"]
+                    except (TypeError, ValueError):
+                        pass
+    return " ".join(" ".join(parts).split()).lower()
+
+
+def _unprovable_claim_words(sentence, blob):
+    """ANSWERS I REVIEW: the words that made the claims gate treat this sentence as checkable (award, press, ranking, health, customer, and the words of a figure claim such as revenue) that the catalogue itself does not contain.
+    A price or a colour stands in the catalogue, so it proves a price or a colour; it proves nothing about 'cures back pain' or 'won an award'."""
+    from .canon import SENSITIVE
+    out = set()
+    for cat, pattern in SENSITIVE.items():
+        for m in re.finditer(pattern, sentence, re.I):
+            text = m.group(0).strip().lower()
+            if cat == "figure" and (any(ch.isdigit() for ch in text) or text.startswith("$")):
+                continue                                                                              # a price or a figure is checked by number in catalogue_supports
+            if text and not re.search(r"(?<!\w)" + re.escape(text) + r"(?!\w)", blob):
+                out.add(text)
+    return out
+
+
+def catalogue_supports(sentence, products, brand_words=()):
+    """ANSWERS I9 (owner rule, 29 Dec 2026, on BR-0011: check the claim against a source; drop or replace it if it cannot be proven): (True, why) only when every number in the sentence (a price, a percentage,
+    any figure) and every capitalised word in it (a colour or a product name; the first word and the brand's own name aside) stand in the store's own catalogue. One fact the catalogue does not hold, or no
+    fact to check at all, is (False, why): the sentence is then dropped, never kept on a guess."""
+    blob = catalogue_blob(products)
+    if not blob:
+        return False, "there is no catalogue to check it against"
+    numbers = [" ".join(n.replace(" ", "").split()) for n in _FACT_NUMBER.findall(sentence) if any(ch.isdigit() for ch in n)]
+    skip = {w.lower() for w in brand_words or ()}
+    words = [w for i, w in enumerate(_CAP_WORD.findall(sentence)) if not (i == 0 and sentence.lstrip().startswith(w)) and w.lower() not in skip]
+    if not numbers and not words:
+        return False, "it states nothing the catalogue can confirm"
+    unproven = _unprovable_claim_words(sentence, blob)                                              # ANSWERS I REVIEW: a catalogue cannot prove an award, press, ranking, health or customer claim just because a price or colour in the same sentence is real
+    if unproven:
+        return False, "the catalogue cannot prove " + ", ".join(sorted(unproven)[:3])
+    missing = ([n for n in numbers if not re.search(r"(?<![\d.])" + re.escape(n.lower().replace(" ", "")) + r"(?![\d])", blob.replace("$ ", "$"))]
+               + [w for w in words if not re.search(r"\b" + re.escape(w.lower()) + r"\b", blob)])
+    if missing:
+        return False, "the store's own catalogue does not show " + ", ".join(missing[:4])
+    return True, f"every figure and name in it ({', '.join((numbers + words)[:6])}) is in the store's own catalogue"
+
+
+def hold_unverified_claims(brief, reg, enabled=True, pending=(), products=None, brand_words=()):
     """FOLLOW-UP 54 (Brief #55: 'As seen on Shark Tank' stood in two scripts and the notes while the ledger said unverified): a sentence the gate matches to a claim that is NOT verified is taken out of the
     text creators receive (scripts, hooks, call to action, notes) and listed in brief['held_claims'] with the reason, until the owner verifies the claim or a source quotation is on its page. Nothing is deleted from
     the ledger or the bank; the held sentence is kept in the record. Returns the notes to print.
@@ -1700,6 +1760,17 @@ def hold_unverified_claims(brief, reg, enabled=True, pending=()):
                 if sentence and sentence in holder.get(field, ""):
                     take_out(holder, field, sentence, f["claim"], f["why"])
                     notes.append(f"claim held out of creator text: \"{sentence[:80]}\" ({f['why'][:100]}); it comes back when the owner verifies the claim")
+            for f in reg.gate(str(holder.get(field) or ""))["findings"]:                       # ANSWERS I9 (BR-0011): a BLOCKED claim is checked against the store's own catalogue; proven, it stays (said); not proven, it is dropped
+                if f["result"] != "BLOCKED" or not f.get("sentence") or f["sentence"] not in holder.get(field, "") or products is None:
+                    continue
+                ok, reason = catalogue_supports(f["sentence"], products, brand_words)
+                if ok:
+                    brief.setdefault("claims_checked", []).append({"where": field if holder is brief else f"concept {holder.get('name', '')} {field}", "sentence": f["sentence"][:200], "claim": f.get("claim") or "", "source": "the store's own catalogue (live feed)", "why": reason[:200]})
+                    notes.append(f"blocked claim checked against the store's own catalogue and kept: \"{f['sentence'][:80]}\" ({reason[:120]})")
+                else:
+                    why = f"{str(f.get('why') or 'blocked by the claims gate')[:120]}; checked against the store's own catalogue: {reason}; so it is dropped (owner rule 29 Dec 2026)"
+                    take_out(holder, field, f["sentence"], f.get("claim") or "", why)
+                    notes.append(f"blocked claim dropped from the brief: \"{f['sentence'][:80]}\" ({reason[:120]})")
         for claim_text, low in pending_norm:
             for sentence in [x.strip() for x in _SENTENCES.split(str(holder.get(field) or "")) if x.strip()]:
                 if low and low in " ".join(sentence.lower().split()) and sentence in holder.get(field, ""):
@@ -1718,10 +1789,13 @@ def gate_violations(brief, reg):
     if brief.get("offer"):
         fields.append(("offer", brief["offer"]))
     found = []
+    proven = {c.get("sentence", "") for c in brief.get("claims_checked") or []}                 # ANSWERS I9: a claim proven from the store's own catalogue is not blocked again
     for where, text in fields:
         if not str(text or "").strip():
             continue
         for f in reg.gate(str(text))["findings"]:
+            if f["result"] == "BLOCKED" and str(f.get("sentence", ""))[:200] in proven:
+                continue
             found.append({"where": where, "rule": "claims-gate", "severity": "error" if f["result"] == "BLOCKED" else "warning", "message": f"{f['result']}: \"{f['sentence'][:120]}\": {f['why']}"})
     return found
 
@@ -2063,7 +2137,7 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
         """The checks that run on the brief that won, and again on every automatic revision of it: the SEO stamp, the claims gate, the typography swap, the validator bank and the independent reviewer. Returns (violations, bank findings, review)."""
         SEO.stamp_brief(brief_obj, seo_info)
         if canon_reg is not None:
-            notes.extend(hold_unverified_claims(brief_obj, canon_reg, _hold_enabled(), pending=licence_pending_claims(getattr(brand, "claims", None))))
+            notes.extend(hold_unverified_claims(brief_obj, canon_reg, _hold_enabled(), pending=licence_pending_claims(getattr(brand, "claims", None)), products=products, brand_words=(getattr(brand, "name", "") or "").split()))
             found = list(found) + gate_violations(brief_obj, canon_reg)                                       # every claim in the brief goes through the gate
         else:
             notes.extend(hold_unverified_claims(brief_obj, None, _hold_enabled(), pending=licence_pending_claims(getattr(brand, "claims", None))))     # AUDIT-FIX C17: a licence whose guidelines are not received is held even before the brand has a canon ledger

@@ -7,7 +7,6 @@ Rows have the shape of every other collected row (`contentintel.collectors._row`
 Nothing here publishes, asks for a login, or reads anything but public pages and the official API."""
 import json
 import re
-from datetime import datetime, timezone
 from pathlib import Path
 
 from . import collectors as C
@@ -228,5 +227,3 @@ def default_api(env, data_dir, now):
     return CORPUS.YouTubeAPI(key, SharedQuota(data_dir, lane_daily_units(), now))
 
 
-def utc_now():
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
