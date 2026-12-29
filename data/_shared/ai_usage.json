@@ -22019,119 +22019,445 @@
   "2026-12-29": {
    "aihorde": {
     "by_lane": {
+     "account_verify_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1377
+     },
+     "benchmark_check_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 476
+     },
+     "brief_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1431
+     },
+     "brief_review_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1665
+     },
+     "brief_revise_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 2862
+     },
      "canary": {
       "cost_usd": 0.0,
       "requests": 3,
       "tokens": 457
      },
-     "inspiration_json": {
+     "claim_verify_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 1778
+     },
+     "competitor_ideas_json": {
       "cost_usd": 0.0,
       "requests": 2,
-      "tokens": 5099
+      "tokens": 1863
+     },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1809
+     },
+     "conflict_check_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 680
+     },
+     "creator_chain_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1624
+     },
+     "duplicate_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 3,
+      "tokens": 1016
+     },
+     "foundation_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1315
+     },
+     "framing_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1385
+     },
+     "idea_decide_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1328
+     },
+     "idea_score_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 2473
+     },
+     "inspiration_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 6248
+     },
+     "inspiration_scout_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 884
+     },
+     "listen_learn_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 651
+     },
+     "seed_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 322
+     },
+     "story_review_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1002
      },
      "voice_analyze_json": {
       "cost_usd": 0.0,
-      "requests": 4,
-      "tokens": 2908
+      "requests": 6,
+      "tokens": 3493
+     },
+     "voice_creative_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1529
      }
     },
     "by_model": {
      "aihorde/any": {
       "cost_usd": 0.0,
-      "requests": 9,
-      "tokens_in": 5296,
-      "tokens_out": 3168
+      "requests": 58,
+      "tokens_in": 19923,
+      "tokens_out": 17745
      }
     },
     "cost_usd": 0.0,
-    "failures": 5,
+    "failures": 35,
     "lane_failures": {
+     "account_verify_json": 2,
+     "benchmark_check_json": 1,
+     "brief_json": 1,
+     "brief_review_json": 2,
+     "brief_revise_json": 1,
      "canary": 0,
-     "inspiration_json": 2,
-     "voice_analyze_json": 3
+     "claim_verify_json": 1,
+     "competitor_ideas_json": 1,
+     "competitor_intelligence": 2,
+     "conflict_check_json": 2,
+     "creator_chain_json": 0,
+     "duplicate_judge_json": 1,
+     "foundation_json": 1,
+     "framing_json": 1,
+     "idea_decide_json": 2,
+     "idea_score_json": 2,
+     "inspiration_json": 3,
+     "inspiration_scout_json": 2,
+     "listen_learn_json": 1,
+     "seed_judge_json": 2,
+     "story_extract_json": 1,
+     "story_review_json": 1,
+     "voice_analyze_json": 4,
+     "voice_creative_json": 1
     },
-    "latency_ms": 191774,
-    "requests": 9,
-    "tokens_in": 5296,
-    "tokens_out": 3168
+    "latency_ms": 891540,
+    "requests": 58,
+    "tokens_in": 19923,
+    "tokens_out": 17745
    },
    "anyapi": {
     "by_lane": {
+     "account_verify_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "benchmark_check_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "brief_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "brief_review_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "brief_revise_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
      "canary": {
       "cost_usd": 0.0,
       "requests": 9,
       "tokens": 302
      },
+     "claim_verify_json": {
+      "cost_usd": 0.0,
+      "requests": 12,
+      "tokens": 0
+     },
+     "competitor_ideas_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
      "conflict_check_json": {
       "cost_usd": 0.0,
-      "requests": 1,
+      "requests": 7,
       "tokens": 10176
+     },
+     "creator_chain_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "duplicate_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "foundation_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "framing_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "idea_decide_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "idea_score_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
      },
      "inspiration_json": {
       "cost_usd": 0.0,
-      "requests": 2,
+      "requests": 8,
+      "tokens": 0
+     },
+     "inspiration_scout_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "listen_learn_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "seed_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "story_review_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
       "tokens": 0
      },
      "voice_analyze_json": {
       "cost_usd": 0.0,
-      "requests": 4,
+      "requests": 10,
       "tokens": 3579
+     },
+     "voice_creative_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
      }
     },
     "by_model": {
      "google/gemma-4-26b-a4b-it:free": {
       "cost_usd": 0.0,
-      "requests": 3,
+      "requests": 51,
       "tokens_in": 0,
       "tokens_out": 0
      },
      "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "cost_usd": 0.0,
-      "requests": 8,
+      "requests": 56,
       "tokens_in": 1757,
       "tokens_out": 1902
      },
      "nvidia/nemotron-3.5-lightning:free": {
       "cost_usd": 0.0,
-      "requests": 5,
+      "requests": 53,
       "tokens_in": 2199,
       "tokens_out": 8199
      }
     },
     "cost_usd": 0.0,
-    "failures": 11,
+    "failures": 155,
     "lane_failures": {
+     "account_verify_json": 6,
+     "benchmark_check_json": 6,
+     "brief_json": 6,
+     "brief_review_json": 6,
+     "brief_revise_json": 6,
      "canary": 7,
-     "conflict_check_json": 1,
-     "inspiration_json": 2,
-     "voice_analyze_json": 1
+     "claim_verify_json": 12,
+     "competitor_ideas_json": 6,
+     "competitor_intelligence": 6,
+     "conflict_check_json": 7,
+     "creator_chain_json": 6,
+     "duplicate_judge_json": 6,
+     "foundation_json": 6,
+     "framing_json": 6,
+     "idea_decide_json": 6,
+     "idea_score_json": 6,
+     "inspiration_json": 8,
+     "inspiration_scout_json": 6,
+     "listen_learn_json": 6,
+     "seed_judge_json": 6,
+     "story_extract_json": 6,
+     "story_review_json": 6,
+     "voice_analyze_json": 7,
+     "voice_creative_json": 6
     },
     "latency_ms": 128520,
-    "requests": 16,
+    "requests": 160,
     "tokens_in": 3956,
     "tokens_out": 10101
    },
    "bazaarlink": {
     "by_lane": {
+     "account_verify_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "benchmark_check_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "brief_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "brief_review_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "brief_revise_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
      "canary": {
       "cost_usd": 0.0,
       "requests": 3,
       "tokens": 343
      },
+     "claim_verify_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "competitor_ideas_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
      "conflict_check_json": {
       "cost_usd": 0.0,
-      "requests": 1,
+      "requests": 3,
+      "tokens": 0
+     },
+     "duplicate_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "foundation_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "framing_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "idea_decide_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "idea_score_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
       "tokens": 0
      },
      "inspiration_json": {
       "cost_usd": 0.0,
-      "requests": 5,
+      "requests": 7,
       "tokens": 5281
+     },
+     "inspiration_scout_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "seed_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
      },
      "story_extract_json": {
       "cost_usd": 0.0,
-      "requests": 2,
+      "requests": 4,
       "tokens": 12696
+     },
+     "story_review_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
      },
      "voice_analyze_json": {
       "cost_usd": 0.0,
@@ -22142,268 +22468,902 @@
     "by_model": {
      "bazaarlink/auto:free": {
       "cost_usd": 0.0,
-      "requests": 12,
+      "requests": 52,
       "tokens_in": 11504,
       "tokens_out": 8371
      }
     },
     "cost_usd": 0.0,
-    "failures": 7,
+    "failures": 47,
     "lane_failures": {
+     "account_verify_json": 2,
+     "benchmark_check_json": 2,
+     "brief_json": 2,
+     "brief_review_json": 2,
+     "brief_revise_json": 2,
      "canary": 1,
-     "conflict_check_json": 1,
-     "inspiration_json": 3,
-     "story_extract_json": 1,
+     "claim_verify_json": 4,
+     "competitor_ideas_json": 2,
+     "competitor_intelligence": 2,
+     "conflict_check_json": 3,
+     "duplicate_judge_json": 2,
+     "foundation_json": 2,
+     "framing_json": 2,
+     "idea_decide_json": 2,
+     "idea_score_json": 2,
+     "inspiration_json": 5,
+     "inspiration_scout_json": 2,
+     "seed_judge_json": 2,
+     "story_extract_json": 3,
+     "story_review_json": 2,
      "voice_analyze_json": 1
     },
     "latency_ms": 93587,
-    "requests": 12,
+    "requests": 52,
     "tokens_in": 11504,
     "tokens_out": 8371
    },
    "claude": {
     "by_lane": {
+     "account_verify_json": {
+      "cost_usd": 0.000325,
+      "requests": 2,
+      "tokens": 1508
+     },
+     "brief_json": {
+      "cost_usd": 0.002595,
+      "requests": 2,
+      "tokens": 7055
+     },
+     "brief_review_json": {
+      "cost_usd": 0.001121,
+      "requests": 2,
+      "tokens": 2973
+     },
+     "brief_revise_json": {
+      "cost_usd": 0.002374,
+      "requests": 2,
+      "tokens": 6612
+     },
      "canary": {
       "cost_usd": 0.000165,
       "requests": 1,
       "tokens": 558
+     },
+     "competitor_intelligence": {
+      "cost_usd": 0.000707,
+      "requests": 2,
+      "tokens": 2359
+     },
+     "framing_json": {
+      "cost_usd": 0.000818,
+      "requests": 2,
+      "tokens": 2562
+     },
+     "idea_decide_json": {
+      "cost_usd": 0.000434,
+      "requests": 2,
+      "tokens": 1459
      }
     },
     "by_model": {
      "claude-haiku-5-5": {
-      "cost_usd": 0.000165,
-      "requests": 1,
-      "tokens_in": 285,
-      "tokens_out": 273
+      "cost_usd": 0.008539,
+      "requests": 15,
+      "tokens_in": 10011,
+      "tokens_out": 15075
      }
     },
-    "cost_usd": 0.000165,
-    "failures": 0,
+    "cost_usd": 0.008539,
+    "failures": 1,
     "lane_failures": {
-     "canary": 0
+     "account_verify_json": 0,
+     "brief_json": 0,
+     "brief_review_json": 0,
+     "brief_revise_json": 1,
+     "canary": 0,
+     "competitor_intelligence": 0,
+     "framing_json": 0,
+     "idea_decide_json": 0
     },
-    "latency_ms": 1482,
-    "requests": 1,
-    "tokens_in": 285,
-    "tokens_out": 273
+    "latency_ms": 74895,
+    "requests": 15,
+    "tokens_in": 10011,
+    "tokens_out": 15075
    },
    "cloudflare": {
     "by_lane": {
+     "account_verify_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "benchmark_check_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
      "brief_json": {
       "cost_usd": 0.0,
-      "requests": 1,
+      "requests": 3,
       "tokens": 13600
+     },
+     "brief_review_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "brief_revise_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
      },
      "canary": {
       "cost_usd": 0.0,
       "requests": 3,
       "tokens": 44
+     },
+     "claim_verify_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "competitor_ideas_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "conflict_check_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "creator_chain_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "duplicate_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "foundation_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "framing_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "idea_decide_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "idea_score_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "inspiration_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "inspiration_scout_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "listen_learn_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "seed_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "story_review_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "voice_analyze_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
+     },
+     "voice_creative_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
      }
     },
     "by_model": {
      "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "cost_usd": 0.0,
-      "requests": 4,
+      "requests": 52,
       "tokens_in": 12902,
       "tokens_out": 742
      }
     },
     "cost_usd": 0.0,
-    "failures": 2,
+    "failures": 50,
     "lane_failures": {
-     "brief_json": 0,
-     "canary": 2
+     "account_verify_json": 2,
+     "benchmark_check_json": 2,
+     "brief_json": 2,
+     "brief_review_json": 2,
+     "brief_revise_json": 2,
+     "canary": 2,
+     "claim_verify_json": 4,
+     "competitor_ideas_json": 2,
+     "competitor_intelligence": 2,
+     "conflict_check_json": 2,
+     "creator_chain_json": 2,
+     "duplicate_judge_json": 2,
+     "foundation_json": 2,
+     "framing_json": 2,
+     "idea_decide_json": 2,
+     "idea_score_json": 2,
+     "inspiration_json": 2,
+     "inspiration_scout_json": 2,
+     "listen_learn_json": 2,
+     "seed_judge_json": 2,
+     "story_extract_json": 2,
+     "story_review_json": 2,
+     "voice_analyze_json": 2,
+     "voice_creative_json": 2
     },
     "latency_ms": 24961,
-    "requests": 4,
+    "requests": 52,
     "tokens_in": 12902,
     "tokens_out": 742
    },
    "google": {
     "by_lane": {
+     "benchmark_check_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 659
+     },
      "canary": {
       "cost_usd": 0.0,
       "requests": 9,
       "tokens": 27
+     },
+     "claim_verify_json": {
+      "cost_usd": 0.0,
+      "requests": 8,
+      "tokens": 0
+     },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "conflict_check_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "duplicate_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 8,
+      "tokens": 436
+     },
+     "foundation_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 562
+     },
+     "idea_decide_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 262
+     },
+     "idea_score_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "inspiration_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "inspiration_scout_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 257
+     },
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "story_review_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 458
+     },
+     "visual_review_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 2599
      }
     },
     "by_model": {
      "gemini-3.5-flash": {
       "cost_usd": 0.0,
-      "requests": 3,
-      "tokens_in": 8,
-      "tokens_out": 1
+      "requests": 33,
+      "tokens_in": 4195,
+      "tokens_out": 46
      },
      "gemma-4-26b-a4b-it": {
       "cost_usd": 0.0,
-      "requests": 3,
-      "tokens_in": 0,
-      "tokens_out": 0
+      "requests": 25,
+      "tokens_in": 277,
+      "tokens_out": 4
      },
      "gemma-4-31b-it": {
       "cost_usd": 0.0,
-      "requests": 3,
-      "tokens_in": 16,
-      "tokens_out": 2
+      "requests": 29,
+      "tokens_in": 721,
+      "tokens_out": 17
      }
     },
     "cost_usd": 0.0,
-    "failures": 6,
+    "failures": 72,
     "lane_failures": {
-     "canary": 6
+     "benchmark_check_json": 4,
+     "canary": 6,
+     "claim_verify_json": 8,
+     "competitor_intelligence": 6,
+     "conflict_check_json": 6,
+     "duplicate_judge_json": 5,
+     "foundation_json": 4,
+     "idea_decide_json": 6,
+     "idea_score_json": 6,
+     "inspiration_json": 6,
+     "inspiration_scout_json": 5,
+     "story_extract_json": 6,
+     "story_review_json": 4,
+     "visual_review_json": 0
     },
-    "latency_ms": 60830,
-    "requests": 9,
-    "tokens_in": 24,
-    "tokens_out": 3
+    "latency_ms": 432636,
+    "requests": 87,
+    "tokens_in": 5193,
+    "tokens_out": 67
    },
    "groq": {
     "by_lane": {
+     "account_verify_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2618
+     },
+     "benchmark_check_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 3296
+     },
+     "brief_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 9861
+     },
+     "brief_review_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 4143
+     },
+     "brief_revise_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 10078
+     },
      "canary": {
       "cost_usd": 0.0,
       "requests": 4,
       "tokens": 452
      },
+     "claim_verify_json": {
+      "cost_usd": 0.0,
+      "requests": 8,
+      "tokens": 5235
+     },
+     "competitor_ideas_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 8034
+     },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 4520
+     },
+     "conflict_check_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 3238
+     },
+     "creator_chain_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2763
+     },
      "duplicate_judge_json": {
       "cost_usd": 0.0,
-      "requests": 1,
-      "tokens": 324
+      "requests": 9,
+      "tokens": 4161
+     },
+     "foundation_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 3100
+     },
+     "framing_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 3231
+     },
+     "idea_decide_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2323
+     },
+     "idea_score_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 8389
      },
      "inspiration_json": {
       "cost_usd": 0.0,
-      "requests": 38,
-      "tokens": 32783
+      "requests": 42,
+      "tokens": 35657
      },
      "inspiration_scout_json": {
       "cost_usd": 0.0,
-      "requests": 2,
-      "tokens": 6725
+      "requests": 6,
+      "tokens": 14100
+     },
+     "listen_learn_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 13628
+     },
+     "seed_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2807
+     },
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 3528
+     },
+     "story_review_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2899
      },
      "voice_analyze_json": {
       "cost_usd": 0.0,
-      "requests": 1,
-      "tokens": 1486
+      "requests": 5,
+      "tokens": 2850
+     },
+     "voice_creative_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 4912
      }
     },
     "by_model": {
      "openai/gpt-oss-120b": {
       "cost_usd": 0.0,
-      "requests": 20,
-      "tokens_in": 13131,
-      "tokens_out": 11472
+      "requests": 70,
+      "tokens_in": 35101,
+      "tokens_out": 39321
      },
      "openai/gpt-oss-20b": {
       "cost_usd": 0.0,
-      "requests": 26,
-      "tokens_in": 7890,
-      "tokens_out": 9277
+      "requests": 76,
+      "tokens_in": 29365,
+      "tokens_out": 52036
      }
     },
     "cost_usd": 0.0,
-    "failures": 21,
+    "failures": 22,
     "lane_failures": {
+     "account_verify_json": 0,
+     "benchmark_check_json": 0,
+     "brief_json": 0,
+     "brief_review_json": 0,
+     "brief_revise_json": 0,
      "canary": 0,
+     "claim_verify_json": 0,
+     "competitor_ideas_json": 0,
+     "competitor_intelligence": 0,
+     "conflict_check_json": 0,
+     "creator_chain_json": 0,
      "duplicate_judge_json": 0,
+     "foundation_json": 0,
+     "framing_json": 1,
+     "idea_decide_json": 0,
+     "idea_score_json": 0,
      "inspiration_json": 21,
      "inspiration_scout_json": 0,
-     "voice_analyze_json": 0
+     "listen_learn_json": 0,
+     "seed_judge_json": 0,
+     "story_extract_json": 0,
+     "story_review_json": 0,
+     "voice_analyze_json": 0,
+     "voice_creative_json": 0
     },
-    "latency_ms": 32697,
-    "requests": 46,
-    "tokens_in": 21021,
-    "tokens_out": 20749
+    "latency_ms": 142214,
+    "requests": 146,
+    "tokens_in": 64466,
+    "tokens_out": 91357
    },
    "kilo": {
     "by_lane": {
+     "account_verify_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 3018
+     },
+     "benchmark_check_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 3917
+     },
+     "brief_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 6463
+     },
+     "brief_review_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 7640
+     },
+     "brief_revise_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 9851
+     },
      "canary": {
       "cost_usd": 0.0,
       "requests": 6,
       "tokens": 420
      },
+     "claim_verify_json": {
+      "cost_usd": 0.0,
+      "requests": 8,
+      "tokens": 9856
+     },
+     "competitor_ideas_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 4219
+     },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 6175
+     },
      "conflict_check_json": {
       "cost_usd": 0.0,
-      "requests": 7,
-      "tokens": 23797
+      "requests": 11,
+      "tokens": 26992
+     },
+     "creator_chain_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2633
+     },
+     "duplicate_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 8,
+      "tokens": 3988
+     },
+     "foundation_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 5456
+     },
+     "framing_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "idea_decide_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 3682
+     },
+     "idea_score_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 5650
      },
      "inspiration_json": {
       "cost_usd": 0.0,
-      "requests": 72,
-      "tokens": 52300
+      "requests": 76,
+      "tokens": 56113
+     },
+     "inspiration_scout_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 9573
+     },
+     "listen_learn_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 7093
+     },
+     "seed_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 3045
      },
      "story_extract_json": {
       "cost_usd": 0.0,
-      "requests": 4,
-      "tokens": 26219
+      "requests": 8,
+      "tokens": 29436
      },
      "story_review_json": {
       "cost_usd": 0.0,
-      "requests": 4,
-      "tokens": 9846
+      "requests": 8,
+      "tokens": 13790
+     },
+     "visual_review_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 0
      },
      "voice_analyze_json": {
       "cost_usd": 0.0,
-      "requests": 5,
-      "tokens": 467
+      "requests": 9,
+      "tokens": 1435
+     },
+     "voice_creative_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 6432
      }
     },
     "by_model": {
      "kilo-auto/free": {
       "cost_usd": 0.0,
-      "requests": 67,
-      "tokens_in": 15552,
-      "tokens_out": 51304
+      "requests": 117,
+      "tokens_in": 29981,
+      "tokens_out": 83510
      },
      "nvidia/nemotron-3.5-super-vl:free": {
       "cost_usd": 0.0,
-      "requests": 31,
-      "tokens_in": 24912,
-      "tokens_out": 21281
+      "requests": 83,
+      "tokens_in": 38250,
+      "tokens_out": 75136
      }
     },
     "cost_usd": 0.0,
-    "failures": 38,
+    "failures": 66,
     "lane_failures": {
+     "account_verify_json": 3,
+     "benchmark_check_json": 1,
+     "brief_json": 2,
+     "brief_review_json": 0,
+     "brief_revise_json": 2,
      "canary": 0,
+     "claim_verify_json": 0,
+     "competitor_ideas_json": 2,
+     "competitor_intelligence": 0,
      "conflict_check_json": 1,
+     "creator_chain_json": 2,
+     "duplicate_judge_json": 1,
+     "foundation_json": 0,
+     "framing_json": 4,
+     "idea_decide_json": 0,
+     "idea_score_json": 2,
      "inspiration_json": 32,
+     "inspiration_scout_json": 0,
+     "listen_learn_json": 2,
+     "seed_judge_json": 1,
      "story_extract_json": 1,
      "story_review_json": 0,
-     "voice_analyze_json": 4
+     "visual_review_json": 2,
+     "voice_analyze_json": 6,
+     "voice_creative_json": 2
     },
-    "latency_ms": 1495827,
-    "requests": 98,
-    "tokens_in": 40464,
-    "tokens_out": 72585
+    "latency_ms": 2619190,
+    "requests": 200,
+    "tokens_in": 68231,
+    "tokens_out": 158646
    },
    "mistral": {
     "by_lane": {
+     "account_verify_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "benchmark_check_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "brief_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "brief_review_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "brief_revise_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
      "canary": {
       "cost_usd": 0.0,
       "requests": 6,
+      "tokens": 0
+     },
+     "claim_verify_json": {
+      "cost_usd": 0.0,
+      "requests": 8,
+      "tokens": 0
+     },
+     "competitor_ideas_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "conflict_check_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "creator_chain_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "duplicate_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "foundation_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "framing_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "idea_decide_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "idea_score_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "inspiration_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "inspiration_scout_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "listen_learn_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "seed_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "story_review_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "voice_analyze_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "voice_creative_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
       "tokens": 0
      }
     },
     "by_model": {
      "mistral-large-latest": {
       "cost_usd": 0.0,
-      "requests": 3,
+      "requests": 51,
       "tokens_in": 0,
       "tokens_out": 0
      },
      "mistral-small-latest": {
       "cost_usd": 0.0,
-      "requests": 3,
+      "requests": 51,
       "tokens_in": 0,
       "tokens_out": 0
      }
     },
     "cost_usd": 0.0,
-    "failures": 6,
+    "failures": 102,
     "lane_failures": {
-     "canary": 6
+     "account_verify_json": 4,
+     "benchmark_check_json": 4,
+     "brief_json": 4,
+     "brief_review_json": 4,
+     "brief_revise_json": 4,
+     "canary": 6,
+     "claim_verify_json": 8,
+     "competitor_ideas_json": 4,
+     "competitor_intelligence": 4,
+     "conflict_check_json": 4,
+     "creator_chain_json": 4,
+     "duplicate_judge_json": 4,
+     "foundation_json": 4,
+     "framing_json": 4,
+     "idea_decide_json": 4,
+     "idea_score_json": 4,
+     "inspiration_json": 4,
+     "inspiration_scout_json": 4,
+     "listen_learn_json": 4,
+     "seed_judge_json": 4,
+     "story_extract_json": 4,
+     "story_review_json": 4,
+     "voice_analyze_json": 4,
+     "voice_creative_json": 4
     },
     "latency_ms": 0,
-    "requests": 6,
+    "requests": 102,
     "tokens_in": 0,
     "tokens_out": 0
    },
@@ -22537,14 +23497,124 @@
    },
    "ovh": {
     "by_lane": {
+     "account_verify_json": {
+      "cost_usd": 0.0,
+      "requests": 10,
+      "tokens": 0
+     },
+     "benchmark_check_json": {
+      "cost_usd": 0.0,
+      "requests": 10,
+      "tokens": 0
+     },
+     "brief_json": {
+      "cost_usd": 0.0,
+      "requests": 10,
+      "tokens": 0
+     },
+     "brief_review_json": {
+      "cost_usd": 0.0,
+      "requests": 10,
+      "tokens": 0
+     },
+     "brief_revise_json": {
+      "cost_usd": 0.0,
+      "requests": 10,
+      "tokens": 0
+     },
      "canary": {
       "cost_usd": 0.0,
       "requests": 39,
       "tokens": 4445
      },
+     "claim_verify_json": {
+      "cost_usd": 0.0,
+      "requests": 20,
+      "tokens": 860
+     },
+     "competitor_ideas_json": {
+      "cost_usd": 0.0,
+      "requests": 10,
+      "tokens": 0
+     },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 10,
+      "tokens": 0
+     },
+     "conflict_check_json": {
+      "cost_usd": 0.0,
+      "requests": 10,
+      "tokens": 0
+     },
+     "creator_chain_json": {
+      "cost_usd": 0.0,
+      "requests": 10,
+      "tokens": 0
+     },
+     "duplicate_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 12,
+      "tokens": 1451
+     },
+     "foundation_json": {
+      "cost_usd": 0.0,
+      "requests": 10,
+      "tokens": 0
+     },
+     "framing_json": {
+      "cost_usd": 0.0,
+      "requests": 10,
+      "tokens": 0
+     },
+     "idea_decide_json": {
+      "cost_usd": 0.0,
+      "requests": 10,
+      "tokens": 808
+     },
+     "idea_score_json": {
+      "cost_usd": 0.0,
+      "requests": 10,
+      "tokens": 0
+     },
      "inspiration_json": {
       "cost_usd": 0.0,
-      "requests": 4,
+      "requests": 14,
+      "tokens": 5641
+     },
+     "inspiration_scout_json": {
+      "cost_usd": 0.0,
+      "requests": 10,
+      "tokens": 0
+     },
+     "listen_learn_json": {
+      "cost_usd": 0.0,
+      "requests": 10,
+      "tokens": 0
+     },
+     "seed_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 10,
+      "tokens": 0
+     },
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 10,
+      "tokens": 1429
+     },
+     "story_review_json": {
+      "cost_usd": 0.0,
+      "requests": 10,
+      "tokens": 0
+     },
+     "voice_analyze_json": {
+      "cost_usd": 0.0,
+      "requests": 10,
+      "tokens": 657
+     },
+     "voice_creative_json": {
+      "cost_usd": 0.0,
+      "requests": 10,
       "tokens": 0
      }
     },
@@ -22563,9 +23633,9 @@
      },
      "Mistral-Small-3.2-24B-Instruct-2506": {
       "cost_usd": 0.0,
-      "requests": 3,
-      "tokens_in": 30,
-      "tokens_out": 6
+      "requests": 51,
+      "tokens_in": 273,
+      "tokens_out": 134
      },
      "Olala-v1.0-mini-7A1B": {
       "cost_usd": 0.0,
@@ -22599,21 +23669,21 @@
      },
      "Qwen3.5-9B": {
       "cost_usd": 0.0,
-      "requests": 3,
-      "tokens_in": 51,
-      "tokens_out": 306
+      "requests": 51,
+      "tokens_in": 293,
+      "tokens_out": 1994
      },
      "Qwen3.6-27B": {
       "cost_usd": 0.0,
-      "requests": 3,
-      "tokens_in": 51,
-      "tokens_out": 342
+      "requests": 51,
+      "tokens_in": 293,
+      "tokens_out": 1993
      },
      "Qwen3.8-27B": {
       "cost_usd": 0.0,
-      "requests": 5,
-      "tokens_in": 177,
-      "tokens_out": 107
+      "requests": 55,
+      "tokens_in": 2645,
+      "tokens_out": 3624
      },
      "gemma-4-26b-a4b": {
       "cost_usd": 0.0,
@@ -22623,86 +23693,280 @@
      },
      "gpt-oss-20b": {
       "cost_usd": 0.0,
-      "requests": 3,
-      "tokens_in": 222,
-      "tokens_out": 93
+      "requests": 51,
+      "tokens_in": 521,
+      "tokens_out": 461
      }
     },
     "cost_usd": 0.0,
-    "failures": 9,
+    "failures": 238,
     "lane_failures": {
+     "account_verify_json": 10,
+     "benchmark_check_json": 10,
+     "brief_json": 10,
+     "brief_review_json": 10,
+     "brief_revise_json": 10,
      "canary": 5,
-     "inspiration_json": 4
+     "claim_verify_json": 18,
+     "competitor_ideas_json": 10,
+     "competitor_intelligence": 10,
+     "conflict_check_json": 10,
+     "creator_chain_json": 10,
+     "duplicate_judge_json": 8,
+     "foundation_json": 10,
+     "framing_json": 10,
+     "idea_decide_json": 10,
+     "idea_score_json": 10,
+     "inspiration_json": 10,
+     "inspiration_scout_json": 10,
+     "listen_learn_json": 10,
+     "seed_judge_json": 10,
+     "story_extract_json": 9,
+     "story_review_json": 10,
+     "voice_analyze_json": 8,
+     "voice_creative_json": 10
     },
-    "latency_ms": 38208,
-    "requests": 43,
-    "tokens_in": 2719,
-    "tokens_out": 1726
+    "latency_ms": 92357,
+    "requests": 285,
+    "tokens_in": 6213,
+    "tokens_out": 9078
    },
    "pollinations": {
     "by_lane": {
+     "account_verify_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2206
+     },
+     "benchmark_check_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2124
+     },
+     "brief_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 5612
+     },
+     "brief_review_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2072
+     },
+     "brief_revise_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 5612
+     },
      "canary": {
       "cost_usd": 0.0,
       "requests": 6,
       "tokens": 294
      },
+     "claim_verify_json": {
+      "cost_usd": 0.0,
+      "requests": 8,
+      "tokens": 3388
+     },
+     "competitor_ideas_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2700
+     },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2456
+     },
+     "conflict_check_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2242
+     },
+     "creator_chain_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2466
+     },
+     "duplicate_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 1136
+     },
+     "foundation_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 1972
+     },
+     "framing_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2602
+     },
+     "idea_decide_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 1764
+     },
+     "idea_score_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 13638
+     },
      "inspiration_json": {
       "cost_usd": 0.0,
-      "requests": 11,
-      "tokens": 16732
+      "requests": 15,
+      "tokens": 21082
+     },
+     "inspiration_scout_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 1816
+     },
+     "listen_learn_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2410
+     },
+     "seed_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 1962
+     },
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 1484
+     },
+     "story_review_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 1504
+     },
+     "voice_analyze_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 762
+     },
+     "voice_creative_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2394
      }
     },
     "by_model": {
      "pollinations/mistral": {
       "cost_usd": 0.0,
-      "requests": 6,
-      "tokens_in": 7496,
+      "requests": 54,
+      "tokens_in": 36304,
       "tokens_out": 0
      },
      "pollinations/openai-fast": {
       "cost_usd": 0.0,
-      "requests": 11,
-      "tokens_in": 9500,
-      "tokens_out": 30
+      "requests": 59,
+      "tokens_in": 37000,
+      "tokens_out": 12394
      }
     },
     "cost_usd": 0.0,
-    "failures": 11,
+    "failures": 103,
     "lane_failures": {
+     "account_verify_json": 4,
+     "benchmark_check_json": 4,
+     "brief_json": 4,
+     "brief_review_json": 4,
+     "brief_revise_json": 4,
      "canary": 0,
-     "inspiration_json": 11
+     "claim_verify_json": 8,
+     "competitor_ideas_json": 4,
+     "competitor_intelligence": 4,
+     "conflict_check_json": 4,
+     "creator_chain_json": 4,
+     "duplicate_judge_json": 4,
+     "foundation_json": 4,
+     "framing_json": 4,
+     "idea_decide_json": 4,
+     "idea_score_json": 2,
+     "inspiration_json": 13,
+     "inspiration_scout_json": 4,
+     "listen_learn_json": 4,
+     "seed_judge_json": 4,
+     "story_extract_json": 4,
+     "story_review_json": 4,
+     "voice_analyze_json": 4,
+     "voice_creative_json": 4
     },
-    "latency_ms": 9455,
-    "requests": 17,
-    "tokens_in": 16996,
-    "tokens_out": 30
+    "latency_ms": 29880,
+    "requests": 113,
+    "tokens_in": 73304,
+    "tokens_out": 12394
    },
    "requesty": {
     "by_lane": {
+     "benchmark_check_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 2090
+     },
      "canary": {
       "cost_usd": 0.0,
       "requests": 3,
       "tokens": 129
      },
+     "claim_verify_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 2424
+     },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 2234
+     },
+     "conflict_check_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1586
+     },
      "duplicate_judge_json": {
       "cost_usd": 0.0,
-      "requests": 1,
-      "tokens": 557
+      "requests": 5,
+      "tokens": 1879
+     },
+     "foundation_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1700
+     },
+     "idea_decide_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 1536
+     },
+     "idea_score_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 3860
      },
      "inspiration_json": {
       "cost_usd": 0.0,
-      "requests": 7,
-      "tokens": 7964
+      "requests": 9,
+      "tokens": 9856
+     },
+     "inspiration_scout_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 2968
      },
      "story_extract_json": {
       "cost_usd": 0.0,
-      "requests": 2,
-      "tokens": 8561
+      "requests": 4,
+      "tokens": 11257
      },
      "story_review_json": {
       "cost_usd": 0.0,
-      "requests": 2,
-      "tokens": 2689
+      "requests": 4,
+      "tokens": 4001
      },
      "voice_analyze_json": {
       "cost_usd": 0.0,
@@ -22713,44 +23977,167 @@
     "by_model": {
      "requesty/google/gemma-4-31b-it": {
       "cost_usd": 0.0,
-      "requests": 16,
-      "tokens_in": 9428,
-      "tokens_out": 10472
+      "requests": 44,
+      "tokens_in": 17638,
+      "tokens_out": 27882
      }
     },
     "cost_usd": 0.0,
     "failures": 6,
     "lane_failures": {
+     "benchmark_check_json": 0,
      "canary": 0,
+     "claim_verify_json": 0,
+     "competitor_intelligence": 0,
+     "conflict_check_json": 0,
      "duplicate_judge_json": 0,
+     "foundation_json": 0,
+     "idea_decide_json": 0,
+     "idea_score_json": 0,
      "inspiration_json": 5,
+     "inspiration_scout_json": 0,
      "story_extract_json": 0,
      "story_review_json": 0,
      "voice_analyze_json": 1
     },
-    "latency_ms": 301558,
-    "requests": 16,
-    "tokens_in": 9428,
-    "tokens_out": 10472
+    "latency_ms": 558947,
+    "requests": 44,
+    "tokens_in": 17638,
+    "tokens_out": 27882
    },
    "siliconflow": {
     "by_lane": {
+     "account_verify_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "benchmark_check_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "brief_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "brief_review_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "brief_revise_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
      "canary": {
       "cost_usd": 0.0,
       "requests": 9,
+      "tokens": 0
+     },
+     "claim_verify_json": {
+      "cost_usd": 0.0,
+      "requests": 8,
+      "tokens": 0
+     },
+     "competitor_ideas_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "conflict_check_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "creator_chain_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "duplicate_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "foundation_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "framing_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "idea_decide_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "idea_score_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "inspiration_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "inspiration_scout_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "listen_learn_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "seed_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "story_review_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "voice_analyze_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
+      "tokens": 0
+     },
+     "voice_creative_json": {
+      "cost_usd": 0.0,
+      "requests": 4,
       "tokens": 0
      }
     },
     "by_model": {
      "Qwen/Qwen3-8B": {
       "cost_usd": 0.0,
-      "requests": 3,
+      "requests": 51,
       "tokens_in": 0,
       "tokens_out": 0
      },
      "THUDM/GLM-4-9B-0414": {
       "cost_usd": 0.0,
-      "requests": 3,
+      "requests": 51,
       "tokens_in": 0,
       "tokens_out": 0
      },
@@ -22762,70 +24149,219 @@
      }
     },
     "cost_usd": 0.0,
-    "failures": 9,
+    "failures": 105,
     "lane_failures": {
-     "canary": 9
+     "account_verify_json": 4,
+     "benchmark_check_json": 4,
+     "brief_json": 4,
+     "brief_review_json": 4,
+     "brief_revise_json": 4,
+     "canary": 9,
+     "claim_verify_json": 8,
+     "competitor_ideas_json": 4,
+     "competitor_intelligence": 4,
+     "conflict_check_json": 4,
+     "creator_chain_json": 4,
+     "duplicate_judge_json": 4,
+     "foundation_json": 4,
+     "framing_json": 4,
+     "idea_decide_json": 4,
+     "idea_score_json": 4,
+     "inspiration_json": 4,
+     "inspiration_scout_json": 4,
+     "listen_learn_json": 4,
+     "seed_judge_json": 4,
+     "story_extract_json": 4,
+     "story_review_json": 4,
+     "voice_analyze_json": 4,
+     "voice_creative_json": 4
     },
     "latency_ms": 0,
-    "requests": 9,
+    "requests": 105,
     "tokens_in": 0,
     "tokens_out": 0
    },
    "zhipu": {
     "by_lane": {
+     "account_verify_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 5027
+     },
+     "benchmark_check_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 4113
+     },
+     "brief_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 7824
+     },
+     "brief_review_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 4627
+     },
+     "brief_revise_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
      "canary": {
       "cost_usd": 0.0,
       "requests": 9,
       "tokens": 687
      },
+     "claim_verify_json": {
+      "cost_usd": 0.0,
+      "requests": 12,
+      "tokens": 9322
+     },
+     "competitor_ideas_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "competitor_intelligence": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 9823
+     },
+     "conflict_check_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 765
+     },
+     "creator_chain_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 1981
+     },
+     "duplicate_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 11,
+      "tokens": 5265
+     },
+     "foundation_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 7823
+     },
+     "framing_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 0
+     },
+     "idea_decide_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 1918
+     },
+     "idea_score_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 2904
+     },
      "inspiration_json": {
       "cost_usd": 0.0,
-      "requests": 1,
-      "tokens": 0
+      "requests": 7,
+      "tokens": 3670
+     },
+     "inspiration_scout_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 6714
+     },
+     "listen_learn_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 2789
+     },
+     "seed_judge_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 3900
+     },
+     "story_extract_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 5958
      },
      "story_review_json": {
       "cost_usd": 0.0,
-      "requests": 1,
-      "tokens": 0
+      "requests": 7,
+      "tokens": 1811
+     },
+     "visual_review_json": {
+      "cost_usd": 0.0,
+      "requests": 2,
+      "tokens": 602
      },
      "voice_analyze_json": {
       "cost_usd": 0.0,
-      "requests": 1,
-      "tokens": 0
+      "requests": 7,
+      "tokens": 708
+     },
+     "voice_creative_json": {
+      "cost_usd": 0.0,
+      "requests": 6,
+      "tokens": 8698
      }
     },
     "by_model": {
      "glm-4.5-flash": {
       "cost_usd": 0.0,
-      "requests": 5,
-      "tokens_in": 36,
-      "tokens_out": 479
+      "requests": 55,
+      "tokens_in": 7185,
+      "tokens_out": 18577
      },
      "glm-4.6v-flash": {
       "cost_usd": 0.0,
-      "requests": 4,
-      "tokens_in": 13,
-      "tokens_out": 35
+      "requests": 55,
+      "tokens_in": 8043,
+      "tokens_out": 19150
      },
      "glm-4.7-flash": {
       "cost_usd": 0.0,
-      "requests": 3,
-      "tokens_in": 12,
-      "tokens_out": 112
+      "requests": 53,
+      "tokens_in": 8681,
+      "tokens_out": 35293
      }
     },
     "cost_usd": 0.0,
-    "failures": 7,
+    "failures": 80,
     "lane_failures": {
+     "account_verify_json": 1,
+     "benchmark_check_json": 3,
+     "brief_json": 4,
+     "brief_review_json": 3,
+     "brief_revise_json": 6,
      "canary": 4,
-     "inspiration_json": 1,
-     "story_review_json": 1,
-     "voice_analyze_json": 1
+     "claim_verify_json": 0,
+     "competitor_ideas_json": 6,
+     "competitor_intelligence": 2,
+     "conflict_check_json": 5,
+     "creator_chain_json": 5,
+     "duplicate_judge_json": 3,
+     "foundation_json": 0,
+     "framing_json": 6,
+     "idea_decide_json": 3,
+     "idea_score_json": 5,
+     "inspiration_json": 4,
+     "inspiration_scout_json": 2,
+     "listen_learn_json": 4,
+     "seed_judge_json": 2,
+     "story_extract_json": 0,
+     "story_review_json": 4,
+     "visual_review_json": 1,
+     "voice_analyze_json": 5,
+     "voice_creative_json": 2
     },
-    "latency_ms": 57844,
-    "requests": 12,
-    "tokens_in": 61,
-    "tokens_out": 626
+    "latency_ms": 2048315,
+    "requests": 163,
+    "tokens_in": 23909,
+    "tokens_out": 73020
    }
   }
  }
