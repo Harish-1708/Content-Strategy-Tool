@@ -1,5 +1,5 @@
 {
- "at": "2026-12-29T13:50:51Z",
+ "at": "2026-12-29T16:04:45Z",
  "config": {
   "auto_update": true,
   "cost_guard_share": 0.1,
@@ -7,52 +7,34 @@
   "stale_days": 3
  },
  "discovered_passed": {
-  "openrouter": [
-   "scaledown/toolcall:free",
-   "z-ai/glm-5.3:free",
-   "~recursive/flint-latest:free",
-   "~z-ai/glm-latest:free"
-  ],
   "ovh": [
-   "DeepSeek-V4.1-Flash-1017",
-   "Olala-v1.0-mini-7A1B",
-   "Olala-v1.0-summarise",
-   "Qwen2.5-VL-72B-Instruct",
-   "gemma-4-26b-a4b"
+   "Qwen3.5-9B",
+   "Qwen3.6-27B",
+   "Qwen3.8-27B"
   ]
  },
- "flagged": [],
+ "flagged": [
+  "swap cap reached: openrouter/z-ai/glm-5.3:free is dead and stays listed until the next run",
+  "swap cap reached: openrouter/~recursive/flint-latest:free is dead and stays listed until the next run",
+  "swap cap reached: openrouter/~z-ai/glm-latest:free is dead and stays listed until the next run"
+ ],
  "guards_left_out": {
   "visual_review_json": {
    "aihorde/aihorde/any": "the model does not fit the job (capability guard)",
-   "bazaarlink/bazaarlink/auto:free": "the model does not fit the job (capability guard)",
-   "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast": "the model does not fit the job (capability guard)",
    "google/gemma-4-31b-it": "the model does not fit the job (capability guard)",
-   "groq/openai/gpt-oss-120b": "the model does not fit the job (capability guard)",
-   "groq/openai/gpt-oss-20b": "the model does not fit the job (capability guard)",
    "kilo/kilo-auto/free": "the model does not fit the job (capability guard)",
    "openrouter/google/gemma-4-26b-a4b-it:free": "the model does not fit the job (capability guard)",
    "openrouter/google/gemma-4-31b-it:free": "the model does not fit the job (capability guard)",
-   "openrouter/liquid/lfm-3-1.7b:free": "the model does not fit the job (capability guard)",
    "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": "the model does not fit the job (capability guard)",
    "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free": "the model does not fit the job (capability guard)",
-   "openrouter/nvidia/nemotron-3.5-lightning:free": "the model does not fit the job (capability guard)",
    "openrouter/openrouter/free": "the model does not fit the job (capability guard)",
-   "openrouter/particle-ai/particle-1:free": "the model does not fit the job (capability guard)",
-   "openrouter/prime-intellect/intellect-4:free": "the model does not fit the job (capability guard)",
    "openrouter/qwen/qwen3-coder:free": "the model does not fit the job (capability guard)",
-   "openrouter/recursive/flint-v1.1:free": "the model does not fit the job (capability guard)",
    "openrouter/scaledown/toolcall:free": "the model does not fit the job (capability guard)",
    "openrouter/z-ai/glm-4.5-air:free": "the model does not fit the job (capability guard)",
-   "openrouter/z-ai/glm-5.3:free": "the model does not fit the job (capability guard)",
-   "openrouter/~recursive/flint-latest:free": "the model does not fit the job (capability guard)",
-   "openrouter/~z-ai/glm-latest:free": "the model does not fit the job (capability guard)",
    "ovh/DeepSeek-V4.1-Flash-1017": "the model does not fit the job (capability guard)",
-   "ovh/Meta-Llama-3_3-70B-Instruct": "the model does not fit the job (capability guard)",
    "ovh/Mistral-Small-3.2-24B-Instruct-2506": "the model does not fit the job (capability guard)",
    "ovh/Olala-v1.0-mini-7A1B": "the model does not fit the job (capability guard)",
    "ovh/Olala-v1.0-summarise": "the model does not fit the job (capability guard)",
-   "ovh/Qwen3.5-397B-A17B": "the model does not fit the job (capability guard)",
    "ovh/Qwen3.5-9B": "the model does not fit the job (capability guard)",
    "ovh/Qwen3.6-27B": "the model does not fit the job (capability guard)",
    "ovh/Qwen3.8-27B": "the model does not fit the job (capability guard)",
@@ -61,17 +43,17 @@
    "pollinations/pollinations/mistral": "the model does not fit the job (capability guard)",
    "pollinations/pollinations/openai-fast": "the model does not fit the job (capability guard)",
    "requesty/requesty/google/gemma-4-31b-it": "the model does not fit the job (capability guard)",
-   "zhipu/glm-4.5-flash": "the model does not fit the job (capability guard)"
+   "zhipu/glm-4.5-flash": "the model does not fit the job (capability guard)",
+   "zhipu/glm-4.7-flash": "the model does not fit the job (capability guard)"
   }
  },
  "judge": {
   "accepted": {},
   "called": false,
   "lanes": [
-   "competitor_intelligence",
-   "conflict_check_json",
-   "inspiration_json",
-   "story_extract_json",
+   "brief_json",
+   "claim_verify_json",
+   "foundation_json",
    "storyboard_json"
   ],
   "reasoning": "the rules decided; already asked today",
@@ -83,35 +65,35 @@
   "account_verify_json": {
    "top": [
     "requesty/requesty/google/gemma-4-31b-it",
-    "bazaarlink/bazaarlink/auto:free",
     "zhipu/glm-4.5-flash",
-    "groq/openai/gpt-oss-120b"
+    "ovh/Qwen2.5-VL-72B-Instruct",
+    "ovh/Qwen3.8-27B"
    ],
    "written": true
   },
   "benchmark_check_json": {
    "top": [
     "kilo/kilo-auto/free",
-    "groq/openai/gpt-oss-20b",
+    "ovh/DeepSeek-V4.1-Flash-1017",
     "aihorde/aihorde/any",
-    "groq/openai/gpt-oss-120b"
+    "ovh/Qwen2.5-VL-72B-Instruct"
    ],
    "written": true
   },
   "brief_json": {
    "top": [
-    "bazaarlink/bazaarlink/auto:free",
     "aihorde/aihorde/any",
-    "groq/openai/gpt-oss-120b",
-    "groq/openai/gpt-oss-20b"
+    "ovh/Qwen2.5-VL-72B-Instruct",
+    "ovh/Qwen3.8-27B",
+    "ovh/DeepSeek-V4.1-Flash-1017"
    ],
    "written": true
   },
   "brief_review_json": {
    "top": [
     "aihorde/aihorde/any",
-    "requesty/requesty/google/gemma-4-31b-it",
     "kilo/nvidia/nemotron-3.5-super-vl:free",
+    "requesty/requesty/google/gemma-4-31b-it",
     "zhipu/glm-4.5-flash"
    ],
    "written": true
@@ -120,44 +102,44 @@
    "top": [
     "kilo/nvidia/nemotron-3.5-super-vl:free",
     "aihorde/aihorde/any",
-    "bazaarlink/bazaarlink/auto:free",
-    "groq/openai/gpt-oss-120b"
+    "ovh/Qwen2.5-VL-72B-Instruct",
+    "ovh/Qwen3.8-27B"
    ],
    "written": true
   },
   "claim_verify_json": {
    "top": [
-    "bazaarlink/bazaarlink/auto:free",
-    "requesty/requesty/google/gemma-4-31b-it",
     "kilo/nvidia/nemotron-3.5-super-vl:free",
-    "kilo/kilo-auto/free"
+    "requesty/requesty/google/gemma-4-31b-it",
+    "kilo/kilo-auto/free",
+    "ovh/Qwen2.5-VL-72B-Instruct"
    ],
    "written": true
   },
   "competitor_ideas_json": {
    "top": [
-    "groq/openai/gpt-oss-120b",
-    "groq/openai/gpt-oss-20b",
-    "openrouter/openrouter/free",
-    "openrouter/qwen/qwen3-coder:free"
+    "pollinations/pollinations/mistral",
+    "ovh/Qwen2.5-VL-72B-Instruct",
+    "kilo/kilo-auto/free",
+    "openrouter/openrouter/free"
    ],
    "written": true
   },
   "competitor_intelligence": {
    "top": [
     "kilo/kilo-auto/free",
-    "groq/openai/gpt-oss-20b",
     "kilo/nvidia/nemotron-3.5-super-vl:free",
-    "groq/openai/gpt-oss-120b"
+    "ovh/Qwen2.5-VL-72B-Instruct",
+    "ovh/DeepSeek-V4.1-Flash-1017"
    ],
    "written": true
   },
   "conflict_check_json": {
    "top": [
     "kilo/nvidia/nemotron-3.5-super-vl:free",
-    "bazaarlink/bazaarlink/auto:free",
     "kilo/kilo-auto/free",
-    "requesty/requesty/google/gemma-4-31b-it"
+    "requesty/requesty/google/gemma-4-31b-it",
+    "ovh/Qwen2.5-VL-72B-Instruct"
    ],
    "written": true
   },
@@ -166,34 +148,34 @@
     "kilo/kilo-auto/free",
     "aihorde/aihorde/any",
     "requesty/requesty/google/gemma-4-31b-it",
-    "bazaarlink/bazaarlink/auto:free"
+    "ovh/Qwen2.5-VL-72B-Instruct"
    ],
    "written": true
   },
   "duplicate_judge_json": {
    "top": [
-    "groq/openai/gpt-oss-120b",
-    "requesty/requesty/google/gemma-4-31b-it",
     "kilo/nvidia/nemotron-3.5-super-vl:free",
-    "groq/openai/gpt-oss-20b"
+    "requesty/requesty/google/gemma-4-31b-it",
+    "zhipu/glm-4.5-flash",
+    "ovh/Qwen2.5-VL-72B-Instruct"
    ],
    "written": true
   },
   "foundation_json": {
    "top": [
-    "bazaarlink/bazaarlink/auto:free",
     "aihorde/aihorde/any",
-    "groq/openai/gpt-oss-120b",
-    "zhipu/glm-4.5-flash"
+    "zhipu/glm-4.5-flash",
+    "ovh/Qwen2.5-VL-72B-Instruct",
+    "ovh/Qwen3.8-27B"
    ],
    "written": true
   },
   "framing_json": {
    "top": [
     "requesty/requesty/google/gemma-4-31b-it",
-    "bazaarlink/bazaarlink/auto:free",
-    "groq/openai/gpt-oss-120b",
-    "groq/openai/gpt-oss-20b"
+    "ovh/Qwen2.5-VL-72B-Instruct",
+    "ovh/DeepSeek-V4.1-Flash-1017",
+    "ovh/Qwen3.8-27B"
    ],
    "written": true
   },
@@ -201,17 +183,17 @@
    "top": [
     "kilo/kilo-auto/free",
     "kilo/nvidia/nemotron-3.5-super-vl:free",
-    "groq/openai/gpt-oss-20b",
-    "groq/openai/gpt-oss-120b"
+    "ovh/Qwen2.5-VL-72B-Instruct",
+    "requesty/requesty/google/gemma-4-31b-it"
    ],
    "written": true
   },
   "idea_score_json": {
    "top": [
     "kilo/kilo-auto/free",
-    "groq/openai/gpt-oss-20b",
+    "ovh/DeepSeek-V4.1-Flash-1017",
     "aihorde/aihorde/any",
-    "groq/openai/gpt-oss-120b"
+    "ovh/Qwen2.5-VL-72B-Instruct"
    ],
    "written": true
   },
@@ -219,16 +201,16 @@
    "top": [
     "kilo/kilo-auto/free",
     "pollinations/pollinations/openai-fast",
-    "groq/openai/gpt-oss-20b",
-    "groq/openai/gpt-oss-120b"
+    "kilo/nvidia/nemotron-3.5-super-vl:free",
+    "ovh/Qwen2.5-VL-72B-Instruct"
    ],
    "written": true
   },
   "inspiration_scout_json": {
    "top": [
     "kilo/kilo-auto/free",
-    "groq/openai/gpt-oss-120b",
     "kilo/nvidia/nemotron-3.5-super-vl:free",
+    "ovh/DeepSeek-V4.1-Flash-1017",
     "requesty/requesty/google/gemma-4-31b-it"
    ],
    "written": true
@@ -238,16 +220,16 @@
     "kilo/nvidia/nemotron-3.5-super-vl:free",
     "kilo/kilo-auto/free",
     "aihorde/aihorde/any",
-    "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+    "ovh/Qwen2.5-VL-72B-Instruct"
    ],
    "written": true
   },
   "seed_judge_json": {
    "top": [
     "kilo/kilo-auto/free",
-    "requesty/requesty/google/gemma-4-31b-it",
     "kilo/nvidia/nemotron-3.5-super-vl:free",
-    "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+    "requesty/requesty/google/gemma-4-31b-it",
+    "ovh/Qwen2.5-VL-72B-Instruct"
    ],
    "written": true
   },
@@ -255,8 +237,8 @@
    "top": [
     "kilo/kilo-auto/free",
     "kilo/nvidia/nemotron-3.5-super-vl:free",
-    "bazaarlink/bazaarlink/auto:free",
-    "groq/openai/gpt-oss-120b"
+    "ovh/Qwen2.5-VL-72B-Instruct",
+    "ovh/DeepSeek-V4.1-Flash-1017"
    ],
    "written": true
   },
@@ -265,41 +247,39 @@
     "kilo/nvidia/nemotron-3.5-super-vl:free",
     "kilo/kilo-auto/free",
     "zhipu/glm-4.5-flash",
-    "bazaarlink/bazaarlink/auto:free"
+    "aihorde/aihorde/any"
    ],
    "written": true
   },
   "story_extract_json": {
    "top": [
     "kilo/nvidia/nemotron-3.5-super-vl:free",
-    "bazaarlink/bazaarlink/auto:free",
     "kilo/kilo-auto/free",
-    "requesty/requesty/google/gemma-4-31b-it"
+    "requesty/requesty/google/gemma-4-31b-it",
+    "ovh/Qwen2.5-VL-72B-Instruct"
    ],
    "written": true
   },
   "story_review_json": {
    "top": [
     "kilo/kilo-auto/free",
-    "requesty/requesty/google/gemma-4-31b-it",
     "kilo/nvidia/nemotron-3.5-super-vl:free",
+    "requesty/requesty/google/gemma-4-31b-it",
     "zhipu/glm-4.5-flash"
    ],
    "written": true
   },
   "storyboard_json": {
    "top": [
-    "bazaarlink/bazaarlink/auto:free",
     "aihorde/aihorde/any",
-    "groq/openai/gpt-oss-120b",
-    "groq/openai/gpt-oss-20b"
+    "requesty/requesty/google/gemma-4-31b-it",
+    "ovh/Qwen2.5-VL-72B-Instruct",
+    "pollinations/pollinations/mistral"
    ],
    "written": true
   },
   "visual_review_json": {
    "top": [
-    "zhipu/glm-4.6v-flash",
-    "google/gemini-3.5-flash",
     "ovh/Qwen2.5-VL-72B-Instruct",
     "kilo/nvidia/nemotron-3.5-super-vl:free"
    ],
@@ -310,7 +290,7 @@
     "kilo/kilo-auto/free",
     "kilo/nvidia/nemotron-3.5-super-vl:free",
     "aihorde/aihorde/any",
-    "cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+    "ovh/Qwen2.5-VL-72B-Instruct"
    ],
    "written": true
   },
@@ -353,9 +333,7 @@
     "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
    ],
    "prune_candidates": [],
-   "still_answers": [
-    "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
-   ]
+   "still_answers": []
   },
   "cohere": {
    "added_free": 0,
@@ -395,11 +373,11 @@
     "openai/gpt-oss-120b",
     "openai/gpt-oss-20b"
    ],
-   "prune_candidates": [],
-   "still_answers": [
+   "prune_candidates": [
     "openai/gpt-oss-120b",
     "openai/gpt-oss-20b"
-   ]
+   ],
+   "still_answers": []
   },
   "kilo": {
    "added_free": 0,
@@ -437,7 +415,7 @@
    "still_answers": []
   },
   "openrouter": {
-   "added_free": 4,
+   "added_free": 6,
    "count": 460,
    "kind": "direct",
    "pinned_not_listed": [
@@ -588,9 +566,9 @@
     "aihorde/any": {
      "class": "",
      "error": "",
-     "ms": 30382,
+     "ms": 10427,
      "ok": true,
-     "tokens": 8
+     "tokens": 441
     }
    }
   },
@@ -622,23 +600,23 @@
   "bazaarlink": {
    "models": {
     "bazaarlink/auto:free": {
-     "class": "",
-     "error": "",
-     "ms": 3908,
-     "ok": true,
-     "tokens": 198
+     "class": "credits",
+     "error": "[bazaarlink/auto:free] [429]: You have reached the daily limit of 60 free-model requests for your account (it resets at 00:00 UTC). Retry after 28429 seconds, or add credits to use the paid version (n",
+     "ms": 0,
+     "ok": false,
+     "tokens": 0
     }
    }
   },
   "cloudflare": {
    "models": {
     "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
-     "class": "",
-     "error": "",
-     "ms": 319,
+     "class": "rate_limited",
+     "error": "1 key is paused by provider free limits and comes back in about 8 hours. Add keys from more providers in Keys. This request pinned model '@cf/meta/llama-3.3-70b-instruct-fp8-fast'; use \"auto\" to allow",
+     "ms": 0,
      "not_in_live_list": true,
-     "ok": true,
-     "tokens": 44
+     "ok": false,
+     "tokens": 0
     }
    }
   },
@@ -681,11 +659,11 @@
   "google": {
    "models": {
     "gemini-3.5-flash": {
-     "class": "",
-     "error": "",
-     "ms": 27492,
-     "ok": true,
-     "tokens": 9
+     "class": "error",
+     "error": "All 1 routed attempt(s) failed with upstream provider errors (upstream_error ×1). This is a provider-side failure, not a problem with your request. Retry or check provider status. Attempt trail: googl",
+     "ms": 0,
+     "ok": false,
+     "tokens": 0
     },
     "gemma-4-26b-a4b-it": {
      "class": "error",
@@ -698,7 +676,7 @@
     "gemma-4-31b-it": {
      "class": "",
      "error": "",
-     "ms": 16179,
+     "ms": 17159,
      "ok": true,
      "tokens": 9
     }
@@ -707,20 +685,20 @@
   "groq": {
    "models": {
     "openai/gpt-oss-120b": {
-     "class": "",
-     "error": "",
-     "ms": 353,
+     "class": "skipped",
+     "error": "switched off by the owner (services.ai_gateway.channels.groq)",
+     "ms": 0,
      "not_in_live_list": true,
-     "ok": true,
-     "tokens": 117
+     "ok": false,
+     "tokens": 0
     },
     "openai/gpt-oss-20b": {
-     "class": "",
-     "error": "",
-     "ms": 103,
+     "class": "skipped",
+     "error": "switched off by the owner (services.ai_gateway.channels.groq)",
+     "ms": 0,
      "not_in_live_list": true,
-     "ok": true,
-     "tokens": 109
+     "ok": false,
+     "tokens": 0
     }
    }
   },
@@ -729,7 +707,7 @@
     "kilo-auto/free": {
      "class": "",
      "error": "",
-     "ms": 1203,
+     "ms": 1006,
      "not_in_live_list": true,
      "ok": true,
      "tokens": 69
@@ -737,10 +715,10 @@
     "nvidia/nemotron-3.5-super-vl:free": {
      "class": "",
      "error": "",
-     "ms": 1463,
+     "ms": 1517,
      "not_in_live_list": true,
      "ok": true,
-     "tokens": 71
+     "tokens": 65
     }
    }
   },
@@ -769,123 +747,123 @@
     "google/gemma-4-26b-a4b-it:free": {
      "class": "",
      "error": "",
-     "ms": 12621,
+     "ms": 12665,
      "ok": true,
-     "tokens": 76
+     "tokens": 158
     },
     "google/gemma-4-31b-it:free": {
      "class": "",
      "error": "",
-     "ms": 1332,
+     "ms": 2333,
      "ok": true,
-     "tokens": 76
+     "tokens": 72
     },
     "liquid/lfm-3-1.7b:free": {
-     "class": "",
-     "error": "",
-     "ms": 6381,
-     "ok": true,
-     "tokens": 76
+     "class": "credits",
+     "error": "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
+     "ms": 0,
+     "ok": false,
+     "tokens": 0
     },
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
      "class": "",
      "error": "",
-     "ms": 757,
+     "ms": 790,
      "ok": true,
-     "tokens": 75
+     "tokens": 66
     },
     "nvidia/nemotron-3-ultra-550b-a55b:free": {
      "class": "",
      "error": "",
-     "ms": 2092,
+     "ms": 1233,
      "ok": true,
-     "tokens": 76
+     "tokens": 9
     },
     "nvidia/nemotron-3.5-lightning:free": {
-     "class": "",
-     "error": "",
-     "ms": 3241,
-     "ok": true,
-     "tokens": 152
+     "class": "credits",
+     "error": "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
+     "ms": 0,
+     "ok": false,
+     "tokens": 0
     },
     "nvidia/nemotron-3.5-super-vl:free": {
-     "class": "",
-     "error": "",
-     "ms": 3245,
-     "ok": true,
-     "tokens": 65
+     "class": "credits",
+     "error": "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
+     "ms": 0,
+     "ok": false,
+     "tokens": 0
     },
     "openrouter/free": {
      "class": "",
      "error": "",
-     "ms": 3385,
+     "ms": 1993,
      "ok": true,
-     "tokens": 80
+     "tokens": 9
     },
     "particle-ai/particle-1:free": {
-     "class": "",
-     "error": "",
-     "ms": 1593,
-     "ok": true,
-     "tokens": 65
+     "class": "credits",
+     "error": "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
+     "ms": 0,
+     "ok": false,
+     "tokens": 0
     },
     "prime-intellect/intellect-4:free": {
-     "class": "",
-     "error": "",
-     "ms": 3136,
-     "ok": true,
-     "tokens": 140
+     "class": "skipped",
+     "error": "daily request limit reached",
+     "ms": 0,
+     "ok": false,
+     "tokens": 0
     },
     "qwen/qwen3-coder:free": {
      "class": "",
      "error": "",
-     "ms": 783,
+     "ms": 2041,
      "not_in_live_list": true,
      "ok": true,
-     "tokens": 106
+     "tokens": 66
     },
     "recursive/flint-v1.1:free": {
-     "class": "",
-     "error": "",
-     "ms": 21662,
-     "ok": true,
-     "tokens": 63
+     "class": "skipped",
+     "error": "daily request limit reached",
+     "ms": 0,
+     "ok": false,
+     "tokens": 0
     },
     "scaledown/toolcall:free": {
      "class": "",
      "error": "",
-     "ms": 2043,
+     "ms": 1677,
      "ok": true,
-     "tokens": 71
+     "tokens": 76
     },
     "z-ai/glm-4.5-air:free": {
      "class": "",
      "error": "",
-     "ms": 12094,
+     "ms": 1671,
      "not_in_live_list": true,
      "ok": true,
      "tokens": 66
     },
     "z-ai/glm-5.3:free": {
-     "class": "",
-     "error": "",
-     "ms": 2097,
-     "ok": true,
-     "tokens": 80
+     "class": "credits",
+     "error": "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
+     "ms": 0,
+     "ok": false,
+     "tokens": 0
     },
     "~recursive/flint-latest:free": {
-     "class": "",
-     "error": "",
-     "ms": 21113,
-     "ok": true,
-     "tokens": 104
+     "class": "credits",
+     "error": "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
+     "ms": 0,
+     "ok": false,
+     "tokens": 0
     },
     "~z-ai/glm-latest:free": {
-     "class": "",
-     "error": "",
-     "ms": 11406,
-     "ok": true,
-     "tokens": 49
+     "class": "credits",
+     "error": "Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit",
+     "ms": 0,
+     "ok": false,
+     "tokens": 0
     }
    }
   },
@@ -894,35 +872,35 @@
     "DeepSeek-V4.1-Flash-1017": {
      "class": "",
      "error": "",
-     "ms": 906,
+     "ms": 803,
      "ok": true,
-     "tokens": 49
+     "tokens": 50
     },
     "Meta-Llama-3_3-70B-Instruct": {
-     "class": "",
-     "error": "",
-     "ms": 634,
-     "ok": true,
-     "tokens": 44
+     "class": "rate_limited",
+     "error": "the provider answered 429: its free limit was reached",
+     "ms": 0,
+     "ok": false,
+     "tokens": 0
     },
     "Mistral-Small-3.2-24B-Instruct-2506": {
      "class": "",
      "error": "",
-     "ms": 916,
+     "ms": 1378,
      "ok": true,
      "tokens": 12
     },
     "Olala-v1.0-mini-7A1B": {
      "class": "",
      "error": "",
-     "ms": 998,
+     "ms": 969,
      "ok": true,
      "tokens": 355
     },
     "Olala-v1.0-summarise": {
      "class": "",
      "error": "",
-     "ms": 909,
+     "ms": 969,
      "ok": true,
      "tokens": 363
     },
@@ -936,49 +914,49 @@
     "Qwen2.5-VL-72B-Instruct": {
      "class": "",
      "error": "",
-     "ms": 569,
+     "ms": 819,
      "ok": true,
      "tokens": 28
     },
     "Qwen3.5-397B-A17B": {
-     "class": "",
-     "error": "",
-     "ms": 2984,
-     "ok": true,
-     "tokens": 161
+     "class": "rate_limited",
+     "error": "the provider answered 429: its free limit was reached",
+     "ms": 0,
+     "ok": false,
+     "tokens": 0
     },
     "Qwen3.5-9B": {
      "class": "",
      "error": "",
-     "ms": 1231,
+     "ms": 1714,
      "ok": true,
-     "tokens": 113
+     "tokens": 131
     },
     "Qwen3.6-27B": {
      "class": "",
      "error": "",
-     "ms": 1288,
+     "ms": 1425,
      "ok": true,
      "tokens": 131
     },
     "Qwen3.8-27B": {
      "class": "",
      "error": "",
-     "ms": 779,
+     "ms": 859,
      "ok": true,
-     "tokens": 96
+     "tokens": 88
     },
     "gemma-4-26b-a4b": {
      "class": "",
      "error": "",
-     "ms": 961,
+     "ms": 1102,
      "ok": true,
      "tokens": 97
     },
     "gpt-oss-20b": {
      "class": "",
      "error": "",
-     "ms": 914,
+     "ms": 964,
      "ok": true,
      "tokens": 105
     }
@@ -989,14 +967,14 @@
     "pollinations/mistral": {
      "class": "",
      "error": "",
-     "ms": 227,
+     "ms": 211,
      "ok": true,
      "tokens": 75
     },
     "pollinations/openai-fast": {
      "class": "",
      "error": "",
-     "ms": 1123,
+     "ms": 834,
      "ok": true,
      "tokens": 23
     }
@@ -1007,7 +985,7 @@
     "requesty/google/gemma-4-31b-it": {
      "class": "",
      "error": "",
-     "ms": 1733,
+     "ms": 1930,
      "not_in_live_list": true,
      "ok": true,
      "tokens": 43
@@ -1042,28 +1020,33 @@
     "glm-4.5-flash": {
      "class": "",
      "error": "",
-     "ms": 23860,
+     "ms": 7629,
      "ok": true,
-     "tokens": 191
+     "tokens": 162
     },
     "glm-4.6v-flash": {
-     "class": "",
-     "error": "",
-     "ms": 881,
-     "ok": true,
-     "tokens": 48
-    },
-    "glm-4.7-flash": {
      "class": "rate_limited",
-     "error": "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'glm-4.7-flash'; use \"auto\" to allow other models.",
+     "error": "1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more providers in Keys. This request pinned model 'glm-4.6v-flash'; use \"auto\" to allow other models.",
      "ms": 0,
      "ok": false,
      "tokens": 0
+    },
+    "glm-4.7-flash": {
+     "class": "",
+     "error": "",
+     "ms": 18181,
+     "ok": true,
+     "tokens": 124
     }
    }
   }
  },
  "swaps": [
-  "dropped dead mistral/mistral-large-latest (credits: The provider refuses this account or plan, so a retry does n)"
+  "dropped dead bazaarlink/bazaarlink/auto:free (credits: [bazaarlink/auto:free] [429]: You have reached the daily lim)",
+  "dropped dead mistral/mistral-large-latest (credits: The provider refuses this account or plan, so a retry does n)",
+  "dropped dead openrouter/liquid/lfm-3-1.7b:free (credits: Rate limit exceeded: free-models-per-day. Add 10 credits to )",
+  "dropped dead openrouter/nvidia/nemotron-3.5-lightning:free (credits: Rate limit exceeded: free-models-per-day. Add 10 credits to )",
+  "dropped dead openrouter/nvidia/nemotron-3.5-super-vl:free (credits: Rate limit exceeded: free-models-per-day. Add 10 credits to )",
+  "dropped dead openrouter/particle-ai/particle-1:free (credits: Rate limit exceeded: free-models-per-day. Add 10 credits to )"
  ]
 }
