@@ -19,6 +19,8 @@
  },
  "14987685986415": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T16:35:57Z",
   "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "the-sidekick-tee-read-the-room-mable",
@@ -233,7 +235,7 @@
    ],
    "vendor": "Swoveralls"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:26Z",
@@ -247,6 +249,8 @@
  },
  "15022560804975": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T16:35:57Z",
   "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "swoveralls-nightshade-plum",
@@ -502,7 +506,7 @@
    ],
    "vendor": "Swoveralls"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:26Z",
@@ -726,6 +730,8 @@
  },
  "15462440829039": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T16:35:57Z",
   "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-crew-swoveralls-cloud-cream",
@@ -899,7 +905,7 @@
    ],
    "vendor": "Swoveralls"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:26Z",
@@ -913,6 +919,8 @@
  },
  "15462440861807": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T16:35:57Z",
   "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-crew-swoveralls-olive-branch",
@@ -1086,7 +1094,7 @@
    ],
    "vendor": "Swoveralls"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:26Z",
@@ -1100,6 +1108,8 @@
  },
  "15462440927343": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T16:35:57Z",
   "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-crew-dancing-skeletons-salt-navy",
@@ -1273,7 +1283,7 @@
    ],
    "vendor": "Swoveralls"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:26Z",
@@ -1287,6 +1297,8 @@
  },
  "15462440960111": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T16:35:57Z",
   "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-crew-trash-panda-salt-navy",
@@ -1460,7 +1472,7 @@
    ],
    "vendor": "Swoveralls"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:26Z",
@@ -1474,6 +1486,8 @@
  },
  "15462440992879": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T16:35:57Z",
   "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-crew-free-the-waistband-fog-grey",
@@ -1660,7 +1674,7 @@
    ],
    "vendor": "Swoveralls"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:26Z",
@@ -1674,6 +1688,8 @@
  },
  "15462441025647": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T16:35:57Z",
   "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-crew-dancing-skeletons-fog-grey",
@@ -1860,7 +1876,7 @@
    ],
    "vendor": "Swoveralls"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:26Z",
@@ -1874,6 +1890,8 @@
  },
  "15462441058415": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T16:35:57Z",
   "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-crew-trash-panda-fog-grey",
@@ -2060,7 +2078,7 @@
    ],
    "vendor": "Swoveralls"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:26Z",
@@ -2074,6 +2092,8 @@
  },
  "15462441091183": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T16:35:57Z",
   "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-tee-good-at-naps-salt-navy",
@@ -2249,7 +2269,7 @@
    ],
    "vendor": "Swoveralls"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:26Z",
@@ -2263,6 +2283,8 @@
  },
  "15462441123951": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T16:35:57Z",
   "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-tee-dancing-skeletons-salt-navy",
@@ -2438,7 +2460,7 @@
    ],
    "vendor": "Swoveralls"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:26Z",
@@ -2452,6 +2474,8 @@
  },
  "15462441156719": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T16:35:57Z",
   "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-tee-jimothy-salt-navy",
@@ -2627,7 +2651,7 @@
    ],
    "vendor": "Swoveralls"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:26Z",
@@ -2641,6 +2665,8 @@
  },
  "15462441189487": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T16:35:57Z",
   "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-tee-swoveralls-crystal-blue",
@@ -2816,7 +2842,7 @@
    ],
    "vendor": "Swoveralls"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:26Z",
@@ -2830,6 +2856,8 @@
  },
  "15462441287791": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T16:35:57Z",
   "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-tee-swoveralls-ash-black",
@@ -3018,7 +3046,7 @@
    ],
    "vendor": "Swoveralls"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:26Z",
@@ -3032,6 +3060,8 @@
  },
  "15462441320559": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T16:35:57Z",
   "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-tee-dancing-skeletons-ash-black",
@@ -3220,7 +3250,7 @@
    ],
    "vendor": "Swoveralls"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:26Z",
@@ -3234,6 +3264,8 @@
  },
  "15462441353327": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T16:35:57Z",
   "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "sidekick-tee-trash-panda-ash-black",
@@ -3422,7 +3454,7 @@
    ],
    "vendor": "Swoveralls"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:26Z",
@@ -3543,7 +3575,10 @@
   "title": "Swovie Shorts - Forest Green"
  },
  "7215056781423": {
-  "catalogue_status": "missing from feed",
+  "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T16:35:57Z",
+  "dormant_since": "2026-12-29T16:35:57Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "swoveralls-dino-print",
   "last_record": {
@@ -3854,20 +3889,27 @@
    ],
    "vendor": "Swoveralls"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:26Z",
     "status": "missing from feed",
     "why": "gone from the store's feed but the store's own page still opens (200): not dormant"
+   },
+   {
+    "at": "2026-12-29T16:35:57Z",
+    "status": "dormant",
+    "why": "archived automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)"
    }
   ],
-  "status_since": "2026-12-23T08:10:26Z",
+  "status_since": "2026-12-29T16:35:57Z",
   "suspected_since": "2026-11-20T07:14:35Z",
   "title": "Swoveralls - Dino Navy - Coming Soon!"
  },
  "7934710153327": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T16:35:57Z",
   "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "the-sidekick-tee-copy-copy",
@@ -4099,7 +4141,7 @@
    ],
    "vendor": "Swoveralls"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:26Z",
@@ -4113,6 +4155,8 @@
  },
  "7934710644847": {
   "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-29T16:35:57Z",
   "dormant_since": "2026-12-23T08:10:26Z",
   "first_seen": "2026-10-19T17:07:09Z",
   "handle": "the-sidekick-tee-copy-copy-copy",
@@ -4344,7 +4388,7 @@
    ],
    "vendor": "Swoveralls"
   },
-  "presence": "suspected_removed",
+  "presence": "confirmed_removed",
   "status_history": [
    {
     "at": "2026-12-23T08:10:26Z",
