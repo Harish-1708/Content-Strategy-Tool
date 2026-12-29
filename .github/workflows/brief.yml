@@ -158,10 +158,15 @@ jobs:
           SHEET_SHARE_EMAIL: ${{ secrets.SHEET_SHARE_EMAIL }}
           SHEET_FOLDER_ID: ${{ secrets.SHEET_FOLDER_ID }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PRE_IDEAS: ${{ inputs.ideas }}
+          PRE_MAYBE: ${{ inputs.include_maybe }}
         run: |
           set +e
           { echo "### Brief pre-flight"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          python -m contentintel brief --brand "$BRAND" --brief "${{ inputs.brief }}" --preflight 2>&1 | bash .github/scripts/result-first-tee.sh
+          pre=(--brand "$BRAND" --brief "${{ inputs.brief }}" --preflight)
+          if [ -n "$PRE_IDEAS" ]; then pre+=(--ideas "$PRE_IDEAS"); fi          # ANSWERS I5 (Brief #76): the rows named in the ideas box are checked here, in seconds, before the story refresh
+          if [ "$PRE_MAYBE" = "true" ]; then pre+=(--include-maybe); fi
+          python -m contentintel brief "${pre[@]}" 2>&1 | bash .github/scripts/result-first-tee.sh
           code=${PIPESTATUS[0]}
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           if [ "$code" != "0" ]; then echo "::error title=Nothing approved::No Idea Bank row is approved (Use) for $BRAND. Nothing else was run. The run summary lists the best-scored rows as PROPOSALS and the exact steps."; echo "::notice title=What to do in the sheet::Open the $BRAND sheet > Idea Bank tab, type Use in the Decision column of AT LEAST ONE row (Maybe counts only with include_maybe ticked), wait for the next Google Sheets update (or run Actions > Google Sheets), then run Brief again with the same inputs."; fi          # AUDIT-FIX W18: the exact sheet action

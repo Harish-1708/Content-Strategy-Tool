@@ -238,6 +238,26 @@ jobs:
               if state in ("notice", "noop", "identical", "none"):
                   open("catchmap-state.txt", "w").write("merged")
           print(f"CATCH MAP MAIN: {len(files)} main slice catch map(s) read; {added} entr(y/ies) added or changed; {len(merged)} bug(s) mapped in all")
+          # ANSWERS I6 (Tests #1711: 216 checks ran out of time, 729 never started): the checks that ran out of time go LAST next run; one caught since, or now mapped to a file, leaves the list
+          spath = "tests/sabotage/slow_checks.json"
+          try:
+              slow_before = set(json.load(open(spath))) if glob.glob(spath) else set()
+          except (OSError, ValueError):
+              slow_before = set()
+          slow = set(slow_before)
+          sfiles = sorted(glob.glob("main-slices/*/slow_checks.json"))
+          for f in sfiles:
+              try:
+                  data = json.load(open(f))
+              except (OSError, ValueError):
+                  print(f"slow checks: {f} could not be read: left out")
+                  continue
+              slow |= {x for x in data.get("timeout") or [] if isinstance(x, str)}
+              slow -= {x for x in data.get("caught") or [] if isinstance(x, str)}
+          slow -= set(merged)
+          if slow != slow_before:
+              json.dump(sorted(slow), open(spath, "w"), indent=1)
+          print(f"SLOW CHECKS: {len(sfiles)} main slice file(s) read; {len(slow)} check(s) that ran out of time go last next run ({len(slow - slow_before)} new, {len(slow_before - slow)} left the list)")
           PY
 
       - name: Save the data and give the verdict
@@ -252,6 +272,7 @@ jobs:
           git config user.email "sabotage-catch-map@users.noreply.github.com"
           git add tests/sabotage/catch_map.json
           [ -f tests/sabotage/catch_map_source.json ] && git add tests/sabotage/catch_map_source.json
+          [ -f tests/sabotage/slow_checks.json ] && git add tests/sabotage/slow_checks.json          # ANSWERS I6
           saved="no"
           if git diff --cached --quiet; then
             echo "No catch map changes to save."
