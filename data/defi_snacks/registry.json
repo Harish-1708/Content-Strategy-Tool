@@ -6,9 +6,140 @@
   "title": "DEFI Dark Chocolate Crispy Superfood Bite"
  },
  "8581550932206": {
+  "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-30T06:25:28Z",
+  "dormant_since": "2026-12-30T06:25:29Z",
   "first_seen": "2026-12-04T20:50:39Z",
   "handle": "defi-dark-chocolate-pink-himalayan-salt-crispy-superfood-bite",
-  "presence": "present",
+  "last_record": {
+   "audience_hints": [],
+   "availability": {
+    "45517285163246": true
+   },
+   "body_text": "PINK HIMALAYAN SEA SALT Flavor - DEFI Chocolate Crispy Superfood Bite INGREDIENTS: Dark Chocolate (cacao liquor, cane sugar, cacao butter, sunflower lecithin, vanilla bean), Sprouted Buckwheat, Whey Crisps (whey protein, tapioca starch), Casein Protein Powder, Pink Himalayan Sea Salt. Contains Milk.",
+   "brand": "defi_snacks",
+   "category": null,
+   "content_hash": "2d0166c855ecdad1862e944031dd0bfec8740960b95abb43167bfce2e9d7ebeb",
+   "created_at": "2024-06-30T20:26:52-04:00",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "allergens": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      "Milk"
+     ]
+    },
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 300
+     }
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 4
+     }
+    },
+    "ingredients": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      "Dark Chocolate (cacao liquor, cane sugar, cacao butter, sunflower lecithin, vanilla bean), Sprouted Buckwheat, Whey Crisps (whey protein, tapioca starch), Casein Protein Powder, Pink Himalayan Sea Salt"
+     ]
+    }
+   },
+   "family": "DEFI Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite",
+   "flags": [],
+   "handle": "defi-dark-chocolate-pink-himalayan-salt-crispy-superfood-bite",
+   "images": [
+    {
+     "height": 2304,
+     "id": 47348563509486,
+     "key": "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Dark_Himalayan_Salt_Pouch_Front_Mockup_UPDATEDNOSEA.png",
+     "position": 1,
+     "src": "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Dark_Himalayan_Salt_Pouch_Front_Mockup_UPDATEDNOSEA.png?v=1783591797",
+     "variant_ids": [],
+     "width": 2016
+    },
+    {
+     "height": 2829,
+     "id": 44201763406062,
+     "key": "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Dark_Himalayan_Salt_Pouch_Back_Mockup.png",
+     "position": 2,
+     "src": "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Dark_Himalayan_Salt_Pouch_Back_Mockup.png?v=1749226725",
+     "variant_ids": [],
+     "width": 2476
+    },
+    {
+     "height": 1380,
+     "id": 44201753772270,
+     "key": "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi_nft_salt_nft.png",
+     "position": 3,
+     "src": "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi_nft_salt_nft.png?v=1749226602",
+     "variant_ids": [],
+     "width": 772
+    },
+    {
+     "height": 1365,
+     "id": 49341655679214,
+     "key": "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/FairyGMPackageCloseUp_3284.jpg",
+     "position": 4,
+     "src": "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/FairyGMPackageCloseUp_3284.jpg?v=1796283842",
+     "variant_ids": [],
+     "width": 2048
+    }
+   ],
+   "in_stock": true,
+   "option_names": [
+    "Title"
+   ],
+   "product_id": "8581550932206",
+   "product_type": "Chocolate Bite",
+   "published_at": "2026-12-19T02:59:49-05:00",
+   "readiness": {
+    "missing_expected": [
+     "nutrition_facts"
+    ],
+    "missing_required": [],
+    "state": "ready"
+   },
+   "status": "active",
+   "tags": [],
+   "title": "DEFI Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite",
+   "updated_at": "2026-12-19T03:07:29-05:00",
+   "url": "https://defi-snacks.com/products/defi-dark-chocolate-pink-himalayan-salt-crispy-superfood-bite",
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 45517285163246,
+     "options": {
+      "Title": "Default Title"
+     },
+     "price": 14.99,
+     "sku": "superfood-bite-pink-himalayan",
+     "title": "Default Title"
+    }
+   ],
+   "vendor": "DEFI SNACKS LLC"
+  },
+  "presence": "confirmed_removed",
+  "status_history": [
+   {
+    "at": "2026-12-30T06:25:29Z",
+    "status": "dormant",
+    "why": "archived automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)"
+   }
+  ],
+  "status_since": "2026-12-30T06:25:29Z",
+  "suspected_since": "2026-12-30T06:25:28Z",
   "title": "DEFI Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite"
  },
  "8581558010094": {
@@ -36,9 +167,176 @@
   "title": "Dark Chocolate Crispy Superfood Bite"
  },
  "9346472542446": {
+  "catalogue_status": "dormant",
+  "confirmed_by": "automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)",
+  "confirmed_removed_at": "2026-12-30T06:25:28Z",
+  "dormant_since": "2026-12-30T06:25:29Z",
   "first_seen": "2026-10-19T17:10:36Z",
   "handle": "dark-chocolate-pink-himalayan-salt-crispy-superfood-bite",
-  "presence": "present",
+  "last_record": {
+   "audience_hints": [],
+   "availability": {
+    "48226751480046": true,
+    "48226751512814": true,
+    "48226751545582": true,
+    "48226751578350": true
+   },
+   "body_text": "PINK HIMALAYAN SEA SALT Flavor - DEFI Chocolate Crispy Superfood Bite INGREDIENTS: Dark Chocolate (cacao liquor, cane sugar, cacao butter, sunflower lecithin, vanilla bean), Sprouted Buckwheat, Whey Crisps (whey protein, tapioca starch), Casein Protein Powder, Pink Himalayan Sea Salt. Contains Milk.",
+   "brand": "defi_snacks",
+   "category": null,
+   "content_hash": "792c54249867edd355f103bb127a74bf15d3a319d3f706082cbd6ef6f1227c63",
+   "created_at": "2026-06-30T15:27:34-04:00",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "allergens": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      "Milk"
+     ]
+    },
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 300
+     }
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 4
+     }
+    },
+    "ingredients": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      "Dark Chocolate (cacao liquor, cane sugar, cacao butter, sunflower lecithin, vanilla bean), Sprouted Buckwheat, Whey Crisps (whey protein, tapioca starch), Casein Protein Powder, Pink Himalayan Sea Salt"
+     ]
+    }
+   },
+   "family": "Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite",
+   "flags": [],
+   "handle": "dark-chocolate-pink-himalayan-salt-crispy-superfood-bite",
+   "images": [
+    {
+     "height": 2304,
+     "id": 47795848380654,
+     "key": "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DCPHS_Award.png",
+     "position": 1,
+     "src": "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DCPHS_Award.png?v=1786466745",
+     "variant_ids": [],
+     "width": 2016
+    },
+    {
+     "height": 2829,
+     "id": 44201763406062,
+     "key": "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Dark_Himalayan_Salt_Pouch_Back_Mockup.png",
+     "position": 2,
+     "src": "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Dark_Himalayan_Salt_Pouch_Back_Mockup.png?v=1749226725",
+     "variant_ids": [],
+     "width": 2476
+    },
+    {
+     "height": 1380,
+     "id": 44201753772270,
+     "key": "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi_nft_salt_nft.png",
+     "position": 3,
+     "src": "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi_nft_salt_nft.png?v=1749226602",
+     "variant_ids": [],
+     "width": 772
+    },
+    {
+     "height": 1365,
+     "id": 49341655679214,
+     "key": "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/FairyGMPackageCloseUp_3284.jpg",
+     "position": 4,
+     "src": "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/FairyGMPackageCloseUp_3284.jpg?v=1796283842",
+     "variant_ids": [],
+     "width": 2048
+    }
+   ],
+   "in_stock": true,
+   "option_names": [
+    "Packs"
+   ],
+   "product_id": "9346472542446",
+   "product_type": "",
+   "published_at": "2026-12-19T02:59:47-05:00",
+   "readiness": {
+    "missing_expected": [
+     "nutrition_facts"
+    ],
+    "missing_required": [],
+    "state": "ready"
+   },
+   "status": "active",
+   "tags": [],
+   "title": "Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite",
+   "updated_at": "2026-12-19T03:07:29-05:00",
+   "url": "https://defi-snacks.com/products/dark-chocolate-pink-himalayan-salt-crispy-superfood-bite",
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 48226751480046,
+     "options": {
+      "Packs": "3-Pack"
+     },
+     "price": 59.91,
+     "sku": "pack-pink-himalayan-3",
+     "title": "3-Pack"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 48226751512814,
+     "options": {
+      "Packs": "6-Pack"
+     },
+     "price": 76.26,
+     "sku": "pack-pink-himalayan-6",
+     "title": "6-Pack"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 48226751545582,
+     "options": {
+      "Packs": "9-Pack"
+     },
+     "price": 97.6,
+     "sku": "pack-pink-himalayan-9",
+     "title": "9-Pack"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 48226751578350,
+     "options": {
+      "Packs": "12-Pack"
+     },
+     "price": 111.8,
+     "sku": "pack-pink-himalayan-12",
+     "title": "12-Pack"
+    }
+   ],
+   "vendor": "DEFI Snacks Store"
+  },
+  "presence": "confirmed_removed",
+  "status_history": [
+   {
+    "at": "2026-12-30T06:25:29Z",
+    "status": "dormant",
+    "why": "archived automatic: no longer shown in the store's feed (owner rule 29 Dec 2026: archive automatically, restore when it is shown again, never delete)"
+   }
+  ],
+  "status_since": "2026-12-30T06:25:29Z",
+  "suspected_since": "2026-12-30T06:25:28Z",
   "title": "Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite"
  },
  "9346483355886": {
