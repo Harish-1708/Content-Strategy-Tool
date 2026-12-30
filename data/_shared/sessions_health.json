@@ -1,7 +1,7 @@
 {
   "boss": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-29T13:56:11Z",
+    "checked_at": "2026-12-30T10:00:11Z",
     "days_left": "",
     "evidence": {},
     "expires_on": "",
@@ -13,23 +13,22 @@
   },
   "facebook": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-29T13:56:11Z",
-    "days_left": 354,
+    "checked_at": "2026-12-30T10:00:11Z",
+    "days_left": 364,
     "evidence": {
       "body_ids": [
-        "mount_0_0_Ws",
-        "caa_button_no_script__R_1kkqtmappb6am_",
-        "caa_button_no_script__R_hlkqtmappb6am_",
-        "ssr-finished-successfully",
-        "deferred-scripts",
-        "has-finished-comet-page"
+        "splash-screen",
+        "mount_0_0_0u",
+        "B:0",
+        "right_rail_container",
+        "u_0_0_v1",
+        "u_0_1_wM"
       ],
       "cookies_back": [
         "c_user",
         "datr",
         "dpr",
         "fr",
-        "locale",
         "presence",
         "ps_l",
         "ps_n",
@@ -42,7 +41,6 @@
         "datr",
         "dpr",
         "fr",
-        "locale",
         "presence",
         "ps_l",
         "ps_n",
@@ -51,59 +49,58 @@
         "xs"
       ],
       "fetched_with": "browser",
-      "html_chars": 392279,
-      "html_truncated": false,
+      "html_chars": 2000000,
+      "html_truncated": true,
       "landed": "https://www.facebook.com/",
-      "logged_in_found": [],
+      "logged_in_found": [
+        "logout"
+      ],
       "logged_in_missing": [
         "\"is_logged_in\":true",
-        "/me/",
-        "logout"
+        "/me/"
       ],
       "logged_in_text_found": [],
       "logged_in_text_missing": [],
-      "logged_out_in_text": [
-        "create new account"
-      ],
-      "logged_out_only_in_code": [
-        "log in to facebook"
-      ],
+      "logged_out_in_text": [],
+      "logged_out_only_in_code": [],
       "login_word_in_address": "",
       "noscript": "",
       "password_field": false,
-      "scripts": 109,
+      "scripts": 352,
       "status": 200,
-      "text_chars": 468,
-      "title": "Facebook \u2013 log in or sign up",
-      "visible_text_available": true,
+      "text_chars": 0,
+      "title": "Facebook",
+      "visible_text_available": false,
       "worker_error": ""
     },
-    "expires_on": "2027-12-19",
-    "proved_on": "",
-    "proved_via": "",
-    "reason": "the page shows the logged-out state; the blue 'Continue' button of the one saved profile was clicked and the site then showed its login page again (a password box: the site asks for the password, which the tool never types; the stored session alone is not accepted, so a new capture is needed): the stored session was not accepted; capture a new one [session read from the secret FACEBOOK_SESSION_B64]",
-    "state": "REJECTED",
+    "expires_on": "2027-12-30",
+    "proved_on": "2026-12-30T10:00:11Z",
+    "proved_secret": "FACEBOOK_SESSION_B64",
+    "proved_via": "browser",
+    "reason": "the platform's own page showed a logged-in state [session read from the secret FACEBOOK_SESSION_B64]",
+    "state": "ACCEPTED",
     "unconfirmed_streak": 0
   },
   "instagram": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-29T13:56:11Z",
-    "days_left": 359,
+    "checked_at": "2026-12-30T10:00:11Z",
+    "days_left": 363,
     "evidence": {
       "fetched_with": "browser (rendered page, stored cookies)",
       "landed": "https://www.instagram.com/"
     },
-    "expires_on": "2027-12-24",
-    "proved_on": "",
-    "proved_via": "",
-    "reason": "the rendered Instagram page, loaded with the stored cookies, showed its login wall; the 'Continue <saved name>' button was clicked and the site then showed its login page again (a password box: the site asks for the password, which the tool never types; the stored session alone is not accepted, so a new capture is needed): the stored session was not accepted; capture a new one; the next stored secret was checked as well: INSTAGRAM_SESSION_B64 was REJECTED too (the rendered Instagram page, loaded with the stored cookies, showed its login wall; the 'Continue <saved name>' button w) [session read from the secret INSTAGRAM_LOGIN_SESSION]",
-    "state": "REJECTED",
+    "expires_on": "2027-12-29",
+    "proved_on": "2026-12-30T10:00:11Z",
+    "proved_secret": "INSTAGRAM_LOGIN_SESSION",
+    "proved_via": "browser",
+    "reason": "the rendered Instagram page, loaded with the stored cookies, showed a logged-in state (check 1) [session read from the secret INSTAGRAM_LOGIN_SESSION]",
+    "state": "ACCEPTED",
     "unconfirmed_streak": 0
   },
   "linkedin": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-29T13:56:11Z",
-    "days_left": 317,
+    "checked_at": "2026-12-30T10:00:11Z",
+    "days_left": 316,
     "evidence": {
       "body_ids": [],
       "cookies_back": [],
@@ -167,8 +164,8 @@
   },
   "reddit": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-29T13:56:11Z",
-    "days_left": 154,
+    "checked_at": "2026-12-30T10:00:11Z",
+    "days_left": 153,
     "evidence": {
       "body_ids": [
         "shreddit-skip-link",
@@ -249,7 +246,7 @@
       "worker_error": ""
     },
     "expires_on": "2027-06-02",
-    "proved_on": "2026-12-29T13:56:11Z",
+    "proved_on": "2026-12-30T10:00:11Z",
     "proved_secret": "REDDIT_SESSION_B64",
     "proved_via": "browser",
     "reason": "the platform's own page showed a logged-in state [session read from the secret REDDIT_SESSION_B64]",
@@ -258,14 +255,14 @@
   },
   "tiktok": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-29T13:56:11Z",
+    "checked_at": "2026-12-30T10:00:11Z",
     "days_left": 132,
     "evidence": {
       "fetched_with": "browser (rendered page, stored cookies)",
       "landed": "https://www.tiktok.com/"
     },
     "expires_on": "2027-05-11",
-    "proved_on": "2026-12-29T13:56:11Z",
+    "proved_on": "2026-12-30T10:00:11Z",
     "proved_secret": "TIKTOK_SESSION_B64",
     "proved_via": "browser",
     "reason": "the rendered TikTok page, loaded with the stored cookies, showed a logged-in state (check 1) [session read from the secret TIKTOK_SESSION_B64]",
@@ -274,8 +271,8 @@
   },
   "x": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-29T13:56:11Z",
-    "days_left": 317,
+    "checked_at": "2026-12-30T10:00:11Z",
+    "days_left": 316,
     "evidence": {
       "body_ids": [
         "challenge-error-text"
@@ -345,7 +342,7 @@
   },
   "xiaohongshu": {
     "cannot_check_streak": 0,
-    "checked_at": "2026-12-29T13:56:11Z",
+    "checked_at": "2026-12-30T10:00:11Z",
     "days_left": "",
     "evidence": {},
     "expires_on": "",
