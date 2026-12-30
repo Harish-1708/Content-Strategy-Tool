@@ -231,6 +231,7 @@ def run_ranking(router, lanes, jobs, *, now, runs=2, only_providers=None, progre
     ANSWERS-E2 (Pool retest #10, 22 Dec 2026: it ran into its 5 h 40 min limit, was stopped, and everything it had measured was lost): `deadline` (a clock reading) stops it from STARTING a new job once
     passed (the jobs not started are named), and `on_job(name, entry)` is called the moment each job is measured, so the caller can write it at once."""
     import time as _time
+    from . import provider_health as _ph
     clock = clock or _time.monotonic
     suite, report = probes(), {}
     for i, name in enumerate(jobs):
@@ -243,9 +244,12 @@ def run_ranking(router, lanes, jobs, *, now, runs=2, only_providers=None, progre
         for route in router._routes(lane):
             if only_providers and route["provider"] not in only_providers:
                 continue
-            scores, latencies, failures, skipped = [], [], [], ""
+            scores, latencies, failures, skipped, limited = [], [], [], "", ""
             parts = {}                                                                     # ANSWERS H13 (C12): how often each half of a multi-part probe was right, for the log
             prov = getattr(getattr(router, "registry", None), "providers", {}).get(route["provider"])
+            if route["provider"] != "claude" and hasattr(router, "capable") and not router.capable(lane, route):          # ANSWERS J5: a text-only model is named as such for a picture job, never as "allowance nearly used"
+                rows.append({"provider": route["provider"], "model": route["model"], "status": "not measured", "why": f"this model cannot do what the {name} job needs ({', '.join(getattr(lane, 'needs', ()) or ())}): it is never tried for it"})
+                continue
             if prov is not None and route["provider"] != "claude" and 1.0 - router.usage.load(prov, now) < min_headroom:
                 rows.append({"provider": route["provider"], "model": route["model"], "status": "not measured", "why": f"today's free allowance of {route['provider']} is {int(router.usage.load(prov, now) * 100)}% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"})
                 if progress:
@@ -266,15 +270,25 @@ def run_ranking(router, lanes, jobs, *, now, runs=2, only_providers=None, progre
                         latencies.append(getattr(res.get("completion"), "latency_ms", 0) or 0)
                     if skipped:
                         break
+                    if failed and _ph.classify(failed) == "rate_limited":
+                        limited = limited or failed                                                    # ANSWERS J5 (Pool retest #19: OVH, SiliconFlow, AnyAPI and Mistral answered 429 / "free limit reached" and were scored 0/2, then DROPPED from those jobs' lists):
+                        continue                                                                       # a provider resting for its free limit has not failed the job; that run is not counted at all
                     if failed:
                         scores.append(0.0)
                         failures.append(failed)
                         continue
-                    scores.append(score_fn(outs if isinstance(user, (list, tuple)) else outs[0]))
+                    _got = outs if isinstance(user, (list, tuple)) else outs[0]
+                    scores.append(score_fn(_got))
+                    if scores[-1] < PASS_AT and not getattr(score_fn, "parts", None):                          # a probe in parts already says which part was wrong
+                        failures.append(f"it answered, but the answer scored {scores[-1]} (it starts: {' '.join(str(_got)[:70].split())})")          # ANSWERS J5: Pool retest #19 printed "0/2 passed" for gemini-3.5-flash with no reason
                     for part, ok in (getattr(score_fn, "parts", None) or (lambda _o: {}))(outs).items():
                         parts[part] = parts.get(part, 0) + bool(ok)
                 if skipped:
                     break
+            if limited and not scores and not skipped:
+                skipped = f"the provider was resting for its free limit on every probe run ({limited[:100]}): not measured, so it is not dropped; the next retest measures it"
+                if progress:
+                    progress(f"rank: {name}: {route['provider']}/{route['model']}: not measured: resting for its free limit")
             if skipped:
                 rows.append({"provider": route["provider"], "model": route["model"], "status": "not measured", "why": skipped})
             else:

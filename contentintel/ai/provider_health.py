@@ -57,11 +57,16 @@ def load_config(path=CONFIG):
     return cfg
 
 
+DAILY_LIMIT = re.compile(r"daily (?:limit|cap|quota)|reached the daily|day'?s (?:limit|quota)|limit (?:resets|is reset) (?:tomorrow|daily|at midnight)|requests per day|rpd\b|(?s:^(?=.*(?:free|limit|cap\b|exceed|quota|reach|rate|429)).*per[- ]day)")          # ANSWERS J REVIEW: "per day" alone is also how a PRICE is written ("$5 per day plan"); it is a cap only beside a word that says so
+
+
 def classify(reason):
     """dead (not found, removed), credits (402), rate_limited (429), timeout, auth, or error."""
     low = str(reason).lower()
     if "not found" in low or "404" in low or "removed" in low or "no longer" in low or "does not exist" in low:
         return "dead"
+    if DAILY_LIMIT.search(low):
+        return "rate_limited"                                                      # ANSWERS J3 (Provider health #50 dropped 5 free routes as dead): a DAILY cap ("free-models-per-day", "reached the daily limit") resets tomorrow, even when its message offers credits
     if "402" in low or "balance" in low or "credit" in low or "payment" in low or "subscription" in low:
         return "credits"
     if "429" in low or "rate limit" in low or "rate-limit" in low or "too many" in low or "rate_limited" in low or "paused by provider" in low or "free limit" in low or "comes back in" in low:
@@ -197,11 +202,26 @@ def sees_pictures(mid):
     return bool(_SEES_PICTURES.search(str(mid or "")))
 
 
+DISCOVERED_NOTE = "discovered live by the daily provider health run"
+
+
 def R_model(mid):
     from .registry import Model
     if sees_pictures(mid):
-        return Model(id=mid, approved=True, capabilities=("text", "vision"), price={}, note="discovered live by the daily provider health run (free; its name says it reads pictures, so it may be measured for picture jobs; the retest decides)")
-    return Model(id=mid, approved=True, capabilities=("text",), price={}, note="discovered live by the daily provider health run (free; text only is assumed)")
+        return Model(id=mid, approved=True, capabilities=("text", "vision"), price={}, note=DISCOVERED_NOTE + " (free; its name says it reads pictures, so it may be measured for picture jobs; the retest decides)")
+    return Model(id=mid, approved=True, capabilities=("text",), price={}, note=DISCOVERED_NOTE + " (free; text only is assumed)")
+
+
+def found_and_passing(registry, discovered, probes):
+    """{provider: [ids]} of the live free models that answered this run's probe: the ones found NOW, and (ANSWERS J4: Provider health #50 wrote ovh/Qwen2.5-VL-72B-Instruct into 13 job lists, then Pool
+    retest #19 refused it as "not in the approved-model allowlist") the ones an EARLIER health run found, which are already in the registry, so discover() no longer returns them. A model found earlier
+    that does not answer today drops off the list, exactly as before."""
+    out = {pid: [i for i in ids if probes.get((pid, i), {}).get("ok")] for pid, ids in (discovered or {}).items()}
+    for pid, prov in (getattr(registry, "providers", None) or {}).items():
+        for m in getattr(prov, "models", ()) or ():
+            if str(getattr(m, "note", "") or "").startswith(DISCOVERED_NOTE) and probes.get((pid, m.id), {}).get("ok") and m.id not in out.setdefault(pid, []):
+                out[pid].append(m.id)
+    return out
 
 
 def read_discovered(path, now, stale_days=DEFAULTS["stale_days"]):
@@ -388,7 +408,7 @@ def run_health(router, lanes, registry, *, probes, discovered, now, cfg, health_
             judge["rejected"]["*"] = "its answer was not usable JSON: the rules decided"
     elif undecided and not judge["called"]:
         judge["reasoning"] = "the rules decided" + ("" if claude_route is not None else " (no Claude client in this run)") + ("; already asked today" if str(prev.get("judge_at", ""))[:10] == today else "")
-    discovered_passed = {pid: [i for i in ids if probes.get((pid, i), {}).get("ok")] for pid, ids in (discovered or {}).items()}
+    discovered_passed = found_and_passing(registry, discovered, probes)
     health = {"at": now, "config": {k: cfg[k] for k in ("auto_update", "max_swaps", "cost_guard_share", "stale_days")},
               "providers": {}, "discovered_passed": {k: v for k, v in discovered_passed.items() if v}, "swaps": swaps, "flagged": flagged,
               "lanes": {n: {"top": [f"{k[0]}/{k[1]}" for k in top_new.get(n, [])[:4]], "written": n in new_lists} for n in scored}, "judge": judge,
