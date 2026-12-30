@@ -210,13 +210,27 @@ REVIEW_SYSTEM = (
     "In a static or carousel brief the hook is a HEADLINE, not a spoken hook: do not fault it for matching no known spoken-hook formula.")
 
 
+GIFT_WORDS = re.compile(r"\b(?:(?:fathers?|mothers?)['\u2019]?s?[- ]?day|christmas|x-?mas|valentine(?:['\u2019]?s)?(?:[- ]?day)?|gift(?:s|ed|ing)?|present(?:s)?\s+for|stocking\s+stuffers?|to\s+give|for\s+(?:your|my|his|her|their)\s+\w+|for\s+(?:mums?|moms?|mothers?|dads?|fathers?|wives|wife|husbands?|grandmas?|grandpas?|kids?|him|her))\b", re.I)
+SELF_PURCHASE_NOTE = ("WHO IT SPEAKS TO (owner rule 30 Dec 2026): the request does not say gift, so its buyers are buying for THEMSELVES: the buyer is the wearer. "
+                      "No gift ideas, no buying for someone else (no 'for your dad', no 'for her'); a hook that speaks to the wearer speaks to the buyer.")
+
+
+def self_purchase(ask):
+    """ANSWERS J14 (owner decision 30 Dec 2026; D1 settled by Harish 30 Dec 2026: Father's Day, Mother's Day, Christmas or Xmas and Valentine's Day are gift asks too, birthday and anniversary are not, on BR-0012: the writer framed 'first-time buyers' as a gift for dad, the reviewer asked for hooks to the buyer instead of the wearer): an ask that does not
+    say gift (gift, gifting, a present for, for your/his/her ..., for mum/dad ...) is a self-purchase: 'first-time buyers' are people buying for themselves. The writer and the reviewer read the same rule."""
+    text = " ".join(str(ask or "").split())
+    return bool(text) and not GIFT_WORDS.search(text)
+
+
 def review_prompt(brief, findings, rules_note="", ask="", facts=()):
     lines = []
     if ask:
-        lines.append(f"THE ASK (judge hook_confirms_the_ask against THIS, not against the key message): {ask}")      # F25 2.4: the reviewer was never told the ask, so it judged the hooks against the key message and asked for hooks that contradicted the ask
+        lines.append(f"THE ASK (judge hook_confirms_the_ask against THIS, not against the key message): {ask}")
+        if self_purchase(ask):
+            lines.append(SELF_PURCHASE_NOTE)                                                              # ANSWERS J14: the same rule the writer was given      # F25 2.4: the reviewer was never told the ask, so it judged the hooks against the key message and asked for hooks that contradicted the ask
     lines += [f"Title: {brief.get('title', '')}", f"Key message: {brief.get('key_message', '')}"]
     if brief.get("audience"):
-        lines.append(f"Audience the brief names: {brief.get('audience')} (say who BUYS and who RECEIVES; a hook must speak to the buyer)")
+        lines.append(f"Audience the brief names: {brief.get('audience')} " + ("(a self-purchase: the buyer is the wearer)" if self_purchase(ask) else "(say who BUYS and who RECEIVES; a hook must speak to the buyer)"))
     for n, c in enumerate(brief.get("concepts", []), start=1):
         lines.append(f"Concept {n} ({c.get('format', '')}) {c.get('name', '')}\n  Hook: {c.get('hook', '')}\n  Script: {c.get('script', '')}\n  Visual direction: {c.get('visual_direction', '')}\n  Call to action: {c.get('cta', '')}")
     if rules_note:

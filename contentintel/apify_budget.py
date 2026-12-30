@@ -216,7 +216,7 @@ def pool_reconcile_lines(rows):
     """The per-key rows, the ONE total they add up to, and the no-money count by key AND by account, all from the same rows, so no two lines can disagree. The total is asserted against the rows (a mismatch is printed as MISMATCH, never hidden)."""
     out = ["apify pool reconcile: every figure here is added up from these per-key rows (a key counts only while its billing cycle has not ended)"]
     for r in rows:
-        who = f" (account {r['account']})" if r["account"] else ""
+        who = ""                                                                                  # ANSWERS J13 (owner decision 30 Dec 2026): the public log shows the key number only, never the Apify account's user name
         if r["state"] == "counted":
             out.append(f"  {r['name']}{who}: ${r['counted']:.2f} left of ${r['limit']:.2f}; cycle ends {r['ends'] or 'unknown'}; COUNTED")
         elif r["state"] == "ended":
@@ -233,7 +233,7 @@ def pool_reconcile_lines(rows):
                + (f"; not counted: {len(rows) - len(counted)} key(s) (" + ", ".join(f"{r['name']} {r['state'].replace('_', ' ')}" for r in rows if r["state"] != "counted") + ")" if len(rows) != len(counted) else ""))
     dry = [r for r in rows if r["counted"] < SMALLEST_CALL_USD]
     dry_accounts = {r["account"] or r["name"] for r in dry}
-    out.append(f"  keys with no money to spend (under ${SMALLEST_CALL_USD:.2f}, counting not-counted keys): {len(dry)} key(s) on {len(dry_accounts)} account(s)" + (": " + ", ".join(r["name"] + (f" ({r['account']})" if r["account"] else "") for r in dry) if dry else ""))
+    out.append(f"  keys with no money to spend (under ${SMALLEST_CALL_USD:.2f}, counting not-counted keys): {len(dry)} key(s) on {len(dry_accounts)} account(s)" + (": " + ", ".join(r["name"] + "" for r in dry) if dry else ""))
     return out
 
 

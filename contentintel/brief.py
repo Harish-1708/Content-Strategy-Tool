@@ -260,7 +260,7 @@ def build_prompt(brand, ask, items, products, ruleset, max_concepts, extras=""):
         low, high = price_range(record)
         return "" if low is None else f" (${low:g})" if low == high else f" (${low:g}-${high:g})"
     product_lines = "\n".join(f'- {h}: {r.get("title", h)}{price(r)}' for h, r in sorted(products.items())) or "- (none)"
-    return (f"Brand: {brand.name} ({brand.domain}).\nRequest: {ask}\nWrite between 3 and {max_concepts} concepts, about one for each reference idea.\n\n"
+    return (f"Brand: {brand.name} ({brand.domain}).\nRequest: {ask}\n" + (VALIDATORS.SELF_PURCHASE_NOTE + "\n" if VALIDATORS.self_purchase(ask) else "") + f"Write between 3 and {max_concepts} concepts, about one for each reference idea.\n\n"
             f"Approved reference ideas:\n" + "\n".join(_item_text(i) for i in items) + f"\n\nProducts you may use:\n{product_lines}\n\n"
             f"{claim_lines(brand, ruleset, products, disputed_texts(extras))}\n\nRules for this brief:\n{_rules_text(ruleset)}" + (f"\n\nEvidence for the concepts (not facts about our products):\n{extras}" if extras else ""))
 
@@ -469,7 +469,9 @@ def ask_role(ask):
     it is ambiguous (the mum may be the one who buys or the one who gets it), so the owner puts the word in the ask (or in the brief's rules folder) and every concept is then held to it."""
     text_ = " ".join(str(ask or "").split())
     buyer, recipient = bool(_ROLE_BUYER.search(text_)), bool(_ROLE_RECIPIENT.search(text_))
-    return "buyer" if buyer and not recipient else "recipient" if recipient and not buyer else ""
+    if buyer or recipient:
+        return "buyer" if buyer and not recipient else "recipient" if recipient and not buyer else ""
+    return "self" if VALIDATORS.self_purchase(text_) else ""                                       # ANSWERS J14 (owner decision 30 Dec 2026): gift framing only when the ask says gift; otherwise every concept speaks to people buying for themselves
 
 
 _THIRD_PERSON = re.compile(r"\b(?:gift(?:ing|s)?\s+(?:for|to)|give(?:s|n)?\s+(?:it\s+)?to|present\s+for|for)\s+(?:your\s+|the\s+|a\s+|his\s+|her\s+)?(?:" + _AUDIENCE_WORDS["mum"] + "|" + _AUDIENCE_WORDS["dad"] + "|" + _AUDIENCE_WORDS["wife"] + "|" + _AUDIENCE_WORDS["husband"] + r")\b", re.I)
@@ -1683,14 +1685,43 @@ def catalogue_blob(products):
         parts += [str(rec.get(k) or "") for k in ("title", "product_type", "body_text", "vendor", "category")] + [str(t) for t in rec.get("tags") or []]
         for v in rec.get("variants") or []:
             if isinstance(v, dict):
-                parts += [str(x) for x in (v.get("options") or {}).values()]
+                opts = v.get("options") or {}
+                parts += [str(x) for x in (opts.values() if isinstance(opts, dict) else [o.get("value") if isinstance(o, dict) else o for o in opts])]          # ANSWERS J1: the catalogue file keeps options as a list of {name, value}
                 if v.get("price") is not None:
                     try:
                         price = float(v["price"])
                         parts += [f"${price:g}", f"${price:.2f}", f"{price:g}"]
                     except (TypeError, ValueError):
                         pass
-    return " ".join(" ".join(parts).split()).lower()
+        parts.append(";")
+    return _with_number_forms(" ".join(" ".join(parts).split()).lower())
+
+
+_NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12}
+_NUMBER_WORD_RE = re.compile(r"\b(" + "|".join(_NUMBER_WORDS) + r")\b", re.I)
+_DIGIT_WORD_RE = re.compile(r"(?<![\d.$%])\b(" + "|".join(str(n) for n in _NUMBER_WORDS.values()) + r")\b(?![\d.,%])")
+
+
+# REVIEW-CHECK 30 Dec 2026: "one day" and "one more" stay counts ("ships in one day", "one more pocket than jeans" are claims a catalogue must show)
+_ONE_IDIOM = re.compile(r"\b(?:the|no|any|every|each|which|this|that|another|some)\s+one\b|\bone\s+(?:of|who|that|which|you|can|is|will|else|another|thing|time)\b|\bone['\u2019]s\b", re.I)
+
+
+def _words_to_digits(text):
+    """ANSWERS J REVIEW: the small number words written as digits ("six" -> "6"), except the pronoun "one" ("the one you will reach for", "one of the best", "no one"), which is not a count."""
+    text = str(text or "")
+    idiom = [m.span() for m in _ONE_IDIOM.finditer(text)]
+    return _NUMBER_WORD_RE.sub(lambda m: m.group(0) if m.group(1).lower() == "one" and any(a <= m.start() < b for a, b in idiom) else str(_NUMBER_WORDS[m.group(1).lower()]), text)
+
+
+def _with_number_forms(text):
+    """ANSWERS J1 (BR-0012, 29 Dec 2026: the store writes "six pockets", the brief wrote "6 pockets", and the check dropped a TRUE claim): the text, followed by the same text with each small number word
+    written as digits ("six" -> "6") and each small whole number written as a word ("6" -> "six"), so a fact matches the catalogue in either form. Nothing else changes; prices and percentages keep their digits."""
+    low = str(text or "")
+    as_digits = _NUMBER_WORD_RE.sub(lambda m: str(_NUMBER_WORDS[m.group(1).lower()]), low)
+    words = {str(v): k for k, v in _NUMBER_WORDS.items()}
+    as_words = _DIGIT_WORD_RE.sub(lambda m: words[m.group(1)], low)
+    extra = " ".join(x for x in (as_digits, as_words) if x != low)
+    return (low + " " + extra).strip() if extra else low
 
 
 def _unprovable_claim_words(sentence, blob):
@@ -1709,25 +1740,47 @@ def _unprovable_claim_words(sentence, blob):
 
 
 def catalogue_supports(sentence, products, brand_words=()):
+    ok, why, _missing = catalogue_check(sentence, products, brand_words)
+    return ok, why
+
+
+def catalogue_check(sentence, products, brand_words=()):
     """ANSWERS I9 (owner rule, 29 Dec 2026, on BR-0011: check the claim against a source; drop or replace it if it cannot be proven): (True, why) only when every number in the sentence (a price, a percentage,
     any figure) and every capitalised word in it (a colour or a product name; the first word and the brand's own name aside) stand in the store's own catalogue. One fact the catalogue does not hold, or no
     fact to check at all, is (False, why): the sentence is then dropped, never kept on a guess."""
     blob = catalogue_blob(products)
     if not blob:
-        return False, "there is no catalogue to check it against"
-    numbers = [" ".join(n.replace(" ", "").split()) for n in _FACT_NUMBER.findall(sentence) if any(ch.isdigit() for ch in n)]
+        return False, "there is no catalogue to check it against", []
+    sentence_digits = _words_to_digits(sentence)          # ANSWERS J1: "six pockets" is checked as 6, the same fact as "6 pockets"
+    numbers = [" ".join(n.replace(" ", "").split()) for n in _FACT_NUMBER.findall(sentence_digits) if any(ch.isdigit() for ch in n)]
     skip = {w.lower() for w in brand_words or ()}
-    words = [w for i, w in enumerate(_CAP_WORD.findall(sentence)) if not (i == 0 and sentence.lstrip().startswith(w)) and w.lower() not in skip]
+    words = [w for i, w in enumerate(_CAP_WORD.findall(sentence)) if not (i == 0 and sentence.lstrip().startswith(w)) and w.lower() not in skip and w.lower() not in _NUMBER_WORDS]
     if not numbers and not words:
-        return False, "it states nothing the catalogue can confirm"
+        return False, "it states nothing the catalogue can confirm", []
     unproven = _unprovable_claim_words(sentence, blob)                                              # ANSWERS I REVIEW: a catalogue cannot prove an award, press, ranking, health or customer claim just because a price or colour in the same sentence is real
     if unproven:
-        return False, "the catalogue cannot prove " + ", ".join(sorted(unproven)[:3])
-    missing = ([n for n in numbers if not re.search(r"(?<![\d.])" + re.escape(n.lower().replace(" ", "")) + r"(?![\d])", blob.replace("$ ", "$"))]
+        return False, "the catalogue cannot prove " + ", ".join(sorted(unproven)[:3]), sorted(unproven)
+    counted = {}                                                                                  # ANSWERS J1: a plain count with its word ("6 pockets") must stand in the catalogue WITH that word: a stray 9 in a size or a price never proves "9 pockets"
+    for m in re.finditer(r"(?<![\d.$])\b(\d{1,3})\s+([A-Za-z][A-Za-z-]{2,})", sentence_digits):
+        if m.group(2).lower() not in ("and", "or", "to", "of", "in", "for", "with", "at", "per", "out"):
+            counted[m.group(1)] = m.group(2).lower()
+
+    def _counts_noun(noun):                                                                       # the catalogue itself states counts of this thing ("six pockets", "7 pockets"): only then is the count held to it
+        return bool(re.search(r"(?<![\d.])\d{1,3}\s+(?:[a-z-]+\s+){0,2}" + re.escape(noun) + r"s?\b", blob))
+
+    def _shown(n):
+        if n in counted and _counts_noun(counted[n].rstrip("s")):
+            noun = counted[n].rstrip("s")
+            return bool(re.search(r"(?<![\d.])" + re.escape(n) + r"\s+(?:[a-z-]+\s+){0,2}" + re.escape(noun) + r"s?\b", blob))
+        if n.startswith("$"):                                                                      # a price must be that price: "$9" is not shown by "$9.50"
+            return bool(re.search(r"(?<![\d.])" + re.escape(n.lower().replace(" ", "")) + r"(?:\.0+)?(?![\d]|\.\d)", blob.replace("$ ", "$")))
+        return bool(re.search(r"(?<![\d.])" + re.escape(n.lower().replace(" ", "")) + r"(?![\d])", blob.replace("$ ", "$")))
+
+    missing = ([(f"{n} {counted[n]}" if n in counted and _counts_noun(counted[n].rstrip("s")) else n) for n in numbers if not _shown(n)]
                + [w for w in words if not re.search(r"\b" + re.escape(w.lower()) + r"\b", blob)])
     if missing:
-        return False, "the store's own catalogue does not show " + ", ".join(missing[:4])
-    return True, f"every figure and name in it ({', '.join((numbers + words)[:6])}) is in the store's own catalogue"
+        return False, "the store's own catalogue does not show " + ", ".join(missing[:4]), missing
+    return True, f"every figure and name in it ({', '.join((numbers + words)[:6])}) is in the store's own catalogue", []
 
 
 def hold_unverified_claims(brief, reg, enabled=True, pending=(), products=None, brand_words=()):
@@ -1741,6 +1794,7 @@ def hold_unverified_claims(brief, reg, enabled=True, pending=(), products=None, 
     notes, held = [], brief.setdefault("held_claims", [])
     targets = [(f, brief) for f in HOLD_FIELDS] + [(f, c) for c in brief.get("concepts", []) if isinstance(c, dict) for f in HOLD_CONCEPT_FIELDS]
     pending_norm = [(t, " ".join(t.lower().split())) for t in pending or () if str(t).strip()]
+    dropped = []                                                                                  # ANSWERS J2: (sentence, claim, the facts the catalogue did not show) of each blocked claim dropped below
 
     def take_out(holder, field, sentence, claim, why):
         holder[field] = " ".join(holder[field].replace(sentence, " ").split())
@@ -1771,12 +1825,65 @@ def hold_unverified_claims(brief, reg, enabled=True, pending=(), products=None, 
                     why = f"{str(f.get('why') or 'blocked by the claims gate')[:120]}; checked against the store's own catalogue: {reason}; so it is dropped (owner rule 29 Dec 2026)"
                     take_out(holder, field, f["sentence"], f.get("claim") or "", why)
                     notes.append(f"blocked claim dropped from the brief: \"{f['sentence'][:80]}\" ({reason[:120]})")
+                    dropped.append((f["sentence"], f.get("claim") or "", catalogue_check(f["sentence"], products, brand_words)[2]))
         for claim_text, low in pending_norm:
             for sentence in [x.strip() for x in _SENTENCES.split(str(holder.get(field) or "")) if x.strip()]:
                 if low and low in " ".join(sentence.lower().split()) and sentence in holder.get(field, ""):
                     why = f"the claim '{claim_text}' is licensed but its usage guidelines have not been received"
                     take_out(holder, field, sentence, claim_text, why)
                     notes.append(f"claim held out of creator text: \"{sentence[:80]}\" ({why}); it comes back when the owner records the guidelines in the brand's claims file")
+    if dropped and products is not None:
+        notes.extend(_drop_same_facts(brief, targets, dropped, products, brand_words, take_out, held))
+    return notes
+
+
+def _fact_patterns(sentence, missing):
+    """ANSWERS J2: for each fact the catalogue did not show, a pattern that finds the SAME fact elsewhere in the brief: a number with the word after it ("6 pockets", also written "six pockets"),
+    or a capitalised name. A bare figure with no word after it, or a general word (award, press), is too broad to chase and is left to the claims gate."""
+    pats = []
+    digits = _words_to_digits(sentence)
+    for fact in missing or []:
+        fact = str(fact)
+        if any(ch.isdigit() for ch in fact):
+            num = fact.split()[0].replace("$", "").replace("%", "")
+            m = re.search(r"(?<![\d.])\$?" + re.escape(num) + r"%?\s+([A-Za-z][A-Za-z-]{2,})", digits)
+            if not m:
+                continue
+            words = {str(v): k for k, v in _NUMBER_WORDS.items()}
+            alt = "|".join(re.escape(x) for x in [num] + ([words[num]] if num in words else []))
+            pats.append((f"{num} {m.group(1)}", re.compile(r"(?<![\d.])\$?(?:" + alt + r")%?\s+" + re.escape(m.group(1)) + r"\b", re.I)))
+        elif fact[:1].isupper():
+            pats.append((fact, re.compile(r"\b" + re.escape(fact) + r"\b")))
+    return pats
+
+
+def _drop_same_facts(brief, targets, dropped, products, brand_words, take_out, held):
+    """ANSWERS J2 (BR-0012, 29 Dec 2026: the key message was dropped for "6 pockets", but three scripts and a 'do' line still said "6 pockets"): once a blocked claim is dropped because the catalogue does not show
+    one of its facts, every other sentence of the brief that states that same fact (scripts, hooks, visual direction, call to action, notes, the 'do' lines) is checked against the catalogue too, and dropped
+    the same way when the catalogue does not show it. The claims gate matches whole claims; a script line that repeats one fact in other words slipped past it."""
+    notes = []
+    pats = [(label, pat, claim) for sentence, claim, missing in dropped for label, pat in _fact_patterns(sentence, missing)]
+    if not pats:
+        return notes
+    for field, holder in targets:
+        text = str(holder.get(field) or "")
+        for sentence in [x.strip() for x in _SENTENCES.split(text) if x.strip()]:
+            hit = next(((label, claim) for label, pat, claim in pats if pat.search(sentence)), None)
+            if not hit or sentence not in str(holder.get(field) or "") or catalogue_check(sentence, products, brand_words)[0]:
+                continue
+            why = f"it states the same fact as a dropped claim ({hit[0]}), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+            take_out(holder, field, sentence, hit[1], why)
+            notes.append(f"same unproven fact dropped from {field if holder is brief else 'a concept ' + field}: \"{sentence[:80]}\" ({hit[0]})")
+    kept = []
+    for line in brief.get("dos") or []:
+        hit = next(((label, claim) for label, pat, claim in pats if pat.search(str(line))), None)
+        if hit and not catalogue_check(str(line), products, brand_words)[0]:
+            held.append({"where": "dos", "sentence": str(line)[:200], "claim": hit[1], "why": f"it states the same fact as a dropped claim ({hit[0]}), which the store's own catalogue does not show"})
+            notes.append(f"same unproven fact dropped from the 'do' lines: \"{str(line)[:80]}\" ({hit[0]})")
+            continue
+        kept.append(line)
+    if "dos" in brief:
+        brief["dos"] = kept
     return notes
 
 

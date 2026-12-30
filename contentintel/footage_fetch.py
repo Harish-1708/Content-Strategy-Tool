@@ -128,7 +128,7 @@ def instagram_post_links(account, cookie_text, limit=LIST_LIMIT, launcher=None):
     state = page_state(body, final)
     has_posts = any(INSTAGRAM_POST.search(str(h)) for h in links)
     if state in ("locked", "challenge") or "/accounts/login" in (final or "") or (state == "login_wall" and not has_posts):
-        return [], INSTAGRAM_PAGE_WHY[state] + (f' (the page said: "{_whole(" ".join((body or "").split()), 160)}")' if (body or "").strip() else "")
+        return [], INSTAGRAM_PAGE_WHY[state] + _page_quote(body)
     posts, seen = [], set()
     for kind_first in ("reel", "p", "tv"):                                                    # reels first: they are the videos
         for href in links:
@@ -138,8 +138,20 @@ def instagram_post_links(account, cookie_text, limit=LIST_LIMIT, launcher=None):
                 posts.append({"id": m.group(2), "url": f"https://www.instagram.com/{m.group(1)}/{m.group(2)}/", "title": "", "seconds": None})
     if not posts:
         why = INSTAGRAM_PAGE_WHY.get(state) or "the profile page held no post or reel links (private, empty, or not loaded)"
-        return [], why + (f' (the page said: "{_whole(" ".join((body or "").split()), 160)}")' if (body or "").strip() else "")
+        return [], why + _page_quote(body)
     return posts[:limit], ""
+
+
+def _page_quote(body):
+    """ANSWERS J11 (data/defi_snacks/extras/footage_fetch.json kept the saved-profile login page's text, with the account's name, in a public repo): the page's own words for a failure reason, never from a
+    page that shows a saved account (the "Use another profile" page), and with every account name the debug scrub knows replaced."""
+    text = " ".join((body or "").split())
+    if not text:
+        return ""
+    if re.search(r"Use another profile", text, re.I):
+        return " (the page was the saved-profile login page; its words are not kept, because it shows the account's name)"
+    from .debug_scrub import scrub_text
+    return f' (the page said: "{_whole(scrub_text(text), 160)}")'
 
 
 def list_posts(account, runner, limit=LIST_LIMIT, timeout=120):

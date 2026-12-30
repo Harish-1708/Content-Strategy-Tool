@@ -142,6 +142,19 @@ def _name_rx(name):
     return re.compile(r'(?<![A-Za-z0-9_])@?' + re.escape(name) + r'(?![A-Za-z0-9_])', re.I)
 
 
+def _subn_new(rx, repl, text):
+    """ANSWERS J8 (Stored login sessions #61: "0 changed" beside "50 token/session/password value(s) replaced"): rx.subn, counting only the matches the replacement really changed; a value already
+    written as [REDACTED] by an earlier scrub is matched again but is not counted as replaced again."""
+    hits = [0]
+
+    def one(m):
+        new = repl(m) if callable(repl) else m.expand(repl)
+        if new != m.group(0):
+            hits[0] += 1
+        return new
+    return rx.sub(one, text), hits[0]
+
+
 def scrub_text(text, environ=None, counts=None, values=None, settings=None):
     """The text with every secret value replaced; counts (a dict) is increased per kind: secret_values, cookies_headers, tokens, bearer_jwt, emails."""
     counts = counts if counts is not None else {}
@@ -157,29 +170,29 @@ def scrub_text(text, environ=None, counts=None, values=None, settings=None):
         if v in out:
             bump("secret_values", out.count(v))
             out = out.replace(v, f"[REDACTED:{vals[v]}]")
-    out, n = _HEADER.subn(lambda m: m.group("k") + "[REDACTED]", out)
+    out, n = _subn_new(_HEADER, lambda m: m.group("k") + "[REDACTED]", out)
     bump("cookies_headers", n)
     for rx in (_INPUT, _JSON_KV):
-        out, n = rx.subn(lambda m: m.group("k") + m.group("q") + "[REDACTED]" + m.group("q"), out)
+        out, n = _subn_new(rx, lambda m: m.group("k") + m.group("q") + "[REDACTED]" + m.group("q"), out)
         bump("tokens", n)
-    out, n = _INPUT_REV.subn(lambda m: m.group("k") + m.group("q") + "[REDACTED]" + m.group("q") + m.group("t"), out)
+    out, n = _subn_new(_INPUT_REV, lambda m: m.group("k") + m.group("q") + "[REDACTED]" + m.group("q") + m.group("t"), out)
     bump("tokens", n)
-    out, n = _NV_PAIR.subn(lambda m: m.group("k") + m.group("q") + "[REDACTED]" + m.group("q"), out)
+    out, n = _subn_new(_NV_PAIR, lambda m: m.group("k") + m.group("q") + "[REDACTED]" + m.group("q"), out)
     bump("tokens", n)
-    out, n = _QS_KV.subn(lambda m: m.group("k") + "[REDACTED]", out)
+    out, n = _subn_new(_QS_KV, lambda m: m.group("k") + "[REDACTED]", out)
     bump("tokens", n)
     for name in names:                                                                             # ANSWERS-14 follow-up: the account's own name, wherever the page shows it
-        out, n = _name_rx(name).subn("[ACCOUNT NAME REDACTED]", out)
+        out, n = _subn_new(_name_rx(name), "[ACCOUNT NAME REDACTED]", out)
         bump("account_names", n)
-    out, n = _PROFILE_PIC_KV.subn(lambda m: m.group("k") + m.group("q") + "[PROFILE PICTURE REDACTED]" + m.group("q"), out)
+    out, n = _subn_new(_PROFILE_PIC_KV, lambda m: m.group("k") + m.group("q") + "[PROFILE PICTURE REDACTED]" + m.group("q"), out)
     bump("profile_pictures", n)
-    out, n = _AVATAR_URL.subn("[PROFILE PICTURE REDACTED]", out)
+    out, n = _subn_new(_AVATAR_URL, "[PROFILE PICTURE REDACTED]", out)
     bump("profile_pictures", n)
-    out, n = _BEARER.subn(lambda m: m.group(1) + " [REDACTED]", out)
+    out, n = _subn_new(_BEARER, lambda m: m.group(1) + " [REDACTED]", out)
     bump("bearer_jwt", n)
-    out, n = _JWT.subn("[REDACTED JWT]", out)
+    out, n = _subn_new(_JWT, "[REDACTED JWT]", out)
     bump("bearer_jwt", n)
-    out, n = _EMAIL.subn("[EMAIL REDACTED]", out)
+    out, n = _subn_new(_EMAIL, "[EMAIL REDACTED]", out)
     bump("emails", n)
     return out
 

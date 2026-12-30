@@ -472,6 +472,8 @@ def format_report(result, probes=None, now="", registry=None):
             lines.append(f"  ... and {len(result.events) - 25} more")
     for p in getattr(result, "auto_archived", None) or []:                                     # ANSWERS I8: said every time it happens, never silent
         lines.append(f"archived automatically: {p['title']} (id {p['product_id']}): the store no longer shows it; kept, never deleted, restored automatically if it is shown again (owner rule 29 Dec 2026; {AUTO_ARCHIVE_ENV}=off turns this off)")
+    if getattr(result, "auto_archived", None):                                                   # ANSWERS J7 (Catalogue sync #199: 14 'archived automatically' lines, then 'archived 0' in the summary): both counts, each said for what it is
+        lines.append(f"archived automatically this sync: {len(result.auto_archived)} product(s) (their status moved from suspected to removed; the archive file already kept them, so the archive line below counts only products new to that file)")
     if getattr(result, "archive", None) is not None and result.state in ("ok", "warn"):
         lines.append(archive_mod.line(result.brand, result.archive) or "catalogue archive: nothing archived or restored this sync")
     dormant = [p for p in result.pending_removals if ((registry or {}).get(p["product_id"]) or {}).get("catalogue_status") == STATUS_DORMANT]          # ANSWERS-10: a product already recorded as dormant is not listed again every sync
@@ -485,7 +487,7 @@ def format_report(result, probes=None, now="", registry=None):
             lines.append(f"  - {p['title']} (id {p['product_id']}, since {p['suspected_since']}" + (f", waiting {age} day(s)" if age is not None else "") + ")" + (f": the store's own page says {said[0]}" + (f" ({said[1]})" if said[1] else "") if said else ""))
         if probes:
             tally = collections.Counter(w for _pid, (w, _s) in probes.items() if _pid not in {p["product_id"] for p in dormant})          # ANSWERS-10: dormant ones are counted in their own line above
-            lines.append("  The store's own pages say: " + ", ".join(f"{n} {w}" for w, n in sorted(tally.items())) + ". Only a person confirms a removal (Catalogue admin > confirm-removed).")
+            lines.append("  The store's own pages say: " + ", ".join(f"{n} {w}" for w, n in sorted(tally.items())) + ". " + ("A product the store no longer shows is archived automatically at the next sync (owner rule 29 Dec 2026; kept, never deleted)." if auto_archive_on() else "Only a person confirms a removal (Catalogue admin > confirm-removed), because CATALOGUE_AUTO_ARCHIVE is off."))
         oldest = max((_days_since(p["suspected_since"], now) or 0 for p in result.pending_removals if p not in dormant), default=0)
         lines.append(f"  Oldest suspected removal has waited {oldest} day(s). If nobody confirms, NOTHING is deleted: the product stays in the catalogue history, marked as suspected, and this list repeats every sync until a person confirms or restores it.")
     if result.readiness:

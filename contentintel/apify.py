@@ -798,14 +798,15 @@ def identity_text(who, environ=None):
         return "account: not asked"
     if who.get("error"):
         return f"account: could not be read ({who['error']})"
-    if hide_email(environ):
-        return f"account {who['username']}" if who.get("username") else "account: its user name is not set (its e-mail address is not printed)"
-    return "account " + ", ".join(x for x in (who.get("username"), who.get("email")) if x)
+    if not hide_email(environ):                                                                    # the owner set APIFY_HIDE_ACCOUNT_EMAIL to false: the account is named, as before
+        return "account " + ", ".join(x for x in (who.get("username"), who.get("email")) if x)
+    return ""                                                                                     # ANSWERS J13 (owner decision 30 Dec 2026): by default the key number only; the account's user name and e-mail are not printed in the public log
 
 
 def _who(identities, n):
     """' (account ...)' for key n when identities were read for this report; nothing when the caller asked for none."""
-    return "" if identities is None else f" ({identity_text(identities[n - 1] if n - 1 < len(identities) else None)})"
+    text = "" if identities is None else identity_text(identities[n - 1] if n - 1 < len(identities) else None)
+    return f" ({text})" if text else ""
 
 
 MIN_CALL_USD = 0.25                                                                      # the smallest call the pool will make (ApifyPool.run floor): a key with less than this left has no money for any call
