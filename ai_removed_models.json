@@ -200,5 +200,42 @@
   ],
   "unapproved": true,
   "switched": []
+ },
+ {
+  "provider": "mistral",
+  "model": "mistral-large-latest",
+  "date": "2026-12-30",
+  "reason": "The provider refuses this account or plan, so a retry does not help. Mistral says: \"This model is not available in your subscription tier\" Do what the provider ",
+  "runs_dead": 2,
+  "places": [
+   {
+    "label": "formula_analysis",
+    "position": 2,
+    "line": "      - {provider: mistral, model: mistral-large-latest}"
+   },
+   {
+    "label": "trend_opportunity",
+    "position": 0,
+    "line": "      - {provider: mistral, model: mistral-large-latest}"
+   },
+   {
+    "label": "content_ideation",
+    "position": 0,
+    "line": "      - {provider: mistral, model: mistral-large-latest}"
+   },
+   {
+    "label": "pool",
+    "position": 33,
+    "line": "  - {provider: mistral, model: mistral-large-latest}"
+   }
+  ],
+  "lanes": [
+   "content_ideation",
+   "formula_analysis",
+   "pool",
+   "trend_opportunity"
+  ],
+  "unapproved": true,
+  "switched": []
  }
 ]

@@ -53,7 +53,6 @@ lanes:
     chain:
       - {provider: groq, model: openai/gpt-oss-120b}
       - {provider: cohere, model: command-a-reasoning-08-2025}
-      - {provider: mistral, model: mistral-large-latest}
       - {provider: cloudflare, model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast"}
     claude_fallback: true
     output: {format: json, schema: {type: object, required: [formula, confidence], properties: {formula: {type: string, minLength: 2}, confidence: {type: number, minimum: 0, maximum: 1}}}}
@@ -64,7 +63,6 @@ lanes:
     description: Spot rising angles and gaps from collected evidence, with the evidence cited.
     max_data_class: internal
     chain:
-      - {provider: mistral, model: mistral-large-latest}
       - {provider: cohere, model: command-a-reasoning-08-2025}
       - {provider: groq, model: openai/gpt-oss-120b}
       - {provider: cloudflare, model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast"}
@@ -92,7 +90,6 @@ lanes:
     description: Propose hooks and angles for a brand, from approved evidence and facts.
     max_data_class: internal
     chain:
-      - {provider: mistral, model: mistral-large-latest}
       - {provider: groq, model: openai/gpt-oss-120b}
       - {provider: google, model: gemini-3.5-flash}
       - {provider: cloudflare, model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast"}
@@ -703,6 +700,5 @@ pool:
   - {provider: requesty, model: "requesty/google/gemma-4-31b-it"}
   # ANSWERS-12/19 (2026-12-22): the owner added MISTRAL_API_KEY and SILICONFLOW_API_KEY: their approved free models join the shared pool, so the daily health run and the pool retest probe and RANK them by measured strength like every other provider
   - {provider: mistral, model: mistral-small-latest}
-  - {provider: mistral, model: mistral-large-latest}
   - {provider: siliconflow, model: Qwen/Qwen3-8B}
   - {provider: siliconflow, model: THUDM/GLM-4-9B-0414}
