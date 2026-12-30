@@ -605,6 +605,7 @@ jobs:
         if: always()
         env:
           CANCELLED: ${{ job.status == 'cancelled' }}          # AUDIT-FIX W13: a cancelled run saves nothing (push-with-retry.sh reads CANCELLED; FOLLOW-UP 54 rule)
+          RUN_MODE: ${{ inputs.mode || 'collect' }}          # ANSWERS J10: only a real Collect saves under the name the Collect guard counts
         continue-on-error: true          # FOLLOW-UP 53 gap 1: the primary result is committed on its own BEFORE the AI loop starts, so a hang, a job timeout or a cancel of the secondary loop can never lose it
         shell: bash
         run: |
@@ -615,7 +616,8 @@ jobs:
           if git diff --cached --quiet; then
             echo "PRIMARY SAVE: no data changes to save."
           else
-            git commit -m "Collect (primary result) $(date -u +%Y-%m-%dT%H:%MZ)"
+            if [ "${RUN_MODE:-collect}" = "collect" ]; then msg="Collect (primary result) $(date -u +%Y-%m-%dT%H:%MZ)"; else msg="Collect-tool state ($RUN_MODE run, nothing collected) $(date -u +%Y-%m-%dT%H:%MZ)"; fi          # ANSWERS J10 (Collect #135, a plan run, saved "Collect (primary result)", which the guard reads as a real Collect for 5 days)
+            git commit -m "$msg"
             bash .github/scripts/push-with-retry.sh && echo "PRIMARY SAVE: the primary result is committed and pushed; the secondary loop starts now."
           fi
 
@@ -722,6 +724,7 @@ jobs:
         if: always()
         env:
           CANCELLED: ${{ job.status == 'cancelled' }}          # AUDIT-FIX W13: a cancelled run saves nothing (push-with-retry.sh reads CANCELLED; FOLLOW-UP 54 rule)
+          RUN_MODE: ${{ inputs.mode || 'collect' }}          # ANSWERS J10
         shell: bash
         run: |
           git config user.name "catalogue-collect"
@@ -731,7 +734,8 @@ jobs:
           if git diff --cached --quiet; then
             echo "No data changes to save."
           else
-            git commit -m "Collect $(date -u +%Y-%m-%dT%H:%MZ)"
+            if [ "${RUN_MODE:-collect}" = "collect" ]; then msg="Collect $(date -u +%Y-%m-%dT%H:%MZ)"; else msg="Collect-tool state ($RUN_MODE run, nothing collected) $(date -u +%Y-%m-%dT%H:%MZ)"; fi          # ANSWERS J10: the guard counts "Collect <date>" as a real Collect
+            git commit -m "$msg"
             bash .github/scripts/push-with-retry.sh
           fi
 

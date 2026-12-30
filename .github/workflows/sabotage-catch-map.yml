@@ -214,9 +214,19 @@ jobs:
           # ANSWERS G N20 (Tests #1705): the 12 main slices now save which test file caught each bug; merged here into the same catch_map.json (their ids are their own), so the next full run starts each check there
           [ -z "$RUN_ID" ] && { echo "main catch maps: no Tests run named: nothing to merge for the main slices"; exit 0; }
           mkdir -p main-slices
-          gh run download "$RUN_ID" -p 'sabotage-slice-*' -D main-slices > main-download.log 2>&1 || { echo "main catch maps: none downloaded ($(tail -1 main-download.log)); the main slices of this run saved no catch map"; exit 0; }
+          # ANSWERS J6 (Catch map #61 went green while main slice 12 of Tests #1713 had left no counts): how many main slices ran in that Tests run, read from its own jobs
+          export MAIN_JOBS="$(gh api "repos/$REPO/actions/runs/$RUN_ID/jobs?per_page=100" --paginate --jq '[.jobs[] | select((.name | startswith("sabotage-full-main")) and .conclusion != "skipped")] | length' 2>/dev/null | awk '{s+=$1} END {print s+0}')"
+          if ! gh run download "$RUN_ID" -p 'sabotage-slice-*' -D main-slices > main-download.log 2>&1; then
+            if [ "${MAIN_JOBS:-0}" != "0" ]; then
+              echo "CATCH MAP MAIN: PARTLY: the Tests run ran ${MAIN_JOBS} main slice job(s) but none of their catch maps could be downloaded ($(tail -1 main-download.log)); the main side is NOT merged" | bash .github/scripts/result-first-tee.sh
+              echo "partial" > catchmap-state.txt
+            else
+              echo "main catch maps: none downloaded ($(tail -1 main-download.log)); the main slices of this run saved no catch map"
+            fi
+            exit 0
+          fi
           python3 - <<'PY' 2>&1 | bash .github/scripts/result-first-tee.sh
-          import glob, json
+          import glob, json, os, re
           path = "tests/sabotage/catch_map.json"
           merged = json.load(open(path)) if glob.glob(path) else {}
           before = dict(merged)
@@ -238,6 +248,19 @@ jobs:
               if state in ("notice", "noop", "identical", "none"):
                   open("catchmap-state.txt", "w").write("merged")
           print(f"CATCH MAP MAIN: {len(files)} main slice catch map(s) read; {added} entr(y/ies) added or changed; {len(merged)} bug(s) mapped in all")
+          # ANSWERS J6: every main slice that ran must have left its map; one that did not (its runner lost contact, as slice 12 of Tests #1713 did) makes this merge PARTLY, never a silent green
+          try:
+              _m = re.search(r"sabotage-full-main:.*?chunk:\s*\[([^\]]*)\]", open(".github/workflows/tests.yml", encoding="utf-8").read(), re.S)
+              expected_main = len([c for c in _m.group(1).split(",") if c.strip()]) if _m else 12
+          except OSError:
+              expected_main = 12
+          have_main = sorted({int(m.group(1)) for f in files for m in [re.search(r"sabotage-slice-(\d+)/", f)] if m})
+          main_jobs = int(os.environ.get("MAIN_JOBS") or 0)
+          if main_jobs and len(have_main) < expected_main:
+              missing_main = [str(i + 1) + "/" + str(expected_main) for i in range(expected_main) if i not in have_main]
+              print(f"CATCH MAP MAIN: PARTLY: {len(have_main)} of {expected_main} main slice map(s) found; missing main slice(s): {', '.join(missing_main)}; their checks are NOT merged: a later full sabotage run must complete them")
+              print(f"::warning title=Catch map main slices missing::{len(have_main)} of {expected_main} main slice maps; missing {', '.join(missing_main)}")
+              open("catchmap-state.txt", "w").write("partial")
           # ANSWERS I6 (Tests #1711: 216 checks ran out of time, 729 never started): the checks that ran out of time go LAST next run; one caught since, or now mapped to a file, leaves the list
           spath = "tests/sabotage/slow_checks.json"
           try:
