@@ -108,6 +108,33 @@
    ],
    "human": false
   },
+  "IB-0244": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-30T15:16:58Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Meta ad for Oodie Lounge Set is a direct product competitor reference.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T15:16:58Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Meta ad for Oodie Lounge Set is a direct product competitor reference.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0311": {
    "ai_decided": true,
    "current": {
@@ -698,6 +725,60 @@
    ],
    "human": false
   },
+  "IB-0505": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-30T15:16:58Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "use",
+    "reason": "Holiday‑themed humor about a Santa robe provides a relatable, shareable angle for seasonal robe promotion.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T15:16:58Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "use",
+     "reason": "Holiday‑themed humor about a Santa robe provides a relatable, shareable angle for seasonal robe promotion.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0517": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-30T15:16:58Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.88,
+    "decision": "use",
+    "reason": "Successful giveaway format can be adapted to drive engagement and sales for DudeRobe collections.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T15:16:58Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.88,
+     "decision": "use",
+     "reason": "Successful giveaway format can be adapted to drive engagement and sales for DudeRobe collections.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0558": {
    "ai_decided": true,
    "current": {
@@ -747,6 +828,33 @@
      "confidence": 0.9,
      "decision": "use",
      "reason": "Directly showcases a heated robe with a fantasy role‑play hook, highly relevant for DudeRobe.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0578": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-30T15:16:58Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.87,
+    "decision": "use",
+    "reason": "TikTok’s cozy two‑piece outfit showcase demonstrates effective visual storytelling for loungewear.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T15:16:58Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.87,
+     "decision": "use",
+     "reason": "TikTok’s cozy two‑piece outfit showcase demonstrates effective visual storytelling for loungewear.",
      "source": "ai"
     }
    ],
@@ -995,6 +1103,33 @@
    ],
    "human": false
   },
+  "IB-0659": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-30T15:16:58Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "Features a robe in a polished, cozy context, ideal for product showcase.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T15:16:58Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "Features a robe in a polished, cozy context, ideal for product showcase.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0660": {
    "ai_decided": true,
    "current": {
@@ -1017,6 +1152,33 @@
      "confidence": 0.9,
      "decision": "skip",
      "reason": "Focuses on jackets, not relevant to DudeRobe's robe products.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0679": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-30T15:16:58Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "use",
+    "reason": "One‑piece ‘one and done’ concept aligns with promoting a single robe as a complete look.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T15:16:58Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "use",
+     "reason": "One‑piece ‘one and done’ concept aligns with promoting a single robe as a complete look.",
      "source": "ai"
     }
    ],
@@ -1152,6 +1314,33 @@
      "confidence": 0.85,
      "decision": "use",
      "reason": "Santa comfort narrative aligns with holiday gift‑giving and comfort themes.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0750": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-30T15:16:58Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Shows comfy, stylish loungewear for errands—directly relevant.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T15:16:58Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Shows comfy, stylish loungewear for errands—directly relevant.",
      "source": "ai"
     }
    ],
@@ -1503,6 +1692,33 @@
      "confidence": 0.95,
      "decision": "skip",
      "reason": "UI‑pattern security alert gimmick not relevant to apparel or branding.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0882": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-30T15:16:58Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "The crude, subversive humor does not match DudeRobe’s likely brand tone.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T15:16:58Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "The crude, subversive humor does not match DudeRobe’s likely brand tone.",
      "source": "ai"
     }
    ],
@@ -2777,6 +2993,33 @@
    ],
    "human": false
   },
+  "IB-1047": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-30T15:16:58Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "High‑engagement post about family matching pajamas offers a proven hook for seasonal, tradition‑focused robe campaigns.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T15:16:58Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "High‑engagement post about family matching pajamas offers a proven hook for seasonal, tradition‑focused robe campaigns.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1048": {
    "ai_decided": true,
    "current": {
@@ -3074,6 +3317,33 @@
    ],
    "human": false
   },
+  "IB-1102": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2026-12-30T15:16:58Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "use",
+    "reason": "Shows demand for comfortable, pajama‑like everyday wear that aligns with DudeRobe’s comfort positioning.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2026-12-30T15:16:58Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "use",
+     "reason": "Shows demand for comfortable, pajama‑like everyday wear that aligns with DudeRobe’s comfort positioning.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1105": {
    "ai_decided": true,
    "current": {
@@ -3237,5 +3507,5 @@
    "human": false
   }
  },
- "updated": "2026-12-29T11:48:20Z"
+ "updated": "2026-12-30T15:16:58Z"
 }

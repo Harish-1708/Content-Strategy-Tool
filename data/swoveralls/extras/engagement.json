@@ -1,11 +1,11 @@
 {
- "ads": 1868,
- "at": "2026-12-29T11:43:57Z",
+ "ads": 1898,
+ "at": "2026-12-30T15:12:27Z",
  "by_basis": {},
  "lines": [
-  "Public engagement matched to 0 of 1868 ad(s) (0% coverage); a proxy only.",
-  "Why: 1053 of the 1868 ad(s) come from a Page that also has a collected post, but no ad repeats the words of a post (an ad is paid copy, a post is the Page's own caption), so there was nothing to carry a post's reactions to an ad.",
-  "Page-level signal (not a per-ad match): 5 Page(s) have both ads and 3+ collected posts; lululemon: 8 posts, median 1436 reactions / 660 comments / 140 shares, 88 ad(s); swoveralls: 69 posts, median 108 reactions / 4 comments / 5 shares, 357 ad(s); gymshark: 11 posts, median 44 reactions / 0 comments / 2 shares, 146 ad(s); madepants: 5 posts, median 29 reactions / 18 comments / 0 shares, 168 ad(s); dollarshaveclub: 12 posts, median 2.5 reactions / 13 comments / 0 shares, 9 ad(s)",
+  "Public engagement matched to 0 of 1898 ad(s) (0% coverage); a proxy only.",
+  "Why: 1063 of the 1898 ad(s) come from a Page that also has a collected post, but no ad repeats the words of a post (an ad is paid copy, a post is the Page's own caption), so there was nothing to carry a post's reactions to an ad.",
+  "Page-level signal (not a per-ad match): 5 Page(s) have both ads and 3+ collected posts; lululemon: 8 posts, median 1436 reactions / 660 comments / 140 shares, 88 ad(s); swoveralls: 73 posts, median 108 reactions / 5 comments / 5 shares, 366 ad(s); gymshark: 11 posts, median 44 reactions / 0 comments / 2 shares, 146 ad(s); madepants: 5 posts, median 29 reactions / 18 comments / 0 shares, 168 ad(s); dollarshaveclub: 12 posts, median 2.5 reactions / 13 comments / 0 shares, 9 ad(s)",
   "Public engagement is a PROXY for resonance (reactions, comments, shares), not for conversion: a post people like is not necessarily a post that sold.",
   "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be.",
   "Ad run duration (days an ad has run in the public Ad Library) is a resonance proxy, not performance: advertisers tend to keep ads that work for them, but the Library shows no spend, sales or results."
@@ -26,14 +26,14 @@
    "posts": 8
   },
   {
-   "ads": 357,
-   "median_comments": 4,
-   "median_engagement": 112,
+   "ads": 366,
+   "median_comments": 5,
+   "median_engagement": 113,
    "median_reactions": 108,
    "median_shares": 5,
    "own": true,
    "page": "swoveralls",
-   "posts": 69
+   "posts": 73
   },
   {
    "ads": 146,
@@ -67,10 +67,10 @@
   }
  ],
  "run_duration": {
-  "ads": 1868,
+  "ads": 1898,
   "long_days": 30,
-  "long_runners": 1291,
-  "long_share": 0.7059,
+  "long_runners": 1314,
+  "long_share": 0.7068,
   "longest": [
    {
     "days": 1148,
@@ -98,18 +98,18 @@
     "title": "Floral Monogram Personalized Canvas Tote Bag"
    }
   ],
-  "median_days": 65.0,
+  "median_days": 66.0,
   "own": {
-   "ads": 342,
-   "long_runners": 174,
+   "ads": 351,
+   "long_runners": 179,
    "median_days": 31.0,
    "own": true,
    "page": "Swoveralls"
   },
   "pages": [
    {
-    "ads": 342,
-    "long_runners": 174,
+    "ads": 351,
+    "long_runners": 179,
     "median_days": 31.0,
     "own": true,
     "page": "Swoveralls"
@@ -164,23 +164,23 @@
     "page": "Meesho"
    },
    {
-    "ads": 33,
-    "long_runners": 32,
+    "ads": 34,
+    "long_runners": 33,
     "median_days": 106.0,
     "own": false,
     "page": "Temu"
    },
    {
-    "ads": 26,
+    "ads": 28,
     "long_runners": 26,
-    "median_days": 88.5,
+    "median_days": 87.5,
     "own": false,
     "page": "SHEIN CURVE"
    },
    {
-    "ads": 24,
-    "long_runners": 24,
-    "median_days": 150.5,
+    "ads": 26,
+    "long_runners": 26,
+    "median_days": 153.0,
     "own": false,
     "page": "Mattel Creations"
    },
@@ -192,7 +192,7 @@
     "page": "Italian Shoes Company"
    }
   ],
-  "with_days": 1829
+  "with_days": 1859
  },
  "share": 0.0
 }

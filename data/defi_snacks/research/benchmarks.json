@@ -158,6 +158,49 @@
    "source": "serper_review",
    "status": "resolved"
   },
+  "goodprotein": {
+   "candidates": [
+    {
+     "ads": 1,
+     "likes": 165082,
+     "name": "Uproot Clean",
+     "page_id": "104145318412873"
+    },
+    {
+     "ads": 1,
+     "likes": 29217,
+     "name": "Simmer",
+     "page_id": "187701838409772"
+    },
+    {
+     "ads": 2,
+     "likes": 11562,
+     "name": "Troovy Foods",
+     "page_id": "106457868854572"
+    },
+    {
+     "ads": 1,
+     "likes": 8266,
+     "name": "Proteinocean",
+     "page_id": "147537322346774"
+    },
+    {
+     "ads": 3,
+     "likes": 6829,
+     "name": "Quaker India",
+     "page_id": "136982244038"
+    }
+   ],
+   "checked_at": "2026-12-30T14:53:03Z",
+   "kind": "benchmark",
+   "name": "Good Protein",
+   "page_id": "",
+   "page_likes": 0,
+   "page_name": "",
+   "reason": "other advertisers turned up, but none has a name like this one",
+   "source": "auto",
+   "status": "unresolved"
+  },
   "graza": {
    "candidates": [
     {

@@ -1,7 +1,7 @@
 {
  "cursor": {
   "instagram": 77,
-  "meta_ads": 1117,
+  "meta_ads": 1141,
   "tiktok": 133
  },
  "days": {
@@ -64,6 +64,7 @@
   },
   "2026-12-30": {
    "instagram": 1,
+   "meta_ads": 24,
    "tiktok": 1
   }
  },
@@ -142,34 +143,6 @@
   ],
   "meta_ads": [
    {
-    "at": "2026-12-28T10:31:33Z",
-    "by": "collect",
-    "detail": "Collect read 1 page(s)",
-    "pages": 0,
-    "state": "ok"
-   },
-   {
-    "at": "2026-12-28T10:31:33Z",
-    "by": "collect",
-    "detail": "Collect read 6 page(s)",
-    "pages": 0,
-    "state": "ok"
-   },
-   {
-    "at": "2026-12-28T10:31:33Z",
-    "by": "collect",
-    "detail": "Collect read 8 page(s)",
-    "pages": 0,
-    "state": "ok"
-   },
-   {
-    "at": "2026-12-28T10:31:33Z",
-    "by": "collect",
-    "detail": "Collect read 1 page(s)",
-    "pages": 0,
-    "state": "ok"
-   },
-   {
     "at": "2026-12-29T11:06:18Z",
     "by": "collect",
     "detail": "Collect read 7 page(s)",
@@ -208,6 +181,34 @@
     "at": "2026-12-29T11:06:18Z",
     "by": "collect",
     "detail": "Collect read 8 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-30T14:53:03Z",
+    "by": "collect",
+    "detail": "Collect read 7 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-30T14:53:03Z",
+    "by": "collect",
+    "detail": "Collect read 7 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-30T14:53:03Z",
+    "by": "collect",
+    "detail": "Collect read 1 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-30T14:53:03Z",
+    "by": "collect",
+    "detail": "Collect read 9 page(s)",
     "pages": 0,
     "state": "ok"
    }
@@ -287,7 +288,7 @@
  },
  "last": {
   "instagram": "2026-12-30T10:37:38Z",
-  "meta_ads": "2026-12-29T11:06:18Z",
+  "meta_ads": "2026-12-30T14:53:03Z",
   "tiktok": "2026-12-30T10:37:38Z"
  },
  "outcomes": {
@@ -299,9 +300,9 @@
    "state": "login_wall"
   },
   "meta_ads": {
-   "at": "2026-12-29T11:06:18Z",
+   "at": "2026-12-30T14:53:03Z",
    "by": "collect",
-   "detail": "Collect read 8 page(s)",
+   "detail": "Collect read 9 page(s)",
    "pages": 0,
    "state": "ok"
   },

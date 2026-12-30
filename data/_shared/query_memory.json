@@ -1,26 +1,41 @@
 {
- "apify/instagram-hashtag-scraper|{\"hashtags\": [\"overalls\"]}": {
-  "at": "2026-12-30T12:21:29Z",
-  "new": 3,
-  "read": 3
- },
- "clockworks/tiktok-scraper|{\"hashtags\": [\"overalls\"]}": {
-  "at": "2026-12-30T12:21:22Z",
-  "new": 3,
-  "read": 3
- },
- "harvestapi/linkedin-company-posts|{\"targetUrls\": [\"https://www.linkedin.com/company/nasa/\"]}": {
-  "at": "2026-12-30T12:22:54Z",
+ "aolmo/reddit-lite|{\"searchComments\": false, \"searchCommunityName\": \"overalls\", \"searchPosts\": true, \"searches\": [\"sweatpant overalls\"], \"skipComments\": true, \"sort\": \"top\"}": {
+  "at": "2026-12-30T15:12:14Z",
   "new": 1,
   "read": 1
  },
- "hyperbach/apify-reddit-api|{\"searchComments\": false, \"searchCommunityName\": \"overalls\", \"searchPosts\": true, \"searches\": [\"overalls\"], \"skipComments\": true, \"sort\": \"top\"}": {
-  "at": "2026-12-30T12:22:39Z",
+ "hyperbach/apify-reddit-api|{\"searchComments\": false, \"searchCommunityName\": \"femalefashionadvice\", \"searchPosts\": true, \"searches\": [\"hooded bathrobe\"], \"skipComments\": true, \"sort\": \"top\"}": {
+  "at": "2026-12-30T15:11:00Z",
   "new": 1,
   "read": 1
  },
- "khadinakbar/x-tweet-scraper|{\"handles\": [\"NASA\"]}": {
-  "at": "2026-12-30T12:22:45Z",
+ "hyperbach/apify-reddit-api|{\"searchComments\": false, \"searchCommunityName\": \"malefashionadvice\", \"searchPosts\": true, \"searches\": [\"hooded bathrobe\"], \"skipComments\": true, \"sort\": \"top\"}": {
+  "at": "2026-12-30T15:10:37Z",
+  "new": 3,
+  "read": 3
+ },
+ "hyperbach/apify-reddit-api|{\"searchComments\": false, \"searchCommunityName\": \"malefashionadvice\", \"searchPosts\": true, \"searches\": [\"hoodie robe gift\"], \"skipComments\": true, \"sort\": \"top\"}": {
+  "at": "2026-12-30T15:10:53Z",
+  "new": 5,
+  "read": 5
+ },
+ "hyperbach/apify-reddit-api|{\"searchComments\": false, \"searchCommunityName\": \"overalls\", \"searchPosts\": true, \"searches\": [\"sweatpant overalls\"], \"skipComments\": true, \"sort\": \"top\"}": {
+  "at": "2026-12-30T15:12:09Z",
+  "new": 1,
+  "read": 1
+ },
+ "hyperbach/apify-reddit-api|{\"searchComments\": false, \"searchCommunityName\": \"snacks\", \"searchPosts\": true, \"searches\": [\"crispy superfood bites\"], \"skipComments\": true, \"sort\": \"top\"}": {
+  "at": "2026-12-30T15:08:12Z",
+  "new": 5,
+  "read": 5
+ },
+ "hyperbach/apify-reddit-api|{\"searchComments\": false, \"searchCommunityName\": \"snacks\", \"searchPosts\": true, \"searches\": [\"healthy chocolate snack\"], \"skipComments\": true, \"sort\": \"top\"}": {
+  "at": "2026-12-30T15:08:28Z",
+  "new": 10,
+  "read": 10
+ },
+ "hyperbach/apify-reddit-api|{\"searchComments\": false, \"searchCommunityName\": \"sweatpants\", \"searchPosts\": true, \"searches\": [\"sweatpant overalls\"], \"skipComments\": true, \"sort\": \"top\"}": {
+  "at": "2026-12-30T15:12:23Z",
   "new": 1,
   "read": 1
  }

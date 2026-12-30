@@ -1,12 +1,12 @@
 {
- "ads": 1659,
- "at": "2026-12-29T11:43:57Z",
+ "ads": 1729,
+ "at": "2026-12-30T15:12:27Z",
  "by_basis": {
   "words": 16
  },
  "lines": [
-  "Public engagement matched to 16 of 1659 ad(s) (1% coverage); a proxy only.",
-  "Page-level signal (not a per-ad match): 2 Page(s) have both ads and 3+ collected posts; chobani: 7 posts, median 99 reactions / 149 comments / 2 shares, 3 ad(s); theconsciousbar: 16 posts, median 28 reactions / 0 comments / 0 shares, 58 ad(s)",
+  "Public engagement matched to 16 of 1729 ad(s) (1% coverage); a proxy only.",
+  "Page-level signal (not a per-ad match): 2 Page(s) have both ads and 3+ collected posts; chobani: 7 posts, median 99 reactions / 149 comments / 2 shares, 3 ad(s); theconsciousbar: 16 posts, median 28 reactions / 0 comments / 0 shares, 62 ad(s)",
   "Public engagement is a PROXY for resonance (reactions, comments, shares), not for conversion: a post people like is not necessarily a post that sold.",
   "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be.",
   "Ad run duration (days an ad has run in the public Ad Library) is a resonance proxy, not performance: advertisers tend to keep ads that work for them, but the Library shows no spend, sales or results."
@@ -27,7 +27,7 @@
    "posts": 7
   },
   {
-   "ads": 58,
+   "ads": 62,
    "median_comments": 0.0,
    "median_engagement": 33.0,
    "median_reactions": 28.0,
@@ -48,10 +48,10 @@
   }
  ],
  "run_duration": {
-  "ads": 1659,
+  "ads": 1729,
   "long_days": 30,
-  "long_runners": 1392,
-  "long_share": 0.8391,
+  "long_runners": 1441,
+  "long_share": 0.8334,
   "longest": [
    {
     "days": 1282,
@@ -83,9 +83,9 @@
   "own": {},
   "pages": [
    {
-    "ads": 180,
-    "long_runners": 180,
-    "median_days": 129.5,
+    "ads": 190,
+    "long_runners": 190,
+    "median_days": 134.5,
     "own": false,
     "page": "Liquid Death"
    },
@@ -97,11 +97,18 @@
     "page": "Graza"
    },
    {
-    "ads": 106,
-    "long_runners": 106,
-    "median_days": 287.0,
+    "ads": 113,
+    "long_runners": 113,
+    "median_days": 292.0,
     "own": false,
     "page": "Troovy Foods"
+   },
+   {
+    "ads": 103,
+    "long_runners": 76,
+    "median_days": 58.0,
+    "own": false,
+    "page": "The Whole Truth Foods"
    },
    {
     "ads": 101,
@@ -111,30 +118,23 @@
     "page": "SnackCrate"
    },
    {
-    "ads": 99,
-    "long_runners": 76,
-    "median_days": 59.0,
-    "own": false,
-    "page": "The Whole Truth Foods"
-   },
-   {
-    "ads": 88,
-    "long_runners": 88,
+    "ads": 92,
+    "long_runners": 92,
     "median_days": 349.5,
     "own": false,
     "page": "Hungryroot"
    },
    {
-    "ads": 58,
-    "long_runners": 58,
+    "ads": 62,
+    "long_runners": 62,
     "median_days": 125.0,
     "own": false,
     "page": "The Conscious Bar"
    },
    {
-    "ads": 42,
-    "long_runners": 32,
-    "median_days": 108.0,
+    "ads": 46,
+    "long_runners": 36,
+    "median_days": 119.5,
     "own": false,
     "page": "Nike"
    },
@@ -167,7 +167,7 @@
     "page": "Alibaba.com"
    }
   ],
-  "with_days": 1659
+  "with_days": 1729
  },
  "share": 0.01
 }

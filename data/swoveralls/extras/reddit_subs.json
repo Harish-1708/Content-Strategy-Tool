@@ -27,12 +27,12 @@
  "athleisure": {
   "dropped": 0,
   "kept": 0,
-  "last": "2026-12-28"
+  "last": "2026-12-30"
  },
  "fashion": {
   "dropped": 0,
   "kept": 0,
-  "last": "2026-12-29"
+  "last": "2026-12-30"
  },
  "femalefashionadvice": {
   "dropped": 50,
@@ -47,7 +47,7 @@
  "overalls": {
   "dropped": 0,
   "kept": 0,
-  "last": "2026-12-23"
+  "last": "2026-12-30"
  },
  "streetwear": {
   "dropped": 35,
@@ -58,5 +58,10 @@
   "dropped": 0,
   "kept": 0,
   "last": "2026-12-17"
+ },
+ "sweatpants": {
+  "dropped": 0,
+  "kept": 0,
+  "last": "2026-12-30"
  }
 }
