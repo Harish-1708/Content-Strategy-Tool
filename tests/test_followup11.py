@@ -18,7 +18,7 @@ from contentintel.providers import ProviderError
 from test_reviews import NOW, collect_args, store_with_products
 from test_followup10 import SHOP, YOTPO, JUDGE
 
-IG = yaml.safe_load(Path("browser.yaml").read_text(encoding="utf-8"))["sites"]["instagram"]
+IG = {**yaml.safe_load(Path("browser.yaml").read_text(encoding="utf-8"))["sites"]["instagram"], "saved_profile": "dummy_profile.1"}          # ANSWERS J12: the real name lives only in the secret INSTAGRAM_PROFILE_USERNAME; tests use a made-up one
 
 
 # ---- reviews: a review-app 404 is not a gone product; readers say what they are missing ------------------------------------------------------------------------------------------------------------
@@ -137,7 +137,7 @@ def test_a_brief_whose_concepts_all_carry_the_same_never_lines_is_warned_and_the
     assert '"same_never_lines", "warning"' in Path("contentintel/validators.py").read_text(encoding="utf-8")
 
 
-# ---- the saved-profile login (harish_.1801 only) and the other capture ------------------------------------------------------------------------------------------------------------------------------
+# ---- the saved-profile login (dummy_profile.1 only) and the other capture ------------------------------------------------------------------------------------------------------------------------------
 
 class Row:
     def __init__(self, n, log):
@@ -161,19 +161,19 @@ class FakePage:
 
 
 def test_the_saved_profile_is_clicked_only_when_exactly_one_row_has_the_configured_name():
-    page = FakePage(["harish_.1801", "harish1099", "shwetha_._8"])
+    page = FakePage(["dummy_profile.1", "other_profile_2", "other_profile_3"])
     b = PlaywrightBrowser.__new__(PlaywrightBrowser)
     b.page = page
-    assert b.click_saved_profile("harish_.1801") is True and page.log == [("harish_.1801", True), "clicked"]                                         # the exact name, once; no other row is asked for
-    other = FakePage(["harish1099", "shwetha_._8"])
+    assert b.click_saved_profile("dummy_profile.1") is True and page.log == [("dummy_profile.1", True), "clicked"]                                         # the exact name, once; no other row is asked for
+    other = FakePage(["other_profile_2", "other_profile_3"])
     b.page = other
-    assert b.click_saved_profile("harish_.1801") is False and "clicked" not in other.log
-    twice = FakePage(["harish_.1801", "harish_.1801"])
+    assert b.click_saved_profile("dummy_profile.1") is False and "clicked" not in other.log
+    twice = FakePage(["dummy_profile.1", "dummy_profile.1"])
     b.page = twice
-    assert b.click_saved_profile("harish_.1801") is False and "clicked" not in twice.log                                                              # two rows with the name: nothing is clicked
-    assert IG["saved_profile"] == "harish_.1801"
+    assert b.click_saved_profile("dummy_profile.1") is False and "clicked" not in twice.log                                                              # two rows with the name: nothing is clicked
+    assert IG["saved_profile"] == "dummy_profile.1"
     sites = yaml.safe_load(Path("browser.yaml").read_text(encoding="utf-8"))["sites"]
-    assert [n for n, c in sites.items() if c.get("saved_profile")] == ["instagram"]
+    assert [n for n, c in sites.items() if c.get("saved_profile")] == []                            # ANSWERS J12: no site keeps a profile name in the public file; the secret supplies it
 
 
 class ProfileBrowser:
@@ -203,16 +203,18 @@ def test_a_login_wall_is_answered_by_one_click_on_the_saved_profile_and_never_by
     creds = {"cookies": "[]", "cookies_from": "INSTAGRAM_COOKIES"}
     b = ProfileBrowser()
     assert C.ensure_session(b, "instagram", IG, creds) == "ok"
-    assert [x for x in b.log if isinstance(x, tuple)] == [("saved", "harish_.1801")]
-    assert "the saved profile harish_.1801 was clicked on the login page and the site let it in (no password typed)" in capsys.readouterr().out and creds["cookies_from"] == "the saved profile harish_.1801"
+    assert [x for x in b.log if isinstance(x, tuple)] == [("saved", "dummy_profile.1")]
+    _out = capsys.readouterr().out
+    assert "the saved profile (account name kept out of the log) was clicked on the login page and the site let it in (no password typed)" in _out and creds["cookies_from"] == "the saved profile (account name kept out of the log)"
+    assert "dummy_profile.1" not in _out                                                             # ANSWERS J9: the name finds the button and is never printed
     states(monkeypatch, "login_wall", "login_wall")
     with pytest.raises(LoginWall) as e:
         C.ensure_session(ProfileBrowser(), "instagram", IG, {"cookies": "[]", "cookies_from": "INSTAGRAM_COOKIES"})
-    assert "The saved profile harish_.1801 was clicked and the site still did not let it in (a password prompt is never filled in)." in str(e.value)
+    assert "The saved profile (account name kept out of the log) was clicked and the site still did not let it in (a password prompt is never filled in)." in str(e.value)
     states(monkeypatch, "login_wall")
     with pytest.raises(LoginWall) as e2:
         C.ensure_session(ProfileBrowser(clicks=False), "instagram", IG, {"cookies": "[]", "cookies_from": "INSTAGRAM_COOKIES"})
-    assert "The saved profile harish_.1801 was not found on the login page, so nothing was clicked." in str(e2.value)
+    assert "The saved profile (account name kept out of the log) was not found on the login page, so nothing was clicked." in str(e2.value)
     states(monkeypatch, "login_wall")
     again = {"cookies": "[]", "cookies_from": "INSTAGRAM_COOKIES", "_profile_tried": True}
     nb = ProfileBrowser()
@@ -520,12 +522,12 @@ def test_when_the_new_session_is_refused_the_saved_profile_is_clicked_before_any
     states(monkeypatch, "login_wall", "ok")                                                                                                           # the click lets it in: the existing captures are never swapped in
     b = ChainBrowser()
     creds = chain_creds()
-    assert C.ensure_session(b, "instagram", IG, creds) == "ok" and [x for x in b.log if isinstance(x, tuple)] == [("click", "harish_.1801")]
+    assert C.ensure_session(b, "instagram", IG, creds) == "ok" and [x for x in b.log if isinstance(x, tuple)] == [("click", "dummy_profile.1")]
     states(monkeypatch, "login_wall", "login_wall", "login_wall", "ok")                                                                               # the click fails too: the first existing capture still wall, the second lets it in
     b2 = ChainBrowser()
     creds2 = chain_creds()
     assert C.ensure_session(b2, "instagram", IG, creds2) == "ok"
-    assert [x for x in b2.log if isinstance(x, tuple)] == [("click", "harish_.1801"), ("swap", "alt1"), ("swap", "alt2")]
+    assert [x for x in b2.log if isinstance(x, tuple)] == [("click", "dummy_profile.1"), ("swap", "alt1"), ("swap", "alt2")]
     out = capsys.readouterr().out
     assert "the other capture (INSTAGRAM_COOKIES) worked and was used for this read" in out and creds2["cookies_from"] == "INSTAGRAM_COOKIES"
 
@@ -538,9 +540,9 @@ def test_when_every_route_in_the_chain_fails_the_message_names_each_one_tried(mo
     with pytest.raises(LoginWall) as e:
         C.ensure_session(b, "instagram", IG, creds)
     msg = str(e.value)
-    assert [x for x in b.log if isinstance(x, tuple)] == [("click", "harish_.1801"), ("swap", "alt1"), ("swap", "alt2")]
+    assert [x for x in b.log if isinstance(x, tuple)] == [("click", "dummy_profile.1"), ("swap", "alt1"), ("swap", "alt2")]
     assert "the session in INSTAGRAM_LOGIN_SESSION was not accepted from this runner." in msg and "The other captures (INSTAGRAM_SESSION_B64 and INSTAGRAM_COOKIES) were tried too and showed the login page as well." in msg
-    assert "The saved profile harish_.1801 was not found on the login page, so nothing was clicked." in msg and "INSTAGRAM_LOGIN_SESSION is set but holds no instagram.com sessionid cookie." in msg
+    assert "The saved profile (account name kept out of the log) was not found on the login page, so nothing was clicked." in msg and "INSTAGRAM_LOGIN_SESSION is set but holds no instagram.com sessionid cookie." in msg
 
 
 @pytest.mark.parametrize("wf", ["acceptance", "collect", "request", "research-tools"])
@@ -559,10 +561,10 @@ def test_the_new_login_session_secret_reaches_every_step_that_hands_the_collecto
 def test_the_saved_profile_setting_must_be_a_plain_account_name():
     from contentintel import browser as B
     cfg = yaml.safe_load(Path("browser.yaml").read_text(encoding="utf-8"))
-    for bad in ("https://www.instagram.com/harish_.1801/", "harish 1801", "", "h", 5, "x" * 31):
+    for bad in ("https://www.instagram.com/dummy_profile.1/", "dummy profile 1", "", "h", 5, "x" * 31):
         broken = json.loads(json.dumps(cfg))
         broken["sites"]["instagram"]["saved_profile"] = bad
         Path("/tmp/browser_bad.yaml").write_text(yaml.safe_dump(broken), encoding="utf-8")
         with pytest.raises(B.BrowserError, match="saved_profile must be an account name"):
             B.load_browser_settings("/tmp/browser_bad.yaml")
-    assert B.load_browser_settings("browser.yaml")["sites"]["instagram"]["saved_profile"] == "harish_.1801"
+    assert "saved_profile" not in B.load_browser_settings("browser.yaml")["sites"]["instagram"]          # ANSWERS J12: no name in the public file

@@ -302,7 +302,8 @@ def test_the_log_names_each_chain_link_tried_and_what_it_gave(monkeypatch, capsy
     creds = {"cookies": "[]", "cookies_from": "INSTAGRAM_LOGIN_SESSION"}
     assert C.ensure_session(ProfileBrowser(), "instagram", IG, creds) == "ok"
     out = capsys.readouterr().out
-    assert "instagram: login chain: INSTAGRAM_LOGIN_SESSION -> the login page; saved profile harish_.1801 -> clicked, the site let it in. Read with: the saved profile harish_.1801" in out
+    assert "instagram: login chain: INSTAGRAM_LOGIN_SESSION -> the login page; saved profile -> clicked, the site let it in. Read with: the saved profile (account name kept out of the log)" in out
+    assert "dummy_profile.1" not in out                                                              # ANSWERS J9: the account name is never printed
     states(monkeypatch, "ok")
     C.ensure_session(ProfileBrowser(), "instagram", IG, {"cookies": "[]", "cookies_from": "INSTAGRAM_LOGIN_SESSION"})
     assert "instagram: login chain: INSTAGRAM_LOGIN_SESSION -> the site let it in. Read with: INSTAGRAM_LOGIN_SESSION" in capsys.readouterr().out
@@ -313,11 +314,12 @@ def test_a_chain_where_nothing_got_in_says_so_with_every_result(monkeypatch, cap
     with pytest.raises(LoginWall):
         C.ensure_session(ProfileBrowser(), "instagram", IG, {"cookies": "[]", "cookies_from": "INSTAGRAM_LOGIN_SESSION"})
     out = capsys.readouterr().out
-    assert "instagram: login chain: INSTAGRAM_LOGIN_SESSION -> the login page; saved profile harish_.1801 -> clicked, the site still showed the login page. No link got in: the read goes on logged out and says so" in out
+    assert "instagram: login chain: INSTAGRAM_LOGIN_SESSION -> the login page; saved profile -> clicked, the site still showed the login page. No link got in: the read goes on logged out and says so" in out
+    assert "dummy_profile.1" not in out                                                              # ANSWERS J9
     states(monkeypatch, "login_wall")
     with pytest.raises(LoginWall):
         C.ensure_session(ProfileBrowser(clicks=False), "instagram", IG, {"cookies": "[]", "cookies_from": "INSTAGRAM_LOGIN_SESSION"})
-    assert "saved profile harish_.1801 -> not found on the login page, nothing clicked" in capsys.readouterr().out
+    assert "saved profile -> not found on the login page, nothing clicked" in capsys.readouterr().out
     states(monkeypatch, "login_wall")
     plain = SimpleNamespace(identity={"allow_login": False}, open=lambda u: None, wait=lambda s: None, screenshot=lambda n: None, click=lambda s: False)
     with pytest.raises(LoginWall):
@@ -348,7 +350,7 @@ def test_each_suspected_removal_is_checked_against_the_stores_own_product_page()
     text_ = SYNC.format_report(result, probes, "2026-12-11T00:00:00Z")                        # FOLLOW-UP 54: each line also says how long it has waited
     assert "Gone Robe (id 1, since 2026-12-01T00:00:00Z, waiting 10 day(s)): the store's own page says gone from the store (404)" in text_ and "NOTHING is deleted" in text_
     assert "Gone Robe (id 1, since 2026-12-01T00:00:00Z" in text and "): the store's own page says gone from the store (404)" in text
-    assert "The store's own pages say: 1 gone from the store, 1 still served by the store (only missing from the feed), 2 unknown. Only a person confirms a removal" in text
+    assert "The store's own pages say: 1 gone from the store, 1 still served by the store (only missing from the feed), 2 unknown. A product the store no longer shows is archived automatically at the next sync" in text          # ANSWERS J7: the owner rule of 29 Dec 2026 replaced "only a person confirms"
     assert "the store's own page says" not in SYNC.format_report(result)
 
 

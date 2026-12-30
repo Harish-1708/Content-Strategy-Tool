@@ -26,7 +26,7 @@ def _functions(path):
 
 
 def test_the_primary_collect_functions_are_identical_to_the_pre_ai_code_of_ad177f9():
-    assert hashlib.sha256(OLD.read_bytes()).hexdigest() == "d3bc1fcf86fffeedbf5e7ff1c8dbcf30ab462f5c54e974674b509c6f5c9876aa"
+    assert hashlib.sha256(OLD.read_bytes()).hexdigest() == "e75951c7aefc4b88bc12a311574cd4db900525c86492745867edcca8def7e08f"          # ANSWERS J9 and J12 (30 Dec 2026): the reference copy follows ensure_session: the saved profile name is never printed, and an empty INSTAGRAM_PROFILE_USERNAME is said; nothing else in it changed
     old, new = _functions(OLD), _functions(ROOT / "contentintel/collectors.py")
     for name in PINNED:
         assert name in old and name in new, name

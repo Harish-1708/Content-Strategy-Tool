@@ -178,6 +178,7 @@ def test_i1_the_log_names_the_element_and_what_the_page_showed_after_the_click_n
 def test_i1_in_collect_the_chain_still_clicks_once_and_reports_the_login_wall_when_the_site_still_refuses(monkeypatch):
     from contentintel import collectors as C
     import pytest
+    monkeypatch.setenv("INSTAGRAM_PROFILE_USERNAME", "dummy_profile.1")                           # ANSWERS J12: the name comes only from the secret
     ig = B.load_browser_settings(str(ROOT / "browser.yaml"))["sites"]["instagram"]
     b = _browser(HtmlPage(PAGE.replace("dummy.reader", ig["saved_profile"]), after=PAGE.replace("dummy.reader", ig["saved_profile"])))
     b.open = lambda url: None

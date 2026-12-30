@@ -10,7 +10,7 @@ from contentintel import collectors as C
 
 ROOT = Path(__file__).resolve().parent.parent
 WF_DIR = ROOT / ".github" / "workflows"
-IG = B.load_browser_settings(str(ROOT / "browser.yaml"))["sites"]["instagram"]
+IG = {**B.load_browser_settings(str(ROOT / "browser.yaml"))["sites"]["instagram"], "saved_profile": "dummy_profile.1"}          # ANSWERS J12: the name comes only from the secret; a made-up one here
 
 
 # ---- E1: the saved-account ('Continue' / 'Use another profile') page is the login page, and its Continue button is the saved profile's row ---------------------------------------
@@ -197,10 +197,10 @@ def test_e2_the_cli_takes_the_budget():
 def test_e3_the_bounds_line_names_the_account_without_its_e_mail_unless_the_owner_turns_hiding_off():
     from contentintel import apify as A
     who = {"username": "acct_one", "email": "someone@example.com", "error": ""}
-    assert A.identity_text(who, environ={}) == "account acct_one"
-    assert A.identity_text(who, environ={"APIFY_HIDE_ACCOUNT_EMAIL": "true"}) == "account acct_one"
-    assert A.identity_text(who, environ={"APIFY_HIDE_ACCOUNT_EMAIL": "false"}) == "account acct_one, someone@example.com"
-    assert A.identity_text({"username": "", "email": "someone@example.com", "error": ""}, environ={}) == "account: its user name is not set (its e-mail address is not printed)"
+    assert A.identity_text(who, environ={}) == ""                                                  # ANSWERS J13 (owner decision 30 Dec 2026): by default the key number alone names it
+    assert A.identity_text(who, environ={"APIFY_HIDE_ACCOUNT_EMAIL": "true"}) == ""
+    assert A.identity_text(who, environ={"APIFY_HIDE_ACCOUNT_EMAIL": "false"}) == "account acct_one, someone@example.com"          # the owner's switch still names it when set to false
+    assert A.identity_text({"username": "", "email": "someone@example.com", "error": ""}, environ={}) == ""
     assert A.identity_text({"username": "", "email": "", "error": "401"}, environ={}) == "account: could not be read (401)"
 
 

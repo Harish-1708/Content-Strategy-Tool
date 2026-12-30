@@ -70,10 +70,10 @@ def test_the_pool_reconciliation_adds_up_the_same_rows_and_counts_dry_keys_and_a
     accounts = {"key1": "a", "key2": "b", "key3": "c", "key4": "a", "key5": ""}
     lines = AB.pool_reconcile_lines(AB.pool_rows(readings, "2026-12-20", accounts))
     text = "\n".join(lines)
-    assert "key3 (account c): cycle ended 2026-12-18: the reading ($5.00 left) is stale, COUNTED AS $0.00" in text
+    assert "key3: cycle ended 2026-12-18: the reading ($5.00 left) is stale, COUNTED AS $0.00" in text and "(account" not in text          # ANSWERS J13: key numbers only
     assert "key5: its secret is not set in this run: NOT COUNTED ($0.00)" in text
     assert "total counted: $0.00 + $4.00 + $0.00 = $4.00 on 3 key(s) / 2 account(s); not counted: 2 key(s) (key3 ended, key5 no secret)" in text and "MISMATCH" not in text
-    assert "keys with no money to spend (under $0.25, counting not-counted keys): 4 key(s) on 3 account(s): key1 (a), key3 (c), key4 (a), key5" in text
+    assert "keys with no money to spend (under $0.25, counting not-counted keys): 4 key(s) on 3 account(s): key1, key3, key4, key5" in text
 
 
 def test_the_budget_headline_and_the_reconciliation_agree_once_a_date_is_given_and_nothing_changes_without_one():

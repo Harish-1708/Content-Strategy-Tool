@@ -465,9 +465,9 @@ def test_every_bounds_line_names_the_account_of_its_key_or_says_plainly_why_not(
     readings = [{"used": 1.0, "limit": 5.0, "ends": "2026-12-20"}, {"used": 1.0, "limit": 5.0, "ends": "2026-12-21"}, None, {"used": 1.0, "limit": 5.0, "ends": "2026-12-22"}]
     who = [{"username": "alice_a", "email": "alice@example.com", "error": ""}, {"username": "", "email": "", "error": "ProviderError: 401 unauthorised"}, {"username": "carol", "email": "", "error": ""}, None]
     lines = A.bounds_lines(readings, "2026-12-14", identities=who)
-    assert lines[0].startswith("  apify bounds key 1 (account alice_a): allowance $5.00") and "alice@example.com" not in lines[0]          # ANSWERS-E3: the e-mail is hidden unless the owner turns hiding off
+    assert lines[0].startswith("  apify bounds key 1: allowance $5.00") and "alice" not in lines[0]          # ANSWERS J13 (owner decision 30 Dec 2026): the key number only; neither user name nor e-mail
     assert lines[1].startswith("  apify bounds key 2 (account: could not be read (ProviderError: 401 unauthorised)): allowance $5.00")
-    assert lines[2] == "  apify bounds key 3 (account carol): usage could not be read: no bound can be checked for this key (explicit)"
+    assert lines[2] == "  apify bounds key 3: usage could not be read: no bound can be checked for this key (explicit)"
     assert lines[3].startswith("  apify bounds key 4 (account: not asked): allowance $5.00")
     assert lines[4].startswith("  apify bounds total:")
     assert not any("apify bounds key 1 (" in l for l in A.bounds_lines(readings, "2026-12-14"))                         # no identities asked: the line is as it was
@@ -520,7 +520,7 @@ def test_the_budget_report_carries_every_keys_account_and_an_unreadable_one_does
     ok = {"used": 1.0, "limit": 5.0, "ends": "2026-12-30"}
     lines, left = A.budget_report(Pool([K({"username": "u1", "email": "e1@x.io", "error": ""}, ok), K({"username": "", "email": "", "error": "TimeoutError: slow"}, ok)]))
     bounds = [l for l in lines if "apify bounds key" in l]
-    assert "(account u1)" in bounds[0] and "e1@x.io" not in bounds[0] and "(account: could not be read (TimeoutError: slow))" in bounds[1] and left == 8.0
+    assert "u1" not in bounds[0] and "e1@x.io" not in bounds[0] and bounds[0].startswith("  apify bounds key 1:") and "(account: could not be read (TimeoutError: slow))" in bounds[1] and left == 8.0          # ANSWERS J13: key number only; a read failure is still said
 
 
 # --- Follow-up 45 items 2 and 7: the engine chain as a route of the older collectors, in a measured order per site, switching itself -------------------------------------------------------
