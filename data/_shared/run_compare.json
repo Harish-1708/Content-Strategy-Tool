@@ -487,5 +487,22 @@
     ]
    }
   }
+ },
+ {
+  "workflow": "brief",
+  "scope": "swoveralls",
+  "key": "BR-0013",
+  "day": "2026-12-30",
+  "metrics": {
+   "concepts": {
+    "taken": 56,
+    "kept": 3,
+    "examples": [
+     "Cozy Comfort",
+     "Sweatpants Alternative",
+     "Comfort and Function"
+    ]
+   }
+  }
  }
 ]

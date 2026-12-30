@@ -1,0 +1,369 @@
+{
+ "ask": "A New Year comfort push for first-time buyers",
+ "brief": "swoveralls-new-audience",
+ "built_by": "the pool (lane brief_json)",
+ "canon_version": {
+  "approved": {
+   "audience_beliefs": "canon-0011",
+   "category_narrative": "canon-0001",
+   "language": "canon-0007",
+   "message_house": "canon-0013",
+   "message_system": "canon-0014",
+   "positioning": "canon-0010",
+   "proof_points": "canon-0016",
+   "story_bank": "canon-0015",
+   "strategic_narrative": "canon-0012"
+  },
+  "digest": "00832bb36a4b",
+  "version": 32,
+  "waiting": []
+ },
+ "claude_models_configured": [
+  "claude-sonnet-5-5"
+ ],
+ "content": {
+  "audience": "First-time buyers who currently live in sweatpants and want everyday comfort.",
+  "concepts": [
+   {
+    "alt_hook": "Ditch the sweatpants, upgrade to Swoveralls",
+    "angle": "everyday comfort",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Get your Swoveralls today",
+    "format": "30 second vertical video",
+    "framing": "self",
+    "hook": "Swap sweatpants for Swoveralls",
+    "name": "Cozy Comfort",
+    "never": [
+     "showing the classic overalls look",
+     "using the word 'overalls' in the first two seconds"
+    ],
+    "product": "swoveralls-dark-athletic-grey",
+    "quote": {
+     "attribution": "Naysan M, 8 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-552e1725)",
+     "review_id": "RV-552e1725",
+     "text": "Warm and Comfy! My third pair of swoveralls, but first in the fleece. Just as comfy, and extra warm and cozy. Big fan."
+    },
+    "reference_links": [
+     {
+      "id": "IB-0053",
+      "url": "https://www.facebook.com/ads/library/?id=1549823193850928"
+     },
+     {
+      "id": "IB-0148",
+      "url": "https://www.facebook.com/ads/library/?id=2295672337557508"
+     }
+    ],
+    "references": [
+     "IB-0053",
+     "IB-0148"
+    ],
+    "script": "I used to live in sweatpants, but then I found Swoveralls. Now I wear them every day. They're like sweatpants, but with pockets and a more put-together look. I can wear them to run errands, meet friends, or just lounge around. They're my go-to choice for comfort and practicality.",
+    "size": "9:16 1080x1920",
+    "tests": "whether comfort and practicality resonate with first-time buyers",
+    "visual_direction": "Show the wearer in different everyday situations, highlighting the comfort and versatility of Swoveralls"
+   },
+   {
+    "alt_hook": "Level up your comfort with Swoveralls",
+    "angle": "upgrade from sweatpants",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Make the switch to Swoveralls",
+    "format": "15 second TikTok video",
+    "framing": "self",
+    "hook": "Sweatpants who?",
+    "name": "Sweatpants Alternative",
+    "never": [
+     "showing a direct comparison to other brands",
+     "using a denim-overalls visual"
+    ],
+    "product": "swoveralls-midnight-black",
+    "quote": {
+     "attribution": "Amanda A, 8 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-5f0cd357)",
+     "review_id": "RV-5f0cd357",
+     "text": "The comfort of these!!! It's like a hug that's warm but not hot! I'm tall and constantly on the search for pants that are long enough… and overalls are iffy with a long torso too. Followed the sizing guide and they don't bind, ride up, or give me a wedgie. ❤️"
+    },
+    "reference_links": [
+     {
+      "id": "IB-1467",
+      "url": "https://www.tiktok.com/@wuaymiy2/video/7718818406442536205"
+     },
+     {
+      "id": "IB-1653",
+      "url": "https://www.tiktok.com/@prettypickedd/video/7722344748790418719"
+     }
+    ],
+    "references": [
+     "IB-1467",
+     "IB-1653"
+    ],
+    "script": "I used to think sweatpants were the ultimate comfort wear, but then I discovered Swoveralls. Now I wear them every day. They're like sweatpants, but better.",
+    "size": "9:16 1080x1920",
+    "tests": "whether the sweatpants-to-Swoveralls comparison resonates with first-time buyers",
+    "visual_direction": "Show a quick comparison between sweatpants and Swoveralls, highlighting the benefits of Swoveralls"
+   },
+   {
+    "alt_hook": "Say goodbye to uncomfortable clothes",
+    "angle": "comfort and functionality",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Experience the comfort and functionality of Swoveralls",
+    "format": "60 second Instagram video",
+    "framing": "self",
+    "hook": "Comfort and function, combined",
+    "name": "Comfort and Function",
+    "never": [
+     "showing a busy or stressful environment",
+     "using a formal or professional tone"
+    ],
+    "product": "swoveralls-navy",
+    "quote": {
+     "attribution": "Fogell L, 8 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-7def775a)",
+     "review_id": "RV-7def775a",
+     "text": "I love my Swoveralls!! They are extremely soft and very comfortable!!"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0148",
+      "url": "https://www.facebook.com/ads/library/?id=2295672337557508"
+     },
+     {
+      "id": "IB-1482",
+      "url": "https://www.instagram.com/p/DgmQ5q-EcFG/"
+     }
+    ],
+    "references": [
+     "IB-0148",
+     "IB-1482"
+    ],
+    "script": "I need clothes that are both comfortable and functional. That's why I love Swoveralls. They have pockets, adjustable straps, and a relaxed fit. I can wear them all day, every day.",
+    "size": "9:16 1080x1920",
+    "tests": "whether the combination of comfort and functionality resonates with first-time buyers",
+    "visual_direction": "Show the wearer in different situations, highlighting the comfort and functionality of Swoveralls"
+   }
+  ],
+  "deliverables": [],
+  "done_when": [
+   "All 3 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 9:16 1080x1920",
+   "Nothing is said or shown that a concept's own Never list rules out",
+   "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
+   "Each video is cut to the length its format names, with the hook in the first two seconds"
+  ],
+  "donts": [],
+  "dos": [],
+  "framing": {
+   "alternatives": [],
+   "confidence": null,
+   "decision": "self",
+   "who": "",
+   "why": "written from the concept labels (3 of 3 concept(s) carry one); the writer did not record its own decision"
+  },
+  "held_back": [],
+  "held_claims": [],
+  "key_message": "Swoveralls combine comfort and function as an upgrade from sweatpants.",
+  "kind": "video",
+  "notes_for_creators": "",
+  "objective": "Drive first-time purchases of Swoveralls with a New Year comfort campaign.",
+  "offer": "",
+  "offer_placement": "",
+  "seo": {
+   "edited_by_human": false,
+   "made_at": "2026-12-22T14:03:28Z",
+   "source": "seo port (auto-approved)",
+   "terms": [
+    "comfy overalls",
+    "warm overalls",
+    "soft overalls",
+    "bib overalls",
+    "dark athletic grey",
+    "midnight black",
+    "navy overalls",
+    "father's day gift",
+    "dad gift",
+    "day off"
+   ],
+   "title": "Father's Day Gift: Comfy Bib Overalls for Dad"
+  },
+  "title": "Framing Comfort for First-Time Buyers",
+  "tone": ""
+ },
+ "created": "2026-12-30T12:45:48Z",
+ "drive_link": "https://drive.google.com/file/d/1WBs9sO5ngjUDV1BA2S2gKuisAZOkixOx/view",
+ "framing": {
+  "alternatives": [],
+  "confidence": null,
+  "decision": "self",
+  "who": "",
+  "why": "written from the concept labels (3 of 3 concept(s) carry one); the writer did not record its own decision"
+ },
+ "framing_gaps": [],
+ "id": "BR-0013",
+ "items": [
+  "IB-0053",
+  "IB-0148",
+  "IB-0327",
+  "IB-0389",
+  "IB-0410",
+  "IB-0423",
+  "IB-0428",
+  "IB-0429",
+  "IB-0496",
+  "IB-0550",
+  "IB-0695",
+  "IB-0708",
+  "IB-0721",
+  "IB-0724",
+  "IB-0741",
+  "IB-0825",
+  "IB-0829",
+  "IB-0854",
+  "IB-0895",
+  "IB-0919",
+  "IB-0935",
+  "IB-1147",
+  "IB-1262",
+  "IB-1318",
+  "IB-1342",
+  "IB-1358",
+  "IB-1416",
+  "IB-1431",
+  "IB-1432",
+  "IB-1433",
+  "IB-1434",
+  "IB-1435",
+  "IB-1436",
+  "IB-1437",
+  "IB-1438",
+  "IB-1439",
+  "IB-1453",
+  "IB-1467",
+  "IB-1471",
+  "IB-1482",
+  "IB-1496",
+  "IB-1525",
+  "IB-1533",
+  "IB-1544",
+  "IB-1556",
+  "IB-1574",
+  "IB-1597",
+  "IB-1601",
+  "IB-1606",
+  "IB-1613",
+  "IB-1617",
+  "IB-1618",
+  "IB-1625",
+  "IB-1653",
+  "IB-1655",
+  "IB-1669"
+ ],
+ "models": [
+  "the pool (lane brief_json)"
+ ],
+ "models_note": "models says WHO WROTE each draft (the pool, or Claude when the pool had no usable answer); claude_models_configured is the settings list of Claude models the writer would fall back to, not a statement that one wrote this brief. roles says, per role, the provider/model that answered each call: writer, reviewer and reviser (revision).",
+ "notes": [
+  "canon version v32 (00832bb36a4b) read live for this brief: 9 approved section(s) used",
+  "claims to spot-check (20; verified by the tool from ONE source, allowed in this brief; the owner ticks Decision = verified in the Claims tab after opening the source): cl-d897f9fe33 'First-year sales: Starter Story (founder) and Side Hustle School say ~$65,000; W'; cl-61ff0adfb8 'Kickstarter totals: $75,000 (Kickstarter) + $33,000 (Indiegogo) = ~$108,000 per '; cl-7a66919148 'Giveback org list on the About page'; cl-8a91e09cee 'Founder interviews beyond the above'; cl-d6fc8bfc22 'Customer interviews beyond Elizabeth and Lance'; cl-fb4c652379 'Swoveralls began because the founders wanted sweatpant overalls and they did not'; cl-1df9537de9 'Swoveralls have 6 pockets, including a hidden zipper pocket, adjustable shoulder'; cl-081b6b4883 'The Something 90s Swoveralls are made of 95% organic cotton and 5% spandex.' ...",
+  "missing field(s) objective, audience, key_message: asked for ONLY those in one short call (not a whole-brief revision); filled: objective, audience, key_message",
+  "variety: no customer quote is repeated inside this brief or against 28 quote(s) in the brand's saved briefs (0 replaced)",
+  "gap filled: concept 1 had no customer quote: given one word for word from stored review RV-552e1725",
+  "gap filled: concept 2 had no customer quote: given one word for word from stored review RV-5f0cd357",
+  "gap filled: concept 3 had no customer quote: given one word for word from stored review RV-7def775a",
+  "clips: not filled because clips belong to a cuts brief (this brief is 'video'); an empty clips list here is by design",
+  "writer: the pool (lane brief_json)",
+  "framing record was missing: written from the concepts' own framing labels",
+  "SEO terms: fresh (7 day(s) old, cadence 14); 10 term(s) from kilo/nvidia/nemotron-3.5-super-vl:free",
+  "hook repair: 5 hook(s) matched no known formula; 0 rewritten in 1 call(s); kept as written: c2.hook: the rewrite could not be asked (ProviderError: Claude: the answer had no text); c1.hook: the rewrite could not be asked (ProviderError: Claude: the answer had no text); c3.hook: the rewrite could not be asked (ProviderError: Claude: the answer had no text); c3.alt_hook: the rewrite could not be asked (ProviderError: Claude: the answer had no text); c2.alt_hook: the rewrite could not be asked (ProviderError: Claude: the answer had no text)",
+  "gap: reference IB-0148 is the base of 2 of 3 concepts (more than half)",
+  "validator bank: 0 error(s) and 6 warning(s) (hook_no_formula, slop_word)",
+  "independent review: revise; Concept 1 Hook: Hook does not confirm the New Year comfort push ask; Concept 2 Hook: Hook does not confirm the New Year comfort push ask; Concept 3 Hook: Hook does not confirm the New Year comfort push ask",
+  "automatic revision 1 failed (Claude could not write the brief: Claude: gave up after retries (network error (ReadTimeout))); the version before it is kept",
+  "time spent: writer 694s, hook repair 127s, reviewer 8s, checks and reviewer 135s; budget 35 minute(s)",
+  "references used: 5 of 56 approved item(s): IB-0053 (https://www.facebook.com/ads/library/?id=1549823193850928); IB-0148 (https://www.facebook.com/ads/library/?id=2295672337557508); IB-1467 (https://www.tiktok.com/@wuaymiy2/video/7718818406442536205); IB-1482 (https://www.instagram.com/p/DgmQ5q-EcFG/); IB-1653 (https://www.tiktok.com/@prettypickedd/video/7722344748790418719)",
+  "images placed in the Word file: 3 (from 3 referenced item(s) with saved images); the writer is given the items' text and look notes, not the images themselves",
+  "clips: 0 attached; clips belong to a cuts brief only (this is a 'video' brief), so none are expected here; run a cuts brief to use the footage inventory"
+ ],
+ "offer_check": {},
+ "request_id": "",
+ "review": {
+  "checklist": {
+   "creator_can_shoot_it": true,
+   "hook_confirms_the_ask": false,
+   "no_unverifiable_claim": true,
+   "one_idea_per_concept": true,
+   "specific_not_vague": true
+  },
+  "problems": [
+   {
+    "issue": "Hook does not confirm the New Year comfort push ask",
+    "where": "Concept 1 Hook"
+   },
+   {
+    "issue": "Hook does not confirm the New Year comfort push ask",
+    "where": "Concept 2 Hook"
+   },
+   {
+    "issue": "Hook does not confirm the New Year comfort push ask",
+    "where": "Concept 3 Hook"
+   }
+  ],
+  "verdict": "revise"
+ },
+ "revision": 0,
+ "revision_of": "",
+ "roles": {
+  "reviewer": [
+   "groq/openai/gpt-oss-120b"
+  ]
+ },
+ "rules_digest": "83ac74b2f988",
+ "rules_version": 2,
+ "status": "needs review",
+ "title": "Framing Comfort for First-Time Buyers",
+ "used_items": [
+  "IB-0053",
+  "IB-0148",
+  "IB-1467",
+  "IB-1482",
+  "IB-1653"
+ ],
+ "validator_findings": [
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 1 (Cozy Comfort) hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 2 (Sweatpants Alternative) hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 2 (Sweatpants Alternative) alt hook"
+  },
+  {
+   "message": "'level up' reads as AI-written (verbs); say 'improve'",
+   "rule": "slop_word",
+   "severity": "warning",
+   "where": "concept 2 (Sweatpants Alternative) alt hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 3 (Comfort and Function) hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 3 (Comfort and Function) alt hook"
+  }
+ ],
+ "violations": []
+}
