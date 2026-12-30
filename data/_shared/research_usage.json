@@ -26,7 +26,7 @@
   "2026-12-25": 211,
   "2026-12-28": 263,
   "2026-12-29": 205,
-  "2026-12-30": 12
+  "2026-12-30": 24
  },
  "days": {
   "2026-12-17": {
@@ -43,20 +43,20 @@
   }
  },
  "lifetime": {
-  "agent_reach_youtube": 118,
+  "agent_reach_youtube": 120,
   "apify_analyze_comments_items": 20,
-  "apify_items": 5979,
+  "apify_items": 5991,
   "apify_reddit_backup_items": 408,
   "claude_calls": 26,
-  "collected_items": 6670,
+  "collected_items": 6673,
   "deep_research_tasks": 1,
-  "exa": 118,
+  "exa": 120,
   "exa_mcp": 111,
   "observatory_judge_calls": 80,
   "seed_judge_calls": 80,
-  "serpapi": 135,
-  "serper_dev": 1057,
-  "tavily": 172,
+  "serpapi": 137,
+  "serper_dev": 1061,
+  "tavily": 174,
   "voice_apify_items": 1644
  },
  "months": {
@@ -83,23 +83,23 @@
    "voice_apify_items": 508
   },
   "2026-12": {
-   "agent_reach_youtube": 82,
+   "agent_reach_youtube": 84,
    "apify_analyze_comments_items": 8,
-   "apify_feat_acceptance_items": 27,
+   "apify_feat_acceptance_items": 30,
    "apify_feat_collect_items": 1639,
-   "apify_feat_unassigned_items": 216,
+   "apify_feat_unassigned_items": 225,
    "apify_feat_voice_items": 238,
-   "apify_items": 5020,
+   "apify_items": 5032,
    "apify_reddit_backup_items": 408,
    "claude_calls": 12,
-   "collected_items": 3338,
-   "exa": 82,
+   "collected_items": 3341,
+   "exa": 84,
    "exa_mcp": 76,
    "observatory_judge_calls": 80,
    "seed_judge_calls": 79,
-   "serpapi": 89,
-   "serper_dev": 921,
-   "tavily": 126,
+   "serpapi": 91,
+   "serper_dev": 925,
+   "tavily": 128,
    "voice_apify_items": 1136
   }
  },
@@ -123,9 +123,9 @@
   "SERPER_API_KEY_4": {
    "first": "2026-12-28",
    "last": "2026-12-30",
-   "lifetime": 171.0,
+   "lifetime": 175.0,
    "months": {
-    "2026-12": 171.0
+    "2026-12": 175.0
    }
   }
  }
