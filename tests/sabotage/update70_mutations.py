@@ -2519,7 +2519,7 @@ U131A = [
     ('u131-a14-defaults', 'contentintel/debug_scrub.py', 'PICTURE_DEFAULTS = {"redact_account_names": True, "mask_account_in_pictures": True, "leave_out_unmasked_account_pictures": True}', 'PICTURE_DEFAULTS = {"redact_account_names": False, "mask_account_in_pictures": False, "leave_out_unmasked_account_pictures": False}', 'the debug-scrub switches ship OFF'),
     ('u131-e1-marker', 'browser.yaml', '\'input[name="email"]\', \'text=Use another profile\']', '\'input[name="email"]\']', 'the saved-account page is no longer read as the login page'),
     ('u131-e2-deadline', 'contentintel/ai/ranking.py', 'if deadline is not None and clock() >= deadline:', 'if False:', 'Pool retest starts new jobs after its budget'),
-    ('u131-e3-hide-email', 'contentintel/apify.py', '    if hide_email(environ):\n        return f"account {who[\'username\']}"', '    if False:\n        return f"account {who[\'username\']}"', 'the Apify account e-mail is printed in the public log again'),
+    ('u131-e3-hide-email', 'contentintel/apify.py', '    if not hide_email(environ):                                                                    # the owner set', '    if True:                                                                    # the owner set', 'the Apify account e-mail is printed in the public log again'),          # ANSWERS J13: the anchor moved with the key-number-only rule
     ('u131-a9-indicator', 'contentintel/learning.py', 'if "_indicator" in pick and not _PURCHASE_INDICATOR.search(str(raw.get(pick["_indicator"]) or "")):', 'if False:', 'a Results column of link clicks is counted as purchases'),
     ('u131-a9-missing', 'contentintel/learning.py', 'row[k] = _num(row[k]) if k in pick else None', 'row[k] = _num(row[k]) if k in pick else 0.0', 'a missing column reads as 0 instead of missing'),
     ('u131-n2-baseline', 'tests/sabotage/run_observatory_sabotage.py', 'ok, tail = run_tests(work, timeout=BASELINE_TIMEOUT)', 'ok, tail = run_tests(work)', 'the clean copy gets the short limit again'),
@@ -2742,7 +2742,7 @@ U138A = [
     ('u138-i7-folder-order', 'tests/sabotage/run_sabotage.py', '        proc = subprocess.run(base + first, cwd=workdir, capture_output=True, text=True, timeout=limit)', '        proc = subprocess.run(base + first + ["tests"], cwd=workdir, capture_output=True, text=True, timeout=limit)', 'the catching file is buried in the folder order again'),
     ('u138-i8-auto-off', 'contentintel/sync.py', '        entry["presence"] = "confirmed_removed"\n        entry["confirmed_removed_at"] = now\n        entry["confirmed_by"] = AUTO_ARCHIVE_BY', '        continue', 'a product the store no longer shows waits for a person again'),
     ('u138-i8-default-off', 'contentintel/sync.py', 'return os.environ.get(AUTO_ARCHIVE_ENV, "on")', 'return os.environ.get(AUTO_ARCHIVE_ENV, "off")', 'the automatic archive ships switched off'),
-    ('u138-i9-numbers-unchecked', 'contentintel/brief.py', '    missing = ([n for n in numbers if not re.search(', '    missing = ([n for n in [] if not re.search(', 'a wrong price or percentage passes the catalogue check'),
+    ('u138-i9-numbers-unchecked', 'contentintel/brief.py', ' else n) for n in numbers if not _shown(n)]', ' else n) for n in [] if not _shown(n)]', 'a wrong price or percentage passes the catalogue check'),          # ANSWERS J1: the anchor moved with the count check
     ('u138-i9-unproven-kept', 'contentintel/brief.py', '                    take_out(holder, field, f["sentence"], f.get("claim") or "", why)', '                    pass', 'a blocked claim the catalogue cannot prove stays in the brief'),
     ('u138-i9-proven-blocked', 'contentintel/brief.py', '            if f["result"] == "BLOCKED" and str(f.get("sentence", ""))[:200] in proven:', '            if False:', 'a claim proven from the catalogue still blocks the brief'),
     ('u138-i10-status-row', 'contentintel/sheets.py', '["Rows with no brand", shared_rows_review(store.data_dir) or 0],', '', 'the rows with no brand are not shown for review'),
@@ -2765,4 +2765,58 @@ U140A = [
     ('u140-unnamed-picture', 'contentintel/debug_scrub.py', '            if stem in unnamed_profile_pages and path.suffix.lower() not in (".mp3", ".wav", ".m4a", ".ogg"):', '            if False:', 'a saved-profile page with an unrecognised name is uploaded as a picture, name visible'),
     ('u140-unnamed-text', 'contentintel/debug_scrub.py', '        if path.with_suffix("") in unnamed_profile_pages and path.suffix.lower() in (".html", ".htm"):', '        if False:', 'the page text of a saved-profile page with an unrecognised name is uploaded'),
     ('u140-chooser-detect', 'contentintel/debug_scrub.py', '_SAVED_PROFILE_PAGE = re.compile(r"Use another profile", re.I)', '_SAVED_PROFILE_PAGE = re.compile(r"(?!x)x")', 'a saved-profile page is not recognised as one'),
+]
+
+U141A = [
+    # answers J (30 Dec 2026): each break below must be caught by tests/test_answers_j.py, or by the saved-profile tests of test_followup11/12 (behaviour, not text)
+    ('u141-j1-number-words', 'contentintel/brief.py', '    return (low + " " + extra).strip() if extra else low', '    return low', 'the store\'s "six pockets" no longer proves a brief\'s "6 pockets"'),
+    ('u141-j1-sentence-digits', 'contentintel/brief.py', '    sentence_digits = _words_to_digits(sentence)', '    sentence_digits = sentence', 'a count written as a word is never checked'),
+    ('u141-j1-count-noun', 'contentintel/brief.py', '        if n in counted and _counts_noun(counted[n].rstrip("s")):', '        if False:', 'a stray 9 in a price proves "9 pockets"'),
+    ('u141-j1-exact-price', 'contentintel/brief.py', '        if n.startswith("$"):', '        if False:', 'a price of $9.50 proves "$9"'),
+    ('u141-j1-list-options', 'contentintel/brief.py', '[o.get("value") if isinstance(o, dict) else o for o in opts]', '[]', 'a colour that stands only in a variant\'s options is not found'),
+    ('u141-j2-sweep-off', 'contentintel/brief.py', '    if dropped and products is not None:', '    if False:', 'a dropped claim\'s fact stays in the scripts'),
+    ('u141-j2-dos', 'contentintel/brief.py', '        brief["dos"] = kept', '        pass', 'a dropped claim\'s fact stays in the "do" lines'),
+    ('u141-j3-daily', 'contentintel/ai/provider_health.py', '    if DAILY_LIMIT.search(low):', '    if False:', 'a route that only hit its daily cap is dropped as dead'),
+    ('u141-j4-earlier', 'contentintel/ai/provider_health.py', '            if str(getattr(m, "note", "") or "").startswith(DISCOVERED_NOTE) and probes.get((pid, m.id), {}).get("ok")', '            if False', 'a model found by an earlier health run loses its approval'),
+    ('u141-j5-limited', 'contentintel/ai/ranking.py', '                    if failed and _ph.classify(failed) == "rate_limited":', '                    if False:', 'a provider resting for its free limit is scored 0 and dropped'),
+    ('u141-j5-why', 'contentintel/ai/ranking.py', '                    if scores[-1] < PASS_AT and not getattr(score_fn, "parts", None):', '                    if False:', 'a route that answered badly is shown with no reason'),
+    ('u141-j5-vision-first', 'contentintel/ai/ranking.py', '            if route["provider"] != "claude" and hasattr(router, "capable") and not router.capable(lane, route):', '            if False:', 'a text-only model is measured for a picture job'),
+    ('u141-j6-main-missing', '.github/workflows/sabotage-catch-map.yml', '          if main_jobs and len(have_main) < expected_main:', '          if False:', 'a missing main slice leaves the catch map green'),
+    ('u141-j7-count', 'contentintel/sync.py', '    if getattr(result, "auto_archived", None):                                                   # ANSWERS J7', '    if False:                                                   # ANSWERS J7', 'the automatic archive count is missing beside "archived 0"'),
+    ('u141-j8-count', 'contentintel/debug_scrub.py', '        if new != m.group(0):', '        if True:', 'a value already redacted is counted as replaced again'),
+    ('u141-j10-primary', '.github/workflows/collect.yml', 'if [ "${RUN_MODE:-collect}" = "collect" ]; then msg="Collect (primary result)', 'if true; then msg="Collect (primary result)', 'a plan run saves as a real Collect and holds back the scheduled one'),
+    ('u141-j10-final', '.github/workflows/collect.yml', 'if [ "${RUN_MODE:-collect}" = "collect" ]; then msg="Collect $(date', 'if true; then msg="Collect $(date', 'a plan run\'s last save is named as a real Collect'),
+    ('u141-j11-chooser-quoted', 'contentintel/footage_fetch.py', '    if re.search(r"Use another profile", text, re.I):', '    if False:', 'the saved-profile page\'s words, with the account name, are kept in the footage record'),
+    ('u141-j11-unscrubbed', 'contentintel/footage_fetch.py', "_whole(scrub_text(text), 160)", "_whole(text, 160)", 'an account name in a page quote is kept'),
+    ('u141-j12-empty-silent', 'contentintel/collectors.py', '        chain.append(f"saved profile -> not tried: {site.upper()}_PROFILE_USERNAME is empty")', '        pass', 'an empty profile secret is not said'),
+    ('u141-j12-yaml-name', 'browser.yaml', '    # saved_profile: the ONE saved profile', '    saved_profile: dummy_profile.1\n    # the ONE saved profile', 'a profile name sits in the public browser.yaml again'),
+    ('u141-j13-account-printed', 'contentintel/apify.py', '    return ""                                                                                     # ANSWERS J13', '    return f"account {who.get(\'username\')}"                                                                                     # ANSWERS J13', 'the Apify account user name is printed in the public log'),
+    ('u141-j13-reconcile-name', 'contentintel/apify_budget.py', '        who = ""                                                                                  # ANSWERS J13', '        who = " (account " + str(r["account"]) + ")"                                                                                  # ANSWERS J13', 'the reconcile lines name the Apify account'),
+    ('u141-j14-role-off', 'contentintel/brief.py', '    return "self" if VALIDATORS.self_purchase(text_) else ""', '    return ""', 'a "first-time buyers" brief is not held to people buying for themselves'),
+    ('u141-j14-writer-off', 'contentintel/brief.py', '+ (VALIDATORS.SELF_PURCHASE_NOTE + "\\n" if VALIDATORS.self_purchase(ask) else "")', '+ ""', 'the writer is not told the self-purchase rule'),
+    ('u141-j14-reviewer-off', 'contentintel/validators.py', '            lines.append(SELF_PURCHASE_NOTE)', '            pass', 'the reviewer is not told the self-purchase rule'),
+    ('u141-j14-gift-words', 'contentintel/validators.py', '    return bool(text) and not GIFT_WORDS.search(text)', '    return bool(text)', 'an ask that says gift is held to self-purchase'),
+    ('u141-j9-name', 'contentintel/collectors.py', 'chain.append("saved profile -> clicked, the site let it in")', 'chain.append(f"saved profile {handle} -> clicked, the site let it in")', 'the saved profile\'s account name is printed in the public log'),
+]
+
+U142A = [
+    # the developer review of the answers J update (30 Dec 2026): each break below must be caught by tests/test_answers_j_review.py
+    ('u142-r1-one-idiom-off', 'contentintel/brief.py', 'm.group(1).lower() == "one" and any(a <= m.start() < b for a, b in idiom)', 'm.group(1).lower() == "one" and False', 'the pronoun one (the one you will reach for) is read as a count'),
+    ('u142-r2-product-join', 'contentintel/brief.py', '        parts.append(";")\n    return _with_number_forms(', '    return _with_number_forms(', "the last price of one product runs into the next product's title and holds up a count nobody states"),
+    ('u142-r3-per-day-alone', 'contentintel/ai/provider_health.py', '^(?=.*(?:free|limit|cap\\b|exceed|quota|reach|rate|429)).*per[- ]day', 'per[- ]day', 'a price written per day is read as a daily cap'),
+]
+
+
+U142C = [
+    # the check of the developer's review of answers J, and Harish's D1 (30 Dec 2026): each break below must be caught by tests/test_answers_j_check.py
+    ('u142c-one-day-idiom', 'contentintel/brief.py', '|which|you|can|is|will|else|another|thing|time)\\b', '|which|you|can|is|will|else|another|thing|time|day|more)\\b', 'ships in one day is kept as a fact the store shows'),
+    ('u142c-per-day-first-line', 'contentintel/ai/provider_health.py', '|(?s:^(?=.*(?:free|limit|cap\\b|exceed|quota|reach|rate|429)).*per[- ]day)")', '|^(?=.*(?:free|limit|cap\\b|exceed|quota|reach|rate|429)).*per[- ]day")', 'a daily cap on the second line of a message is not paused'),
+    ('u142c-fathers-day', 'contentintel/validators.py', "(?:fathers?|mothers?)['\\u2019]?s?[- ]?day|", "(?:mothers?)['\\u2019]?s?[- ]?day|", "a Father's Day ask gets no gift ideas"),
+    ('u142c-mothers-day', 'contentintel/validators.py', "(?:fathers?|mothers?)['\\u2019]?s?[- ]?day|", "(?:fathers?)['\\u2019]?s?[- ]?day|", "a Mother's Day ask gets no gift ideas"),
+    ('u142c-apostrophe', 'contentintel/validators.py', "(?:fathers?|mothers?)['\\u2019]?s?[- ]?day|", "(?:fathers?|mothers?)['\\u2019]s[- ]day|", "Fathers Day typed without the apostrophe gets no gift ideas"),
+    ('u142c-christmas', 'contentintel/validators.py', '|christmas|x-?mas|', '|x-?mas|', 'a Christmas ask gets no gift ideas'),
+    ('u142c-xmas', 'contentintel/validators.py', '|christmas|x-?mas|', '|christmas|', 'an Xmas ask gets no gift ideas'),
+    ('u142c-valentine', 'contentintel/validators.py', "|valentine(?:['\\u2019]?s)?(?:[- ]?day)?|", '|', "a Valentine's Day ask gets no gift ideas"),
+    ('u142c-birthday-gift', 'contentintel/validators.py', '|christmas|x-?mas|', '|christmas|x-?mas|birthday|anniversary|', 'a birthday or anniversary ask is read as a gift'),
+    ('u142c-reviewer-gift-note', 'contentintel/validators.py', '        if self_purchase(ask):\n            lines.append(SELF_PURCHASE_NOTE)', '        if not any(w in ask.lower() for w in ("gift", "present")):\n            lines.append(SELF_PURCHASE_NOTE)', 'the reviewer reads an occasion ask differently from the writer'),
 ]
