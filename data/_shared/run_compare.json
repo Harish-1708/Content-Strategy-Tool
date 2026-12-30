@@ -504,5 +504,40 @@
     ]
    }
   }
+ },
+ {
+  "workflow": "inspiration",
+  "scope": "all",
+  "key": "2026-12-30T16:13:23Z",
+  "day": "2026-12-30",
+  "metrics": {
+   "kept": {
+    "taken": 48,
+    "kept": 0,
+    "examples": []
+   }
+  }
+ },
+ {
+  "workflow": "collect",
+  "scope": "all",
+  "key": "2026-12-30T14:53:00Z",
+  "day": "2026-12-30",
+  "metrics": {
+   "primary": {
+    "taken": 101,
+    "kept": 23,
+    "examples": [
+     "defi_snacks: something fresh, flavorful, and scoopable imme…",
+     "swoveralls: 🖤🩶🖤🩶 #ootd #outfit #fitcheck #family #familyfit…",
+     "swoveralls: Warte, 135,2K haben das gekauft?! 😱 So weich un…"
+    ]
+   },
+   "ai": {
+    "taken": 0,
+    "kept": 0,
+    "examples": []
+   }
+  }
  }
 ]

@@ -110925,6 +110925,7 @@
   },
   "IB-1200": {
    "added_at": "2026-12-29T11:48:20Z",
+   "age_note": "",
    "also_seen_via": [
     "collected again"
    ],
@@ -110939,6 +110940,7 @@
    "drive_folder_id": "",
    "drive_folder_url": "",
    "duplicate_of": "",
+   "explore": false,
    "fingerprint": "e22bea6dc5a1624e",
    "first_test": "Post a 30‑sec video on TikTok organic, target 18‑35 yr olds, track watch‑time and comments",
    "fit": 55,
@@ -110950,6 +110952,7 @@
    "id": "IB-1200",
    "idea": 68,
    "kind": "competitor finding",
+   "lane": "web or competitor finding",
    "last_seen_at": "2026-12-30T15:16:58Z",
    "link_refreshes": 0,
    "look": "",
@@ -114289,6 +114292,7 @@
   },
   "IB-1235": {
    "added_at": "2026-12-30T15:16:58Z",
+   "age_note": "",
    "approved": false,
    "asset_note": "",
    "asset_tries": 0,
@@ -114300,6 +114304,7 @@
    "drive_folder_id": "",
    "drive_folder_url": "",
    "duplicate_of": "",
+   "explore": false,
    "fingerprint": "0c970cbbe3bbb13e",
    "first_test": "video ad on Facebook",
    "fit": 60,
@@ -114311,6 +114316,7 @@
    "id": "IB-1235",
    "idea": 60,
    "kind": "social post",
+   "lane": "creator post",
    "link_refreshes": 0,
    "look": "",
    "mechanism": "social proof",
