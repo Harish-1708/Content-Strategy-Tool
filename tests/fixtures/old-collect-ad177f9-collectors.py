@@ -960,16 +960,20 @@ def ensure_session(browser, site, site_cfg, creds):
             check_warning(browser, site, site_cfg)
             after = session_state(browser, site_cfg)
             if after == "ok":
-                print(f"{site}: the saved profile {handle} was clicked on the login page and the site let it in (no password typed); the rest of this run reads with that session")
-                creds["cookies_from"] = f"the saved profile {handle}"
+                print(f"{site}: the saved profile (account name kept out of the log) was clicked on the login page and the site let it in (no password typed); the rest of this run reads with that session")
+                creds["cookies_from"] = "the saved profile (account name kept out of the log)"
                 state = after
-                chain.append(f"saved profile {handle} -> clicked, the site let it in")
+                chain.append("saved profile -> clicked, the site let it in")
             else:
-                creds["_profile_failed"] = f"The saved profile {handle} was clicked and the site still did not let it in (a password prompt is never filled in)."
-                chain.append(f"saved profile {handle} -> clicked, the site still showed " + _STATE_WORDS.get(after, after))
+                creds["_profile_failed"] = "The saved profile (account name kept out of the log) was clicked and the site still did not let it in (a password prompt is never filled in)."
+                chain.append("saved profile -> clicked, the site still showed " + _STATE_WORDS.get(after, after))
         else:
-            creds["_profile_failed"] = f"The saved profile {handle} was not found on the login page, so nothing was clicked."
-            chain.append(f"saved profile {handle} -> not found on the login page, nothing clicked")
+            creds["_profile_failed"] = "The saved profile (account name kept out of the log) was not found on the login page, so nothing was clicked."
+            chain.append("saved profile -> not found on the login page, nothing clicked")
+    if state == "login_wall" and not handle and f"{site.upper()}_PROFILE_USERNAME" in os.environ and hasattr(browser, "click_saved_profile") and not creds.get("_profile_tried"):
+        creds["_profile_tried"] = True                                                      # ANSWERS J12: the name now comes only from the secret; when the secret is empty this is said, never guessed
+        creds["_profile_failed"] = f"No saved profile was clicked: the secret {site.upper()}_PROFILE_USERNAME is empty, and the name is no longer kept in browser.yaml."
+        chain.append(f"saved profile -> not tried: {site.upper()}_PROFILE_USERNAME is empty")
     for key, from_key in (("cookies_alt", "cookies_alt_from"), ("cookies_alt2", "cookies_alt2_from")):       # the existing captures, in order, after the stored session and the saved-profile click
         if not (state == "login_wall" and creds.get(key) and not creds.get(f"_{key}_tried")):
             continue
