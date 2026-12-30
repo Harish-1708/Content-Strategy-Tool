@@ -184,3 +184,4 @@
 {"at": "2026-12-29T07:06:25Z", "details": {"product": null, "variants_restocked": [], "variants_sold_out": ["Mauve / Large/Extra Large"]}, "handle": "the-sherobe", "product_id": "10055698743582", "title": "The SheRobe", "type": "availability"}
 {"at": "2026-12-29T07:06:25Z", "details": {"product": null, "variants_restocked": ["Black / L-XL"], "variants_sold_out": []}, "handle": "pants", "product_id": "711287898155", "title": "The Pants", "type": "availability"}
 {"at": "2026-12-29T21:55:26Z", "details": {"product": null, "variants_restocked": ["Rose / Extra Small"], "variants_sold_out": []}, "handle": "the-sherobe", "product_id": "10055698743582", "title": "The SheRobe", "type": "availability"}
+{"at": "2026-12-30T13:39:50Z", "details": {"product": null, "variants_restocked": ["Sage Green / 2XL-3XL"], "variants_sold_out": []}, "handle": "luxury-mens-hooded-bathrobe", "product_id": "1363889356843", "title": "The DudeRobe", "type": "availability"}

@@ -433,3 +433,7 @@
 {"at": "2026-12-29T21:55:32Z", "details": {"product": null, "variants_restocked": ["XS / Color Riot"], "variants_sold_out": []}, "handle": "swovie-shorts-color-riot", "product_id": "14938100531311", "title": "Swovie Shorts - Color Riot", "type": "availability"}
 {"at": "2026-12-29T21:55:32Z", "details": {"product": null, "variants_restocked": [], "variants_sold_out": ["M / Campfire"]}, "handle": "swoveralls-campfire", "product_id": "15023021490287", "title": "Swoveralls - Campfire Rust", "type": "availability"}
 {"at": "2026-12-29T21:55:32Z", "details": {"product": null, "variants_restocked": [], "variants_sold_out": ["XL / Dark Athletic Grey"]}, "handle": "swoveralls-dark-athletic-grey", "product_id": "3223525392484", "title": "Swoveralls - Dark Athletic Grey", "type": "availability"}
+{"at": "2026-12-30T13:39:55Z", "details": {}, "handle": "mystery-kids-swoveralls", "product_id": "16057630949487", "title": "Mystery Kids Swoveralls", "type": "new"}
+{"at": "2026-12-30T13:39:55Z", "details": {}, "handle": "mystery-comfyalls", "product_id": "16057630818415", "title": "Mystery Comfyalls", "type": "new"}
+{"at": "2026-12-30T13:39:55Z", "details": {}, "handle": "mystery-swovie-shorts", "product_id": "16057630621807", "title": "Mystery Swovie Shorts", "type": "new"}
+{"at": "2026-12-30T13:39:55Z", "details": {}, "handle": "mystery-swoveralls", "product_id": "7097728827503", "title": "Mystery Swoveralls", "type": "new"}

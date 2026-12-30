@@ -1,6 +1,6 @@
 {
  "brand": "swoveralls",
- "count": 58,
+ "count": 62,
  "products": [
   {
    "allergens": "",
@@ -3712,6 +3712,665 @@
      "price": 49.0,
      "sku": "SWKIDS-NVY-12",
      "title": "12/13Y / Navy"
+    }
+   ]
+  },
+  {
+   "allergens": "",
+   "audience_hints": [],
+   "audience_stated": "",
+   "category": "core",
+   "description": "You pick the size. We pick the style. It could be a solid color or one of our prints. You'll find out when you open the package. Returned pairs in like-new condition. Another customer sent them back to us, and now they need a home. Every pair is Comfyalls, our long-sleeve sweatpant coveralls with a full-body zipper and an adjustable waist. Unisex sizing, M to 2XL. We only have a handful, so once they're gone, they're gone. We can't take requests for a color, print or fabric. Ships in 5 to 7 business days. All sales are final. No returns, refunds or exchanges, so please choose your size carefully.",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 603
+     }
+    },
+    "features": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      "Returned pairs in like-new condition. Another customer sent them back to us, and now they need a home.",
+      "Every pair is Comfyalls, our long-sleeve sweatpant coveralls with a full-body zipper and an adjustable waist.",
+      "Unisex sizing, M to 2XL. We only have a handful, so once they're gone, they're gone.",
+      "We can't take requests for a color, print or fabric.",
+      "Ships in 5 to 7 business days."
+     ]
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 1
+     }
+    }
+   },
+   "family": "Mystery Comfyalls",
+   "flags": [
+    "final_sale"
+   ],
+   "handle": "mystery-comfyalls",
+   "image_count": 1,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/mystery-comfyalls.jpg?v=1798563604"
+   ],
+   "in_stock": true,
+   "ingredients": "",
+   "materials": "",
+   "missing_expected": [
+    "materials",
+    "pocket_claims"
+   ],
+   "missing_required": [],
+   "on_sale": false,
+   "pocket_claims": "",
+   "price_max": 95.0,
+   "price_min": 95.0,
+   "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/mystery-comfyalls.jpg?v=1798563604",
+   "product_id": "16057630818415",
+   "readiness": "inactive",
+   "status": "inactive",
+   "tags": [
+    "ag-unassigned",
+    "chartcomfyalls",
+    "exclude_klaviyo",
+    "final sale",
+    "Mystery",
+    "no-treet"
+   ],
+   "title": "Mystery Comfyalls",
+   "url": "https://swoveralls.com/products/mystery-comfyalls",
+   "variant_count": 4,
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 69442249621615,
+     "options": [
+      {
+       "name": "Size",
+       "value": "M"
+      }
+     ],
+     "price": 95.0,
+     "sku": "MYSTERY-COMFY-M",
+     "title": "M"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 69442249654383,
+     "options": [
+      {
+       "name": "Size",
+       "value": "L"
+      }
+     ],
+     "price": 95.0,
+     "sku": "MYSTERY-COMFY-L",
+     "title": "L"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 69442249687151,
+     "options": [
+      {
+       "name": "Size",
+       "value": "XL"
+      }
+     ],
+     "price": 95.0,
+     "sku": "MYSTERY-COMFY-XL",
+     "title": "XL"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 69442249719919,
+     "options": [
+      {
+       "name": "Size",
+       "value": "2XL"
+      }
+     ],
+     "price": 95.0,
+     "sku": "MYSTERY-COMFY-2XL",
+     "title": "2XL"
+    }
+   ]
+  },
+  {
+   "allergens": "",
+   "audience_hints": [
+    "kids"
+   ],
+   "audience_stated": "",
+   "category": "kids",
+   "description": "You pick the size. We pick the style. It could be a solid color or one of our prints. You'll find out when you open the package. Returned pairs in like-new condition. Another customer sent them back to us, and now they need a home. Every pair is kids Swoveralls: sweatpants and overalls in one, with no waistband. Kids sizes 6/7, 8/9 and 12/13. We only have a handful, so once they're gone, they're gone. We can't take requests for a color, print or fabric. Ships in 5 to 7 business days. All sales are final. No returns, refunds or exchanges, so please choose your size carefully.",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 581
+     }
+    },
+    "features": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      "Returned pairs in like-new condition. Another customer sent them back to us, and now they need a home.",
+      "Every pair is kids Swoveralls: sweatpants and overalls in one, with no waistband.",
+      "Kids sizes 6/7, 8/9 and 12/13. We only have a handful, so once they're gone, they're gone.",
+      "We can't take requests for a color, print or fabric.",
+      "Ships in 5 to 7 business days."
+     ]
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 1
+     }
+    }
+   },
+   "family": "Mystery Kids Swoveralls",
+   "flags": [
+    "final_sale"
+   ],
+   "handle": "mystery-kids-swoveralls",
+   "image_count": 1,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/mystery-kids-swoveralls.jpg?v=1798563606"
+   ],
+   "in_stock": true,
+   "ingredients": "",
+   "materials": "",
+   "missing_expected": [
+    "materials",
+    "pocket_claims"
+   ],
+   "missing_required": [],
+   "on_sale": false,
+   "pocket_claims": "",
+   "price_max": 35.0,
+   "price_min": 35.0,
+   "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/mystery-kids-swoveralls.jpg?v=1798563606",
+   "product_id": "16057630949487",
+   "readiness": "inactive",
+   "status": "inactive",
+   "tags": [
+    "ag-unassigned",
+    "exclude_klaviyo",
+    "final sale",
+    "Kids",
+    "Mystery",
+    "no-treet",
+    "size_guide_kids"
+   ],
+   "title": "Mystery Kids Swoveralls",
+   "url": "https://swoveralls.com/products/mystery-kids-swoveralls",
+   "variant_count": 3,
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 69442249850991,
+     "options": [
+      {
+       "name": "Size",
+       "value": "6/7Y"
+      }
+     ],
+     "price": 35.0,
+     "sku": "MYSTERY-KIDS-6",
+     "title": "6/7Y"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 69442249883759,
+     "options": [
+      {
+       "name": "Size",
+       "value": "8/9Y"
+      }
+     ],
+     "price": 35.0,
+     "sku": "MYSTERY-KIDS-8",
+     "title": "8/9Y"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 69442249916527,
+     "options": [
+      {
+       "name": "Size",
+       "value": "12/13Y"
+      }
+     ],
+     "price": 35.0,
+     "sku": "MYSTERY-KIDS-12",
+     "title": "12/13Y"
+    }
+   ]
+  },
+  {
+   "allergens": "",
+   "audience_hints": [],
+   "audience_stated": "",
+   "category": "core",
+   "description": "You pick the size. We pick the style. It could be a solid color or one of our prints. You'll find out when you open the package. Returned pairs in like-new condition. Another customer sent them back to us, and now they need a home. Every pair is a full-length pair of Swoveralls: sweatpants and overalls in one, with no waistband. Fabric varies by style. Unisex sizing, XXS to 4XL, while each size lasts. We can't take requests for a color, print or fabric. Ships in 5 to 7 business days. All sales are final. No returns, refunds or exchanges, so please choose your size carefully.",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 581
+     }
+    },
+    "features": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      "Returned pairs in like-new condition. Another customer sent them back to us, and now they need a home.",
+      "Every pair is a full-length pair of Swoveralls: sweatpants and overalls in one, with no waistband. Fabric varies by style.",
+      "Unisex sizing, XXS to 4XL, while each size lasts.",
+      "We can't take requests for a color, print or fabric.",
+      "Ships in 5 to 7 business days."
+     ]
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 2
+     }
+    }
+   },
+   "family": "Mystery Swoveralls",
+   "flags": [
+    "final_sale"
+   ],
+   "handle": "mystery-swoveralls",
+   "image_count": 2,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/products/Untitleddesign_37.jpg?v=1677606926",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/Untitleddesign_37.jpg?v=1720689119"
+   ],
+   "in_stock": true,
+   "ingredients": "",
+   "materials": "",
+   "missing_expected": [
+    "materials",
+    "pocket_claims"
+   ],
+   "missing_required": [],
+   "on_sale": false,
+   "pocket_claims": "",
+   "price_max": 59.0,
+   "price_min": 59.0,
+   "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/products/Untitleddesign_37.jpg?v=1677606926",
+   "product_id": "7097728827503",
+   "readiness": "ready",
+   "status": "active",
+   "tags": [
+    "Active",
+    "ag-unassigned",
+    "All",
+    "exclude_klaviyo",
+    "final sale",
+    "Mystery",
+    "no-treet",
+    "reserve",
+    "sale",
+    "swoveralls",
+    "treet-app"
+   ],
+   "title": "Mystery Swoveralls",
+   "url": "https://swoveralls.com/products/mystery-swoveralls",
+   "variant_count": 9,
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 41053832511599,
+     "options": [
+      {
+       "name": "Size",
+       "value": "XXS"
+      }
+     ],
+     "price": 59.0,
+     "sku": "MYSTERY-XXS",
+     "title": "XXS"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 41053832544367,
+     "options": [
+      {
+       "name": "Size",
+       "value": "XS"
+      }
+     ],
+     "price": 59.0,
+     "sku": "MYSTERY-XS",
+     "title": "XS"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 41053832577135,
+     "options": [
+      {
+       "name": "Size",
+       "value": "S"
+      }
+     ],
+     "price": 59.0,
+     "sku": "MYSTERY-S",
+     "title": "S"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 41053832609903,
+     "options": [
+      {
+       "name": "Size",
+       "value": "M"
+      }
+     ],
+     "price": 59.0,
+     "sku": "MYSTERY-M",
+     "title": "M"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 41053832642671,
+     "options": [
+      {
+       "name": "Size",
+       "value": "L"
+      }
+     ],
+     "price": 59.0,
+     "sku": "MYSTERY-L",
+     "title": "L"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 41053832675439,
+     "options": [
+      {
+       "name": "Size",
+       "value": "XL"
+      }
+     ],
+     "price": 59.0,
+     "sku": "MYSTERY-XL",
+     "title": "XL"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 41053832708207,
+     "options": [
+      {
+       "name": "Size",
+       "value": "2XL"
+      }
+     ],
+     "price": 59.0,
+     "sku": "MYSTERY-2XL",
+     "title": "2XL"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 41053832740975,
+     "options": [
+      {
+       "name": "Size",
+       "value": "3XL"
+      }
+     ],
+     "price": 59.0,
+     "sku": "MYSTERY-3XL",
+     "title": "3XL"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 41053832773743,
+     "options": [
+      {
+       "name": "Size",
+       "value": "4XL"
+      }
+     ],
+     "price": 59.0,
+     "sku": "MYSTERY-4XL",
+     "title": "4XL"
+    }
+   ]
+  },
+  {
+   "allergens": "",
+   "audience_hints": [],
+   "audience_stated": "",
+   "category": "core",
+   "description": "You pick the size. We pick the style. It could be a solid color or one of our prints. You'll find out when you open the package. Returned pairs in like-new condition. Another customer sent them back to us, and now they need a home. Every pair is Swovie Shorts, the shorts version of our Swoveralls. No waistband here either. Fabric varies by style. Unisex sizing, XXS to 4XL, while each size lasts. We can't take requests for a color, print or fabric. Ships in 5 to 7 business days. All sales are final. No returns, refunds or exchanges, so please choose your size carefully.",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 575
+     }
+    },
+    "features": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      "Returned pairs in like-new condition. Another customer sent them back to us, and now they need a home.",
+      "Every pair is Swovie Shorts, the shorts version of our Swoveralls. No waistband here either. Fabric varies by style.",
+      "Unisex sizing, XXS to 4XL, while each size lasts.",
+      "We can't take requests for a color, print or fabric.",
+      "Ships in 5 to 7 business days."
+     ]
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 1
+     }
+    }
+   },
+   "family": "Mystery Swovie Shorts",
+   "flags": [
+    "final_sale"
+   ],
+   "handle": "mystery-swovie-shorts",
+   "image_count": 1,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/mystery-swovie-shorts.jpg?v=1798563601"
+   ],
+   "in_stock": true,
+   "ingredients": "",
+   "materials": "",
+   "missing_expected": [
+    "materials",
+    "pocket_claims"
+   ],
+   "missing_required": [],
+   "on_sale": false,
+   "pocket_claims": "",
+   "price_max": 47.0,
+   "price_min": 47.0,
+   "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/mystery-swovie-shorts.jpg?v=1798563601",
+   "product_id": "16057630621807",
+   "readiness": "inactive",
+   "status": "inactive",
+   "tags": [
+    "ag-unassigned",
+    "exclude_klaviyo",
+    "final sale",
+    "Mystery",
+    "no-treet",
+    "Swovie Shorts"
+   ],
+   "title": "Mystery Swovie Shorts",
+   "url": "https://swoveralls.com/products/mystery-swovie-shorts",
+   "variant_count": 9,
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 69442249162863,
+     "options": [
+      {
+       "name": "Size",
+       "value": "XXS"
+      }
+     ],
+     "price": 47.0,
+     "sku": "MYSTERY-SHORTS-XXS",
+     "title": "XXS"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 69442249195631,
+     "options": [
+      {
+       "name": "Size",
+       "value": "XS"
+      }
+     ],
+     "price": 47.0,
+     "sku": "MYSTERY-SHORTS-XS",
+     "title": "XS"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 69442249228399,
+     "options": [
+      {
+       "name": "Size",
+       "value": "S"
+      }
+     ],
+     "price": 47.0,
+     "sku": "MYSTERY-SHORTS-S",
+     "title": "S"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 69442249261167,
+     "options": [
+      {
+       "name": "Size",
+       "value": "M"
+      }
+     ],
+     "price": 47.0,
+     "sku": "MYSTERY-SHORTS-M",
+     "title": "M"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 69442249293935,
+     "options": [
+      {
+       "name": "Size",
+       "value": "L"
+      }
+     ],
+     "price": 47.0,
+     "sku": "MYSTERY-SHORTS-L",
+     "title": "L"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 69442249326703,
+     "options": [
+      {
+       "name": "Size",
+       "value": "XL"
+      }
+     ],
+     "price": 47.0,
+     "sku": "MYSTERY-SHORTS-XL",
+     "title": "XL"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 69442249359471,
+     "options": [
+      {
+       "name": "Size",
+       "value": "2XL"
+      }
+     ],
+     "price": 47.0,
+     "sku": "MYSTERY-SHORTS-2XL",
+     "title": "2XL"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 69442249392239,
+     "options": [
+      {
+       "name": "Size",
+       "value": "3XL"
+      }
+     ],
+     "price": 47.0,
+     "sku": "MYSTERY-SHORTS-3XL",
+     "title": "3XL"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 69442249425007,
+     "options": [
+      {
+       "name": "Size",
+       "value": "4XL"
+      }
+     ],
+     "price": 47.0,
+     "sku": "MYSTERY-SHORTS-4XL",
+     "title": "4XL"
     }
    ]
   },
