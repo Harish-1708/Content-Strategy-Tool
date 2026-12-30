@@ -39,7 +39,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 15347005489263,Corduroy Swoveralls - Bordeaux,53755991457903,L / Bordeaux,Size=L; Color=Bordeaux,SWPANTSCORD-781-L,129.00,,false
 15347005489263,Corduroy Swoveralls - Bordeaux,53755991490671,XL / Bordeaux,Size=XL; Color=Bordeaux,SWPANTSCORD-781-XL,129.00,,false
 15347005489263,Corduroy Swoveralls - Bordeaux,53755991523439,2XL / Bordeaux,Size=2XL; Color=Bordeaux,SWPANTSCORD-781-2XL,129.00,,false
-15347005489263,Corduroy Swoveralls - Bordeaux,53755991556207,3XL / Bordeaux,Size=3XL; Color=Bordeaux,SWPANTSCORD-781-3XL,129.00,,true
+15347005489263,Corduroy Swoveralls - Bordeaux,53755991556207,3XL / Bordeaux,Size=3XL; Color=Bordeaux,SWPANTSCORD-781-3XL,129.00,,false
 15347005489263,Corduroy Swoveralls - Bordeaux,53755991588975,4XL / Bordeaux,Size=4XL; Color=Bordeaux,SWPANTSCORD-781-4XL,129.00,,true
 15347005325423,Corduroy Swoveralls - Forest Green,53755990311023,S / Forest Green,Size=S; Color=Forest Green,SWPANTSCORD-002-S,129.00,,false
 15347005325423,Corduroy Swoveralls - Forest Green,53755990343791,M / Forest Green,Size=M; Color=Forest Green,SWPANTSCORD-002-M,129.00,,true
@@ -99,21 +99,21 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 15114947264623,Kids Swoveralls - Navy,53311695159407,8/9Y / Navy,Size=8/9Y; Color=Navy,SWKIDS-NVY-8,49.00,,true
 15114947264623,Kids Swoveralls - Navy,53311695192175,10/11Y / Navy,Size=10/11Y; Color=Navy,SWKIDS-NVY-10,49.00,,true
 15114947264623,Kids Swoveralls - Navy,53311840321647,12/13Y / Navy,Size=12/13Y; Color=Navy,SWKIDS-NVY-12,49.00,,true
-16057630818415,Mystery Comfyalls,69442249621615,M,Size=M,MYSTERY-COMFY-M,95.00,,true
-16057630818415,Mystery Comfyalls,69442249654383,L,Size=L,MYSTERY-COMFY-L,95.00,,true
-16057630818415,Mystery Comfyalls,69442249687151,XL,Size=XL,MYSTERY-COMFY-XL,95.00,,true
-16057630818415,Mystery Comfyalls,69442249719919,2XL,Size=2XL,MYSTERY-COMFY-2XL,95.00,,true
-16057630949487,Mystery Kids Swoveralls,69442249850991,6/7Y,Size=6/7Y,MYSTERY-KIDS-6,35.00,,true
-16057630949487,Mystery Kids Swoveralls,69442249883759,8/9Y,Size=8/9Y,MYSTERY-KIDS-8,35.00,,true
-16057630949487,Mystery Kids Swoveralls,69442249916527,12/13Y,Size=12/13Y,MYSTERY-KIDS-12,35.00,,true
+16057630818415,Mystery Comfyalls,69442249621615,M,Size=M,MYSTERY-COMFY-M,95.00,,false
+16057630818415,Mystery Comfyalls,69442249654383,L,Size=L,MYSTERY-COMFY-L,95.00,,false
+16057630818415,Mystery Comfyalls,69442249687151,XL,Size=XL,MYSTERY-COMFY-XL,95.00,,false
+16057630818415,Mystery Comfyalls,69442249719919,2XL,Size=2XL,MYSTERY-COMFY-2XL,95.00,,false
+16057630949487,Mystery Kids Swoveralls,69442249850991,6/7Y,Size=6/7Y,MYSTERY-KIDS-6,35.00,,false
+16057630949487,Mystery Kids Swoveralls,69442249883759,8/9Y,Size=8/9Y,MYSTERY-KIDS-8,35.00,,false
+16057630949487,Mystery Kids Swoveralls,69442249916527,12/13Y,Size=12/13Y,MYSTERY-KIDS-12,35.00,,false
 7097728827503,Mystery Swoveralls,41053832511599,XXS,Size=XXS,MYSTERY-XXS,59.00,,true
 7097728827503,Mystery Swoveralls,41053832544367,XS,Size=XS,MYSTERY-XS,59.00,,true
 7097728827503,Mystery Swoveralls,41053832577135,S,Size=S,MYSTERY-S,59.00,,true
 7097728827503,Mystery Swoveralls,41053832609903,M,Size=M,MYSTERY-M,59.00,,true
 7097728827503,Mystery Swoveralls,41053832642671,L,Size=L,MYSTERY-L,59.00,,true
 7097728827503,Mystery Swoveralls,41053832675439,XL,Size=XL,MYSTERY-XL,59.00,,true
-7097728827503,Mystery Swoveralls,41053832708207,2XL,Size=2XL,MYSTERY-2XL,59.00,,true
-7097728827503,Mystery Swoveralls,41053832740975,3XL,Size=3XL,MYSTERY-3XL,59.00,,true
+7097728827503,Mystery Swoveralls,41053832708207,2XL,Size=2XL,MYSTERY-2XL,59.00,,false
+7097728827503,Mystery Swoveralls,41053832740975,3XL,Size=3XL,MYSTERY-3XL,59.00,,false
 7097728827503,Mystery Swoveralls,41053832773743,4XL,Size=4XL,MYSTERY-4XL,59.00,,true
 16057630621807,Mystery Swovie Shorts,69442249162863,XXS,Size=XXS,MYSTERY-SHORTS-XXS,47.00,,true
 16057630621807,Mystery Swovie Shorts,69442249195631,XS,Size=XS,MYSTERY-SHORTS-XS,47.00,,true
@@ -121,8 +121,8 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 16057630621807,Mystery Swovie Shorts,69442249261167,M,Size=M,MYSTERY-SHORTS-M,47.00,,true
 16057630621807,Mystery Swovie Shorts,69442249293935,L,Size=L,MYSTERY-SHORTS-L,47.00,,true
 16057630621807,Mystery Swovie Shorts,69442249326703,XL,Size=XL,MYSTERY-SHORTS-XL,47.00,,true
-16057630621807,Mystery Swovie Shorts,69442249359471,2XL,Size=2XL,MYSTERY-SHORTS-2XL,47.00,,true
-16057630621807,Mystery Swovie Shorts,69442249392239,3XL,Size=3XL,MYSTERY-SHORTS-3XL,47.00,,true
+16057630621807,Mystery Swovie Shorts,69442249359471,2XL,Size=2XL,MYSTERY-SHORTS-2XL,47.00,,false
+16057630621807,Mystery Swovie Shorts,69442249392239,3XL,Size=3XL,MYSTERY-SHORTS-3XL,47.00,,false
 16057630621807,Mystery Swovie Shorts,69442249425007,4XL,Size=4XL,MYSTERY-SHORTS-4XL,47.00,,true
 15561947578479,Personalization,67615825100911,Front bib,Title=Front bib,,9.00,,true
 15023423750255,Swoveralls -  Stripes Red/White,53166813413487,S / Red/White,Size=S; Color=Red/White,SWPANTS-RDW-S,79.99,110.00,false
@@ -189,7 +189,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 15607981703279,Swoveralls - Dino Forest Green,67789203636335,XS / Dino Forest Green,Size=XS; Color=Dino Forest Green,SWPANTS2-GNJ-XS,110.00,,false
 15607981703279,Swoveralls - Dino Forest Green,67789203669103,S / Dino Forest Green,Size=S; Color=Dino Forest Green,SWPANTS2-GNJ-S,110.00,,true
 15607981703279,Swoveralls - Dino Forest Green,67789203701871,M / Dino Forest Green,Size=M; Color=Dino Forest Green,SWPANTS2-GNJ-M,110.00,,false
-15607981703279,Swoveralls - Dino Forest Green,67789203734639,L / Dino Forest Green,Size=L; Color=Dino Forest Green,SWPANTS2-GNJ-L,110.00,,true
+15607981703279,Swoveralls - Dino Forest Green,67789203734639,L / Dino Forest Green,Size=L; Color=Dino Forest Green,SWPANTS2-GNJ-L,110.00,,false
 15607981703279,Swoveralls - Dino Forest Green,67789203767407,XL / Dino Forest Green,Size=XL; Color=Dino Forest Green,SWPANTS2-GNJ-XL,110.00,,false
 15607981703279,Swoveralls - Dino Forest Green,67789203800175,2XL / Dino Forest Green,Size=2XL; Color=Dino Forest Green,SWPANTS2-GNJ-2XL,110.00,,false
 15607981703279,Swoveralls - Dino Forest Green,67789203832943,3XL / Dino Forest Green,Size=3XL; Color=Dino Forest Green,SWPANTS2-GNJ-3XL,110.00,,false
@@ -199,7 +199,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 15607977312367,Swoveralls - Dino Navy,67789194461295,M / Dino Navy,Size=M; Color=Dino Navy,SWPANTS2-DIN-M,110.00,,true
 15607977312367,Swoveralls - Dino Navy,67789194494063,L / Dino Navy,Size=L; Color=Dino Navy,SWPANTS2-DIN-L,110.00,,true
 15607977312367,Swoveralls - Dino Navy,67789194526831,XL / Dino Navy,Size=XL; Color=Dino Navy,SWPANTS2-DIN-XL,110.00,,true
-15607977312367,Swoveralls - Dino Navy,67789194559599,2XL / Dino Navy,Size=2XL; Color=Dino Navy,SWPANTS2-DIN-2XL,110.00,,true
+15607977312367,Swoveralls - Dino Navy,67789194559599,2XL / Dino Navy,Size=2XL; Color=Dino Navy,SWPANTS2-DIN-2XL,110.00,,false
 15607977312367,Swoveralls - Dino Navy,67789194592367,3XL / Dino Navy,Size=3XL; Color=Dino Navy,SWPANTS2-DIN-3XL,110.00,,true
 15607977312367,Swoveralls - Dino Navy,67789194625135,4XL / Dino Navy,Size=4XL; Color=Dino Navy,SWPANTS2-DIN-4XL,110.00,,false
 7969918091375,Swoveralls - Dog Days - Coming Soon!,43949671448687,XXS / Dog Days Navy,Size=XXS; Color=Dog Days Navy,SWPANTS-BMF-XXS,110.00,,false
@@ -260,7 +260,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 4429779927151,Swoveralls - Light Heather Grey,31461330714735,3XL / Light Heather Grey,Size=3XL; Color=Light Heather Grey,20-3XL-HGRY,79.00,89.00,true
 4429779927151,Swoveralls - Light Heather Grey,40858868154479,4XL / Light Heather Grey,Size=4XL; Color=Light Heather Grey,20-4XL-HGRY,79.00,89.00,true
 3223478698084,Swoveralls - Midnight Black,32104704540783,XXS / Midnight Black,Size=XXS; Color=Midnight Black,20-XXS-BLK,79.00,89.00,true
-3223478698084,Swoveralls - Midnight Black,26289235263588,XS / Midnight Black,Size=XS; Color=Midnight Black,20-XS-BLK,79.00,89.00,false
+3223478698084,Swoveralls - Midnight Black,26289235263588,XS / Midnight Black,Size=XS; Color=Midnight Black,20-XS-BLK,79.00,89.00,true
 3223478698084,Swoveralls - Midnight Black,26289244897380,S / Midnight Black,Size=S; Color=Midnight Black,20-S-BLK,79.00,89.00,true
 3223478698084,Swoveralls - Midnight Black,26289218617444,M / Midnight Black,Size=M; Color=Midnight Black,20-MED-BLK,79.00,89.00,true
 3223478698084,Swoveralls - Midnight Black,26289218650212,L / Midnight Black,Size=L; Color=Midnight Black,20-LRG-BLK,79.00,89.00,true

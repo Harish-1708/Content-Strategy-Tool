@@ -1452,7 +1452,7 @@
      "title": "2XL / Bordeaux"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 53755991556207,
      "options": [
@@ -3760,7 +3760,7 @@
    "images": [
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/mystery-comfyalls.jpg?v=1798563604"
    ],
-   "in_stock": true,
+   "in_stock": false,
    "ingredients": "",
    "materials": "",
    "missing_expected": [
@@ -3789,7 +3789,7 @@
    "variant_count": 4,
    "variants": [
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 69442249621615,
      "options": [
@@ -3803,7 +3803,7 @@
      "title": "M"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 69442249654383,
      "options": [
@@ -3817,7 +3817,7 @@
      "title": "L"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 69442249687151,
      "options": [
@@ -3831,7 +3831,7 @@
      "title": "XL"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 69442249719919,
      "options": [
@@ -3893,7 +3893,7 @@
    "images": [
     "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/mystery-kids-swoveralls.jpg?v=1798563606"
    ],
-   "in_stock": true,
+   "in_stock": false,
    "ingredients": "",
    "materials": "",
    "missing_expected": [
@@ -3923,7 +3923,7 @@
    "variant_count": 3,
    "variants": [
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 69442249850991,
      "options": [
@@ -3937,7 +3937,7 @@
      "title": "6/7Y"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 69442249883759,
      "options": [
@@ -3951,7 +3951,7 @@
      "title": "8/9Y"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 69442249916527,
      "options": [
@@ -4130,7 +4130,7 @@
      "title": "XL"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 41053832708207,
      "options": [
@@ -4144,7 +4144,7 @@
      "title": "2XL"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 41053832740975,
      "options": [
@@ -4331,7 +4331,7 @@
      "title": "XL"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 69442249359471,
      "options": [
@@ -4345,7 +4345,7 @@
      "title": "2XL"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 69442249392239,
      "options": [
@@ -6633,7 +6633,7 @@
      "title": "M / Dino Forest Green"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 67789203734639,
      "options": [
@@ -6936,7 +6936,7 @@
      "title": "XL / Dino Navy"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 67789194559599,
      "options": [
@@ -8983,7 +8983,7 @@
      "title": "XXS / Midnight Black"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": 89.0,
      "id": 26289235263588,
      "options": [
