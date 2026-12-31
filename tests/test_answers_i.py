@@ -635,7 +635,7 @@ def test_i13_the_six_functions_nothing_used_are_gone_and_the_allow_list_has_no_s
     assert not any((d[0], d[1]) in REMOVED_29_DEC for d in dead)
     assert W.allow_list_problems(dead) == []
     left = sorted(f"{d[0]}.{d[1]}" for d in dead if d[3] != "TEST-ONLY")                          # 8 'nothing uses' on 28 Dec; the 2 kept are called by test-only code (services.unregister_purpose, the ai.smoke group)
-    assert left == ["ai.smoke._Upstream", "observatory.config.unregister_purpose"]
+    assert left == []                                                                            # ANSWERS K FINAL (31 Dec 2026): observatory.config.unregister_purpose was deleted with services.unregister_purpose (owner-approved). ANSWERS K (31 Dec 2026): the ai.smoke group is wired (its live call is now a plain import the audit sees)
 
 
 # ---- I14 (the check of the developer's review, 29 Dec 2026): a saved-profile page whose account name is not recognised is never uploaded ------------------------------------

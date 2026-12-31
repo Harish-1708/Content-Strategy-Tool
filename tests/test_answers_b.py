@@ -586,7 +586,7 @@ def test_the_owner_switches_turn_the_new_rule_off_and_the_old_flag_comes_back(tm
 
 def test_mistral_routes_now_route():
     from contentintel.ai import registry as AR
-    reg = AR.load_registry(ROOT / "ai_providers.yaml")
+    reg = AR.load_registry(ROOT / "ai_providers.yaml", removed_path=ROOT / "tests" / "fixtures" / "answers_k" / "no_health_removals.json")          # ANSWERS K: the configuration itself, not today's health removals (30 Dec: mistral-large-latest)
     assert reg.eligibility("mistral", "internal", model="mistral-small-latest") == (True, "") and reg.eligibility("mistral", "public", model="mistral-large-latest") == (True, "")
 
 

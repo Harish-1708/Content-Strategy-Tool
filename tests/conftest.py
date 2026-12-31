@@ -16,7 +16,7 @@ os.environ.setdefault("CONTENTINTEL_EMBEDDINGS", "off")      # FOLLOW-UP 58: no 
 os.environ["CONTENTINTEL_POOL_FILE"] = str(Path(__import__("tempfile").gettempdir()) / f"contentintel-tests-no-pool-{os.getpid()}.json")
 sys.path.insert(0, str(ROOT))
 
-from contentintel.brands import load_all  # noqa: E402
+from contentintel.brands import list_brand_slugs, load_brand  # noqa: E402
 from contentintel.normalize import normalize_all  # noqa: E402
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
@@ -220,11 +220,10 @@ def _tests_never_write_into_the_real_run_summary(monkeypatch):
 @pytest.fixture(autouse=True)
 def _reset_the_live_apify_pool(tmp_path, monkeypatch):
     """FOLLOW-UP 65 item 2: the live key count and dollars (apify_budget.set_live_pool) and the fallback notes are process-wide: every test starts from the fallback numbers and leaves nothing behind."""
-    from contentintel import apify_budget as AB
     monkeypatch.setenv("CONTENTINTEL_POOL_FILE", str(tmp_path / "_pool_last_known.json"))                 # FOLLOW-UP 67: the last-known pool file is per test, so no test reads another's pool
-    AB.reset_live_pool()
+    reset_live_pool()
     yield
-    AB.reset_live_pool()
+    reset_live_pool()
 
 
 import pytest as _pytest_f70
@@ -238,7 +237,52 @@ def _fresh_route_ladder_run():
     from contentintel import two_way as _TW76
     _TW76.RUN_BOUND[0] = False
     _TW76.RUN_SLUGS[:] = []
-    _RL.reset_provenance()
+    reset_provenance()
     from contentintel import yield_ledger as _YLc
     _YLc.bind("")                                                                    # FOLLOW-UP 73 item 8: a data folder bound by one test never leaks into the next
     yield
+
+
+# ---- ANSWERS K FINAL (31 Dec 2026): helpers that only tests use, moved here from contentintel -----------------------------------------------------
+# Harish approved deleting the definitions that nothing live calls (the 50-definitions check of 31 Dec 2026). These five were test helpers inside the
+# package: each clears process-wide state between tests or loads every brand. A production run is a fresh process and never called them.
+
+def load_all(brands_dir="brands"):
+    """Every brand in brands_dir, by slug (was contentintel.brands.load_all)."""
+    return {slug: load_brand(slug, brands_dir) for slug in list_brand_slugs(brands_dir)}
+
+
+def reset_live_pool():
+    """Forget the live Apify key count, dollars and fallback notes (was apify_budget.reset_live_pool)."""
+    from contentintel import apify_budget as AB
+    AB._LIVE_POOL.update({"keys": None, "usd": None})
+    AB._FALLBACK.clear()
+
+
+def reset_live():
+    """Forget the once-per-run live Apify reading (was apify_gateway.reset_live)."""
+    from contentintel import apify_gateway as GW
+    GW._LIVE.update({"done": False, "left_usd": None, "keys": 0, "ended": 0, "used0": 0})
+
+
+def reset_provenance():
+    """Forget the in-memory item -> actor map (was route_ladder.reset_provenance)."""
+    from contentintel import route_ladder as RL
+    RL.PROV.clear()
+
+
+def unregister_service(name):
+    """Take out a service a test registered (was services.unregister_service)."""
+    from contentintel import services as SV
+    from contentintel.observatory import config as OC
+    OC.SERVICE_REGISTRY.pop(name, None)
+    SV._refresh_controls()
+
+
+def unregister_purpose(name):
+    """Take out a purpose a test registered (was services.unregister_purpose and observatory.config.unregister_purpose)."""
+    from contentintel import services as SV
+    from contentintel.observatory import config as OC
+    OC.PURPOSES = tuple(p for p in OC.PURPOSES if p != name)
+    OC.AI_PURPOSES = tuple(p for p in OC.AI_PURPOSES if p != name)
+    SV._refresh_controls()

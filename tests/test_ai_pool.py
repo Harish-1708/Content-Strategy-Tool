@@ -62,7 +62,9 @@ def test_a_lane_has_its_own_preferred_routes_first_then_the_pool_without_repeats
     routes = router._routes(LANE_MAP["trend_opportunity"])
     own = keys(LANE_MAP["trend_opportunity"].chain)
     assert keys(routes)[:len(own)] == own and len(set(keys(routes))) == len(routes) == len(POOL) + 1 + len([k for k in own if k not in set(keys(POOL))])                # the lane's own routes are in the pool too: each appears once
-    assert keys(routes)[-1][0] == "claude" and routes[0]["provider"] == "mistral" and routes[1]["model"] == "command-a-reasoning-08-2025"      # Claude is the fallback, last
+    removed = set(R.removed_overlay(ROOT / R.REMOVED_FILE))                                      # ANSWERS K: a route the daily health run found dead is taken out of the lanes by design (mistral-large-latest, 30 Dec)
+    lead = [r for r in [("mistral", "mistral-large-latest"), ("cohere", "command-a-reasoning-08-2025")] if r not in removed]
+    assert keys(routes)[-1][0] == "claude" and keys(routes)[:len(lead)] == lead      # Claude is the fallback, last; the proven lead, then the reasoning model behind it
     assert [r["provider"] for r in router._routes(LANE_MAP["strategic_reasoning"])] == ["claude"]                  # a Claude lane never draws on the pool
     only_claude_leads = router._routes(LANE_MAP["validation_qa"])
     assert keys(only_claude_leads) == [("claude", "claude-haiku-5-5")]
@@ -144,8 +146,11 @@ def test_each_lane_keeps_a_proven_provider_in_its_own_chain_and_the_new_reasonin
         if name in CLAUDE_LANES:
             continue
         assert any(c["provider"] in ("groq", "mistral", "cloudflare", "openrouter", "google") for c in lane.chain), name
-    assert LANE_MAP["trend_opportunity"].chain[1]["model"] == "command-a-reasoning-08-2025" and LANE_MAP["formula_analysis"].chain[1]["model"] == "command-a-reasoning-08-2025"      # the proven live reasoning model sits behind the lane's proven lead
-    assert LANE_MAP["formula_analysis"].chain[0]["provider"] == "groq" and LANE_MAP["content_ideation"].chain[0]["provider"] == "mistral"
+    removed = set(R.removed_overlay(ROOT / R.REMOVED_FILE))                                      # ANSWERS K: a lead the daily health run found dead is gone by design (mistral-large-latest, 30 Dec); the order of the rest stays
+    alive = lambda lane, routes: [r for r in routes if r not in removed] == keys(LANE_MAP[lane].chain)[:len([r for r in routes if r not in removed])]          # noqa: E731
+    assert alive("trend_opportunity", [("mistral", "mistral-large-latest"), ("cohere", "command-a-reasoning-08-2025")])      # the proven live reasoning model sits behind the lane's proven lead
+    assert alive("formula_analysis", [("groq", "openai/gpt-oss-120b"), ("cohere", "command-a-reasoning-08-2025")])
+    assert alive("content_ideation", [("mistral", "mistral-large-latest"), ("groq", "openai/gpt-oss-120b")])
 
 
 # ---- the plan and the live check cover the whole pool -------------------------------------------------------------------------------

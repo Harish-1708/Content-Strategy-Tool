@@ -36,10 +36,10 @@ MONTH, TODAY = NOW[:7], NOW[:10]
 @pytest.fixture(autouse=True)
 def _clean_process_state():
     """The live Apify reading and the archive breaker are process-wide: each test starts clean and leaves nothing behind."""
-    GW.reset_live()
+    __import__("conftest").reset_live()
     RA._RUN.update({"fails": 0, "open": False, "full_refused": False})
     yield
-    GW.reset_live()
+    __import__("conftest").reset_live()
     GW._LIVE_SLEEP = None
     RA._RUN.update({"fails": 0, "open": False, "full_refused": False})
 
@@ -282,7 +282,7 @@ def test_c29_the_summary_uses_the_live_reading_recorded_by_the_collect_step(tmp_
         def usage(self):
             return {"limit": 25.0, "used": 9.2, "ends": ""}
     GW.live_total(_cfg("k1"), usage, MONTH, TODAY, environ={"TOK_k1": "x"}, client_factory=Client)            # the Collect step: keys read live
-    GW.reset_live()                                                                                         # the summary step: a new process with no keys
+    __import__("conftest").reset_live()                                                                                         # the summary step: a new process with no keys
     line = GW.adopt_recorded_live(TODAY)
     assert "uses the LIVE reading the Collect step recorded" in line and "$15.80 left" in line
     cap_line = TW.apify_cap_line(usage, MONTH, today=TODAY)
