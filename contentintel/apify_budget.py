@@ -75,11 +75,6 @@ def live_keys():
     return int(_LIVE_POOL["keys"] or 0)
 
 
-def reset_live_pool():
-    _LIVE_POOL.update({"keys": None, "usd": None})
-    _FALLBACK.clear()
-
-
 def live_pool_from(readings, today=""):
     """(live key count, their monthly dollars) from per-key readings {'used','limit','ends'} or None: a key whose cycle has ended is not counted (its money lapsed); None readings are skipped. (0, 0.0) when nothing can be said."""
     day = str(today)[:10]

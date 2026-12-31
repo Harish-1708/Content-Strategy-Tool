@@ -220,10 +220,6 @@ def roster_lines(brands_dir="brands", sheets_path="sheets.yaml", data_dir="data"
     return out
 
 
-def load_all(brands_dir="brands"):
-    return {slug: load_brand(slug, brands_dir) for slug in list_brand_slugs(brands_dir)}
-
-
 def brand_data_dir(data_dir, slug):
     """Per-brand data folder. The resolved path must stay inside data_dir."""
     validate_slug(slug)

@@ -9,7 +9,7 @@ import re
 
 from . import skills as SK
 from .story_refresh import for_job, redact
-from .canon import TRUSTED
+from .canon import TRUSTED, is_medical_disclosure
 
 CHAIN = (
     ("positioning", "launch/research/positioning-mapper"),
@@ -180,8 +180,17 @@ def run_chain(reg, cfg, root, claude, *, brand_text, story_text, now, only=None,
     return report
 
 
-def brand_material(brands_dir, slug):
-    """(brand facts text, story-bank text) for a brand: brands/<slug>/brand.yaml (and manual_facts.yaml) and its story_bank_material.md; empty strings when absent."""
+def without_medical_disclosures(text):
+    """ANSWERS K (wiring, canon.is_medical_disclosure): (the text without any line where someone discloses a medical condition, how many lines were held back). The line stays in the file; it only never
+    reaches a prompt."""
+    lines = (text or "").split("\n")
+    kept = [ln for ln in lines if not is_medical_disclosure(ln)]
+    return "\n".join(kept), len(lines) - len(kept)
+
+
+def brand_material(brands_dir, slug, report=None):
+    """(brand facts text, story-bank text) for a brand: brands/<slug>/brand.yaml (and manual_facts.yaml) and its story_bank_material.md; empty strings when absent. A story line where someone discloses a
+    medical condition is held back from the text (ANSWERS K); `report`, a list, gets one line saying how many were read and held back."""
     from pathlib import Path
     folder = Path(brands_dir) / slug
     parts = []
@@ -190,7 +199,11 @@ def brand_material(brands_dir, slug):
         if p.is_file():
             parts.append(f"# {name}\n" + p.read_text(encoding="utf-8"))
     story = folder / "story_bank_material.md"
-    return "\n\n".join(parts), story.read_text(encoding="utf-8") if story.is_file() else ""
+    raw = story.read_text(encoding="utf-8") if story.is_file() else ""
+    text, held = without_medical_disclosures(raw)
+    if report is not None and raw:
+        report.append(f"story bank: {len(raw.splitlines())} line(s) read, {held} held back (medical disclosure guard)")
+    return "\n\n".join(parts), text
 
 
 def report_lines(slug, report):
@@ -200,4 +213,4 @@ def report_lines(slug, report):
     return lines
 
 
-__all__ = ["CHAIN", "run_chain", "brand_material", "report_lines", "ledger_summary", "canon_context"]
+__all__ = ["CHAIN", "run_chain", "brand_material", "without_medical_disclosures", "report_lines", "ledger_summary", "canon_context"]

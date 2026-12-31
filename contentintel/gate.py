@@ -23,10 +23,6 @@ class GateResult:
     baseline_count: int = None
     accepted_drop: bool = False             # a fall in the product count that the gate accepted by itself because the store's own data agrees with it (see check_completeness)
 
-    @property
-    def can_generate(self):
-        return self.status in ("pass", "warn")
-
     def codes(self, level=None):
         return [r["code"] for r in self.reasons if level is None or r["level"] == level]
 

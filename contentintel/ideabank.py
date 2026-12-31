@@ -670,12 +670,6 @@ def fetch_media_checked(get, url, settings):
     return data, check
 
 
-def fetch_media(get, url, settings):
-    """As fetch_media_checked, returning (bytes, mime, kind) with the type read from the bytes."""
-    data, check = fetch_media_checked(get, url, settings)
-    return data, check.mime, check.kind
-
-
 def _parse_time(text):
     try:
         return datetime.strptime(str(text), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)

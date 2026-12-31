@@ -260,7 +260,7 @@ def build_prompt(brand, ask, items, products, ruleset, max_concepts, extras=""):
         low, high = price_range(record)
         return "" if low is None else f" (${low:g})" if low == high else f" (${low:g}-${high:g})"
     product_lines = "\n".join(f'- {h}: {r.get("title", h)}{price(r)}' for h, r in sorted(products.items())) or "- (none)"
-    return (f"Brand: {brand.name} ({brand.domain}).\nRequest: {ask}\n" + (VALIDATORS.SELF_PURCHASE_NOTE + "\n" if VALIDATORS.self_purchase(ask) else "") + f"Write between 3 and {max_concepts} concepts, about one for each reference idea.\n\n"
+    return (f"Brand: {brand.name} ({brand.domain}).\nRequest: {ask}\n" + (VALIDATORS.SELF_PURCHASE_NOTE + "\n" if VALIDATORS.self_purchase(ask) else "") + (occasion_note(ask) + "\n" if ask_occasion(ask) else "") + f"Write between 3 and {max_concepts} concepts, about one for each reference idea.\n\n"
             f"Approved reference ideas:\n" + "\n".join(_item_text(i) for i in items) + f"\n\nProducts you may use:\n{product_lines}\n\n"
             f"{claim_lines(brand, ruleset, products, disputed_texts(extras))}\n\nRules for this brief:\n{_rules_text(ruleset)}" + (f"\n\nEvidence for the concepts (not facts about our products):\n{extras}" if extras else ""))
 
@@ -716,6 +716,57 @@ def redecide_stored(store, slug, brand_name, client, limit=20, per_call=100, tot
     return out
 
 
+_OCCASIONS = {                                                                                     # ANSWERS K6: the occasion an ask names, and the words a hook may use for it
+    "New Year": r"new[- ]?year(?:['\u2019]?s)?|\bnye\b|resolutions?|fresh start|year ahead|this year|next year|20\d\d",
+    "Christmas": r"christmas|x-?mas|holiday(?:s)?|festive|santa|stocking",
+    "Father's Day": r"father['\u2019]?s[- ]?day|fathers[- ]?day|\bdads?\b|\bfathers?\b",
+    "Mother's Day": r"mother['\u2019]?s[- ]?day|mothers[- ]?day|\bmoms?\b|\bmums?\b|\bmothers?\b",
+    "Valentine's Day": r"valentine(?:['\u2019]?s)?(?:[- ]?day)?|\bvday\b|\bv-day\b",
+    "Black Friday": r"black[- ]friday|cyber[- ]monday|\bbfcm\b",
+    "Halloween": r"halloween|spooky|costume",
+    "Thanksgiving": r"thanksgiving|turkey day|friendsgiving",
+    "Easter": r"easter",
+    "back to school": r"back[- ]to[- ]school|school year|first day of school",
+    "summer": r"summer",
+    "winter": r"winter|cold (?:days?|nights?|weather)|snow",
+}
+_OCCASION_IN_ASK = {name: re.compile(r"(?<![A-Za-z])(?:" + rx.split("|")[0] + r")(?:['\u2019]?s)?(?![A-Za-z])", re.I) for name, rx in _OCCASIONS.items()}          # ANSWERS K REVIEW: whole words only ("Eastern region" is not Easter, "Summerfield" is not summer)
+
+
+def ask_occasion(ask):
+    """ANSWERS K6 (BR-0012 and BR-0013: the reviewer said every hook 'does not confirm the New Year comfort push' twice running): the occasion or season the ask names ('New Year', 'Father's Day' ...),
+    or '' when it names none. Only the ask's own words count; the first occasion named wins."""
+    text = " ".join(str(ask or "").split())
+    found = [(m.start(), name) for name, rx in _OCCASION_IN_ASK.items() for m in [rx.search(text)] if m]
+    return min(found)[1] if found else ""
+
+
+def occasion_note(ask):
+    occ = ask_occasion(ask)
+    return (f"The ask names an occasion ({occ}): every hook and alt_hook must name {occ} or plainly point to it in its own words, so the first two seconds confirm the ask.") if occ else ""
+
+
+def names_occasion(text, occ):
+    return bool(occ) and bool(re.search(r"(?:" + _OCCASIONS[occ] + r")", str(text or ""), re.I))
+
+
+def occasion_findings(brief, ask):
+    """ANSWERS K6: when the ask names an occasion, a concept whose hook AND alt hook both leave it out gets a warning that names the concept, so the automatic revision (which is given every rule finding)
+    is told which hook to rewrite; a warning, not an error, so a brief that is otherwise clean is never held back for it. Headline kinds (statics) are held on headline and subline instead. No occasion in
+    the ask, no finding."""
+    occ = ask_occasion(ask)
+    if not occ:
+        return []
+    out = []
+    for n, concept in enumerate(brief.get("concepts") or [], start=1):
+        fields = ("headline", "subline") if brief.get("kind") in VALIDATORS.HEADLINE_KINDS else ("hook", "alt_hook")
+        texts = [str(concept.get(f) or "") for f in fields if str(concept.get(f) or "").strip()]
+        if texts and not any(names_occasion(t, occ) for t in texts):
+            out.append({"where": f"concept {n} ({concept.get('name', '')})", "rule": "ask_occasion", "severity": "warning",
+                        "message": f"the ask is for {occ} and this concept's {' and '.join(fields).replace('_', ' ')} never name it: rewrite the {fields[0].replace('_', ' ')} so it names {occ} or plainly points to it"})
+    return out
+
+
 def ask_findings(brief, ask):
     """F24 2.1 (Brief #20 was asked for 'a holiday gift for mums' and four of its five concepts spoke to men and dads and the reviewer alone noticed): when the ask names who the brief is for, EVERY concept must name that person
     somewhere in its own words. An error finding per concept that does not, so the repair pass is told which concept to rewrite, before the brief is saved. No audience in the ask, no finding."""
@@ -901,6 +952,12 @@ def counted_json(claude, budget, system, user, max_tokens, per_call=None):
     """F23 2.1: ONE model call for the brief that counts against the month's Claude limit only when CLAUDE answered it. The ranked free-pool lane is always asked first; Claude is the last route. When the
     month's allowance is gone the pool may still answer (Claude is simply not asked); only a pool with no usable answer AND no allowance left is the 'limit reached' error. Brief #19 failed because the
     count was taken before the pool was tried, so at 300 the pool was never reached. A pool answer is given back (it is not a Claude call). A plain client with no lanes keeps the old rule."""
+    _warm = getattr(getattr(claude, "_routed", claude), "_router", None)
+    if callable(_warm):
+        try:
+            _warm()                                                                              # ANSWERS K5 (Brief #79: the hook repair's pool client started its gateway INSIDE the call, after the pool's 106 s were counted, so no free route was asked and Claude answered alone): the pool is up before its time starts
+        except Exception:                                                                        # noqa: BLE001 - a gateway that cannot start is said by the client itself; Claude still answers
+            pass
     left = time_left()
     if left is not None and left <= 0:
         raise BriefError("this brief's time budget is used up, so no further model call was made")
@@ -977,10 +1034,13 @@ def hook_shapes_block(library, kind=""):
 HOOK_REPAIR_ROUNDS = 3                                                                                  # item 6: a hook that still matches no formula is asked again (with what was wrong), then one at a time; every round stays inside the brief's call budget and time
 
 
-def _hook_round(brief, library, ruleset, claude, budget, targets, why_by_id, shapes, call_seconds=None):
+def _hook_round(brief, library, ruleset, claude, budget, targets, why_by_id, shapes, call_seconds=None, ask=""):
     """One repair call for `targets`. Returns (changed list, {id: why kept}); raises nothing: a call that could not be made keeps every hook and says why."""
     user = "Known hook formulas (name: worked example):\n" + "\n".join(shapes) + "\n\nHooks to rewrite (id: text; the concept's script starts: ...):\n" + "\n".join(
         f"{i}: {t}  | length: {len(t.split())} words, the rewrite must be at most {min(14, max(8, len(t.split()) + 3))} words | script: {str((brief['concepts'][n - 1].get('script') or ''))[:120]}" + (f"  | last time: {why_by_id[i]}" if why_by_id.get(i) else "") for i, n, _f, t in targets)
+    occ = ask_occasion(ask)
+    if occ:
+        user += "\n\n" + occasion_note(ask)                                                             # ANSWERS K6: the rewrite keeps (or adds) the ask's occasion
     try:
         got = counted_json(claude, budget, HOOK_REPAIR_SYSTEM, user, 700, **({"per_call": call_seconds} if call_seconds else {}))
     except Exception as exc:                                                                              # noqa: BLE001 - a failed repair leaves the hooks as written
@@ -996,6 +1056,8 @@ def _hook_round(brief, library, ruleset, claude, budget, targets, why_by_id, sha
             kept_why[ident] = f"the rewrite was {len(new.split())} words"
         elif not digits(new) <= digits(old):
             kept_why[ident] = "the rewrite added a number"
+        elif occ and names_occasion(old, occ) and not names_occasion(new, occ):
+            kept_why[ident] = f"the rewrite dropped the ask's occasion ({occ})"
         elif [v for v in rules_mod.check_text(ruleset, new, scope="hook") if v.severity == "error"]:
             kept_why[ident] = "the rewrite broke a text rule"
         elif library.classify(new, "instagram") is None:
@@ -1006,7 +1068,7 @@ def _hook_round(brief, library, ruleset, claude, budget, targets, why_by_id, sha
     return changed, kept_why
 
 
-def repair_hooks(brief, library, ruleset, claude, budget, limit=6, rounds=HOOK_REPAIR_ROUNDS, max_seconds=None, call_seconds=None):
+def repair_hooks(brief, library, ruleset, claude, budget, limit=6, rounds=HOOK_REPAIR_ROUNDS, max_seconds=None, call_seconds=None, ask=""):
     """FOLLOW-UP 35 §2.3 / FOLLOW-UP 45 item 6 (Brief #45: 6 hook_no_formula, repair blocked): the reviser lane is asked to rewrite the hooks that match no formula so they follow a formula it names.
     Round 1 asks for all of them; round 2 asks again only for those still unrecognised and says why each failed; round 3 asks one hook at a time. A rewrite is KEPT only when the library recognises it, the text rules find no error and it carries no number the old hook did not have.
     A round whose call cannot be made (budget, time, no provider) ends the repair and says so. Returns (notes, changed count)."""
@@ -1030,7 +1092,7 @@ def repair_hooks(brief, library, ruleset, claude, budget, limit=6, rounds=HOOK_R
                 timed_out, stop = True, True
                 break
             used += 1
-            changed, kept = _hook_round(brief, library, ruleset, claude, budget, grp, why, shapes, call_seconds=(min(call_seconds, max_seconds) if (call_seconds and max_seconds is not None) else (call_seconds or max_seconds)))
+            changed, kept = _hook_round(brief, library, ruleset, claude, budget, grp, why, shapes, call_seconds=(min(call_seconds, max_seconds) if (call_seconds and max_seconds is not None) else (call_seconds or max_seconds)), **({"ask": ask} if ask else {}))
             all_changed += changed
             why = {**why, **kept}
             print(f"hook repair: checkpoint: round {rnd}, {', '.join(t[0] for t in grp)} ({', '.join(str(len(str(t[-1]).split())) for t in grp)} words): {len(changed)} kept now, {len(all_changed)} of {total} repaired so far, {round(time.monotonic() - started_at)} s used" + (f"; {'; '.join(f'{k}: {v}' for k, v in kept.items())}" if kept else ""), flush=True)
@@ -1811,6 +1873,11 @@ def hold_unverified_claims(brief, reg, enabled=True, pending=(), products=None, 
                 if f["result"] != "NEEDS_REVIEW" or not f.get("claim") or "unverified" not in str(f.get("why", "")).lower():
                     continue
                 sentence = f["sentence"]
+                if sentence and sentence in holder.get(field, "") and products is not None and catalogue_supports(sentence, products, brand_words)[0]:
+                    brief.setdefault("claims_checked", []).append({"where": field if holder is brief else f"concept {holder.get('name', '')} {field}", "sentence": sentence[:200], "claim": f["claim"],
+                                                                   "source": "the store's own catalogue (live feed)", "why": catalogue_supports(sentence, products, brand_words)[1][:200]})
+                    notes.append(f"unverified claim kept because the store's own catalogue shows it: \"{sentence[:80]}\" (owner rule 31 Dec 2026: never block a true store fact; listed for your review)")
+                    continue
                 if sentence and sentence in holder.get(field, ""):
                     take_out(holder, field, sentence, f["claim"], f["why"])
                     notes.append(f"claim held out of creator text: \"{sentence[:80]}\" ({f['why'][:100]}); it comes back when the owner verifies the claim")
@@ -1835,6 +1902,42 @@ def hold_unverified_claims(brief, reg, enabled=True, pending=(), products=None, 
     if dropped and products is not None:
         notes.extend(_drop_same_facts(brief, targets, dropped, products, brand_words, take_out, held))
     return notes
+
+
+REVIEW_KINDS = (                                                                                  # ANSWERS K claim rule (owner decision 31 Dec 2026): these kinds of line are listed for the owner's review, never removed for being one
+    ("rating", re.compile(r"\b(?:rated|rating|ratings|out of (?:5|five)|\d(?:\.\d+)?\s*(?:/\s*5|stars?)|five[- ]stars?|5[- ]stars?|top[- ]rated|reviews?)\b", re.I)),
+    ("price", re.compile(r"\$\s?\d|\b\d{1,3}\s?%\s?off\b|\b(?:price[ds]?|sale|discount(?:ed)?|deal|save|savings|free shipping|bogo|half off|per cent off|percent off)\b", re.I)),
+    ("social proof", re.compile(r"\b(?:best[- ]?sell(?:er|ers|ing)|#\s?1|number one|no\.\s?1|most popular|fan favou?rite|customers? (?:love|swear|rave)|loved by|thousands of|millions of|\d[\d,]*\+?\s+(?:happy\s+)?(?:customers|buyers|fans|people|families|orders)|sold out|viral|as seen on|award[- ]winning|everyone(?:'s| is) (?:wearing|talking))\b", re.I)),
+)
+
+
+def review_flags(brief, products=None, brand_words=()):
+    """ANSWERS K claim rule (owner decision 31 Dec 2026: "keep strict, flag rating/price/social-proof for my review, never block a true store fact"): every sentence of the creator text that states a
+    rating, a price or offer, or social proof is listed in brief['review_flags'] for the owner, with whether the store's own catalogue shows it. Nothing is taken out here: what the claims gate holds or
+    drops is decided as before, and a line the catalogue shows is never dropped for being one of these kinds. Customer quotes are the customer's words and are not listed. Returns the notes to print."""
+    targets = [(f, brief) for f in HOLD_FIELDS] + [(f, c) for c in brief.get("concepts", []) if isinstance(c, dict) for f in HOLD_CONCEPT_FIELDS]
+    flags, seen = [], set()
+    for field, holder in targets:
+        for sentence in [x.strip() for x in _SENTENCES.split(str(holder.get(field) or "")) if x.strip()]:
+            kinds = [name for name, rx in REVIEW_KINDS if rx.search(sentence)]
+            if not kinds or sentence in seen:
+                continue
+            seen.add(sentence)
+            shown, why = catalogue_supports(sentence, products, brand_words) if products is not None else (False, "no catalogue to check it against")
+            flags.append({"where": field if holder is brief else f"concept {holder.get('name', '')} {field}", "sentence": sentence[:200], "kinds": kinds,
+                          "store_shows_it": bool(shown), "why": str(why)[:160]})
+    for line in brief.get("dos") or []:
+        kinds = [name for name, rx in REVIEW_KINDS if rx.search(str(line))]
+        if kinds and str(line) not in seen:
+            seen.add(str(line))
+            shown, why = catalogue_supports(str(line), products, brand_words) if products is not None else (False, "no catalogue to check it against")
+            flags.append({"where": "dos", "sentence": str(line)[:200], "kinds": kinds, "store_shows_it": bool(shown), "why": str(why)[:160]})
+    brief["review_flags"] = flags
+    if not flags:
+        return ["for your review: no rating, price or social-proof line in the creator text"]
+    return [f"for your review: {len(flags)} rating, price or social-proof line(s) in the creator text ({sum(1 for f in flags if f['store_shows_it'])} shown by the store's own catalogue): "
+            + "; ".join(f"{f['where']}: \"{f['sentence'][:70]}\" ({', '.join(f['kinds'])}{', the store shows it' if f['store_shows_it'] else ''})" for f in flags[:6])
+            + (f"; and {len(flags) - 6} more in the brief's review list" if len(flags) > 6 else "")]
 
 
 def _fact_patterns(sentence, missing):
@@ -1932,13 +2035,6 @@ def split_open_questions(questions, brief):
         else:
             kept.append(text)
     return kept, by_shape, by_topic
-
-
-def relevant_open_questions(questions, brief):
-    """(kept, dropped): the rules file's open questions that can be asked of THIS brief. A question that names concept numbers the brief does not have ('Concepts 1, 5 and 6' in a 5-concept brief), or a kind of concept it is not
-    ('the video concepts' in a static brief), is left out and listed as left out (BR-0004 printed questions about a Concept 6 and about video concepts that did not exist). Questions with only_if words are judged by split_open_questions: here they count as dropped when their subject is absent."""
-    kept, by_shape, by_topic = split_open_questions(questions, brief)
-    return kept, by_shape + by_topic
 
 
 def allowed_offers(ruleset):
@@ -2112,10 +2208,33 @@ def _seo_client(claude):
     return claude.for_job("seo_terms") if callable(getattr(claude, "for_job", None)) else None
 
 
+def one_client_per_model(factory):
+    """ANSWERS K5 (Brief #79, 30 Dec: the writer used the free pool, but the hook repair, the reviewer and the revision each got a NEW client that started its own gateway, so their pool time ran out
+    while it started and Claude answered alone; their spending records also overwrote each other, so the ledger showed none of those calls): the same client for the same model all through one brief.
+    A factory that is already shared is returned as it is."""
+    if getattr(factory, "_one_per_model", False):
+        return factory
+    made = {}
+
+    def claude_for(model):
+        if model not in made:
+            made[model] = factory(model)
+        return made[model]
+    claude_for._one_per_model = True
+    return claude_for
+
+
+def pool_notes_since(client, seen, limit=3):
+    """ANSWERS K5: what the pool client said during one step (why the free pool had no answer), so a step that fell back to Claude says why in the brief's own notes."""
+    got = [str(n) for n in list(getattr(getattr(client, "_routed", client), "notes", []) or [])[seen:]]
+    return [n[:220] for n in got[:limit]]
+
+
 def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for, settings, budget, now, drive=None,
                include_maybe=False, request_id="", revise_of=None, kind="", for_person="", offer="", offer_http=None, idea_ids=()):
     """Write, check and save one brief from the approved items. Returns the saved record. Raises BriefError with the fix if it cannot."""
     minutes = getattr(settings, "brief_budget_minutes", 0) or 0
+    claude_for = one_client_per_model(claude_for)                                                   # ANSWERS K5: one pool client (one gateway, one spending ledger) per model for the whole brief
     _CLOCK["deadline"] = (time.monotonic() + minutes * 60) if minutes > 0 else None                # F27 2.4: the whole brief has a wall-clock budget; the job's own limit is never what ends it
     _CLOCK["laps"], _CLOCK["routes"], _CLOCK["step"] = [], [], "writer"
     _CLOCK["repair"] = False
@@ -2248,14 +2367,19 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
             found = list(found) + gate_violations(brief_obj, canon_reg)                                       # every claim in the brief goes through the gate
         else:
             notes.extend(hold_unverified_claims(brief_obj, None, _hold_enabled(), pending=licence_pending_claims(getattr(brand, "claims", None))))     # AUDIT-FIX C17: a licence whose guidelines are not received is held even before the brand has a canon ledger
+        notes.extend(review_flags(brief_obj, products, (getattr(brand, "name", "") or "").split()))       # ANSWERS K claim rule: listed for the owner, nothing removed
         swapped = normalise_typography(brief_obj)
         if swapped:
             found = refresh_after_swap(found, brief_obj, ruleset, products, brand.claims)                                  # FOLLOW-UP 55: the findings were counted BEFORE the swap (Brief #56 reported 15 errors, 11 of them dashes already replaced); the character findings are re-checked on the swapped text
             notes.append(f"{swapped} typographic mark(s) that read as AI-written (long dashes, curly quotes, arrows) were swapped for plain ones in the writer's own text; customer quotes are left exactly as written")
         hook_started = time.monotonic()
+        _hook_client = claude_for(won["model"])
+        _hook_seen = len(getattr(getattr(_hook_client, "_routed", _hook_client), "notes", []) or [])
         try:
-            _hn, _hc = repair_hooks(brief_obj, library, ruleset, SR.for_job(claude_for(won["model"]), "brief_revise"), budget, max_seconds=(minutes * 60 * (float(getattr(settings, "brief_hook_repair_percent", HOOK_REPAIR_SHARE * 100)) / 100) if minutes else None), call_seconds=float(float(getattr(settings, "brief_hook_call_seconds", HOOK_CALL_SECONDS))))           # FOLLOW-UP 35 §2.3
+            _hn, _hc = repair_hooks(brief_obj, library, ruleset, SR.for_job(claude_for(won["model"]), "brief_revise"), budget, max_seconds=(minutes * 60 * (float(getattr(settings, "brief_hook_repair_percent", HOOK_REPAIR_SHARE * 100)) / 100) if minutes else None), call_seconds=float(float(getattr(settings, "brief_hook_call_seconds", HOOK_CALL_SECONDS))), ask=ask)           # FOLLOW-UP 35 §2.3
             notes.extend(_hn)
+            if any("could not be asked" in str(x) for x in _hn):
+                notes.extend("hook repair: pool: " + n for n in pool_notes_since(_hook_client, _hook_seen))     # ANSWERS K5: why the free pool did not answer, when Claude had to
             notes.extend(gap_lines(brief_obj, brief_obj.get("kind", ""), bool(stored_reviews)))
         except Exception as exc:                                                                                     # noqa: BLE001 - never stops a brief
             notes.append(f"hook repair: not run ({exc.__class__.__name__}: {str(exc)[:100]})")
@@ -2296,7 +2420,7 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
         lap_started = time.monotonic()
         _CLOCK["step"], seen_routes2 = f"reviser {round_no}", len(_CLOCK["routes"])
         _CLOCK["repair"] = False
-        problem_record = {"violations": won["violations"], "validator_findings": bank_findings, "review": review}
+        problem_record = {"violations": won["violations"] + occasion_findings(won["brief"], ask), "validator_findings": bank_findings, "review": review}          # ANSWERS K6: the revision is told which hooks miss the ask's occasion
         try:
             brief2, violations2, model_notes2, used2 = write_brief(claude_for(won["model"]), brand, ask, items, products, ruleset, settings, budget, extras, revise={"brief": won["brief"], "problems": revision_problems(problem_record)}, shapes=_shapes)
         except Exception as exc:                                                                 # noqa: BLE001 - the brief already written is never lost to a failure of its revision

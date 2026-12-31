@@ -38,10 +38,6 @@ class MediaCheck:
     notes: list = field(default_factory=list)
 
     @property
-    def ok(self):
-        return not self.problems
-
-    @property
     def low_resolution(self):
         return self.kind == "image" and 0 < min(self.width, self.height) < LOW_RES_SIDE
 

@@ -48,7 +48,12 @@ _ACCOUNT_NAME = (
     re.compile(r'>\s*Continue as (?P<n>[^<>]{2,80}?)\s*<'),
     re.compile(r'"viewer"\s*:\s*\{[^{}]{0,2000}?"username"\s*:\s*"(?P<n>[^"\\]{2,80})"'),
     re.compile(r'"(?:logged_in_user|current_user|viewer_user)"\s*:\s*\{[^{}]{0,2000}?"(?:username|full_name)"\s*:\s*"(?P<n>[^"\\]{2,80})"'),
+    re.compile(r'"xdt_viewer"\s*:\s*\{\s*"user"\s*:\s*\{[^{}]{0,2000}?"(?:username|full_name)"\s*:\s*"(?P<n>[^"\\]{2,80})"'),          # ANSWERS K1: Instagram's signed-in page names its viewer here
+    re.compile(r'"linked_fb_page"\s*:\s*\{[^{}]{0,400}?"name"\s*:\s*"(?P<n>[^"\\]{2,80})"'),          # ANSWERS K CHECK (31 Dec 2026): the Facebook page linked to an account (the signed-in viewer's own, on the real pages of Sessions #62 and Acceptance #71) was kept
 )
+_SUGGESTED_USER = re.compile(r'"(?:user_card"\s*:\s*\{\s*"user|user)"\s*:\s*(?=\{)')                                  # ANSWERS K1: a "user" object of the page's data (its body is read to the matching brace)
+_SUGGESTION_MARK = re.compile(r'"social_context"\s*:\s*"[^"]{0,80}"|"user_card"\s*:')
+_NAME_IN_USER = re.compile(r'"(?:username|full_name)"\s*:\s*"(?P<n>[^"\\]{2,80})"')
 _NOT_A_NAME = {"with", "to", "using", "reading", "as", "guest", "anyway", "null", "undefined", "false", "true", "instagram", "facebook", "tiktok", "google"}
 _SAVED_PROFILE_PAGE = re.compile(r"Use another profile", re.I)           # ANSWERS I CHECK (29 Dec 2026): Meta's saved-profile page always shows its saved account; if no name on it is recognised, it cannot be blurred, so it is not uploaded
 PICTURE_DEFAULTS = {"redact_account_names": True, "mask_account_in_pictures": True, "leave_out_unmasked_account_pictures": True}          # ANSWERS-14 follow-up: owner switches, all ON (browser.yaml debug_scrub:)
@@ -138,6 +143,84 @@ def account_names(text, environ=None):
     return sorted(found, key=len, reverse=True)
 
 
+def _object_end(text, start, limit=6000):
+    """Index just past the object that opens at text[start] == "{" (braces inside strings are not counted); `limit` characters on when it never closes."""
+    depth, in_str, esc = 0, False, False
+    stop = min(len(text), start + limit)
+    for i in range(start, stop):
+        ch = text[i]
+        if in_str:                                                                               # ANSWERS K CHECK (31 Dec 2026): an escaped quote (\\") stays inside its string
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return i + 1
+    return stop
+
+
+def _label_just_before(before):
+    """ANSWERS K REVIEW: True when a suggestion label stands in the same object as the user that follows it (nothing but keys and values between them, no closing brace): the label of the PREVIOUS card,
+    which ends before this user's own object opens, does not count."""
+    marks = list(_SUGGESTION_MARK.finditer(before))
+    if not marks:
+        return False
+    depth, in_str, esc = 0, False, False
+    for ch in before[marks[-1].end():]:                                                          # ANSWERS K CHECK (31 Dec 2026): braces inside a string value (a bio, a caption) are not counted
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth < 0:
+                return False
+    return True
+
+
+def shown_accounts(text):
+    """ANSWERS K1 (Sessions #62 and Acceptance #71: the saved Instagram page kept the user names and display names of its "Suggested for you" list, which come from the logged-in account's own
+    contacts): the user names and display names of the accounts a page SUGGESTS to the logged-in account (a "user" object inside a suggestion card, or one with its "social_context" right after it
+    (before the next user) or right before it), longest first. ANSWERS K REVIEW: the object is read to its own closing brace (a user object with an inner object before its names was skipped), and a
+    suggestion label written BEFORE its user marks that user too (the last name of such a list was kept). A public creator whose post the page shows is not a suggestion and is kept, so the page
+    still says what it was reading. Only for redacting text; never printed."""
+    text = str(text or "")
+    found = set()
+    hits = [(m.start(), m.end()) for m in _SUGGESTED_USER.finditer(text)]
+    prev_end = 0
+    for k, (start, body_start) in enumerate(hits):
+        end = _object_end(text, body_start)
+        body = text[body_start:end]
+        next_start = hits[k + 1][0] if k + 1 < len(hits) else len(text)
+        after = text[start:min(next_start, end + 4000)]
+        before = text[max(prev_end, start - 300):start]
+        prev_end = max(prev_end, end)
+        if not (after.startswith('"user_card"') or _SUGGESTION_MARK.search(after) or _label_just_before(before)):
+            continue
+        for n in _NAME_IN_USER.finditer(body):
+            name = n.group("n").strip()
+            if len(name) >= 3 and name.lower() not in _NOT_A_NAME and not name.startswith("[") and "REDACTED" not in name:
+                found.add(name)
+    return sorted(found, key=len, reverse=True)
+
+
 def _name_rx(name):
     return re.compile(r'(?<![A-Za-z0-9_])@?' + re.escape(name) + r'(?![A-Za-z0-9_])', re.I)
 
@@ -184,6 +267,10 @@ def scrub_text(text, environ=None, counts=None, values=None, settings=None):
     for name in names:                                                                             # ANSWERS-14 follow-up: the account's own name, wherever the page shows it
         out, n = _subn_new(_name_rx(name), "[ACCOUNT NAME REDACTED]", out)
         bump("account_names", n)
+    if sets.get("redact_account_names", True):
+        for name in shown_accounts(out):                                                           # ANSWERS K1: any other account the page shows by name (suggestions, followers, comments), wherever it appears
+            out, n = _subn_new(_name_rx(name), "[ACCOUNT NAME REDACTED]", out)
+            bump("account_names", n)
     out, n = _subn_new(_PROFILE_PIC_KV, lambda m: m.group("k") + m.group("q") + "[PROFILE PICTURE REDACTED]" + m.group("q"), out)
     bump("profile_pictures", n)
     out, n = _subn_new(_AVATAR_URL, "[PROFILE PICTURE REDACTED]", out)

@@ -200,10 +200,6 @@ class Decision:
 _LIVE = {"done": False, "left_usd": None, "keys": 0, "ended": 0, "used0": 0}
 
 
-def reset_live():
-    _LIVE.update({"done": False, "left_usd": None, "keys": 0, "ended": 0, "used0": 0})
-
-
 def live_total(cfg, usage, month, today, environ=None, client_factory=None):
     """FOLLOW-UP 62 item 2: the month's item cap from what the keys HOLD, read once per run from Apify (live_readings): items already used this month + (money left on the keys whose cycle has not ended) x items_per_usd.
     No key count and no dollar total is written in code: a key that lapses or is added changes the cap by itself, and the cap never pauses a feature while credit remains. None when no key could be read

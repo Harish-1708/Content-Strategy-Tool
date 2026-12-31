@@ -826,15 +826,6 @@ def extract_link_items(source, links):
     return found
 
 
-def extract_items(source, responses, links):
-    """(rows, how many came from the site's data, how many only from the page's links)."""
-    rows = extract_json_items(source, responses)
-    from_json = len(rows)
-    extra = {k: v for k, v in extract_link_items(source, links).items() if k not in rows}
-    rows.update(extra)
-    return list(rows.values()), from_json, len(extra)
-
-
 # ---------------------------------------------------------------------------------------
 # driving a site
 # ---------------------------------------------------------------------------------------

@@ -281,7 +281,10 @@ def run_canon(args, store, now, *, clients=None):
                 print("canon: the foundation chain does not run: the skills connection cannot be trusted")
                 return 1
             claude, search, get = clients() if clients else (None, None, None)
-            brand_text, story_text = FD.brand_material(args.brands_dir, slug)
+            _story_report = []
+            brand_text, story_text = FD.brand_material(args.brands_dir, slug, report=_story_report)
+            for _line in _story_report:
+                print(f"canon: {slug}: {_line}")                                                 # ANSWERS K (wiring): the medical disclosure guard says what it held back
             only = {s.strip() for s in args.steps.split(",") if s.strip()} or None
             verifier, vreport = _claim_verifier(reg, slug, args, claude, search, get, now)
             rep = FD.run_chain(reg, cfg, trusted_root, claude, brand_text=brand_text, story_text=story_text, now=now, only=only, redo=args.redo, max_steps=args.max_steps or None,
@@ -328,7 +331,10 @@ def run_canon(args, store, now, *, clients=None):
                 print("canon: the stage does not run: the skills connection cannot be trusted")
                 return 1
             claude, search, get = clients() if clients else (None, None, None)
-            brand_text, story_text = FD.brand_material(args.brands_dir, slug)
+            _story_report = []
+            brand_text, story_text = FD.brand_material(args.brands_dir, slug, report=_story_report)
+            for _line in _story_report:
+                print(f"canon: {slug}: {_line}")                                                 # ANSWERS K (wiring): the medical disclosure guard says what it held back
             verifier, vreport = _claim_verifier(reg, slug, args, claude, search, get, now)
             try:
                 from . import brands as BR

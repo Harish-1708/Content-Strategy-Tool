@@ -17,7 +17,7 @@ import yaml
 CONFIG = "inspiration.yaml"
 SHARED = Path("_shared") / "inspiration.json"
 KEEP = 80
-DEFAULTS = {"enabled": True, "min_fit": 0.6, "per_query": 8, "max_judged": 24, "marketing_per_run": 96, "reject_below": 0.5, "min_resonance": 0.5, "require_creative": True, "regather_days": 30, "queries": [], "occasions": [], "inbox": [], "tune": {"enabled": True, "min": 0.45, "max": 0.60, "step": 0.02, "min_evidence": 20, "regret_rate_up": 0.25, "min_judged": 8}, "youtube_queries_per_run": 5, "youtube_per_query": 6, "web_queries_per_run": 2, "web_per_query": 5, "web_sites": ["", "tiktok.com", "instagram.com"],
+DEFAULTS = {"enabled": True, "min_fit": 0.6, "per_query": 8, "max_judged": 24, "marketing_per_run": 96, "resume_per_run": 0, "reject_below": 0.5, "min_resonance": 0.5, "require_creative": True, "regather_days": 30, "queries": [], "occasions": [], "inbox": [], "tune": {"enabled": True, "min": 0.45, "max": 0.60, "step": 0.02, "min_evidence": 20, "regret_rate_up": 0.25, "min_judged": 8}, "youtube_queries_per_run": 5, "youtube_per_query": 6, "web_queries_per_run": 2, "web_per_query": 5, "web_sites": ["", "tiktok.com", "instagram.com"],
             "max_minutes": 22, "find_minutes": 8, "scout_reserve_minutes": 3, "parallel_judges": 4, "scout_enabled": True, "scout_angles": 6, "scout_queries_per_angle": 2, "scout_max_queries": 24, "scout_max_rounds": 2, "scout_follow_per_round": 4, "scout_per_query": 5, "scout_deadline_seconds": 240,
             "scout_refresh_days": 7, "scout_drop_after": 3, "scout_recent_runs": 5, "scout_max_tokens": 1800, "scout_extra_judged": 24,
             "topup_min_fresh": 12, "topup_passes": 3, "youtube_daily_unit_cap": 2000, "source_breaker": True}       # AUDIT-FIX C10: the YouTube lane's daily units (Inspiration, the scout, the YouTube collector), saved per Pacific day in data/_shared/youtube_quota.json; AUDIT-FIX C06: source_breaker
@@ -845,9 +845,13 @@ def run(cfg, client, refs, brands, now, *, previous=None, checkpoint=None, say=N
                 _said_late("mechanism judging", late)
                 return
 
+    _resume_cap = max(1, int(cfg.get("resume_per_run") or cfg["max_judged"]))                        # ANSWERS K7 (Collect #137: 438 resumed + 48 new went to the marketing judge in one 12-minute run, the clock cut all 486 and 0 were kept)
+    pend, _waiting = pend[:_resume_cap], pend[_resume_cap:]
     kept.extend((q["ref"], q["mech"]) for q in pend)
     resumed = len(pend)
-    carry_over = []                                                                              # FOLLOW-UP 72 item 10: kept on mechanism but cut by the clock BEFORE their marketing judgment: carried to the next run (they used to be dropped from the record with the cut)
+    carry_over = [(q["ref"], q["mech"]) for q in _waiting]                                         # ANSWERS K7: the rest wait in the pending list for the next runs, still not judged on mechanism again
+    if _waiting:
+        lines.append(f"inspiration: {len(_waiting)} more pending reference(s) wait for the next run(s): at most {_resume_cap} are resumed a run (owner setting resume_per_run), so the marketing judge can finish what it starts")                                                                              # FOLLOW-UP 72 item 10: kept on mechanism but cut by the clock BEFORE their marketing judgment: carried to the next run (they used to be dropped from the record with the cut)
     if len(_pend_raw) != len(_pend_ok) or _pend_dup:
         lines.append(f"inspiration: {len(_pend_raw) - len(_pend_ok) + _pend_dup} of the {len(_pend_raw)} pending reference(s) saved by an earlier run were not usable (no reference or title, no mechanism verdict with a finite fit between 0 and 1" + (f", {_pend_dup} saved twice" if _pend_dup else "") + ") and are ignored; they are gathered again if still on the web")
     if len(_pend_ok) - len(pend_all) > 0:
