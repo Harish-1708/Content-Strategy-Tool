@@ -27,7 +27,6 @@
  "u18-page-url-country-lower",
  "u18-wf-collect-region-unpassed",
  "u18-wf-research-region-unpassed",
- "u20-cli-brief-google",
  "u20-drive-one-page",
  "u23-intake-seen",
  "u23-sheet-protect",
@@ -43,10 +42,5 @@
  "u31-streak",
  "u31-streak-reset",
  "u31-streak-success",
- "u33-assets",
- "u33-except",
- "u33-nofactory",
- "u33-same",
- "u34-refresh-open-text",
- "u35-request-option"
+ "u33-nofactory"
 ]
