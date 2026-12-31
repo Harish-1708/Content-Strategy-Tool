@@ -742,8 +742,8 @@ MUTATIONS = [
      "a thin copy of an item beats a rich one"),
     ("link-rows-overwrite-data", "contentintel/collectors.py", "        if key not in rows:\n            rows[key] = row", "        rows[key] = row",
      "a bare page link replaces the full post details"),
-    ("link-rows-duplicate-data", "contentintel/collectors.py", "extra = {k: v for k, v in extract_link_items(source, links).items() if k not in rows}",
-     "extra = dict(extract_link_items(source, links))", "every post is counted again as a page link"),
+    ("link-rows-duplicate-data", "contentintel/collectors.py", "        if key not in rows:\n            rows[key] = row",          # ANSWERS K FINAL (31 Dec 2026): moved to _gather's own join; the extract_items wrapper it broke was deleted (owner-approved)
+     "        if True:\n            rows[key] = row", "every post is counted again as a page link"),
     # ---- collectors: sessions and pages ----------------------------------------------------------------------------
     ("challenge-not-checked-first", "contentintel/collectors.py", '    if browser.exists(site_cfg.get("challenge_any", [])):\n        return "challenge"',
      '    if False:\n        return "challenge"', "a security puzzle is mistaken for a normal logged-in page"),
@@ -3177,9 +3177,7 @@ MUTATIONS = [
     ("s1-json-missing-ok", "contentintel/safety.py",
      "    if not path.is_file():\n        raise UnsafeFile", "    if False:\n        raise UnsafeFile",
      "a missing file is not reported"),
-    ("s1-temp-dir-open", "contentintel/safety.py",
-     "os.chmod(path, 0o700)", "os.chmod(path, 0o755)",
-     "temporary files are readable by everyone"),
+    # ANSWERS K FINAL (31 Dec 2026): s1-temp-dir-open retired: safety.private_temp_dir was deleted (owner-approved; nothing live called it)
     ("s1-final-login-retried", "contentintel/contract.py",
      "FINAL_CODES = frozenset({NOT_FOUND, BAD_INPUT, PLATFORM_BLOCKED, RATE_LIMITED, NEED_LOGIN})", "FINAL_CODES = frozenset({NOT_FOUND, BAD_INPUT, PLATFORM_BLOCKED, RATE_LIMITED})",
      "a login wall is retried through another route"),

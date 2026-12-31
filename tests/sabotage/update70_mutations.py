@@ -1251,7 +1251,7 @@ U79A = [
     ('u79-br-ask-told', 'contentintel/brief.py', "The ask: {' '.join(str(ask).split())}", "The brief: {''}", 'the repair is not told the ask'),
     ('u79-br-auto-off', 'contentintel/brief.py', '    for round_no in range(1, settings.brief_auto_revisions + 1):', '    for round_no in range(1, 1):', 'a rejected brief is never revised by the tool'),
     ('u79-br-auto-worse', 'contentintel/brief.py', '        if after <= before and (', '        if True or (', 'a worse automatic revision replaces the brief'),
-    ('u79-br-auto-reviewer', 'contentintel/brief.py', '        problem_record = {"violations": won["violations"], "validator_findings": bank_findings, "review": review}', '        problem_record = {"violations": won["violations"], "validator_findings": bank_findings, "review": {}}', 'the revision is not told what the reviewer said'),
+    ('u79-br-auto-reviewer', 'contentintel/brief.py', '"validator_findings": bank_findings, "review": review}          # ANSWERS K6', '"validator_findings": bank_findings, "review": {}}          # ANSWERS K6', 'the revision is not told what the reviewer said'),
     ('u79-br-open-revise', 'contentintel/brief.py', '1 if review.get("verdict") == "revise" else 0)', '0)', 'a revise verdict does not start an automatic revision'),
     ('u79-br-limit-calls', 'contentintel/brief.py', '        if calls >= settings.brief_max_calls:\n            notes.append(f"automatic revision', '        if False:\n            notes.append(f"automatic revision', 'the per-brief call limit is ignored by the automatic revision'),
     ('u79-br-default-passes', 'contentintel/ideabank.py', '    brief_repair_passes: int = 3 ', '    brief_repair_passes: int = 1 ', 'the default is one repair pass again'),
@@ -2777,7 +2777,7 @@ U141A = [
     ('u141-j2-sweep-off', 'contentintel/brief.py', '    if dropped and products is not None:', '    if False:', 'a dropped claim\'s fact stays in the scripts'),
     ('u141-j2-dos', 'contentintel/brief.py', '        brief["dos"] = kept', '        pass', 'a dropped claim\'s fact stays in the "do" lines'),
     ('u141-j3-daily', 'contentintel/ai/provider_health.py', '    if DAILY_LIMIT.search(low):', '    if False:', 'a route that only hit its daily cap is dropped as dead'),
-    ('u141-j4-earlier', 'contentintel/ai/provider_health.py', '            if str(getattr(m, "note", "") or "").startswith(DISCOVERED_NOTE) and probes.get((pid, m.id), {}).get("ok")', '            if False', 'a model found by an earlier health run loses its approval'),
+    ('u141-j4-earlier', 'contentintel/ai/provider_health.py', '            if str(getattr(m, "note", "") or "").startswith(DISCOVERED_NOTE) and keep(pid, m.id)', '            if False', 'a model found by an earlier health run loses its approval'),
     ('u141-j5-limited', 'contentintel/ai/ranking.py', '                    if failed and _ph.classify(failed) == "rate_limited":', '                    if False:', 'a provider resting for its free limit is scored 0 and dropped'),
     ('u141-j5-why', 'contentintel/ai/ranking.py', '                    if scores[-1] < PASS_AT and not getattr(score_fn, "parts", None):', '                    if False:', 'a route that answered badly is shown with no reason'),
     ('u141-j5-vision-first', 'contentintel/ai/ranking.py', '            if route["provider"] != "claude" and hasattr(router, "capable") and not router.capable(lane, route):', '            if False:', 'a text-only model is measured for a picture job'),
@@ -2819,4 +2819,52 @@ U142C = [
     ('u142c-valentine', 'contentintel/validators.py', "|valentine(?:['\\u2019]?s)?(?:[- ]?day)?|", '|', "a Valentine's Day ask gets no gift ideas"),
     ('u142c-birthday-gift', 'contentintel/validators.py', '|christmas|x-?mas|', '|christmas|x-?mas|birthday|anniversary|', 'a birthday or anniversary ask is read as a gift'),
     ('u142c-reviewer-gift-note', 'contentintel/validators.py', '        if self_purchase(ask):\n            lines.append(SELF_PURCHASE_NOTE)', '        if not any(w in ask.lower() for w in ("gift", "present")):\n            lines.append(SELF_PURCHASE_NOTE)', 'the reviewer reads an occasion ask differently from the writer'),
+]
+
+
+U143A = [
+    # Answers K (31 Dec 2026): each break below must be caught by tests/test_answers_k.py
+    ('u143-k1-other-accounts', 'contentintel/debug_scrub.py', '        for name in shown_accounts(out):', '        for name in []:', "a suggested account's user name and full name stay in the saved page"),
+    ('u143-k1-only-suggested', 'contentintel/debug_scrub.py', """        if not (after.startswith('"user_card"') or _SUGGESTION_MARK.search(after) or _label_just_before(before)):""", '        if False:', 'the creator of the post the page was reading is redacted too, so the page no longer says what it read'),
+    ('u143-k1-viewer', 'contentintel/debug_scrub.py', 'r\'"xdt_viewer"\\s*:', 'r\'"xdt_viewer_off"\\s*:', "Instagram's signed-in page keeps its viewer's user name"),
+    ('u143-k6-revision-told', 'contentintel/brief.py', '"violations": won["violations"] + occasion_findings(won["brief"], ask)', '"violations": won["violations"]', "the automatic revision is not told which hooks miss the occasion"),
+    ('u143-k3-resting-kept', 'contentintel/ai/provider_health.py', ' or rec.get("class") == "rate_limited"', '', 'a model found earlier is dropped while it only rests on a 429'),
+    ('u143-k4-concurrency', 'contentintel/ai/provider_health.py', '    if CONCURRENCY_LIMIT.search(low):', '    if False:', 'too many requests at once is read as out of credit and the model is dropped'),
+    ('u143-k5-one-client', 'contentintel/brief.py', '        if model not in made:', '        if True:', 'each brief step gets a new pool client that starts its own gateway'),
+    ('u143-k5-warm-first', 'contentintel/brief.py', '            _warm()  ', '            pass  ', "the pool's time starts before its gateway is up, so Claude answers alone"),
+    ('u143-k6-finding', 'contentintel/brief.py', '        if texts and not any(names_occasion(t, occ) for t in texts):', '        if False:', "a hook that never names the ask's occasion is not flagged"),
+    ('u143-k6-prompt', 'contentintel/brief.py', '(occasion_note(ask) + "\\n" if ask_occasion(ask) else "")', '("")', 'the writer is not told to name the occasion in every hook'),
+    ('u143-k6-repair-keeps', 'contentintel/brief.py', '        elif occ and names_occasion(old, occ) and not names_occasion(new, occ):', '        elif False:', "a hook rewrite that drops the ask's occasion is used"),
+    ('u143-k7-cap', 'contentintel/inspiration.py', '    pend, _waiting = pend[:_resume_cap], pend[_resume_cap:]', '    _waiting = []', 'the whole pending backlog is resumed in one run'),
+    ('u143-k7-carry', 'contentintel/inspiration.py', '    carry_over = [(q["ref"], q["mech"]) for q in _waiting]', '    carry_over = []', 'the pending references over the cap are lost'),
+    ('u143-k9-new-count', 'contentintel/sync.py', "{sum(1 for ev in (getattr(result, 'events', None) or []) if ev.get('type') == 'new')} new to the catalogue", '0 new to the catalogue', 'the catalogue line hides the new products'),
+    ('u143-k10-gate', 'contentintel/sync.py', '    elif latest and (latest.get("gate") or {}).get("status") == "warn" and (latest.get("gate") or {}) != snapshot["gate"]:', '    elif False:', "latest.json keeps an old gate warning after a clean sync"),
+    ('u143-claim-store-fact', 'contentintel/brief.py', ' and products is not None and catalogue_supports(sentence, products, brand_words)[0]:', ' and False:', 'an unverified line the store shows is held out of the brief'),
+    ('u143-claim-flags', 'contentintel/brief.py', '            if not kinds or sentence in seen:', '            if True:', 'rating, price and social-proof lines are not listed for review'),
+    ('u143-wire-host', 'contentintel/session_live.py', '    return host_matches(text, *S.PLATFORMS[platform]["hosts"])', '    return any(text.split("@")[-1].split("/")[2 if "://" in text.split("@")[-1] else 0].lower().endswith(h) for h in S.PLATFORMS[platform]["hosts"])', 'an address with a user name in it gets the stored session'),
+    ('u143-wire-medical', 'contentintel/foundation.py', '    kept = [ln for ln in lines if not is_medical_disclosure(ln)]', '    kept = list(lines)', "a customer's medical disclosure reaches the AI prompts"),
+    ('u143-wire-scout', 'contentintel/scout.py', 'FD.without_medical_disclosures((Path(brands_dir) / slug / "story_bank_material.md").read_text(encoding="utf-8"))[0]', '(Path(brands_dir) / slug / "story_bank_material.md").read_text(encoding="utf-8")', "the scout's prompt gets a medical disclosure"),
+    ('u143-wire-smoke', 'contentintel/ai/commands.py', '        results, report = smoke_mod.run_smoke(', '        results, report = (lambda *a: ([("x", False, "broken")], {}))(', 'the ai smoke command no longer runs the smoke checks'),
+    ('u143-k14-cap', 'contentintel/quality.py', '        take(pick(with_room(cands)))\n    return chosen, toks', '        take(pick(cands))\n    return chosen, toks', 'K14: one lane takes the whole surfaced set again (DudeRobe creator posts 19 of 30)'),
+    ('u143-k14-count', 'contentintel/quality.py', '        lanes[lane(c)] = lanes.get(lane(c), 0) + 1\n', '', 'K14: taken items are not counted per lane, so no lane ever reaches its share'),
+    ('u143-k14-fill', 'contentintel/quality.py', '        return room or cands\n', '        return room\n', 'K14: with only one lane left the surfaced set is no longer filled'),
+]
+
+
+U144A = [
+    # Answers K review (31 Dec 2026): each break below must be caught by tests/test_answers_k_review.py
+    ('u144-r1-count-by-date', 'contentintel/sync.py', "{sum(1 for ev in (getattr(result, 'events', None) or []) if ev.get('type') == 'new')} new to the catalogue this sync", "{sum(1 for e in registry.values() if str(e.get('first_seen') or '') == str(now))} new to the catalogue this sync", 'the catalogue line counts new products by comparing a date with the clock reading the command passes later: it says 0 new beside 4 new'),
+    ('u144-r2-label-before-off', 'contentintel/debug_scrub.py', ' or _label_just_before(before)):', ' or False):', 'a suggested account whose label is written before it (the last of a list) stays in the saved page'),
+    # ANSWERS K CHECK (31 Dec 2026): the label check now skips strings, so its lines moved in
+    ('u144-r2-label-before-any-brace', 'contentintel/debug_scrub.py', '            if depth < 0:\n                return False\n    return True', '            if depth < -99:\n                return False\n    return True', "the previous card's label marks the post's creator as a suggestion, so the page no longer says what it read"),
+    ('u144-r2-object-first-brace', 'contentintel/debug_scrub.py', '            if depth == 0:\n                return i + 1\n', '            if depth <= 1:\n                return i + 1\n', "an account object with an inner object before its names is cut at the inner object and its names are not read"),
+    ('u144-r3-whole-word-off', 'contentintel/brief.py', "(?:['\\u2019]?s)?(?![A-Za-z])\", re.I) for name, rx in _OCCASIONS.items()}", "(?:['\\u2019]?s)?\", re.I) for name, rx in _OCCASIONS.items()}", 'an ask for the "Eastern region" is read as Easter and every hook is told to name it'),
+]
+
+
+U145A = [
+    # Answers K check (31 Dec 2026): the escaped-quote fix in the developer's reviewed debug cleaner; each break must be caught by tests/test_answers_k_check.py
+    ('u145-c1-escaped-quote-closes', 'contentintel/debug_scrub.py', '            if esc:\n                esc = False\n            elif ch == "\\\\":\n                esc = True\n            elif ch == \'"\':\n                in_str = False\n            continue\n        if ch == \'"\':\n            in_str = True\n        elif ch == "{":\n            depth += 1\n        elif ch == "}":\n            depth -= 1\n            if depth == 0:', '            esc = (not esc) and ch == "\\\\"\n            if ch == \'"\' and not esc:\n                in_str = False\n            continue\n        if ch == \'"\':\n            in_str = True\n        elif ch == "{":\n            depth += 1\n        elif ch == "}":\n            depth -= 1\n            if depth == 0:', 'an escaped quote in a bio ends the string, so the account object is cut short or runs into the next one'),
+    ('u145-c2-label-counts-string-braces', 'contentintel/debug_scrub.py', '    for ch in before[marks[-1].end():]:                                                          # ANSWERS K CHECK (31 Dec 2026): braces inside a string value (a bio, a caption) are not counted\n        if in_str:', '    for ch in before[marks[-1].end():]:                                                          # ANSWERS K CHECK (31 Dec 2026): braces inside a string value (a bio, a caption) are not counted\n        if False:', 'a brace inside a string between the label and its account hides the label, so that account stays in the saved page'),
+    ('u145-c3-linked-page-kept', 'contentintel/debug_scrub.py', '    re.compile(r\'"linked_fb_page"\\s*:\\s*\\{[^{}]{0,400}?"name"\\s*:\\s*"(?P<n>[^"\\\\]{2,80})"\'),          # ANSWERS K CHECK (31 Dec 2026): the Facebook page linked to an account (the signed-in viewer\'s own, on the real pages of Sessions #62 and Acceptance #71) was kept\n', '', 'the name of the Facebook page linked to the signed-in account stays in the saved page'),
 ]

@@ -14,9 +14,9 @@ U51 = [
     ("u48-sess-warn-window", SE, "if left is not None and left <= WARN_DAYS:", "if left is not None and left < 0:", "a session about to expire still looks healthy"),
     ("u48-sess-status-expired-healthy", SE, 'if exc.code == K.NEED_LOGIN:\n            return {**base, "state": "degraded"', 'if exc.code == K.NEED_LOGIN:\n            return {**base, "state": "healthy"', "an expired session shows as healthy"),
     ("u48-sess-status-unset-down", SE, 'return {**base, "state": "unknown", "reason": "not set up"}', 'return {**base, "state": "down", "reason": "not set up"}', "a session that was never set up shows as down"),
-    ("u48-sess-repr-shows-values", SE, 'return f"<Session {self.platform}: {len(self._cookies())} cookies, expires {self.expires_on() or \'unknown\'}>"', 'return f"<Session {self.platform}: {self.cookie_header()}>"', "printing a session shows its cookies"),
+    ("u48-sess-repr-shows-values", SE, 'return f"<Session {self.platform}: {len(self._cookies())} cookies, expires {self.expires_on() or \'unknown\'}>"', 'return f"<Session {self.platform}: {self.cookie_jar()}>"', "printing a session shows its cookies"),
     ("u48-sess-other-sites-cookies-handed-on", SE, 'return [c for c in self._state["cookies"] if any(str(c["domain"]).lstrip(".").lower().endswith(h) for h in hosts)]', 'return [c for c in self._state["cookies"]]', "another site's cookies are handed to this platform's route"),
-    ("u48-sess-file-readable-by-all", SE, "os.O_TRUNC, 0o600)\n        with os.fdopen(fd, \"w\", encoding=\"utf-8\") as handle:\n            handle.write(body)", "os.O_TRUNC, 0o644)\n        with os.fdopen(fd, \"w\", encoding=\"utf-8\") as handle:\n            handle.write(body)", "a cookie file is readable by every user"),
+    # ANSWERS K FINAL (31 Dec 2026): u48-sess-file-readable-by-all retired: Session.write_private was deleted (owner-approved; videofetch writes the live cookie files)
     ("u48-sess-check-case-sensitive", SE, "low_url = url.lower()", "low_url = url", "/Login is not recognised as a login"),
     ("u48-sess-check-no-host", SE, 'if not any(host == h or host.endswith("." + h) for h in spec["hosts"]):', 'if False:', "a page on another site counts as logged in"),
     ("u48-sess-check-host-suffix", SE, 'if not any(host == h or host.endswith("." + h) for h in spec["hosts"]):', 'if not any(host.endswith(h) for h in spec["hosts"]):', "a look-alike host counts as the platform"),
@@ -24,7 +24,7 @@ U51 = [
     ("u48-sess-check-empty-page", SE, "if len(body) < 200:", "if False:", "an empty page counts as logged in"),
     ("u48-sess-check-logged-out", SE, "    for marker in spec[\"logged_out\"]:\n        if marker in visible:", "    for marker in spec[\"logged_out\"]:\n        if False:", "the logged-out wording is ignored"),
     ("u48-sess-check-doubt-is-ok", SE, 'if not (any(marker in low for marker in spec["logged_in"]) or any(marker in visible for marker in spec.get("logged_in_text", ()))):', 'if False:', "a page with no sign of being logged in counts as logged in"),
-    ("u48-sess-refresh-allowed", SE, "    spec = _spec(platform)\n    raise K.Failure(K.NEED_LOGIN, f\"{spec['label']} cannot be logged in again automatically", "    spec = _spec(platform)\n    return None\n    raise K.Failure(K.NEED_LOGIN, f\"{spec['label']} cannot be logged in again automatically", "a re-login is reported as done"),
+    # ANSWERS K FINAL (31 Dec 2026): u48-sess-refresh-allowed retired: the always-refusing refresh_session stub was deleted (owner-approved)
     ("u48-sess-capture-file-open", SE, "fd = os.open(out, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)", "fd = os.open(out, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644)", "a captured session is readable by every user"),
     ("u48-sess-capture-no-warning", SE, "    if missing:\n        print_fn(f\"WARNING:", "    if False:\n        print_fn(f\"WARNING:", "a capture that was not logged in is not flagged"),
     ("u48-sess-trim-keeps-big", SE, "key=lambda o: len(json.dumps(o)), reverse=True)", "key=lambda o: len(json.dumps(o)))", "the smallest saved page data is dropped before the largest"),
