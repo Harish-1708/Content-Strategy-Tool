@@ -54,10 +54,6 @@ class SyncResult:
     archive: dict = field(default_factory=dict)     # FOLLOW-UP 58: archived / restored / refreshed product ids this sync
     auto_archived: list = field(default_factory=list)   # ANSWERS I8: products archived automatically this sync because the store no longer shows them (owner rule, 29 Dec 2026)
 
-    @property
-    def generation_allowed(self):
-        return self.state in ("ok", "warn")
-
 
 def _readiness_summary(records):
     counts = collections.Counter(r["readiness"]["state"] for r in records.values())
@@ -186,6 +182,9 @@ def run_sync(brand, store, *, raw_products=None, fetch_meta=None, fetcher=None,
     if content_changed or stock_changed:
         store.promote_latest(brand.slug, snapshot)
         wrote.append("latest")
+    elif latest and (latest.get("gate") or {}).get("status") == "warn" and (latest.get("gate") or {}) != snapshot["gate"]:
+        store.promote_latest(brand.slug, {**latest, "gate": snapshot["gate"], "gate_checked_at": now})          # ANSWERS K10 (DeFi, 30 Dec: latest.json still said "Product count fell from 17 to 15" two clean syncs later): a stored WARNING is replaced by today's gate; the products stay as they were
+        wrote.append("latest (gate refreshed)")
     if gate.accepted_drop:                                  # the store really has fewer products: the baseline follows it, on the record, with nobody having to confirm anything
         store.save_baseline(brand.slug, {"count": len(records), "confirmed_by": "automatic (the fetch was complete and the store's own data agrees)", "confirmed_at": now,
                                          "snapshot": path or (latest or {}).get("snapshot", ""), "previous_count": baseline["count"] if baseline else None})
@@ -430,7 +429,8 @@ def record_catalogue_status(store, slug, result, probes, now):
         store.save_registry(slug, registry)
     tally = collections.Counter(catalogue_status_of(e, records.get(pid)) or "unset" for pid, e in registry.items())
     out = [f"catalogue status: {slug}: " + ", ".join(f"{tally.get(k, 0)} {k}" for k in (STATUS_AVAILABLE, STATUS_OOS, STATUS_DORMANT, STATUS_MISSING))
-           + f"; {len(changed)} changed this sync; nothing is ever deleted (a product that returns is restored automatically)"]
+           + f"; {len(changed)} changed this sync (archive status: dormant, missing or restored); {sum(1 for ev in (getattr(result, 'events', None) or []) if ev.get('type') == 'new')} new to the catalogue this sync"
+           + "; stock changes are listed under the changes below; nothing is ever deleted (a product that returns is restored automatically)"]          # ANSWERS K9 (Catalogue sync #201 printed "0 changed this sync" right above "4 new"): the count says what it counts; ANSWERS K REVIEW: the new products are the ones the report lists as "new" (this sync's events), because the run's own time and the time passed here are two different clock readings
     told = sorted(changed.items())
     for pid, (old, new, why) in told[:40]:
         out.append(f"  status: {registry[pid].get('title', pid)} (id {pid}): {old or 'unset'} -> {new}: {why}")

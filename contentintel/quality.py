@@ -104,7 +104,7 @@ def _gini_free_diversity(chosen, toks):
 
 
 def select(pool, cfg, today, lam=None):
-    """The greedy MMR pick with the creator, exploration and wildcard rules. Returns the surfaced items in rank order."""
+    """The greedy MMR pick with the creator, lane share, exploration and wildcard rules. Returns the surfaced items in rank order."""
     lam = cfg["diversity_lambda"] if lam is None else lam
     toks = {id(i): _tokens(i) for i in pool}
     strong = {id(i): strength(i, cfg, today) for i in pool}
@@ -112,6 +112,15 @@ def select(pool, cfg, today, lam=None):
     want_explore, want_wild = int(round(n * cfg["explore_share"])), int(round(n * cfg["wildcard_share"]))
     chosen, left = [], list(pool)
     creators = {}
+    lanes, lane_cap = {}, max(1, int(n * cfg["max_lane_share"]))                       # ANSWERS K14 (31 Dec 2026, DudeRobe: creator posts were 19 of 30 = 63% against the 60% limit): a lane stops taking items once it holds its share
+
+    def lane(c):
+        return str(c.get("lane") or lane_of(c))
+
+    def with_room(cands):
+        """Candidates whose lane is under its share; when every candidate's lane is full (only one lane has anything left), all of them, so the set is still filled. Ranking only: nothing is removed from the bank."""
+        room = [c for c in cands if lanes.get(lane(c), 0) < lane_cap]
+        return room or cands
 
     def pick(candidates):
         best, best_val = None, None
@@ -132,6 +141,7 @@ def select(pool, cfg, today, lam=None):
         handle = str(c.get("handle") or "").lower()
         if handle:
             creators[handle] = creators.get(handle, 0) + 1
+        lanes[lane(c)] = lanes.get(lane(c), 0) + 1
 
     for flag, quota in (("wildcard", want_wild), ("explore", want_explore)):          # reserved shares first: a bounded exploration, never zero while such items exist
         pool_flag = [c for c in left if c.get(flag) and (_num(c.get("score")) or 0) >= 0 and (flag != "wildcard" or (resonance_of(c) or 0) >= cfg["wildcard_min_resonance"])]
@@ -139,12 +149,12 @@ def select(pool, cfg, today, lam=None):
             cands = [c for c in pool_flag if c in left and allowed(c)]
             if not cands:
                 break
-            take(pick(cands))
+            take(pick(with_room(cands)))
     while len(chosen) < n:
         cands = [c for c in left if allowed(c)]
         if not cands:
             break
-        take(pick(cands))
+        take(pick(with_room(cands)))
     return chosen, toks
 
 

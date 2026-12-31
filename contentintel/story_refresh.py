@@ -182,10 +182,6 @@ def compare_many(reg, facts, *, name="", claude=None, report=None, max_calls=Non
     return results
 
 
-def compare(reg, fact, category, *, name="", claude=None, report=None):
-    return compare_many(reg, [(fact, category)], name=name, claude=claude, report=report)[0]
-
-
 def _retry_path(reg):
     path = getattr(reg, "path", None)                                                             # a registry without a file (a test double) keeps no retry list
     return Path(path).parent / "refresh_retry.json" if path else None

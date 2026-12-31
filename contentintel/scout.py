@@ -62,7 +62,8 @@ def brand_evidence(slug, data_dir, brands_dir, now, inspiration_input, angles=No
     if claims:
         parts.append("Catalogue and approved claims: " + claims[:700])
     try:
-        parts.append("Story bank: " + " ".join((Path(brands_dir) / slug / "story_bank_material.md").read_text(encoding="utf-8").split())[:700])
+        from . import foundation as FD                                                          # ANSWERS K (wiring): a medical disclosure in the story bank never reaches the scout's prompt
+        parts.append("Story bank: " + " ".join(FD.without_medical_disclosures((Path(brands_dir) / slug / "story_bank_material.md").read_text(encoding="utf-8"))[0].split())[:700])
     except OSError:
         pass
     intel = _read(Path(data_dir) / slug / "extras" / "creative_intel.json")

@@ -124,11 +124,6 @@ def reset_run():
     _GWr.reset_run()                                                                          # FOLLOW-UP 73 item 9: a production run starts with no gateway decisions of an earlier call in the same process (reset_run existed but nothing in production called it)
 
 
-def reset_provenance():
-    """Forget the in-memory item -> actor map (tests, and a caller that really wants a blank map). reset_run() deliberately does not."""
-    PROV.clear()
-
-
 def note_route(name):
     """FOLLOW-UP 71 item 6: a route that was REALLY tried before Apify (cache, free, cookie, alternate, browser) is noted by the code that tried it; the Apify read that follows carries the list, and the route table prints it with the final route. Nothing is noted that was not tried."""
     if name and name not in _CTX["tried"]:

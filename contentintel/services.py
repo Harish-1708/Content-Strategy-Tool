@@ -206,21 +206,6 @@ def register_purpose(name, *, ai_route=False):
     _refresh_controls()
 
 
-def unregister_purpose(name):
-    OC.unregister_purpose(name)
-    _refresh_controls()
-
-
-def unregister_service(name):
-    """Remove a service added with register_service (for tests and for a repository that is taken out). The built-in services cannot be removed."""
-    if name in ("scrapling", "agent_reach", "search", "ai_gateway", "page_readers"):
-        raise ValueError(f"{name} is a built-in service")
-    OC.SERVICE_REGISTRY.pop(name, None)
-    CONTROLS[:] = _build()
-    BY_KEY.clear()
-    BY_KEY.update({c["key"]: c for c in CONTROLS})
-
-
 # ---- resolving what a request should use ---------------------------------------------------------------------------------------------------------
 
 def _matches(match, host, purpose):

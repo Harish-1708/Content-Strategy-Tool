@@ -88,12 +88,6 @@ def clean_detail(reviews):
     return unique, counts
 
 
-def clean(reviews):
-    """(reviews fit to quote, dropped, repaired): the old three-number form, kept for callers; dropped = headers + duplicates, repaired = label blocks + whitespace-only changes."""
-    unique, c = clean_detail(reviews)
-    return unique, c["headers"] + c["duplicates"], c["labels"] + c["whitespace"]
-
-
 # F24 2.5: the stored counters of three brands were filled before the label blocks and the spacing-only changes were counted apart, so each printed the SUM as "label blocks removed". The true split was read from the stored
 # reviews (labels / spacing only). Correcting the stored file is a rewrite only the owner orders: `reviews --action correct-counters` only SHOWS the change; `--confirm-rewrite` makes it.
 # AUDIT-FIX L12: the per-brand values live in each brand's own folder now (brands/<brand>/reviews.yaml, `counter_correction:`), with the very same numbers; they are read at run time, so no brand is named in this code.
@@ -502,12 +496,6 @@ def reader_gaps(html, apps, readers):
     if "Judge.me" in apps and "Judge.me" not in have:
         gaps.append("Judge.me is named but the shop or product number is not in the page's HTML")
     return gaps
-
-
-def reader_for(html, handle, url, per_page=10):
-    """(the first reader that fits, apps) - see readers_for."""
-    readers, apps = readers_for(html, handle, url, per_page)
-    return (readers[0] if readers else None), apps
 
 
 def readers_for(html, handle, url, per_page=10):

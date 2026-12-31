@@ -10,10 +10,8 @@ re-written here; see THIRD_PARTY_NOTICES.md.
 """
 import ipaddress
 import json
-import os
 import re
 import socket
-import tempfile
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -256,13 +254,6 @@ def wrap_untrusted(text, label="collected text"):
 
 
 # ---- files and folders -------------------------------------------------------------------------------------------------------------------------
-
-def private_temp_dir(prefix="contentintel-"):
-    """A new temporary folder only this user can open."""
-    path = Path(tempfile.mkdtemp(prefix=prefix))
-    os.chmod(path, 0o700)
-    return path
-
 
 def load_json_file(path, max_bytes=5_000_000):
     """A saved JSON file, read safely: not a link, not huge, and plain JSON text.

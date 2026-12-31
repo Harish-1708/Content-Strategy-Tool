@@ -19,6 +19,7 @@ from . import contract as K
 from . import session_chain as SC
 from .apify import reddit_held
 from . import sessions as S
+from .safety import host_matches
 
 PROVED_DAYS = 14                      # a passed check counts as live proof for this long
 ACCEPTED, REJECTED, EXPIRED = "ACCEPTED", "REJECTED", "EXPIRED"
@@ -136,8 +137,12 @@ def switched_on(settings, platform):
 
 
 def _host_ok(platform, url):
-    host = re.sub(r"^https?://", "", str(url).lower()).split("/")[0].split("?")[0].split("@")[-1].split(":")[0]
-    return any(host == h or host.endswith("." + h) for h in S.PLATFORMS[platform]["hosts"])
+    """ANSWERS K (wiring, safety.host_matches): the address must be http(s), carry no user name or password (`https://evil.test\\@www.instagram.com/x` goes to evil.test in a browser) and have the
+    platform's host. An address typed without https:// is still accepted, as before."""
+    text = str(url or "").strip()
+    if "://" not in text:
+        text = "https://" + text
+    return host_matches(text, *S.PLATFORMS[platform]["hosts"])
 
 
 # ---- one platform ---------------------------------------------------------------------------------------------------------------------------------

@@ -238,22 +238,6 @@ class Session:
 
     # ---- the uses -------------------------------------------------------------------------------------------------------------------------------
 
-    def playwright_cookies(self):
-        """The cookies in the shape Playwright and Scrapling's browser take."""
-        return [dict(c) for c in self._cookies()]
-
-    def cookie_header(self):
-        """name=value pairs for a Cookie header (for a single request)."""
-        return "; ".join(f"{c['name']}={c['value']}" for c in self._cookies())
-
-    def netscape_text(self):
-        """The cookies as a Netscape cookies.txt, which yt-dlp and instaloader read."""
-        lines = ["# Netscape HTTP Cookie File"]
-        for c in self._cookies():
-            expiry = int(c["expires"]) if isinstance(c.get("expires"), (int, float)) and c["expires"] > 0 else 0
-            lines.append("\t".join([c["domain"], "TRUE" if str(c["domain"]).startswith(".") else "FALSE", c.get("path") or "/", "TRUE" if c.get("secure") else "FALSE", str(expiry), c["name"], c["value"]]))
-        return "\n".join(lines) + "\n"
-
     def cookie_jar(self):
         """{name: value} for this platform's own cookies: the shape the Scrapling worker reads (it scopes them to each page's address itself)."""
         return {c["name"]: c["value"] for c in self._cookies()}
@@ -265,17 +249,6 @@ class Session:
     def worker_env(self):
         """(environment variable name, JSON text) for the Scrapling worker's `cookies_env`: the worker is handed only this one named secret, as an object of name and value."""
         return f"SESSION_COOKIES_{self.platform.upper()}", json.dumps(self.cookie_jar(), separators=(",", ":"))
-
-    def write_private(self, directory, kind="netscape"):
-        """Write the cookies to a file only the owner of the process can read (the runner's temporary folder, never the repository) and return its path."""
-        directory = Path(directory)
-        directory.mkdir(parents=True, exist_ok=True)
-        path = directory / (f"{self.platform}_cookies.txt" if kind == "netscape" else f"{self.platform}_cookies.json")
-        body = self.netscape_text() if kind == "netscape" else json.dumps(self.playwright_cookies(), separators=(",", ":"))
-        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-        with os.fdopen(fd, "w", encoding="utf-8") as handle:
-            handle.write(body)
-        return path
 
 
 LOGIN_SESSION_FIRST = {"instagram": "INSTAGRAM_LOGIN_SESSION"}                     # F23 2.7: the secrets the collectors try BEFORE the stored capture; the Sessions check now tries them in the same order
@@ -413,13 +386,6 @@ def check_logged_in(platform, final_url, html, http_status=200, text=None):
     if not (any(marker in low for marker in spec["logged_in"]) or any(marker in visible for marker in spec.get("logged_in_text", ()))):
         return False, "no sign of being logged in was found on the page (any doubt counts as not logged in)"
     return True, "logged in"
-
-
-def refresh_session(platform):
-    """An automatic re-login is not built for any platform: each platform's login flow (a captcha, a slider, a device check, a code by SMS or app) has to be proved live first, and a failed
-    re-login must never be retried. So the answer is always the true reason and 'capture again'."""
-    spec = _spec(platform)
-    raise K.Failure(K.NEED_LOGIN, f"{spec['label']} cannot be logged in again automatically (that has not been proved to work from a runner): capture a new session by hand and update {spec['secret']}")
 
 
 # ---- capture (by hand, on the owner's own machine) ------------------------------------------------------------------------------------------------
