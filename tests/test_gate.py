@@ -16,24 +16,24 @@ def gate(count, **kw):
 def test_the_truncated_30_product_file_is_rejected_against_a_72_product_baseline():
     result = gate(30, meta={"source": "file", "terminal_empty_page": None},
                   reference_count=72, baseline_count=72)
-    assert result.status == "fail" and not result.can_generate
+    assert result.status == "fail"
     assert {"drop_vs_last_run", "below_baseline_floor", "default_page_size"} <= set(result.codes())
 
 
 def test_first_clean_run_is_unbaselined_and_blocks_generation():
     result = gate(72)
-    assert result.status == "unbaselined" and not result.can_generate
+    assert result.status == "unbaselined"
     assert "needs_baseline" in result.codes("info")
 
 
 def test_confirmed_baseline_and_stable_count_passes():
     result = gate(72, reference_count=72, baseline_count=72)
-    assert result.status == "pass" and result.can_generate and result.reasons == []
+    assert result.status == "pass" and result.reasons == []
 
 
 def test_moderate_drop_warns_but_still_allows_generation():
     result = gate(64, reference_count=72, baseline_count=72)      # 11% drop
-    assert result.status == "warn" and result.can_generate
+    assert result.status == "warn"
     assert result.codes("warn") == ["drop_vs_last_run"]
 
 

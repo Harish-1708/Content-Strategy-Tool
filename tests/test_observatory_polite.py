@@ -121,7 +121,7 @@ def test_a_429_doubles_the_pause_honours_retry_after_stops_the_site_and_rests_it
     web = Web({SHOP + "/a": reply(429, "slow down", {"Retry-After": "45"}), SHOP + "/b": reply(200, "ok")}, robots=OPEN)
     ledger = PauseLedger(tmp_path)
     failure, c = fails(web, SHOP + "/a", K.RATE_LIMITED, ledger=ledger)
-    assert failure.retry_after == 45 and c.delay_for("shop.example") == 45          # max(2 x 5, 45)
+    assert failure.retry_after == 45 and c._site("shop.example").delay == 45          # max(2 x 5, 45)
     assert ledger.paused("shop.example", NOW)[2] == K.RATE_LIMITED
     before = len(web.log)
     fails(c, SHOP + "/b", K.RATE_LIMITED)                                           # resting: nothing is sent
@@ -135,7 +135,7 @@ def test_the_pause_never_exceeds_the_cap_and_doubles_on_each_block():
     for n in range(5):
         with pytest.raises(K.Failure):
             c.get(SHOP + f"/{n}")
-        delays.append(c.delay_for("shop.example"))
+        delays.append(c._site("shop.example").delay)
     assert delays == [10, 20, 30, 30, 30]
 
 
@@ -144,10 +144,10 @@ def test_the_pause_halves_again_after_five_good_answers():
     c = client(web, settings(politeness__max_delay_seconds=40))
     with pytest.raises(K.Failure):
         c.get(SHOP + "/bad")
-    assert c.delay_for("shop.example") == 10
+    assert c._site("shop.example").delay == 10
     for n in range(5):
         c.get(SHOP + f"/ok{n}", use_cache=False)
-    assert c.delay_for("shop.example") == 5
+    assert c._site("shop.example").delay == 5
 
 
 def test_a_learned_delay_is_remembered_and_the_next_run_starts_at_half_of_it(tmp_path):
@@ -156,9 +156,9 @@ def test_a_learned_delay_is_remembered_and_the_next_run_starts_at_half_of_it(tmp
     fails(web, SHOP + "/a", K.RATE_LIMITED, ledger=ledger)
     ledger.save(NOW)
     again = client(Web(robots=OPEN), ledger=PauseLedger(tmp_path))
-    assert again.delay_for("shop.example") == 5                                    # half of the remembered 10, but never below the minimum
+    assert again._site("shop.example").delay == 5                                    # half of the remembered 10, but never below the minimum
     ledger.data["shop.example"]["delay"] = 40
-    assert client(Web(robots=OPEN), ledger=ledger).delay_for("shop.example") == 20
+    assert client(Web(robots=OPEN), ledger=ledger)._site("shop.example").delay == 20
 
 
 def test_a_rest_survives_to_a_new_run_and_ends_on_time(tmp_path):
@@ -213,7 +213,7 @@ def test_login_wall_detection_needs_a_login_title_and_almost_no_content():
 def test_not_found_is_not_found_and_does_not_slow_the_site_down():
     web = Web({SHOP + "/gone": reply(404, "x")}, robots=OPEN)
     failure, c = fails(web, SHOP + "/gone", K.NOT_FOUND)
-    assert c.delay_for("shop.example") == 5
+    assert c._site("shop.example").delay == 5
 
 
 # ---- server errors, silence, retries ---------------------------------------------------------------------------------------------------------

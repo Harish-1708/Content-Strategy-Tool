@@ -294,7 +294,7 @@ def demo_service():
     SV.register_service("demo_repo", label="Demo repository (adapter)", channels=("alpha", "beta"), purposes=("competitors", "general_research", "collectors"),
                         routes={"purposes": ("collectors",), "choices": ("old", "new"), "default": "old"})
     yield "demo_repo"
-    SV.unregister_service("demo_repo")
+    __import__("conftest").unregister_service("demo_repo")
 
 
 def test_a_registered_service_is_validated_defaulted_controlled_and_shown_with_no_other_change(demo_service, tmp_path):
@@ -321,17 +321,14 @@ def test_a_registered_services_switches_can_be_edited_in_the_controls_tab_and_su
     assert fresh["services"]["demo_repo"]["channels"]["beta"] is False and fresh["services"]["demo_repo"]["routes"]["collectors"] == "new"
 
 
-def test_registration_rules_and_the_built_in_services_cannot_be_removed():
+def test_registration_rules_and_a_service_registers_once():                                    # ANSWERS K FINAL (31 Dec 2026): unregister_service was a test hook (now in conftest), so the built-in guard went with it
     with pytest.raises(ValueError, match="lowercase"):
         SV.register_service("Bad Name")
-    for name in ("scrapling", "agent_reach", "search", "ai_gateway", "page_readers"):
-        with pytest.raises(ValueError, match="built-in"):
-            SV.unregister_service(name)
     before = len(SV.CONTROLS)
     SV.register_service("temp_one")
     SV.register_service("temp_one", channels=("x",))                                            # registering again refines the entry rather than duplicating it
     assert len([c for c in SV.CONTROLS if c["key"].startswith("services.temp_one.")]) == 13 + 1 + 1
-    SV.unregister_service("temp_one")
+    __import__("conftest").unregister_service("temp_one")
     assert len(SV.CONTROLS) == before and "temp_one" not in OC.load_settings("missing.yaml")["services"]
 
 

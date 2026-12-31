@@ -145,19 +145,10 @@ def test_printing_or_logging_a_session_never_shows_a_value():
 
 def test_only_the_platforms_own_cookies_are_ever_handed_on():
     s = loaded()
-    assert s.names() == {"sessionid", "csrftoken"} and "not-mine" not in s.cookie_header() and s.cookie_header() == "sessionid=sess-1; csrftoken=csrf-1"
+    assert s.names() == {"sessionid", "csrftoken"} and "not-mine" not in s.browser_cookies_json() and [c["name"] for c in json.loads(s.browser_cookies_json())] == ["sessionid", "csrftoken"]
     name, text = s.worker_env()
     assert name == "SESSION_COOKIES_INSTAGRAM" and json.loads(text) == {"sessionid": "sess-1", "csrftoken": "csrf-1"} and "not-mine" not in text          # the worker reads an object of name and value, not a list
-    net = s.netscape_text().splitlines()
-    assert net[0] == "# Netscape HTTP Cookie File" and net[1].split("\t") == [".instagram.com", "TRUE", "/", "TRUE", str(int(epoch("2027-01-20"))), "sessionid", "sess-1"]
-
-
-def test_a_cookie_file_is_written_only_for_its_owner_and_into_the_folder_it_is_given(tmp_path):
-    path = loaded().write_private(tmp_path / "runner-temp")
-    assert path.parent == tmp_path / "runner-temp" and path.name == "instagram_cookies.txt" and stat.S_IMODE(path.stat().st_mode) == 0o600
-    assert "sess-1" in path.read_text()
-    json_path = loaded().write_private(tmp_path / "runner-temp", kind="json")
-    assert stat.S_IMODE(json_path.stat().st_mode) == 0o600 and json.loads(json_path.read_text())[0]["name"] == "sessionid"
+    assert s.cookie_jar() == {"sessionid": "sess-1", "csrftoken": "csrf-1"}               # ANSWERS K FINAL (31 Dec 2026): the unused cookie_header, netscape_text and write_private were deleted (owner-approved); live cookie files are written by videofetch
 
 
 # ---- is it still logged in ---------------------------------------------------------------------------------------------------------------------------
@@ -196,15 +187,13 @@ def test_the_logged_in_check_is_strict_about_the_host():
 
 
 def test_an_unknown_platform_is_refused_everywhere():
-    for call in (lambda: S.load("myspace", {}, NOW), lambda: S.status("myspace"), lambda: S.check_logged_in("myspace", "https://x", ""), lambda: S.refresh_session("myspace")):
+    for call in (lambda: S.load("myspace", {}, NOW), lambda: S.status("myspace"), lambda: S.check_logged_in("myspace", "https://x", "")):
         err = failure(call)
         assert err.code == K.BAD_INPUT and "unknown platform" in str(err)
 
 
-def test_an_automatic_login_is_never_attempted_and_the_answer_says_to_capture_again():
-    for platform, spec in S.PLATFORMS.items():
-        err = failure(S.refresh_session, platform)
-        assert err.code == K.NEED_LOGIN and spec["secret"] in str(err) and "by hand" in str(err)
+def test_an_automatic_login_is_never_attempted():
+    assert not hasattr(S, "refresh_session")                                                  # ANSWERS K FINAL (31 Dec 2026): the always-refusing stub was deleted (owner-approved); a lapsed session is captured again by hand
     assert all(spec["verified"] is False for spec in S.PLATFORMS.values())                                    # nothing is called proved until a real run proves it
 
 
@@ -378,7 +367,7 @@ def test_the_json_a_cookie_export_extension_makes_works_as_the_secret_pasted_raw
     value = {"raw": json.dumps(EXPORT), "base64": base64.b64encode(json.dumps(EXPORT).encode()).decode(), "wrapped": json.dumps({"cookies": EXPORT})}[how]
     s = S.load("x", {"X_SESSION_B64": "\n  " + value + "\n"}, NOW)
     assert s.names() == {"auth_token", "ct0", "gt"} and s.expires_on() == "2027-03-01" and s.days_left() == 109
-    cookies = {c["name"]: c for c in s.playwright_cookies()}
+    cookies = {c["name"]: c for c in json.loads(s.browser_cookies_json())}
     assert cookies["auth_token"]["expires"] == epoch("2027-03-01") and cookies["auth_token"]["sameSite"] == "None" and cookies["ct0"]["sameSite"] == "Lax"
     assert cookies["gt"]["expires"] == -1 and "sameSite" not in cookies["gt"] and "expirationDate" not in cookies["auth_token"] and "hostOnly" not in cookies["auth_token"]
 

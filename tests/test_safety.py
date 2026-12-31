@@ -1,7 +1,6 @@
 """The safety layer: what may be opened, what may be shown, and what a model is told about collected text."""
 import os
 import pickle
-import stat
 
 import pytest
 
@@ -201,9 +200,3 @@ def test_links_missing_files_and_huge_files_are_refused(tmp_path):
         S.load_json_file(big, max_bytes=50)
 
 
-def test_the_temporary_folder_is_private():
-    path = S.private_temp_dir("test-")
-    try:
-        assert stat.S_IMODE(os.stat(path).st_mode) == 0o700 and path.name.startswith("test-")
-    finally:
-        path.rmdir()

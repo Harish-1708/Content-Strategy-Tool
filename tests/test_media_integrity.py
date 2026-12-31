@@ -47,7 +47,7 @@ def test_the_real_type_is_read_from_the_first_bytes(head, expected):
 def test_a_good_picture_passes_and_says_how_big_it_is():
     for data, ext in ((jpeg_for("a"), "jpg"), (png_for("a"), "png")):
         c = M.check_media(data)
-        assert c.ok and (c.kind, c.ext, c.width, c.height, c.bytes) == ("image", ext, 640, 960, len(data)) and c.describe() == "image 640x960"
+        assert c.problems == [] and (c.kind, c.ext, c.width, c.height, c.bytes) == ("image", ext, 640, 960, len(data)) and c.describe() == "image 640x960"
 
 
 def test_a_png_called_jpg_is_noticed_and_the_right_name_is_given():
@@ -65,27 +65,27 @@ def test_a_png_called_jpg_is_noticed_and_the_right_name_is_given():
     (lambda: b"", "the file is empty"), (lambda: b"\xff\xd8\xff" + bytes(20), "too small to be real")])
 def test_a_damaged_blank_tiny_or_fake_picture_is_refused_with_a_plain_reason(make, fragment):
     c = M.check_media(make())
-    assert not c.ok and any(fragment in p for p in c.problems), c.problems
+    assert not c.problems == [] and any(fragment in p for p in c.problems), c.problems
 
 
 def test_a_file_that_arrives_short_of_what_was_announced_is_cut_short():
     data = jpeg_for("a")
-    assert M.check_media(data, declared_length=len(data)).ok
+    assert M.check_media(data, declared_length=len(data)).problems == []
     c = M.check_media(data, declared_length=len(data) + 500)
-    assert not c.ok and f"the file is cut short ({len(data)} of {len(data) + 500} bytes arrived)" in c.problems
+    assert not c.problems == [] and f"the file is cut short ({len(data)} of {len(data) + 500} bytes arrived)" in c.problems
 
 
 def test_a_picture_between_the_minimum_and_the_comfortable_size_passes_but_is_marked_low_resolution():
     c = M.check_media(jpeg_for("a", (486, 648)))
-    assert c.ok and c.low_resolution and not M.check_media(jpeg_for("a", (600, 800))).low_resolution
+    assert c.problems == [] and c.low_resolution and not M.check_media(jpeg_for("a", (600, 800))).low_resolution
     assert not M.check_media(tiny_mp4()).low_resolution                    # only pictures are marked
 
 
 def test_without_pillow_a_picture_is_still_checked_by_its_header_and_end_and_says_so(monkeypatch):
     monkeypatch.setattr(M, "Image", None)
     good = M.check_media(jpeg_for("a"))
-    assert good.ok and any("Pillow is not installed" in n for n in good.notes) and good.width == 0
-    assert not M.check_media(cut(jpeg_for("a"), .5)).ok and M.check_media(png_for("a")).ok and not M.check_media(cut(png_for("a"), .6)).ok
+    assert good.problems == [] and any("Pillow is not installed" in n for n in good.notes) and good.width == 0
+    assert not M.check_media(cut(jpeg_for("a"), .5)).problems == [] and M.check_media(png_for("a")).problems == [] and not M.check_media(cut(png_for("a"), .6)).problems == []
 
 
 # ---- videos ---------------------------------------------------------------------------------------------------------------------------------------
@@ -93,14 +93,14 @@ def test_without_pillow_a_picture_is_still_checked_by_its_header_and_end_and_say
 def test_a_whole_video_passes_and_reports_its_length_and_size():
     for data in (tiny_mp4(seconds=27.5), tiny_mp4(seconds=27.5, moov_first=False)):
         c = M.check_media(data)
-        assert c.ok and (c.kind, c.ext, c.width, c.height) == ("video", "mp4", 720, 1280) and abs(c.duration - 27.5) < 0.01
+        assert c.problems == [] and (c.kind, c.ext, c.width, c.height) == ("video", "mp4", 720, 1280) and abs(c.duration - 27.5) < 0.01
         assert c.describe() == "video 28s, 720x1280"
 
 
 @pytest.mark.parametrize("share", [.2, .5, .7, .95])
 def test_a_video_cut_short_is_refused_whichever_part_was_lost(share):
     c = M.check_media(cut(tiny_mp4(padding=40000), share))
-    assert not c.ok and any("cut short" in p for p in c.problems), (share, c.problems)
+    assert not c.problems == [] and any("cut short" in p for p in c.problems), (share, c.problems)
 
 
 def test_a_video_whose_header_never_arrived_is_refused():
@@ -116,7 +116,7 @@ def test_a_video_with_no_picture_data_or_no_picture_track_or_under_a_second_is_r
 
 def test_a_webm_video_is_accepted_with_a_note_that_it_was_not_checked_in_detail():
     c = M.check_media(b"\x1a\x45\xdf\xa3" + bytes(2000))
-    assert c.ok and c.kind == "video" and any("WebM" in n for n in c.notes)
+    assert c.problems == [] and c.kind == "video" and any("WebM" in n for n in c.notes)
 
 
 def test_a_still_is_taken_from_a_video_by_ffmpeg_when_it_is_there():
@@ -166,7 +166,7 @@ def test_a_download_that_arrives_short_is_tried_again_and_the_second_try_is_used
     data = jpeg_for("a")
     short = Media(content=cut(data, .5), length=len(data))
     got, check = IB.fetch_media_checked(sequence(short, Media(content=data, length=len(data))), "https://c.example/a", S)
-    assert got == data and check.ok
+    assert got == data and check.problems == []
 
 
 def test_a_download_that_arrives_short_twice_is_refused_after_exactly_two_tries():

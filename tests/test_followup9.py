@@ -18,6 +18,18 @@ class BrokenReddit(Apify):
         return super().run(actor, payload, max_items=max_items, max_cost_usd=max_cost_usd, **kw)
 
 
+def _first_reader(html, handle, url, per_page):
+    """The first reader that fits, from the live readers_for (ANSWERS K FINAL, 31 Dec 2026: the unused reader_for wrapper was deleted, owner-approved)."""
+    readers, apps = R.readers_for(html, handle, url, per_page)
+    return (readers[0] if readers else None), apps
+
+
+def _relevant(questions, brief):
+    """(kept, dropped) from the live split_open_questions (the unused relevant_open_questions wrapper was deleted, owner-approved)."""
+    kept, by_shape, by_topic = BR.split_open_questions(questions, brief)
+    return kept, by_shape + by_topic
+
+
 def test_a_failing_reddit_actor_gives_its_ceiling_back_asks_once_more_as_a_search_address_and_is_left_alone_after_two_failures():
     a = BrokenReddit()
     lv = lane(a)
@@ -149,7 +161,7 @@ def test_an_okendo_shop_is_read_page_by_page_through_the_address_each_answer_nam
         if "/products/" in url and url.startswith("https://sw.example"):
             return 200, OKENDO_PAGE
         return 200, _json.dumps(pages["2"] if "cursor=abc" in url else pages["1"])
-    reader, apps = R.reader_for(OKENDO_PAGE, "swoveralls-navy", "https://sw.example/products/swoveralls-navy", 10)
+    reader, apps = _first_reader(OKENDO_PAGE, "swoveralls-navy", "https://sw.example/products/swoveralls-navy", 10)
     assert apps == ["Okendo"] and reader["app"] == "Okendo" and reader["first"] == "https://api.okendo.io/v1/stores/11111111-2222-3333-4444-555555555555/products/shopify-9988776655/reviews?limit=25&orderBy=date+desc"
     first = reader["parse"](get(reader["first"])[1])
     assert [r["reviewer"] for r in first] == ["Aarren"] and first[0]["rating"] == 5 and first[0]["date"] == "2026-10-01" and first[0]["source"] == "okendo reviews address"
@@ -164,7 +176,7 @@ YOTPO_PAGE = '<html><script src="//staticw2.yotpo.com/AbCdEfGhIjKlMnOpQrStUvWxYz
 
 
 def test_a_yotpo_shop_is_read_by_page_number():
-    reader, apps = R.reader_for(YOTPO_PAGE, "defi-box", "https://d.example/products/defi-box", 10)
+    reader, apps = _first_reader(YOTPO_PAGE, "defi-box", "https://d.example/products/defi-box", 10)
     assert apps == ["Yotpo"] and reader["app"] == "Yotpo" and reader["first"] == "https://api-cdn.yotpo.com/v1/widget/AbCdEfGhIjKlMnOpQrStUvWxYz0123456789/products/1122334455/reviews.json?per_page=10&page=1"
     assert reader["next"](3, "").endswith("page=3")
     got = reader["parse"](_json.dumps({"response": {"reviews": [{"id": 1, "title": "Yum", "content": "These snacks are delicious and the flavours are real.", "score": 5, "created_at": "2026-11-01T00:00:00.000Z", "user": {"display_name": "Pat"}}]}}))
@@ -211,15 +223,15 @@ def test_open_questions_name_only_concepts_and_kinds_the_brief_has():
     qs = ["Concepts 1, 5 and 6 use 'overalls' in the hook. Does it apply?", "The Black rule is written under the static concepts (3 to 7). Does it also bind the video concepts?", "Is the tone right for concept 2?", "A question about nothing in particular.",
           "Do the video concepts need captions?"]
     static5 = {"kind": "static", "concepts": [{}] * 5}
-    kept, dropped = BR.relevant_open_questions(qs, static5)
+    kept, dropped = _relevant(qs, static5)
     assert kept == ["Is the tone right for concept 2?", "A question about nothing in particular."] and dropped == [qs[0], qs[1], qs[4]]                          # BR-0004's own two questions (a Concept 6 and static concepts 3 to 7 in a 5-concept static brief) and a question about video concepts
     video7 = {"kind": "video", "concepts": [{}] * 7}
-    kept7, dropped7 = BR.relevant_open_questions(qs, video7)
+    kept7, dropped7 = _relevant(qs, video7)
     assert kept7 == [qs[0], qs[2], qs[3], qs[4]] and dropped7 == [qs[1]]                                                                                    # 7 video concepts: Concepts 1, 5 and 6 exist and the video question applies; a question about static concepts does not
-    assert BR.relevant_open_questions([], video7) == ([], [])
+    assert _relevant([], video7) == ([], [])
     bracket = ["Do concepts (3 to 7) need captions?", "Do concepts (2 and 3) need captions?", "Concepts (1-4) share a hook."]
-    assert BR.relevant_open_questions(bracket, video7) == (bracket, [])                                                                                      # all inside 7 concepts
-    assert BR.relevant_open_questions(bracket, {"kind": "video", "concepts": [{}] * 4}) == ([bracket[1], bracket[2]], [bracket[0]])                          # "(3 to 7)" reaches past a 4-concept brief although the question names no kind
+    assert _relevant(bracket, video7) == (bracket, [])                                                                                      # all inside 7 concepts
+    assert _relevant(bracket, {"kind": "video", "concepts": [{}] * 4}) == ([bracket[1], bracket[2]], [bracket[0]])                          # "(3 to 7)" reaches past a 4-concept brief although the question names no kind
 
 
 def test_a_headline_of_a_static_or_carousel_brief_is_not_faulted_for_matching_no_spoken_hook_formula_but_a_video_hook_still_is():

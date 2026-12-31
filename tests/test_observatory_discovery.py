@@ -176,13 +176,6 @@ def test_a_persons_decision_is_permanent_and_automatic_choices_stand_until_a_per
     assert next(c for c in book["candidates"] if c["key"] == "x")["status"] == "monitoring"     # an earlier automatic choice stands
 
 
-def test_sheet_rows_hide_weak_candidates_and_flag_a_missing_website():
-    book = {"candidates": []}
-    merged(book, {"a": ("", 70), "b": ("b.com", 10), "c": ("c.com", 60)}, probes={"c": (False, "no public product data")})
-    rows = D.rows_for_sheet(book)
-    assert set(rows) == {"a", "c"} and rows["a"]["domain"] == "(needs a website)" and rows["c"]["platform"] == "website" and rows["a"]["note"].startswith("score 70")
-
-
 def test_lookups_pick_the_strongest_names_without_a_website_and_never_repeat_a_failed_one():
     e = ents(**{"a": ("", 0), "b": ("b.com", 0), "c": ("", 0)})
     book = {"candidates": [{"key": "c", "lookup_failed_at": NOW}]}

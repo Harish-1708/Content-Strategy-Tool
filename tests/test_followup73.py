@@ -322,7 +322,7 @@ def test_an_apportioned_actor_share_is_printed_but_never_recorded_in_the_yield_l
     from contentintel import two_way as TW, route_ladder as RL
     monkeypatch.delenv("CONTENTINTEL_YIELD_FILE", raising=False)
     RL.reset_run()
-    RL.reset_provenance()
+    __import__("conftest").reset_provenance()
     since = "2026-12-20T00:00:00Z"
     (tmp_path / "_shared").mkdir()
     (tmp_path / "_shared" / "apify_runs.json").write_text(json.dumps([{"at": "2026-12-20T01:00:00Z", "feature": "collect", "actor": "x/y", "reason": "LOGIN_WALL", "allowed": True, "asked": 5, "read": 5, "usd": 0.05, "usd_real": True}]), encoding="utf-8")
@@ -346,7 +346,7 @@ def test_the_yield_ledger_is_written_in_the_data_folder_the_caller_names_and_the
 # ---- item 9: the gateway's per-step account crosses processes, ignores probes and is reset in production --------------------------------------------------------------------------------
 def _decide(feature="collect", live=True):
     from contentintel import apify_gateway as GW
-    GW.reset_live()
+    __import__("conftest").reset_live()
     cfg = dict(GW.load_config(), live_total=False)                       # no key can be read in a test: every decision is on the FALLBACK basis
     return GW.preflight(feature, 10, {}, "2026-12", "2026-12-20", cfg)
 

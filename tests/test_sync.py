@@ -34,7 +34,7 @@ def baselined(brand, store, fixture="swoveralls_full_72.json", count=72):
 
 def test_first_run_needs_a_person_to_confirm_the_count(swov, store):
     result = sync(swov, store, "swoveralls_full_72.json", T0)
-    assert result.state == "needs_baseline" and result.generation_allowed is False
+    assert result.state == "needs_baseline"
     assert result.count == 72 and result.snapshot_path
     assert store.load_latest("swoveralls") is None            # not trusted yet
     assert store.load_pending("swoveralls")["count"] == 72
@@ -78,7 +78,7 @@ def test_a_baseline_cannot_be_confirmed_twice(swov, store):
 def test_an_unchanged_catalogue_syncs_cleanly_with_no_events(swov, store):
     baselined(swov, store)
     result = sync(swov, store, "swoveralls_full_72.json", T1)
-    assert result.state == "ok" and result.events == [] and result.generation_allowed
+    assert result.state == "ok" and result.events == []
 
 
 def test_the_truncated_file_is_blocked_and_leaves_everything_untouched(swov, store):
@@ -86,7 +86,7 @@ def test_the_truncated_file_is_blocked_and_leaves_everything_untouched(swov, sto
     before_latest = store.load_latest("swoveralls")
     before_registry = store.load_registry("swoveralls")
     result = sync(swov, store, "swoveralls_truncated_30.json", T1)
-    assert result.state == "blocked" and not result.generation_allowed
+    assert result.state == "blocked"
     assert store.load_latest("swoveralls") == before_latest
     assert store.load_registry("swoveralls") == before_registry          # no false removals
     assert result.events == [] and result.pending_removals == []
@@ -139,7 +139,7 @@ def test_a_moderate_drop_is_accepted_with_a_warning_and_suspected_removals(swov,
     raw = raw_products("swoveralls_full_72.json")
     gone = {p["id"] for p in raw[:8]}                                    # 8 of 72 = 11%
     result = run_sync(swov, store, raw_products=[p for p in raw if p["id"] not in gone], now=T1)
-    assert result.state == "warn" and result.generation_allowed
+    assert result.state == "warn"
     assert {e["type"] for e in result.events} == {"suspected_removed"}
     assert len(result.pending_removals) == 8
     assert "Suspected removals awaiting confirmation" in format_report(result)

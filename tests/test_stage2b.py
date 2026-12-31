@@ -53,13 +53,13 @@ def test_a_non_numeric_disagreement_is_found_when_the_reviewer_says_so_and_it_is
 def test_without_a_reviewer_no_conflict_is_called_and_a_failing_comparison_is_named(tmp_path):
     r = reg(tmp_path)
     r.add_claim("First-year sales about $65,000", "figure", "unverified", "x", "", C.TOOL, AT)
-    assert SR.compare(r, "Swoveralls sold $230,000 in its first year.", "figure", name=NAME, claude=None) == ("new", [])
+    assert SR.compare_many(r, [("Swoveralls sold $230,000 in its first year.", "figure")], name=NAME, claude=None)[0] == ("new", [])
     report = {"calls": 0, "errors": 0, "notes": []}
 
     class Broken:
         def json_task(self, *a, **k):
             raise TimeoutError("slow")
-    assert SR.compare(r, "Swoveralls sold $230,000 in its first year.", "figure", name=NAME, claude=Broken(), report=report) == ("new", [])
+    assert SR.compare_many(r, [("Swoveralls sold $230,000 in its first year.", "figure")], name=NAME, claude=Broken(), report=report)[0] == ("new", [])
     assert report["errors"] == 1 and "treated as unrelated" in report["notes"][0] and "TimeoutError: slow" in report["notes"][0]
 
 
@@ -455,9 +455,9 @@ def test_a_claim_about_another_thing_is_never_sent_to_the_reviewer_so_no_ai_call
         def json_task(self, system, user, max_tokens=None):
             asked.append(user)
             return pair_answer(user, lambda block: "contradicts")
-    assert SR.compare(r, "Swoveralls offers free returns on every pair.", "other", name=NAME, claude=Judge()) == ("new", []) and asked == []          # nothing is about returns: no call
+    assert SR.compare_many(r, [("Swoveralls offers free returns on every pair.", "other")], name=NAME, claude=Judge())[0] == ("new", []) and asked == []          # nothing is about returns: no call
     r.add_claim("Free returns within 30 days", "other", "unverified", "https://c.example", "", C.TOOL, AT)
-    kind, ids = SR.compare(r, "Swoveralls offers free returns on every pair.", "other", name=NAME, claude=Judge())
+    kind, ids = SR.compare_many(r, [("Swoveralls offers free returns on every pair.", "other")], name=NAME, claude=Judge())[0]
     assert kind == "conflict" and len(ids) == 1 and len(asked) == 1 and "Free returns within 30 days" in asked[0]                                    # only the claim about returns is asked about
 
 

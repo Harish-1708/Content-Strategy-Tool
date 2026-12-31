@@ -13,6 +13,12 @@ from contentintel.store import Store
 
 from fake_browser import FakeClaude
 from media_fixtures import jpeg_for, png_for, tiny_mp4  # noqa: F401
+
+
+def fetch_media(get, url, settings):
+    """(bytes, mime, kind) from the live fetch_media_checked (ANSWERS K FINAL, 31 Dec 2026: the unused 3-value wrapper was deleted, owner-approved)."""
+    data, check = IB.fetch_media_checked(get, url, settings)
+    return data, check.mime, check.kind
 from fake_drive import EMAIL, ROOT, FakeDrive
 from test_collectors import NOW
 from test_sheets import baselined
@@ -238,20 +244,20 @@ def test_web_intake_respects_the_limit():
 # ---- fetching a file ------------------------------------------------------------------------------------------------------------
 
 def test_a_picture_and_a_video_are_downloaded_with_their_kind():
-    data, mime, kind = IB.fetch_media(getter(default=Media()), "https://cdn.example/a.jpg", S)
+    data, mime, kind = fetch_media(getter(default=Media()), "https://cdn.example/a.jpg", S)
     assert (mime, kind) == ("image/jpeg", "image") and data.startswith(b"\xff\xd8")
     video = tiny_mp4()
-    data, mime, kind = IB.fetch_media(getter(default=Media(mime="video/mp4", content=video)), "https://cdn.example/v.mp4", S)
+    data, mime, kind = fetch_media(getter(default=Media(mime="video/mp4", content=video)), "https://cdn.example/v.mp4", S)
     assert (data, mime, kind) == (video, "video/mp4", "video")
 
 
 def test_the_content_type_parameters_and_case_are_ignored():
-    assert IB.fetch_media(getter(default=Media(mime="IMAGE/PNG; charset=binary", content=png_for("a"))), "https://c.example/a", S)[1] == "image/png"
+    assert fetch_media(getter(default=Media(mime="IMAGE/PNG; charset=binary", content=png_for("a"))), "https://c.example/a", S)[1] == "image/png"
 
 
 def test_the_real_type_comes_from_the_bytes_not_from_what_the_server_said():
     """The first real folders had pictures that were PNG files named .jpg because the server said image/jpeg."""
-    data, mime, kind = IB.fetch_media(getter(default=Media(mime="image/jpeg", content=png_for("a"))), "https://c.example/a", S)
+    data, mime, kind = fetch_media(getter(default=Media(mime="image/jpeg", content=png_for("a"))), "https://c.example/a", S)
     assert (mime, kind) == ("image/png", "image") and data == png_for("a")
 
 
@@ -266,21 +272,21 @@ def test_the_real_type_comes_from_the_bytes_not_from_what_the_server_said():
     ("https://c.example/a", getter(boom=ConnectionError("down")), "could not be downloaded .ConnectionError.")])
 def test_a_file_that_cannot_be_saved_says_why(url, get, match):
     with pytest.raises(IB.AssetSkip, match=match):
-        IB.fetch_media(get, url, S)
+        fetch_media(get, url, S)
 
 
 def test_a_file_bigger_than_the_limit_in_the_body_alone_is_refused():
     with pytest.raises(IB.AssetSkip, match="bigger than 1 MB"):
-        IB.fetch_media(getter(default=Media(content=b"x" * (1024 * 1024 + 1))), "https://c.example/a", replace(S, image_max_mb=1))
+        fetch_media(getter(default=Media(content=b"x" * (1024 * 1024 + 1))), "https://c.example/a", replace(S, image_max_mb=1))
 
 
 def test_videos_have_their_own_limit_and_can_be_switched_off():
     big = Media(mime="video/mp4", content=tiny_mp4(padding=2 * 1024 * 1024))
     with pytest.raises(IB.AssetSkip, match="bigger than 1 MB"):
-        IB.fetch_media(getter(default=big), "https://c.example/v", replace(S, video_max_mb=1))
-    assert IB.fetch_media(getter(default=big), "https://c.example/v", replace(S, image_max_mb=1, video_max_mb=5))[2] == "video"
+        fetch_media(getter(default=big), "https://c.example/v", replace(S, video_max_mb=1))
+    assert fetch_media(getter(default=big), "https://c.example/v", replace(S, image_max_mb=1, video_max_mb=5))[2] == "video"
     with pytest.raises(IB.AssetSkip, match="saving videos is switched off"):
-        IB.fetch_media(getter(default=big), "https://c.example/v", replace(S, save_videos=False))
+        fetch_media(getter(default=big), "https://c.example/v", replace(S, save_videos=False))
 
 
 # ---- saving files in Drive --------------------------------------------------------------------------------------------------------

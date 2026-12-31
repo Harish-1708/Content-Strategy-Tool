@@ -226,7 +226,7 @@ def test_a_run_binds_the_ledger_and_writes_its_run_files_in_the_data_folder_it_w
 # ---- item 9: the gateway's steps: nothing counted twice, a room query is not a read ------------------------------------------------------------------------------------------------------------
 def _decide(feature="collect", record=True):
     from contentintel import apify_gateway as GW
-    GW.reset_live()
+    __import__("conftest").reset_live()
     cfg = dict(GW.load_config(), live_total=False)
     return GW.preflight(feature, 10, {}, "2026-12", "2026-12-20", cfg, record=record)
 

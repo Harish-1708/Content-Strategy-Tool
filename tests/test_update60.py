@@ -73,11 +73,16 @@ def test_every_model_the_live_check_proved_working_is_still_approved_and_in_the_
 
 def test_every_lane_still_has_every_route_it_had_before_the_new_providers_in_the_same_order():
     assert len(PRE_UPDATE_57) == 9
+    removed = set(R.removed_overlay(ROOT / R.REMOVED_FILE))                                      # ANSWERS K: a model the daily health run found dead and took off (owner rule: dead routes are dropped; mistral-large-latest on 30 Dec) is not "lost"
     for lane, before in PRE_UPDATE_57.items():
+        before = [r for r in before if r not in removed]
         now = [(c["provider"], c["model"]) for c in LANE_MAP[lane].chain]
         kept = [r for r in now if r in before]
         assert kept == before, (lane, before, now)
-    assert LANE_MAP["formula_analysis"].chain[0]["provider"] == "groq" and LANE_MAP["trend_opportunity"].chain[0]["provider"] == "mistral"      # the leads that worked before are the leads again
+    for lane in ("formula_analysis", "trend_opportunity"):
+        if PRE_UPDATE_57[lane][0] not in removed:                                                # the leads that worked before are the leads again, unless the health run found one dead (then its measured order leads)
+            assert (LANE_MAP[lane].chain[0]["provider"], LANE_MAP[lane].chain[0]["model"]) == PRE_UPDATE_57[lane][0], lane
+    assert LANE_MAP["formula_analysis"].chain[0]["provider"] == "groq"
 
 
 def test_the_live_tiktok_profile_that_returned_real_counts_still_parses_into_them():
