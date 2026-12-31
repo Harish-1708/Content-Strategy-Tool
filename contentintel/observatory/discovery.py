@@ -327,17 +327,6 @@ def merge(book, entities, scores, settings, now, *, probes=None, judged=None, mo
     return notes
 
 
-def rows_for_sheet(book):
-    """Candidate rows for the Competitors tab (those not yet being watched through a file)."""
-    out = {}
-    for c in book["candidates"]:
-        if c["status"] == "weak":
-            continue
-        out[c["key"]] = {"site_id": c["key"], "name": c["name"], "domain": c["domain"] or "(needs a website)", "status": c["status"], "origin": "discovery",
-                         "platform": {True: "shopify", False: "website"}.get(c.get("shopify"), ""), "note": f"score {c['score']}: " + "; ".join(c["reasons"][:3])}
-    return out
-
-
 def needs_lookup(book, entities, settings, limit):
     """Names worth looking up a website for: scored, no domain yet, strongest first, at most `limit`."""
     known = {c["key"]: c for c in book["candidates"]}

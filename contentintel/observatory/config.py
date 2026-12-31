@@ -42,15 +42,6 @@ def register_purpose(name, *, ai_route=False):
 BUILT_IN_PURPOSES = PURPOSES
 
 
-def unregister_purpose(name):
-    """Remove a purpose added with register_purpose (for tests, and for a repository that is taken out). The built-in purposes cannot be removed."""
-    global PURPOSES, AI_PURPOSES
-    if name in BUILT_IN_PURPOSES:
-        raise ValueError(f"{name} is a built-in purpose")
-    PURPOSES = tuple(p for p in PURPOSES if p != name)
-    AI_PURPOSES = tuple(p for p in AI_PURPOSES if p != name)
-
-
 def spec_purposes(spec):
     """The purposes a service has switches for: every purpose there is (including ones registered later) unless the service named its own."""
     return tuple(PURPOSES) if spec.get("all_purposes") else spec["purposes"]
