@@ -291,7 +291,8 @@ def run_ai(args, store, health, now):
             print(f"APPLICATION problem: the pinned gateway is not built at {args.gateway_dir} (the workflow fetches and builds it first)")
             return 1
         lock = gw.load_lock()
-        results, report = __import__("contentintel.ai.smoke", fromlist=["run_smoke"]).run_smoke(args.gateway_dir, registry, lock, args.workdir, gw.baseline_from_inventory())
+        from . import smoke as smoke_mod                                                          # ANSWERS K (wiring): a plain import, so the wiring audit sees this live call (the same call as before)
+        results, report = smoke_mod.run_smoke(args.gateway_dir, registry, lock, args.workdir, gw.baseline_from_inventory())
         print("MOCK-PROVIDER result through the REAL pinned gateway (no provider account is used; this proves the plumbing, not any provider):")
         for name, ok, detail in results:
             print(f"  {'PASS' if ok else 'FAIL'}  {name}" + (f"  ({detail})" if detail and not ok else ""))

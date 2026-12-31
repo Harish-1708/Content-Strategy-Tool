@@ -57,6 +57,7 @@ def load_config(path=CONFIG):
     return cfg
 
 
+CONCURRENCY_LIMIT = re.compile(r"concurrent requests|concurrency limit|too many concurrent|limit of concurrent|parallel requests? limit")
 DAILY_LIMIT = re.compile(r"daily (?:limit|cap|quota)|reached the daily|day'?s (?:limit|quota)|limit (?:resets|is reset) (?:tomorrow|daily|at midnight)|requests per day|rpd\b|(?s:^(?=.*(?:free|limit|cap\b|exceed|quota|reach|rate|429)).*per[- ]day)")          # ANSWERS J REVIEW: "per day" alone is also how a PRICE is written ("$5 per day plan"); it is a cap only beside a word that says so
 
 
@@ -65,6 +66,8 @@ def classify(reason):
     low = str(reason).lower()
     if "not found" in low or "404" in low or "removed" in low or "no longer" in low or "does not exist" in low:
         return "dead"
+    if CONCURRENCY_LIMIT.search(low):
+        return "rate_limited"                                                      # ANSWERS K4 (Provider health #52 dropped requesty gemma-4-31b-it as dead: "429: Your organization reached its limit of concurrent requests"): too many at once is resting, not out of credit
     if DAILY_LIMIT.search(low):
         return "rate_limited"                                                      # ANSWERS J3 (Provider health #50 dropped 5 free routes as dead): a DAILY cap ("free-models-per-day", "reached the daily limit") resets tomorrow, even when its message offers credits
     if "402" in low or "balance" in low or "credit" in low or "payment" in low or "subscription" in low:
@@ -215,11 +218,14 @@ def R_model(mid):
 def found_and_passing(registry, discovered, probes):
     """{provider: [ids]} of the live free models that answered this run's probe: the ones found NOW, and (ANSWERS J4: Provider health #50 wrote ovh/Qwen2.5-VL-72B-Instruct into 13 job lists, then Pool
     retest #19 refused it as "not in the approved-model allowlist") the ones an EARLIER health run found, which are already in the registry, so discover() no longer returns them. A model found earlier
-    that does not answer today drops off the list, exactly as before."""
-    out = {pid: [i for i in ids if probes.get((pid, i), {}).get("ok")] for pid, ids in (discovered or {}).items()}
+    that does not answer today drops off the list, exactly as before; one that is only resting for its free limit stays (ANSWERS K3)."""
+    def keep(pid, mid):                                                                           # ANSWERS K3 (Provider health #51 found ovh/Qwen2.5-VL-72B-Instruct resting on a 429, dropped it, and Pool retest #20 never tried it): resting is not dead
+        rec = probes.get((pid, mid), {}) or {}
+        return bool(rec.get("ok")) or rec.get("class") == "rate_limited"
+    out = {pid: [i for i in ids if keep(pid, i)] for pid, ids in (discovered or {}).items()}
     for pid, prov in (getattr(registry, "providers", None) or {}).items():
         for m in getattr(prov, "models", ()) or ():
-            if str(getattr(m, "note", "") or "").startswith(DISCOVERED_NOTE) and probes.get((pid, m.id), {}).get("ok") and m.id not in out.setdefault(pid, []):
+            if str(getattr(m, "note", "") or "").startswith(DISCOVERED_NOTE) and keep(pid, m.id) and m.id not in out.setdefault(pid, []):
                 out[pid].append(m.id)
     return out
 
