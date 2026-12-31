@@ -5,7 +5,7 @@ enabled: true
 diversity_lambda: 0.7        # 1.0 = pure score order (the diversity layer off in effect); lower = more weight on being different from what is already picked
 surface_n: 30                # how many items per brand the layer ranks as the surfaced set
 max_per_creator: 3           # most items of one creator/handle in the surfaced set
-max_lane_share: 0.6          # a lane (competitor ad, creator post, community, video, web, AI scout) above this share of the surfaced set prints a warning
+max_lane_share: 0.6          # a lane (competitor ad, creator post, community, video, web, AI scout) stops taking items at this share of the surfaced set while another lane has items left; above it (only one lane left) a warning prints
 explore_share: 0.2           # share of the surfaced set reserved for exploration items (new creators/sources, AI scout angles) that cleared the keep line
 wildcard_share: 0.15         # share reserved for high-resonance AI scout items even when their relevance is mid (labelled wildcard)
 wildcard_min_resonance: 60

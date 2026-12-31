@@ -6,6 +6,8 @@ per_query: 8
 max_judged: 24
 # F26 N4: how many stored references get the marketing judgment (audience resonance, originality, trend) in one run; resonance counts even when the idea is not trending. They are judged eight at a time, side by side.
 marketing_per_run: 96
+# ANSWERS K7 (Collect #137: 438 pending + 48 new in one 12-minute run, the clock cut all 486 and 0 were kept): at most this many references an earlier run kept on mechanism are resumed a run; the rest wait in the pending list, nothing is lost. 0 means the same as max_judged.
+resume_per_run: 0
 # F27 2.3: THE REJECT LINE. A reference is set aside (with the reason recorded in data/_shared/inspiration.json under set_aside, never silently kept and never adapted) when
 #   - the judge says it is not a creative mechanism a marketer could reuse (a personal story, news, a question, a plain discussion), or
 #   - its resonance for the end audiences is below min_resonance, or
