@@ -28,5 +28,10 @@
   "last": "2026-12-18",
   "reason": "The model `clef-flash` does not exist.",
   "streak": 1
+ },
+ "ovh/solaria-3": {
+  "last": "2026-12-31",
+  "reason": "The model `solaria-3` does not exist.",
+  "streak": 1
  }
 }
