@@ -1,0 +1,968 @@
+{
+ "ask": "A New Year comfort push for first-time buyers",
+ "brief": "swoveralls-new-audience",
+ "built_by": "the pool (lane brief_json)",
+ "canon_version": {
+  "approved": {
+   "audience_beliefs": "canon-0011",
+   "category_narrative": "canon-0001",
+   "language": "canon-0007",
+   "message_house": "canon-0013",
+   "message_system": "canon-0014",
+   "positioning": "canon-0010",
+   "proof_points": "canon-0016",
+   "story_bank": "canon-0015",
+   "strategic_narrative": "canon-0012"
+  },
+  "digest": "00832bb36a4b",
+  "version": 32,
+  "waiting": []
+ },
+ "claude_models_configured": [
+  "claude-sonnet-5-5"
+ ],
+ "content": {
+  "audience": "[claim held for the owner: this line named a claim that is not cleared yet]",
+  "claims_checked": [
+   {
+    "claim": "cl-e43e5a69a1",
+    "sentence": "It's $79.",
+    "source": "the store's own catalogue (live feed)",
+    "where": "concept New Year, New One-Piece script",
+    "why": "every figure and name in it ($79) is in the store's own catalogue"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "Lower-third text: 'Swoveralls - Midnight Black, $79'.",
+    "source": "the store's own catalogue (live feed)",
+    "where": "concept New Year, New One-Piece visual_direction",
+    "why": "every figure and name in it ($79, Midnight, Black) is in the store's own catalogue"
+   },
+   {
+    "claim": "cl-e43e5a69a1",
+    "sentence": "It's $79.",
+    "source": "the store's own catalogue (live feed)",
+    "where": "concept The Replacement script",
+    "why": "every figure and name in it ($79) is in the store's own catalogue"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "Lower-third text: 'Swoveralls - Navy, $79'.",
+    "source": "the store's own catalogue (live feed)",
+    "where": "concept The Replacement visual_direction",
+    "why": "every figure and name in it ($79, Navy) is in the store's own catalogue"
+   },
+   {
+    "claim": "cl-e43e5a69a1",
+    "sentence": "It's $79.",
+    "source": "the store's own catalogue (live feed)",
+    "where": "concept New Year Color Debate script",
+    "why": "every figure and name in it ($79) is in the store's own catalogue"
+   },
+   {
+    "claim": "cl-e43e5a69a1",
+    "sentence": "It's $79.",
+    "source": "the store's own catalogue (live feed)",
+    "where": "concept New Year, No Trend script",
+    "why": "every figure and name in it ($79) is in the store's own catalogue"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "Text overlay: 'Swoveralls - Midnight Black, $79'.",
+    "source": "the store's own catalogue (live feed)",
+    "where": "concept New Year, No Trend visual_direction",
+    "why": "every figure and name in it ($79, Midnight, Black) is in the store's own catalogue"
+   },
+   {
+    "claim": "cl-e43e5a69a1",
+    "sentence": "It's $79.",
+    "source": "the store's own catalogue (live feed)",
+    "where": "concept New Year First-Timer script",
+    "why": "every figure and name in it ($79) is in the store's own catalogue"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "Text overlay: 'Swoveralls - Navy, $79'.",
+    "source": "the store's own catalogue (live feed)",
+    "where": "concept New Year First-Timer visual_direction",
+    "why": "every figure and name in it ($79, Navy) is in the store's own catalogue"
+   },
+   {
+    "claim": "cl-e43e5a69a1",
+    "sentence": "It's $79.",
+    "source": "the store's own catalogue (live feed)",
+    "where": "concept New Year Cozy Reset script",
+    "why": "every figure and name in it ($79) is in the store's own catalogue"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "Text overlay: 'Swoveralls - Dark Athletic Grey, $79'.",
+    "source": "the store's own catalogue (live feed)",
+    "where": "concept New Year Cozy Reset visual_direction",
+    "why": "every figure and name in it ($79, Dark, Athletic, Grey) is in the store's own catalogue"
+   }
+  ],
+  "concepts": [
+   {
+    "alt_hook": "",
+    "angle": "A fresh start for your everyday wardrobe without a big overhaul.",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "See the details at swoveralls.com.",
+    "format": "30 second vertical video",
+    "framing": "self",
+    "hook": "Start with what you wear at home.",
+    "name": "",
+    "never": [
+     "Do not show the classic crossed-strap look in the first two seconds.",
+     "Do not claim the product is comfortable or stylish."
+    ],
+    "product": "swoveralls-midnight-black",
+    "quote": {
+     "attribution": "Caroline J, 8 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-f626ee58)",
+     "review_id": "RV-f626ee58",
+     "text": "Comfy and warm. Not \"old fashioned, dumpy\". Nicely finished and fit well"
+    },
+    "reference_links": [
+     {
+      "id": "IB-1655",
+      "url": "https://www.instagram.com/p/DhT2hYsRkE4/"
+     },
+     {
+      "id": "IB-1617",
+      "url": "https://www.tiktok.com/@prettypickedd/video/7720141699271478542"
+     }
+    ],
+    "references": [
+     "IB-1655",
+     "IB-1617"
+    ],
+    "script": "Start with what you wear at home. I used to think a reset meant a whole new wardrobe. This year I'm trying one thing: Swoveralls. They're a one-piece made from 95% cotton and 5% spandex, with 6 pockets. I'm wearing the Midnight Black pair. It's $79. If you're curious, take a look at swoveralls.com.",
+    "size": "9:16 1080x1920",
+    "tests": "",
+    "visual_direction": "Single-take talking head in natural light, minimal editing. Speaker wears Midnight Black Swoveralls, shown from the waist up. No crossed straps or denim-style visuals in the first two seconds. Lower-third text: 'Swoveralls - Midnight Black, $79'."
+   },
+   {
+    "alt_hook": "Try this instead.",
+    "angle": "A simple swap for people who live in their sweatpants.",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Check them out at swoveralls.com.",
+    "format": "30 second vertical video",
+    "framing": "self",
+    "hook": "",
+    "name": "The Replacement",
+    "never": [
+     "Do not say Swoveralls are more comfortable than sweatpants.",
+     "Do not show a side-by-side comparison that implies a claim."
+    ],
+    "product": "swoveralls-navy",
+    "quote": {
+     "attribution": "Naysan M, 7 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-0a3e61a9)",
+     "review_id": "RV-0a3e61a9",
+     "text": "Great purchase! Fits great, and is super comfortable"
+    },
+    "reference_links": [
+     {
+      "id": "IB-1467",
+      "url": "https://www.tiktok.com/@wuaymiy2/video/7718818406442536205"
+     },
+     {
+      "id": "IB-1740",
+      "url": "https://www.tiktok.com/@relationship.quot25/video/7713839869692267806"
+     }
+    ],
+    "references": [
+     "IB-1467",
+     "IB-1740"
+    ],
+    "script": "I'm not saying they're better. I'm saying I wanted to try something new. Swoveralls are a one-piece made from 95% cotton and 5% spandex, with 6 pockets. This is the Navy pair. It's $79. If you're curious, go to swoveralls.com.",
+    "size": "9:16 1080x1920",
+    "tests": "Whether a replacement hook about sweatpants resonates with comfort-seekers.",
+    "visual_direction": "Single-take talking head in natural light, minimal editing. Speaker wears Navy Swoveralls. No crossed straps or denim-style visuals in the first two seconds. Lower-third text: 'Swoveralls - Navy, $79'."
+   },
+   {
+    "alt_hook": "",
+    "angle": "The relatable color-choice dilemma for first-time buyers.",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Pick your color at swoveralls.com.",
+    "format": "30 second vertical video",
+    "framing": "self",
+    "hook": "I ended up debating three colors.",
+    "name": "",
+    "never": [
+     "Do not claim the colors are limited edition or exclusive.",
+     "Do not show all three colors in the first two seconds."
+    ],
+    "product": "swoveralls-dark-athletic-grey",
+    "quote": {
+     "attribution": "Dylan O, 7 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-37ec952f)",
+     "review_id": "RV-37ec952f",
+     "text": "Just got mine and I absolutely love them! Very comfy, and fits well! Will definitely be buying more soon!"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0053",
+      "url": "https://www.facebook.com/ads/library/?id=1549823193850928"
+     },
+     {
+      "id": "IB-0833",
+      "url": "https://www.tiktok.com/@chicher.style/video/7711286338451983629"
+     }
+    ],
+    "references": [
+     "IB-0053",
+     "IB-0833"
+    ],
+    "script": "I ended up debating three colors. Dark Athletic Grey, Navy, or Midnight Black. I went with Dark Athletic Grey. They're made from 95% cotton and 5% spandex, with 6 pockets. It's $79. Which color would you pick?",
+    "size": "9:16 1080x1920",
+    "tests": "Whether a color-choice hook drives engagement and clicks.",
+    "visual_direction": "Quick cuts between the three colors on hangers, then speaker wearing Dark Athletic Grey. Natural light. No crossed straps or denim-style visuals in the first two seconds. Text overlay: 'Dark Athletic Grey, Navy, Midnight Black'."
+   },
+   {
+    "alt_hook": "",
+    "angle": "An anti-trend stance for people who want a staple, not a fad.",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "See the details at swoveralls.com.",
+    "format": "30 second vertical video",
+    "framing": "self",
+    "hook": "I'm not chasing trends this year.",
+    "name": "",
+    "never": [
+     "Do not claim Swoveralls are timeless or a staple.",
+     "Do not show a runway or trend-focused imagery."
+    ],
+    "product": "swoveralls-midnight-black",
+    "quote": {
+     "attribution": "Ron H, 7 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-5a4a2c54)",
+     "review_id": "RV-5a4a2c54",
+     "text": "Super Comfortable This is a very comfortable outfit. I would wear them all the time if I could."
+    },
+    "reference_links": [
+     {
+      "id": "IB-0148",
+      "url": "https://www.facebook.com/ads/library/?id=2295672337557508"
+     },
+     {
+      "id": "IB-1525",
+      "url": "https://www.instagram.com/p/DdU-ZzAgnaA/"
+     }
+    ],
+    "references": [
+     "IB-0148",
+     "IB-1525"
+    ],
+    "script": "I'm not chasing trends this year. I wanted something I could wear on repeat. Swoveralls are a one-piece made from 95% cotton and 5% spandex, with 6 pockets. This is the Midnight Black pair. It's $79. If that sounds like you, go to swoveralls.com.",
+    "size": "9:16 1080x1920",
+    "tests": "Whether an anti-trend message appeals to first-time buyers.",
+    "visual_direction": "Slow pan of a closet, then speaker in Midnight Black Swoveralls. Natural light. No crossed straps or denim-style visuals in the first two seconds. Text overlay: 'Swoveralls - Midnight Black, $79'."
+   },
+   {
+    "alt_hook": "I finally tried Swoveralls.",
+    "angle": "A skeptic's first try, relatable to other first-timers.",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Try them for yourself at swoveralls.com.",
+    "format": "30 second vertical video",
+    "framing": "self",
+    "hook": "First time in Swoveralls?",
+    "name": "",
+    "never": [
+     "Do not claim the fit is perfect or comfortable.",
+     "Do not show a before-and-after that implies a transformation."
+    ],
+    "product": "swoveralls-navy",
+    "quote": {
+     "attribution": "Naysan M, 7 days ago (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-ea58ee63)",
+     "review_id": "RV-ea58ee63",
+     "text": "Love it! As always, super comfortable with great quality"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0498",
+      "url": "https://www.instagram.com/reel/DcLWqOBJdjV/"
+     },
+     {
+      "id": "IB-1655",
+      "url": "https://www.instagram.com/p/DhT2hYsRkE4/"
+     }
+    ],
+    "references": [
+     "IB-0498",
+     "IB-1655"
+    ],
+    "script": "First time in Swoveralls? I wasn't sure what to expect. They're a one-piece made from 95% cotton and 5% spandex, with 6 pockets. This is the Navy pair. It's $79. If you're curious, go to swoveralls.com.",
+    "size": "9:16 1080x1920",
+    "tests": "Whether a first-time try-on hook converts curious viewers.",
+    "visual_direction": "POV try-on in a bedroom, natural light. No crossed straps or denim-style visuals in the first two seconds. Text overlay: 'Swoveralls - Navy, $79'."
+   },
+   {
+    "alt_hook": "",
+    "angle": "A cozy reset for people who want to feel more at ease at home.",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Start your reset at swoveralls.com.",
+    "format": "30 second vertical video",
+    "framing": "self",
+    "hook": "Start with your at-home uniform.",
+    "name": "",
+    "never": [
+     "Do not claim Swoveralls are cozy or warm.",
+     "Do not show a fireplace or holiday decor that implies a seasonal claim."
+    ],
+    "product": "swoveralls-dark-athletic-grey",
+    "quote": {
+     "attribution": "Stacie G, 6 years ag (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-000c93c2)",
+     "review_id": "RV-000c93c2",
+     "text": "Family Outfits! We bought 3 pairs. One for me, my husband & my son. Then this second pair for my son. He loves the red ones! But for our Christmas card we wanted grey & pink! They are so comfortable and adorable !"
+    },
+    "reference_links": [
+     {
+      "id": "IB-1416",
+      "url": "https://www.instagram.com/p/DefyVMOovVY/"
+     },
+     {
+      "id": "IB-0935",
+      "url": "https://www.instagram.com/p/DgNCMydjnBK/"
+     }
+    ],
+    "references": [
+     "IB-1416",
+     "IB-0935"
+    ],
+    "script": "Start with your at-home uniform. I'm trying Swoveralls this year. They're a one-piece made from 95% cotton and 5% spandex, with 6 pockets. This is the Dark Athletic Grey pair. It's $79. If you want to try them, go to swoveralls.com.",
+    "size": "9:16 1080x1920",
+    "tests": "Whether a cozy reset angle drives first-time buyers to consider Swoveralls.",
+    "visual_direction": "Soft-lit living room, speaker in Dark Athletic Grey Swoveralls. Natural light. No crossed straps or denim-style visuals in the first two seconds. Text overlay: 'Swoveralls - Dark Athletic Grey, $79'."
+   }
+  ],
+  "deliverables": [
+   "Six 30-second vertical videos (9:16 1080x1920) ready for paid social and organic posting.",
+   "Each video with on-screen text showing product name, color, and price.",
+   "Captions for each video that include the New Year angle and a link to swoveralls.com."
+  ],
+  "done_when": [
+   "All 6 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 9:16 1080x1920",
+   "Nothing is said or shown that a concept's own Never list rules out",
+   "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
+   "Each video is cut to the length its format names, with the hook in the first two seconds"
+  ],
+  "donts": [
+   "Do not use em dashes or exclamation points.",
+   "Do not use the word 'overalls' anywhere in the brief or concepts.",
+   "Do not make any quality, benefit, comfort, style, fit, suitability, or occasion claim about the product.",
+   "Do not invent prices, offers, discounts, guarantees, or results.",
+   "Do not show the classic crossed-strap look in the first two seconds.",
+   "Do not use gift language or speak to a recipient."
+  ],
+  "dos": [
+   "Speak to the wearer as the buyer, using 'I' or 'you' in a self-purchase voice.",
+   "State only the product name, the catalogue facts (95% cotton, 5% spandex, 6 pockets), and the price of $79.",
+   "Use natural speech with contractions and normal apostrophes.",
+   "Keep the first two seconds free of crossed straps or denim-style visuals."
+  ],
+  "framing": {
+   "alternatives": [],
+   "confidence": 0.95,
+   "decision": "self",
+   "who": "The wearer, who is also the buyer, shopping for themselves for the New Year.",
+   "why": "The request does not mention gifting, and the owner rule states that when the request does not say gift, buyers are buying for themselves; the New Year occasion is named in the ask."
+  },
+  "held_back": [],
+  "held_claims": [
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "This New Year, try Swoveralls for yourself: a one-piece made from 95% cotton and 5% spandex with 6 pockets, priced at $79.",
+    "where": "key_message",
+    "why": "the ledger says conflicted: a source supports it (page at swoveralls.com and 1 more), but every supporting source may ha; checked against the store's own catalogue: the store's own catalogue does not "
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "New Year, New Comfort: First-Time Swoveralls for You",
+    "where": "title",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "Introduce Swoveralls to first-time buyers who are shopping for themselves this New Year, using relatable hooks and clear product facts to drive consideration and clicks.",
+    "where": "objective",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "Adults who are curious about Swoveralls and are buying for themselves, looking for a comfortable, functional alternative to their usual at-home or everyday wear as they start the New Year.",
+    "where": "audience",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "New Year, New One-Piece",
+    "where": "concept  name",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "New Year, new you?",
+    "where": "concept  hook",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "Nobody tells you your New Year reset can start with your clothes.",
+    "where": "concept  alt_hook",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "New Year, new you?",
+    "where": "concept  script",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "Whether a New Year resolution angle drives first-time viewers to learn more.",
+    "where": "concept  tests",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "This New Year, my sweatpants got replaced by Swoveralls.",
+    "where": "concept The Replacement hook",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "Stop buying new sweatpants for New Year.",
+    "where": "concept The Replacement alt_hook",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "This New Year, my sweatpants got replaced by Swoveralls.",
+    "where": "concept The Replacement script",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "New Year Color Debate",
+    "where": "concept  name",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "New Year, new Swoveralls.",
+    "where": "concept  hook",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "If you can't pick a New Year color, watch this.",
+    "where": "concept  alt_hook",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "New Year, new Swoveralls.",
+    "where": "concept  script",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "New Year, No Trend",
+    "where": "concept  name",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "New Year, same me.",
+    "where": "concept  hook",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "For New Year, I'm skipping trends and trying Swoveralls.",
+    "where": "concept  alt_hook",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "New Year, same me.",
+    "where": "concept  script",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "New Year First-Timer",
+    "where": "concept  name",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "This New Year, I tried them.",
+    "where": "concept  hook",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "New Year, new try.",
+    "where": "concept  alt_hook",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "This New Year, I tried them.",
+    "where": "concept  script",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "New Year Cozy Reset",
+    "where": "concept  name",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "New Year reset?",
+    "where": "concept  hook",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "If your New Year goal is more cozy nights, watch this.",
+    "where": "concept  alt_hook",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "New Year reset?",
+    "where": "concept  script",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "Name New Year or plainly point to it in every hook and alt_hook.",
+    "where": "dos",
+    "why": "it states the same fact as a dropped claim (New), which the store's own catalogue does not show"
+   }
+  ],
+  "key_message": "[claim held for the owner: this line named a claim that is not cleared yet]",
+  "kind": "video",
+  "notes_for_creators": "All concepts are single-take talking head with minimal editing and natural light, except Concept 3 which uses quick cuts. Check with John before commissioning new footage for Concept 2. Do not add any claims beyond the catalogue facts and price. Keep the tone conversational and plain. Ensure the first two seconds do not show crossed straps or denim-style visuals. Use only the approved product handles. No offers or discounts are allowed.",
+  "objective": "[claim held for the owner: this line named a claim that is not cleared yet]",
+  "offer": "",
+  "offer_placement": "",
+  "review_flags": [
+   {
+    "kinds": [
+     "price"
+    ],
+    "sentence": "Do not add any claims beyond the catalogue facts and price.",
+    "store_shows_it": false,
+    "where": "notes_for_creators",
+    "why": "it states nothing the catalogue can confirm"
+   },
+   {
+    "kinds": [
+     "price"
+    ],
+    "sentence": "It's $79.",
+    "store_shows_it": true,
+    "where": "concept  script",
+    "why": "every figure and name in it ($79) is in the store's own catalogue"
+   },
+   {
+    "kinds": [
+     "price"
+    ],
+    "sentence": "Lower-third text: 'Swoveralls - Midnight Black, $79'.",
+    "store_shows_it": true,
+    "where": "concept  visual_direction",
+    "why": "every figure and name in it ($79, Midnight, Black) is in the store's own catalogue"
+   },
+   {
+    "kinds": [
+     "price"
+    ],
+    "sentence": "Lower-third text: 'Swoveralls - Navy, $79'.",
+    "store_shows_it": true,
+    "where": "concept The Replacement visual_direction",
+    "why": "every figure and name in it ($79, Navy) is in the store's own catalogue"
+   },
+   {
+    "kinds": [
+     "price"
+    ],
+    "sentence": "Text overlay: 'Swoveralls - Midnight Black, $79'.",
+    "store_shows_it": true,
+    "where": "concept  visual_direction",
+    "why": "every figure and name in it ($79, Midnight, Black) is in the store's own catalogue"
+   },
+   {
+    "kinds": [
+     "price"
+    ],
+    "sentence": "Text overlay: 'Swoveralls - Navy, $79'.",
+    "store_shows_it": true,
+    "where": "concept  visual_direction",
+    "why": "every figure and name in it ($79, Navy) is in the store's own catalogue"
+   },
+   {
+    "kinds": [
+     "price"
+    ],
+    "sentence": "Text overlay: 'Swoveralls - Dark Athletic Grey, $79'.",
+    "store_shows_it": true,
+    "where": "concept  visual_direction",
+    "why": "every figure and name in it ($79, Dark, Athletic, Grey) is in the store's own catalogue"
+   },
+   {
+    "kinds": [
+     "price"
+    ],
+    "sentence": "State only the product name, the catalogue facts (95% cotton, 5% spandex, 6 pockets), and the price of $79.",
+    "store_shows_it": true,
+    "where": "dos",
+    "why": "every figure and name in it (95%, 5%, 6, $79) is in the store's own catalogue"
+   }
+  ],
+  "seo": {
+   "edited_by_human": false,
+   "made_at": "2026-12-22T14:03:28Z",
+   "source": "seo port (auto-approved)",
+   "terms": [
+    "comfy overalls",
+    "warm overalls",
+    "soft overalls",
+    "bib overalls",
+    "dark athletic grey",
+    "midnight black",
+    "navy overalls",
+    "father's day gift",
+    "dad gift",
+    "day off"
+   ],
+   "title": "Father's Day Gift: Comfy Bib Overalls for Dad"
+  },
+  "title": "[claim held for the owner: this line named a claim that is not cleared yet]",
+  "tone": "Conversational, warm, direct, and plain-spoken. Avoid hype and clichés."
+ },
+ "created": "2026-12-31T20:23:54Z",
+ "drive_link": "https://drive.google.com/file/d/1sP4yish5-oMj8I6H5-snCzc7KY-DnBQW/view",
+ "framing": {
+  "alternatives": [],
+  "confidence": 0.95,
+  "decision": "self",
+  "who": "The wearer, who is also the buyer, shopping for themselves for the New Year.",
+  "why": "The request does not mention gifting, and the owner rule states that when the request does not say gift, buyers are buying for themselves; the New Year occasion is named in the ask."
+ },
+ "framing_gaps": [],
+ "id": "BR-0014",
+ "items": [
+  "IB-0053",
+  "IB-0148",
+  "IB-0327",
+  "IB-0389",
+  "IB-0410",
+  "IB-0423",
+  "IB-0428",
+  "IB-0429",
+  "IB-0496",
+  "IB-0498",
+  "IB-0550",
+  "IB-0556",
+  "IB-0671",
+  "IB-0692",
+  "IB-0695",
+  "IB-0708",
+  "IB-0721",
+  "IB-0724",
+  "IB-0741",
+  "IB-0825",
+  "IB-0829",
+  "IB-0833",
+  "IB-0854",
+  "IB-0895",
+  "IB-0904",
+  "IB-0919",
+  "IB-0935",
+  "IB-1147",
+  "IB-1262",
+  "IB-1318",
+  "IB-1342",
+  "IB-1358",
+  "IB-1416",
+  "IB-1431",
+  "IB-1432",
+  "IB-1433",
+  "IB-1434",
+  "IB-1435",
+  "IB-1436",
+  "IB-1437",
+  "IB-1438",
+  "IB-1439",
+  "IB-1453",
+  "IB-1467",
+  "IB-1471",
+  "IB-1482",
+  "IB-1483",
+  "IB-1496",
+  "IB-1525",
+  "IB-1527",
+  "IB-1533",
+  "IB-1544",
+  "IB-1556",
+  "IB-1561",
+  "IB-1574",
+  "IB-1597",
+  "IB-1601",
+  "IB-1606",
+  "IB-1613",
+  "IB-1617",
+  "IB-1618",
+  "IB-1625",
+  "IB-1653",
+  "IB-1655",
+  "IB-1669",
+  "IB-1709",
+  "IB-1715",
+  "IB-1740",
+  "IB-1745"
+ ],
+ "models": [
+  "the pool (lane brief_json)"
+ ],
+ "models_note": "models says WHO WROTE each draft (the pool, or Claude when the pool had no usable answer); claude_models_configured is the settings list of Claude models the writer would fall back to, not a statement that one wrote this brief. roles says, per role, the provider/model that answered each call: writer, reviewer and reviser (revision).",
+ "notes": [
+  "canon version v32 (00832bb36a4b) read live for this brief: 9 approved section(s) used",
+  "claims to spot-check (20; verified by the tool from ONE source, allowed in this brief; the owner ticks Decision = verified in the Claims tab after opening the source): cl-d897f9fe33 'First-year sales: Starter Story (founder) and Side Hustle School say ~$65,000; W'; cl-61ff0adfb8 'Kickstarter totals: $75,000 (Kickstarter) + $33,000 (Indiegogo) = ~$108,000 per '; cl-7a66919148 'Giveback org list on the About page'; cl-8a91e09cee 'Founder interviews beyond the above'; cl-d6fc8bfc22 'Customer interviews beyond Elizabeth and Lance'; cl-fb4c652379 'Swoveralls began because the founders wanted sweatpant overalls and they did not'; cl-1df9537de9 'Swoveralls have 6 pockets, including a hidden zipper pocket, adjustable shoulder'; cl-081b6b4883 'The Something 90s Swoveralls are made of 95% organic cotton and 5% spandex.' ...",
+  "variety: no customer quote is repeated inside this brief or against 31 quote(s) in the brand's saved briefs (0 replaced)",
+  "gap filled: concept 1 had no customer quote: given one word for word from stored review RV-f626ee58",
+  "gap filled: concept 2 had no customer quote: given one word for word from stored review RV-0a3e61a9",
+  "gap filled: concept 3 had no customer quote: given one word for word from stored review RV-37ec952f",
+  "gap filled: concept 4 had no customer quote: given one word for word from stored review RV-5a4a2c54",
+  "gap filled: concept 5 had no customer quote: given one word for word from stored review RV-ea58ee63",
+  "gap filled: concept 6 had no customer quote: given one word for word from stored review RV-000c93c2",
+  "clips: not filled because clips belong to a cuts brief (this brief is 'video'); an empty clips list here is by design",
+  "writer: the pool (lane brief_json)",
+  "SEO terms: fresh (9 day(s) old, cadence 14); 10 term(s) from kilo/nvidia/nemotron-3.5-super-vl:free",
+  "blocked claim dropped from the brief: \"This New Year, try Swoveralls for yourself: a one-piece made from 95% cotton and\" (the store's own catalogue does not show New, Year)",
+  "blocked claim checked against the store's own catalogue and kept: \"It's $79.\" (every figure and name in it ($79) is in the store's own catalogue)",
+  "blocked claim checked against the store's own catalogue and kept: \"Lower-third text: 'Swoveralls - Midnight Black, $79'.\" (every figure and name in it ($79, Midnight, Black) is in the store's own catalogue)",
+  "blocked claim checked against the store's own catalogue and kept: \"It's $79.\" (every figure and name in it ($79) is in the store's own catalogue)",
+  "blocked claim checked against the store's own catalogue and kept: \"Lower-third text: 'Swoveralls - Navy, $79'.\" (every figure and name in it ($79, Navy) is in the store's own catalogue)",
+  "blocked claim checked against the store's own catalogue and kept: \"It's $79.\" (every figure and name in it ($79) is in the store's own catalogue)",
+  "blocked claim checked against the store's own catalogue and kept: \"It's $79.\" (every figure and name in it ($79) is in the store's own catalogue)",
+  "blocked claim checked against the store's own catalogue and kept: \"Text overlay: 'Swoveralls - Midnight Black, $79'.\" (every figure and name in it ($79, Midnight, Black) is in the store's own catalogue)",
+  "blocked claim checked against the store's own catalogue and kept: \"It's $79.\" (every figure and name in it ($79) is in the store's own catalogue)",
+  "blocked claim checked against the store's own catalogue and kept: \"Text overlay: 'Swoveralls - Navy, $79'.\" (every figure and name in it ($79, Navy) is in the store's own catalogue)",
+  "blocked claim checked against the store's own catalogue and kept: \"It's $79.\" (every figure and name in it ($79) is in the store's own catalogue)",
+  "blocked claim checked against the store's own catalogue and kept: \"Text overlay: 'Swoveralls - Dark Athletic Grey, $79'.\" (every figure and name in it ($79, Dark, Athletic, Grey) is in the store's own catalogue)",
+  "same unproven fact dropped from title: \"New Year, New Comfort: First-Time Swoveralls for You\" (New)",
+  "same unproven fact dropped from objective: \"Introduce Swoveralls to first-time buyers who are shopping for themselves this N\" (New)",
+  "same unproven fact dropped from audience: \"Adults who are curious about Swoveralls and are buying for themselves, looking f\" (New)",
+  "same unproven fact dropped from a concept name: \"New Year, New One-Piece\" (New)",
+  "same unproven fact dropped from a concept hook: \"New Year, new you?\" (New)",
+  "same unproven fact dropped from a concept alt_hook: \"Nobody tells you your New Year reset can start with your clothes.\" (New)",
+  "same unproven fact dropped from a concept script: \"New Year, new you?\" (New)",
+  "same unproven fact dropped from a concept tests: \"Whether a New Year resolution angle drives first-time viewers to learn more.\" (New)",
+  "same unproven fact dropped from a concept hook: \"This New Year, my sweatpants got replaced by Swoveralls.\" (New)",
+  "same unproven fact dropped from a concept alt_hook: \"Stop buying new sweatpants for New Year.\" (New)",
+  "same unproven fact dropped from a concept script: \"This New Year, my sweatpants got replaced by Swoveralls.\" (New)",
+  "same unproven fact dropped from a concept name: \"New Year Color Debate\" (New)",
+  "same unproven fact dropped from a concept hook: \"New Year, new Swoveralls.\" (New)",
+  "same unproven fact dropped from a concept alt_hook: \"If you can't pick a New Year color, watch this.\" (New)",
+  "same unproven fact dropped from a concept script: \"New Year, new Swoveralls.\" (New)",
+  "same unproven fact dropped from a concept name: \"New Year, No Trend\" (New)",
+  "same unproven fact dropped from a concept hook: \"New Year, same me.\" (New)",
+  "same unproven fact dropped from a concept alt_hook: \"For New Year, I'm skipping trends and trying Swoveralls.\" (New)",
+  "same unproven fact dropped from a concept script: \"New Year, same me.\" (New)",
+  "same unproven fact dropped from a concept name: \"New Year First-Timer\" (New)",
+  "same unproven fact dropped from a concept hook: \"This New Year, I tried them.\" (New)",
+  "same unproven fact dropped from a concept alt_hook: \"New Year, new try.\" (New)",
+  "same unproven fact dropped from a concept script: \"This New Year, I tried them.\" (New)",
+  "same unproven fact dropped from a concept name: \"New Year Cozy Reset\" (New)",
+  "same unproven fact dropped from a concept hook: \"New Year reset?\" (New)",
+  "same unproven fact dropped from a concept alt_hook: \"If your New Year goal is more cozy nights, watch this.\" (New)",
+  "same unproven fact dropped from a concept script: \"New Year reset?\" (New)",
+  "same unproven fact dropped from the 'do' lines: \"Name New Year or plainly point to it in every hook and alt_hook.\" (New)",
+  "for your review: 8 rating, price or social-proof line(s) in the creator text (7 shown by the store's own catalogue): notes_for_creators: \"Do not add any claims beyond the catalogue facts and price.\" (price); concept  script: \"It's $79.\" (price, the store shows it); concept  visual_direction: \"Lower-third text: 'Swoveralls - Midnight Black, $79'.\" (price, the store shows it); concept The Replacement visual_direction: \"Lower-third text: 'Swoveralls - Navy, $79'.\" (price, the store shows it); concept  visual_direction: \"Text overlay: 'Swoveralls - Midnight Black, $79'.\" (price, the store shows it); concept  visual_direction: \"Text overlay: 'Swoveralls - Navy, $79'.\" (price, the store shows it); and 2 more in the brief's review list",
+  "hook repair: 6 hook(s) matched no known formula; 0 rewritten in 1 call(s); kept as written: c2.alt_hook: the rewrite could not be asked (ProviderError: Claude: the answer had no text); c5.alt_hook: the rewrite could not be asked (ProviderError: Claude: the answer had no text); c5.hook: the rewrite could not be asked (ProviderError: Claude: the answer had no text); c6.hook: the rewrite could not be asked (ProviderError: Claude: the answer had no text); c3.hook: the rewrite could not be asked (ProviderError: Claude: the answer had no text); c4.hook: the rewrite could not be asked (ProviderError: Claude: the answer had no text)",
+  "hook repair: pool: AI Gateway had no answer for brief (no route produced a usable answer; the task is deferred, nothing was guessed); Claude was used",
+  "validator bank: 7 error(s) and 12 warning(s) (hook_empty, hook_no_formula, missing_alt_hook, missing_hook, missing_name, missing_tests)",
+  "independent review: revise; Concept 1 Hook: Hook does not confirm the New Year comfort push for first-time buyers",
+  "variety: concept 1's quote was already used in saved brief BR-0008: replaced by a different one, word for word from stored review RV-f626ee58",
+  "variety: concept 2's quote was already used in saved brief BR-0008: replaced by a different one, word for word from stored review RV-0a3e61a9",
+  "variety: concept 3's quote was already used in saved brief BR-0010: replaced by a different one, word for word from stored review RV-37ec952f",
+  "variety: concept 4's quote was already used in saved brief BR-0008: replaced by a different one, word for word from stored review RV-5a4a2c54",
+  "variety: concept 5's quote was already used in saved brief BR-0008: replaced by a different one, word for word from stored review RV-ea58ee63",
+  "variety: concept 6's quote was already used in saved brief BR-0008: replaced by a different one, word for word from stored review RV-000c93c2",
+  "clips: not filled because clips belong to a cuts brief (this brief is 'video'); an empty clips list here is by design",
+  "automatic revision 1 made the brief worse (16 error(s) against 7) and was not used",
+  "time spent: writer 146s, hook repair 131s, reviewer 1s, checks and reviewer 133s, hook repair 132s, reviewer 17s, automatic revision 1 236s; budget 35 minute(s)",
+  "references used: 11 of 69 approved item(s): IB-0053 (https://www.facebook.com/ads/library/?id=1549823193850928); IB-0148 (https://www.facebook.com/ads/library/?id=2295672337557508); IB-0498 (https://www.instagram.com/reel/DcLWqOBJdjV/); IB-0833 (https://www.tiktok.com/@chicher.style/video/7711286338451983629); IB-0935 (https://www.instagram.com/p/DgNCMydjnBK/); IB-1416 (https://www.instagram.com/p/DefyVMOovVY/); IB-1467 (https://www.tiktok.com/@wuaymiy2/video/7718818406442536205); IB-1525 (https://www.instagram.com/p/DdU-ZzAgnaA/); IB-1617 (https://www.tiktok.com/@prettypickedd/video/7720141699271478542); IB-1655 (https://www.instagram.com/p/DhT2hYsRkE4/); IB-1740 (https://www.tiktok.com/@relationship.quot25/video/7713839869692267806)",
+  "images placed in the Word file: 9 (from 9 referenced item(s) with saved images); the writer is given the items' text and look notes, not the images themselves",
+  "clips: 0 attached; clips belong to a cuts brief only (this is a 'video' brief), so none are expected here; run a cuts brief to use the footage inventory"
+ ],
+ "offer_check": {},
+ "request_id": "",
+ "review": {
+  "checklist": {
+   "creator_can_shoot_it": true,
+   "hook_confirms_the_ask": false,
+   "no_unverifiable_claim": true,
+   "one_idea_per_concept": true,
+   "specific_not_vague": true
+  },
+  "problems": [
+   {
+    "issue": "Hook does not confirm the New Year comfort push for first-time buyers",
+    "where": "Concept 1 Hook"
+   }
+  ],
+  "verdict": "revise"
+ },
+ "revision": 0,
+ "revision_of": "",
+ "roles": {
+  "reviewer": [
+   "groq/openai/gpt-oss-120b"
+  ]
+ },
+ "rules_digest": "83ac74b2f988",
+ "rules_version": 2,
+ "status": "needs review",
+ "title": "[claim held for the owner: this line named a claim that is not cleared yet]",
+ "used_items": [
+  "IB-0053",
+  "IB-0148",
+  "IB-0498",
+  "IB-0833",
+  "IB-0935",
+  "IB-1416",
+  "IB-1467",
+  "IB-1525",
+  "IB-1617",
+  "IB-1655",
+  "IB-1740"
+ ],
+ "validator_findings": [
+  {
+   "message": "the concept has no name",
+   "rule": "missing_name",
+   "severity": "error",
+   "where": "concept 1 ()"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 1 () hook"
+  },
+  {
+   "message": "the concept has no an alt hook to test against the hook",
+   "rule": "missing_alt_hook",
+   "severity": "warning",
+   "where": "concept 1 ()"
+  },
+  {
+   "message": "the concept has no a line on what it tests",
+   "rule": "missing_tests",
+   "severity": "warning",
+   "where": "concept 1 ()"
+  },
+  {
+   "message": "the concept has no hook",
+   "rule": "missing_hook",
+   "severity": "error",
+   "where": "concept 2 (The Replacement)"
+  },
+  {
+   "message": "the hook is empty",
+   "rule": "hook_empty",
+   "severity": "error",
+   "where": "concept 2 (The Replacement) hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 2 (The Replacement) alt hook"
+  },
+  {
+   "message": "the concept has no name",
+   "rule": "missing_name",
+   "severity": "error",
+   "where": "concept 3 ()"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 3 () hook"
+  },
+  {
+   "message": "the concept has no an alt hook to test against the hook",
+   "rule": "missing_alt_hook",
+   "severity": "warning",
+   "where": "concept 3 ()"
+  },
+  {
+   "message": "the concept has no name",
+   "rule": "missing_name",
+   "severity": "error",
+   "where": "concept 4 ()"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 4 () hook"
+  },
+  {
+   "message": "the concept has no an alt hook to test against the hook",
+   "rule": "missing_alt_hook",
+   "severity": "warning",
+   "where": "concept 4 ()"
+  },
+  {
+   "message": "the concept has no name",
+   "rule": "missing_name",
+   "severity": "error",
+   "where": "concept 5 ()"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 5 () hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 5 () alt hook"
+  },
+  {
+   "message": "the concept has no name",
+   "rule": "missing_name",
+   "severity": "error",
+   "where": "concept 6 ()"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 6 () hook"
+  },
+  {
+   "message": "the concept has no an alt hook to test against the hook",
+   "rule": "missing_alt_hook",
+   "severity": "warning",
+   "where": "concept 6 ()"
+  }
+ ],
+ "violations": []
+}

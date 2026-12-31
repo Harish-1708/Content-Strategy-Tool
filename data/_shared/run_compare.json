@@ -539,5 +539,22 @@
     "examples": []
    }
   }
+ },
+ {
+  "workflow": "brief",
+  "scope": "swoveralls",
+  "key": "BR-0014",
+  "day": "2026-12-31",
+  "metrics": {
+   "concepts": {
+    "taken": 69,
+    "kept": 6,
+    "examples": [
+     "Start with what you wear at home.",
+     "The Replacement",
+     "I ended up debating three colors."
+    ]
+   }
+  }
  }
 ]
