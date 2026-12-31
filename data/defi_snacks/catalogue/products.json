@@ -469,7 +469,7 @@
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi_nft_dark_nft.png?v=1749226602",
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/FairyGMCloseUpBite_3042.jpg?v=1796283842"
    ],
-   "in_stock": true,
+   "in_stock": false,
    "ingredients": "Dark Chocolate (cacao liquor, cane sugar, cacao butter, sunflower lecithin, vanilla bean), Sprouted Buckwheat, Whey Crisps (whey protein, tapioca starch), Casein Protein Powder",
    "materials": "",
    "missing_expected": [
@@ -490,7 +490,7 @@
    "variant_count": 4,
    "variants": [
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 48201601810670,
      "options": [
@@ -504,7 +504,7 @@
      "title": "3-pack"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 48201601843438,
      "options": [
@@ -518,7 +518,7 @@
      "title": "6-pack"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 48201601876206,
      "options": [
@@ -532,7 +532,7 @@
      "title": "9-pack"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 48201601908974,
      "options": [
@@ -818,7 +818,7 @@
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi_nft_dark_nft.png?v=1749226602",
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/FairyGMCloseUpBite_3042.jpg?v=1796283842"
    ],
-   "in_stock": true,
+   "in_stock": false,
    "ingredients": "Dark Chocolate (cacao liquor, cane sugar, cacao butter, sunflower lecithin, vanilla bean), Sprouted Buckwheat, Whey Crisps (whey protein, tapioca starch), Casein Protein Powder",
    "materials": "",
    "missing_expected": [
@@ -839,7 +839,7 @@
    "variant_count": 1,
    "variants": [
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 45375439175918,
      "options": [
@@ -902,7 +902,7 @@
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Milk_Chocolate_Pouch_Back_Mockup.png?v=1749226885",
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi_nft_milk_nft.png?v=1749226885"
    ],
-   "in_stock": true,
+   "in_stock": false,
    "ingredients": "Milk Chocolate (cane sugar, cacao butter, whole milk powder, cacao liquor, sunflower lecithin, vanilla bean), Sprouted Buckwheat, Whey Crisps (whey protein, tapioca starch), Casein Protein Powder",
    "materials": "",
    "missing_expected": [
@@ -923,7 +923,7 @@
    "variant_count": 1,
    "variants": [
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 45517292568814,
      "options": [
@@ -986,7 +986,7 @@
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Peanut_Butter_Pouch_Back_Mockup.png?v=1749226357",
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi_nft_peanut_nft.png?v=1749226387"
    ],
-   "in_stock": true,
+   "in_stock": false,
    "ingredients": "Milk Chocolate (cane sugar, cacao butter, whole milk powder, cacao liquor, sunflower lecithin, vanilla bean), Sprouted Buckwheat, Casein Protein Powder, Whey Crisps (whey protein, tapioca starch), Dry Roasted Peanuts, Peanut Butter Powder, Pink Himalayan Sea Salt",
    "materials": "",
    "missing_expected": [
@@ -1007,7 +1007,7 @@
    "variant_count": 1,
    "variants": [
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 46606142734574,
      "options": [
@@ -1237,7 +1237,7 @@
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Milk_Chocolate_Pouch_Back_Mockup.png?v=1749226885",
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi_nft_milk_nft.png?v=1749226885"
    ],
-   "in_stock": true,
+   "in_stock": false,
    "ingredients": "Milk Chocolate (cane sugar, cacao butter, whole milk powder, cacao liquor, sunflower lecithin, vanilla bean), Sprouted Buckwheat, Whey Crisps (whey protein, tapioca starch), Casein Protein Powder",
    "materials": "",
    "missing_expected": [
@@ -1258,7 +1258,7 @@
    "variant_count": 4,
    "variants": [
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 48226796896494,
      "options": [
@@ -1272,7 +1272,7 @@
      "title": "3-Pack"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 48226797125870,
      "options": [
@@ -1286,7 +1286,7 @@
      "title": "6-Pack"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 48226797158638,
      "options": [
@@ -1300,7 +1300,7 @@
      "title": "9-Pack"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 48226797191406,
      "options": [
@@ -1483,7 +1483,7 @@
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/DEFI_Peanut_Butter_Pouch_Back_Mockup.png?v=1749226357",
     "https://cdn.shopify.com/s/files/1/0697/4400/1262/files/defi_nft_peanut_nft.png?v=1749226387"
    ],
-   "in_stock": true,
+   "in_stock": false,
    "ingredients": "Milk Chocolate (cane sugar, cacao butter, whole milk powder, cacao liquor, sunflower lecithin, vanilla bean), Sprouted Buckwheat, Casein Protein Powder, Whey Crisps (whey protein, tapioca starch), Dry Roasted Peanuts, Peanut Butter Powder, Pink Himalayan Sea Salt",
    "materials": "",
    "missing_expected": [
@@ -1504,7 +1504,7 @@
    "variant_count": 4,
    "variants": [
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 48226771992814,
      "options": [
@@ -1518,7 +1518,7 @@
      "title": "3-Pack"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 48226772222190,
      "options": [
@@ -1532,7 +1532,7 @@
      "title": "6-Pack"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 48226772254958,
      "options": [
@@ -1546,7 +1546,7 @@
      "title": "9-Pack"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 48226772287726,
      "options": [
