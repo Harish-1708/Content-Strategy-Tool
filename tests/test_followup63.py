@@ -126,7 +126,7 @@ def test_the_apify_cap_proof_lines_say_live_not_proven_and_used_up(monkeypatch):
     from contentintel import apify_gateway as GW
     cfg = GW.load_config()
     usage = {"months": {"2026-12": {"apify_items": 300}}}
-    GW.reset_live()
+    __import__("conftest").reset_live()
     GW._LIVE.update({"used0": 300, "left_usd": 7.0, "keys": 3, "ended": 1, "done": True})
     live = 300 + int(7.0 * 145)
     a, b = GW.cap_proof_lines(cfg, usage, "2026-12", "2026-12-20", live=live)
@@ -134,7 +134,7 @@ def test_the_apify_cap_proof_lines_say_live_not_proven_and_used_up(monkeypatch):
     assert "reads continue" in b and f"{live - 300} of room" in b
     c = GW.cap_proof_lines(cfg, {"months": {"2026-12": {"apify_items": live}}}, "2026-12", "2026-12-20", live=live)[1]
     assert "USED UP" in c
-    GW.reset_live()
+    __import__("conftest").reset_live()
     monkeypatch.setattr(GW, "live_total", lambda *a, **k: None)
     assert "NOT PROVEN live" in GW.cap_proof_lines(cfg, usage, "2026-12", "2026-12-20")[0]
     assert "GW.cap_proof_lines(cfg, usage, month, today)" in (ROOT / "contentintel/two_way.py").read_text()

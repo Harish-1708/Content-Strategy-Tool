@@ -201,7 +201,7 @@ def test_the_no_op_label_shim_is_gone_and_the_pool_total_is_reconciled_from_the_
     AB.set_live_pool(4, 20.0)                                                            # the Collect #120 shape: a total of $20 over key lines that add up to $10
     bad = GW.pool_reconcile_line()
     GW._LIVE.pop("rows", None)
-    AB.reset_live_pool() if hasattr(AB, "reset_live_pool") else None
+    __import__("conftest").reset_live_pool()
     assert "MISMATCH" in bad and "$20" in bad
 
 

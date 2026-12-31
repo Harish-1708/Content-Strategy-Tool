@@ -15,9 +15,9 @@ from contentintel.store import Store
 ROOT = Path(__file__).resolve().parents[1]
 OLD = ROOT / "tests/fixtures/old-collect-ad177f9-collectors.py"
 NOW = "2026-12-17T10:00:00Z"
-PINNED = ("plan_collections", "_meta_tasks", "run_browser_task", "normalize_meta_ad", "normalize_tiktok", "normalize_instagram", "extract_json_items", "extract_items",
+PINNED = ("plan_collections", "_meta_tasks", "run_browser_task", "normalize_meta_ad", "normalize_tiktok", "normalize_instagram", "extract_json_items",
           "extract_link_items", "merge_routes", "apify_input", "seed_urls", "tally_new", "_gather", "ensure_session", "take_pages", "add_variant_counts", "merge_auto_seeds",
-          "with_own_brand", "ad_library_url", "check_followed", "apply_discovery")
+          "with_own_brand", "ad_library_url", "check_followed", "apply_discovery")          # ANSWERS K FINAL (31 Dec 2026): extract_items left the list when the unused wrapper was deleted (owner-approved); the reference copy still holds it
 
 
 def _functions(path):

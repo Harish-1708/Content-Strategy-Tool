@@ -21,7 +21,7 @@ def gate(count=18, meta=SOUND, feed=FEED, sitemap=FEED, **kw):
 
 def test_a_fall_in_the_product_count_is_accepted_by_itself_when_the_fetch_is_sound_and_the_stores_sitemap_agrees():
     g = gate()
-    assert g.status == "warn" and g.can_generate and g.accepted_drop
+    assert g.status == "warn" and g.accepted_drop
     assert [r["code"] for r in g.reasons if r["level"] == "warn"] == ["drop_accepted", "below_baseline_accepted"] and not g.codes("fail")
     text = g.reasons[0]["message"]
     assert "Product count fell from 31 to 18 (42% drop). Accepted automatically: the fetch reached its end and the store's own sitemap lists the same products as the feed, so this is a real change in the store, not a partial fetch." in text
@@ -45,7 +45,7 @@ def test_with_no_sitemap_the_same_count_on_two_syncs_in_a_row_is_accepted_and_on
 ])
 def test_a_fall_is_still_refused_when_anything_about_the_fetch_is_unsound_or_the_sitemap_disagrees(meta, feed, sitemap, why):
     g = gate(meta=meta, feed=feed, sitemap=sitemap)
-    assert g.status == "fail" and not g.can_generate and not g.accepted_drop, why
+    assert g.status == "fail" and not g.accepted_drop, why
     assert "drop_vs_last_run" in g.codes("fail")
 
 
@@ -70,7 +70,7 @@ def test_a_real_fall_in_a_live_sync_is_accepted_the_catalogue_follows_and_the_ba
     blocked = run_sync(swov, store, raw_products=kept, now="2026-10-20T08:00:00Z")
     assert blocked.state == "blocked" and store.load_latest("swoveralls")["count"] == 72                                                           # a file with no proof of its end: still refused
     result = run_sync(swov, store, raw_products=kept, fetch_meta=SOUND, sitemap_handles=handles, now="2026-10-21T08:00:00Z")
-    assert result.state == "warn" and result.generation_allowed and "baseline" in result.wrote and result.gate.accepted_drop
+    assert result.state == "warn" and "baseline" in result.wrote and result.gate.accepted_drop
     assert store.load_latest("swoveralls")["count"] == 40
     base = store.load_baseline("swoveralls")
     assert base["count"] == 40 and base["previous_count"] == 72 and base["confirmed_by"].startswith("automatic") and base["confirmed_at"] == "2026-10-21T08:00:00Z"

@@ -400,7 +400,7 @@ def test_reset_run_does_not_erase_provenance_and_a_later_process_loads_it_from_i
     assert RL.actor_for({"url": "https://www.instagram.com/p/AAA/"}) == "clockworks/tiktok-scraper"                       # a run's start does not erase it
     RL.CALLS.append({"feature": "collect", "actor": "clockworks/tiktok-scraper", "trigger": "NO_FREE_ROUTE", "allowed": True, "asked": 1, "got": 1})
     assert RL.persist(str(data), N) == 1                                                       # the Collect process saves the map
-    RL.reset_provenance()                                                                      # ... and the Idea Bank is another process: a blank memory
+    __import__("conftest").reset_provenance()                                                                      # ... and the Idea Bank is another process: a blank memory
     assert RL.actor_for({"url": "https://www.instagram.com/p/AAA/"}) == ""
     from tests.test_ideabank import Store
     st = Store(data)
@@ -419,7 +419,7 @@ def test_an_ai_scout_item_is_stamped_with_its_own_source_and_never_with_a_collec
 
 
 def test_a_paid_actor_with_no_attributable_item_is_not_recorded_as_a_measured_zero(tmp_path, monkeypatch):
-    from contentintel import two_way as TW, yield_ledger as YL, route_ladder as RL
+    from contentintel import two_way as TW, yield_ledger as YL
     monkeypatch.setattr(YL, "_path", lambda: tmp_path / "yield.json")
     line = TW.keep_from()
     d = tmp_path / "b1" / "ideabank"
@@ -427,7 +427,7 @@ def test_a_paid_actor_with_no_attributable_item_is_not_recorded_as_a_measured_ze
     (d / "items.json").write_text(json.dumps({"items": {"0": {"method": "tiktok", "added_at": "2026-12-20T01:00:00Z", "relevance": line + 9, "state": "kept", "source_actor": "other/actor"}}}), encoding="utf-8")
     (tmp_path / "_shared").mkdir()
     (tmp_path / "_shared" / "apify_runs.json").write_text(json.dumps([{"at": "2026-12-20T01:00:00Z", "feature": "collect", "actor": "clockworks/tiktok-scraper", "allowed": True, "asked": 20, "read": 20, "reason": "NO_FREE_ROUTE", "usd": 0.1}]), encoding="utf-8")
-    RL.reset_provenance()
+    __import__("conftest").reset_provenance()
     TW.rollup(str(tmp_path), ["b1"], "2026-12-20T00:00:00Z")
     totals = {TW.PRIMARY: [1, 1], TW.SECONDARY: [0, 0]}
     out = "\n".join(TW.method_accounting(str(tmp_path), totals, "2026-12-20T00:00:00Z", env={}))
@@ -436,11 +436,11 @@ def test_a_paid_actor_with_no_attributable_item_is_not_recorded_as_a_measured_ze
 
 
 def test_a_whole_method_that_paid_for_items_and_took_none_in_is_recorded_as_a_zero_and_the_real_cost_is_used(tmp_path, monkeypatch):
-    from contentintel import two_way as TW, yield_ledger as YL, route_ladder as RL
+    from contentintel import two_way as TW, yield_ledger as YL
     monkeypatch.setattr(YL, "_path", lambda: tmp_path / "yield.json")
     (tmp_path / "_shared").mkdir()
     (tmp_path / "_shared" / "apify_runs.json").write_text(json.dumps([{"at": "2026-12-20T01:00:00Z", "feature": "collect", "actor": "a/b", "allowed": True, "asked": 30, "read": 30, "reason": "NO_FREE_ROUTE", "usd": 0.42, "usd_real": True}]), encoding="utf-8")
-    RL.reset_provenance()
+    __import__("conftest").reset_provenance()
     out = "\n".join(TW.method_accounting(str(tmp_path), {TW.PRIMARY: [0, 0], TW.SECONDARY: [0, 0]}, "2026-12-20T00:00:00Z", env={}))
     st = YL.stats(f"method/{TW.PRIMARY}")
     assert st["runs"] == 1 and st["asked"] == 30 and st["kept"] == 0
@@ -824,10 +824,10 @@ def test_a_function_that_only_calls_itself_is_dead_and_a_caller_in_the_same_modu
 def test_the_allow_list_is_pinned_and_every_entry_has_an_owner_and_an_unexpired_date():
     from contentintel import wiring_audit as WA
     entries = WA._function_entries()
-    assert len(entries) == 36, sorted(entries)                                      # ANSWERS I13 (29 Dec 2026): 42 -> 36, the 6 functions nothing used were deleted with their entries. FOLLOW-UP 74: 43 -> 42 (observatory.social_profiles.build_reader is wired: commands.py calls it through SP, a name bound to two modules in one file that the audit used to read as one). FOLLOW-UP 73: 39 -> 38 -> 43: 38 because apify_gateway.reset_run is now WIRED (RL.reset_run calls it at every production run start, item 9), so its test-hook entry went stale and was removed; AND 5 pending entries were added for definitions the stricter detection newly found dead (owner decision pending); a new allowed definition is a decision: change this number on purpose
+    assert len(entries) == 11, sorted(entries)                                      # ANSWERS K FINAL (31 Dec 2026): 33 -> 11, the 22 allow-listed definitions nothing live called were deleted (owner-approved; 3 more deleted were not listed: two hung from write_private, one from services.unregister_purpose). ANSWERS K (31 Dec 2026): 36 -> 33, ai.smoke.run_smoke, safety.host_matches and canon.is_medical_disclosure are wired to live paths. ANSWERS I13 (29 Dec 2026): 42 -> 36, the 6 functions nothing used were deleted with their entries. FOLLOW-UP 74: 43 -> 42 (observatory.social_profiles.build_reader is wired: commands.py calls it through SP, a name bound to two modules in one file that the audit used to read as one). FOLLOW-UP 73: 39 -> 38 -> 43: 38 because apify_gateway.reset_run is now WIRED (RL.reset_run calls it at every production run start, item 9), so its test-hook entry went stale and was removed; AND 5 pending entries were added for definitions the stricter detection newly found dead (owner decision pending); a new allowed definition is a decision: change this number on purpose
     assert all(o and e for o, e in entries.values())
     assert WA.allow_list_problems(WA.dead_functions(), today="2026-12-20") == []
-    assert {"canon.is_medical_disclosure", "route_ladder.reset_provenance", "story_refresh.compare"} <= set(entries)
+    assert {"gate.GateResult.codes", "safety.load_json_file", "ai.data_class.highest"} <= set(entries) and not {"canon.is_medical_disclosure", "safety.host_matches", "ai.smoke.run_smoke", "route_ladder.reset_provenance", "story_refresh.compare"} & set(entries)
 
 
 def test_an_expired_a_stale_and_an_ownerless_allow_entry_each_fail_the_audit(tmp_path, monkeypatch, capsys):
@@ -1019,7 +1019,7 @@ def test_each_gateway_step_says_which_cap_decided_it_and_a_mix_is_a_mismatch():
 def test_every_real_preflight_is_recorded_as_a_step_with_its_basis():
     from contentintel import apify_gateway as GW
     GW.reset_run()
-    GW.reset_live()
+    __import__("conftest").reset_live()
     cfg = GW.load_config()
     cfg = dict(cfg, live_total=False)                                                      # no live read here: the FALLBACK basis is what must be recorded
     GW.preflight("collect", 5, {}, "2026-12", "2026-12-20", cfg)

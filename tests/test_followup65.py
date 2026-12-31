@@ -22,10 +22,10 @@ def test_the_plan_follows_the_live_key_count_and_dollars_and_the_fallback_is_sai
     assert AB.shared_items() == 3625 and AB.plan()["voice"]["per_day"] == 134              # nothing read: the fallback numbers, unchanged
     fb = AB.pacing_lines()
     assert len(fb) == 1 and "!! PACING FALLBACK, counts as PARTLY and never as Passed" in fb[0] and "no key could be read" in fb[0]
-    AB.reset_live_pool()
+    __import__("conftest").reset_live_pool()
     AB.set_live_pool(3, 15.0)                                                              # key 1 lapsed: three keys of five dollars
     assert AB.shared_items() == 2175 and AB.plan()["voice"]["items"] == 750 and AB.plan()["collect"]["usd"] == 4.5
-    AB.reset_live_pool()
+    __import__("conftest").reset_live_pool()
     AB.set_live_pool(4, 40.0)                                                              # keys that hold ten dollars each: the plan follows the DOLLARS, not 5 per key
     assert AB.plan()["voice"]["usd"] == 10.0 and AB.raise_for(4) == 1400
     live = AB.pacing_lines()
@@ -43,7 +43,7 @@ def test_a_cycle_that_has_ended_is_not_a_live_key():
 
 def test_the_gateway_read_sets_the_live_pool_and_the_run_prints_it(monkeypatch):
     from contentintel import apify_gateway as GW, apify_budget as AB, two_way as TW
-    GW.reset_live()
+    __import__("conftest").reset_live()
     cfg = GW.load_config()
 
     class C:
@@ -58,7 +58,7 @@ def test_the_gateway_read_sets_the_live_pool_and_the_run_prints_it(monkeypatch):
     assert AB.live_keys() == 2 and "2 key(s) whose cycle has not ended hold $10.00 a month" in AB.pacing_lines()[0]
     lines = TW.apify_gateway_lines({}, "2026-12", "2026-12-20")
     assert any(l.startswith("apify pacing: LIVE: 2 key(s)") for l in lines)
-    GW.reset_live()
+    __import__("conftest").reset_live()
 
 
 # ---- item 3d: one per-key reconciliation --------------------------------------------------------------------------------------------------------------

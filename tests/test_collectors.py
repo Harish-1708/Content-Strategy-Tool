@@ -302,16 +302,24 @@ def test_very_deep_data_is_cut_off_safely():
     assert list(C.extract_json_items("instagram", [shallow])) == ["instagram:shallow"]
 
 
+def join_items(source, responses, links):
+    """The join _gather makes after its last scroll: the site's data first, page links only for what the data did not give (ANSWERS K FINAL, 31 Dec 2026:
+    the unused extract_items wrapper was deleted, owner-approved; _gather calls these two live functions itself)."""
+    rows = C.extract_json_items(source, responses)
+    extra = {k: v for k, v in C.extract_link_items(source, links).items() if k not in rows}
+    return list(rows.values()) + list(extra.values()), len(rows), len(extra)
+
+
 def test_page_links_are_a_fallback_and_never_duplicate_what_the_data_gave():
     links = [{"href": "https://www.instagram.com/p/abc/?img_index=1", "text": "alt one"},
              {"href": "https://www.instagram.com/reel/new1/", "text": ""},
              {"href": "https://www.instagram.com/explore/", "text": "ignored"}]
-    rows, from_json, from_links = C.extract_items("instagram", [IG_JSON], links)
+    rows, from_json, from_links = join_items("instagram", [IG_JSON], links)
     assert (from_json, from_links) == (2, 1) and sorted(r["item_id"] for r in rows) == [
         "instagram:abc", "instagram:def", "instagram:new1"]
-    only, fj, fl = C.extract_items("instagram", [], links)
+    only, fj, fl = join_items("instagram", [], links)
     assert (fj, fl) == (0, 2) and {r["url"] for r in only} == {"https://www.instagram.com/p/abc/", "https://www.instagram.com/reel/new1/"}
-    (tt,), _, _ = C.extract_items("tiktok", [], [{"href": "https://www.tiktok.com/@acme/video/7001?lang=en", "text": "hi"}])
+    (tt,), _, _ = join_items("tiktok", [], [{"href": "https://www.tiktok.com/@acme/video/7001?lang=en", "text": "hi"}])
     assert (tt["item_id"], tt["handle"], tt["url"], tt["text"]) == ("tiktok:7001", "acme", "https://www.tiktok.com/@acme/video/7001", "hi")
 
 

@@ -148,7 +148,6 @@ def test_each_cleanup_counter_counts_only_its_own_kind():
     kept, c = R.clean_detail(rows)
     assert c == {"headers": 1, "duplicates": 1, "labels": 1, "whitespace": 1} and len(kept) == 3
     assert [r["body"] for r in kept][:2] == ["Great fit", "Spaced out words here"]
-    assert R.clean(rows)[1:] == (2, 2)                                                                 # the old three-number form: dropped = headers + duplicates, repaired = labels + whitespace
 
 
 def test_the_counters_are_stored_separately_and_printed(store):

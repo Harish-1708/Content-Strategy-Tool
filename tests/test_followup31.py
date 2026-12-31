@@ -49,9 +49,9 @@ def test_repair_discovery_rewrites_the_file_once_and_a_second_save_does_not_grow
     path = REP.discovery_file(store, "acme")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({"updated_at": "t", "candidates": [{"key": "k", "last_seen": "1"}] * 3 + [{"key": "j", "last_seen": "1"}]}))
-    assert REP.repair_discovery(store, "acme", "now") == 2
+    assert REP.repair_report(store, "acme", "now")["removed"] == 2
     keys = [c["key"] for c in REP.read_discovery(store, "acme")["candidates"]]
-    assert REP.repair_discovery(store, "acme", "now") == 0
+    assert REP.repair_report(store, "acme", "now")["removed"] == 0
     REP.write_discovery(store, "acme", REP.read_discovery(store, "acme"), "now")
     assert [c["key"] for c in REP.read_discovery(store, "acme")["candidates"]] == keys == ["k", "j"] and len(json.loads(path.read_text())["candidates"]) == 2
 

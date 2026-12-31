@@ -58,7 +58,7 @@ def test_the_blobs_already_held_leave_the_quote_pool_and_the_save_says_how_many(
     assert [r["id"] for r in data["reviews"]].count("RV-blob0001") == 0 and len(data["reviews"]) == 2
     assert data["widget_header_dropped"] == 2 and data["widget_labels_stripped"] == 1
     picked = R.pick_for_prompt(data["reviews"], ["x"])
-    assert all(not R.is_widget_header(r["body"]) for r in picked) and any(r["body"] == "Fits great, and is super comfortable" for r in R.clean(data["reviews"])[0])
+    assert all(not R.is_widget_header(r["body"]) for r in picked) and any(r["body"] == "Fits great, and is super comfortable" for r in R.clean_detail(data["reviews"])[0])
     added, total = R.merge(store, "swoveralls", [], "s", NOW)
     assert added == 0 and total == 2
     on_disk = store.read_extra("swoveralls", "reviews")
@@ -67,16 +67,16 @@ def test_the_blobs_already_held_leave_the_quote_pool_and_the_save_says_how_many(
 
 def test_a_quote_of_a_relabelled_review_is_still_checked_through_its_old_id():
     r = R.make_review("Soft, warm and the pockets are deep enough.", rating=5, reviewer="Bo", date="2026-11-01")
-    cleaned, dropped, repaired = R.clean([dict(r, id="RV-old00001", body="Soft, warm and the pockets are deep enough. " + LABELS)])
-    assert dropped == 0 and repaired == 1 and cleaned[0]["was"] == "RV-old00001" and cleaned[0]["id"] == r["id"]
+    cleaned, c = R.clean_detail([dict(r, id="RV-old00001", body="Soft, warm and the pockets are deep enough. " + LABELS)])
+    assert c["headers"] + c["duplicates"] == 0 and c["labels"] + c["whitespace"] == 1 and cleaned[0]["was"] == "RV-old00001" and cleaned[0]["id"] == r["id"]
     brief = {"concepts": [{"name": "c", "quote": {"text": "Soft, warm and the pockets are deep enough.", "review_id": "RV-old00001"}}]}
     assert R.check_quotes(brief, cleaned) == []
 
 
 def test_two_stored_copies_of_one_review_become_one():
     a = R.make_review("Great overalls, very warm.", rating=5, reviewer="Cy", date="2026-11-02")
-    kept, dropped, _ = R.clean([a, dict(a)])
-    assert len(kept) == 1 and dropped == 1
+    kept, c = R.clean_detail([a, dict(a)])
+    assert len(kept) == 1 and c["duplicates"] == 1
 
 
 # ---- 4.1 the YouTube cookie ---------------------------------------------------------------------------------------------------------

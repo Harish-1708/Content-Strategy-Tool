@@ -50,7 +50,7 @@ def test_the_engine_command_calls_the_script_and_the_script_ships():
 
 def test_the_cap_comes_from_the_live_keys_and_ended_keys_count_nothing(monkeypatch):
     from contentintel import apify_gateway as GW
-    GW.reset_live()
+    __import__("conftest").reset_live()
     cfg = GW.load_config()
     cfg["keys"] = [{"name": "k1", "secret": "T1"}, {"name": "k2", "secret": "T2"}, {"name": "k3", "secret": "T3"}]
 
@@ -64,28 +64,28 @@ def test_the_cap_comes_from_the_live_keys_and_ended_keys_count_nothing(monkeypat
     live = GW.live_total(cfg, usage, "2026-12", "2026-12-20", environ={"T1": "T1", "T2": "T2", "T3": "T3"}, client_factory=C)
     assert live == int((4.0 + 3.0) * 145) and live != cfg["total"]                                              # k2's cycle ended: its $10 is not counted
     assert GW._LIVE["keys"] == 3 and GW._LIVE["ended"] == 1
-    GW.reset_live()
+    __import__("conftest").reset_live()
     used_before = {"months": {"2026-12": {"apify_items": 300}}}
     assert GW.live_total(cfg, used_before, "2026-12", "2026-12-20", environ={"T1": "T1", "T2": "T2", "T3": "T3"}, client_factory=C) == 300 + int(7.0 * 145)   # items already used stay inside the cap
-    GW.reset_live()
+    __import__("conftest").reset_live()
     assert GW.live_total(cfg, usage, "2026-12", "2026-12-20", environ={}, client_factory=C) is None            # nothing readable: the configured total stands
-    GW.reset_live()
+    __import__("conftest").reset_live()
     cfg["live_total"] = False
     assert GW.live_total(cfg, usage, "2026-12", "2026-12-20", environ={"T1": "T1"}, client_factory=C) is None
-    GW.reset_live()
+    __import__("conftest").reset_live()
 
 
 def test_preflight_uses_the_live_cap_and_says_which_cap_it_used(monkeypatch):
     from contentintel import apify_gateway as GW
-    GW.reset_live()
+    __import__("conftest").reset_live()
     GW._LIVE.update({"done": True, "left_usd": 2.0, "keys": 1, "ended": 0, "used0": 0})
     d = GW.preflight("collect", 100000, {}, "2026-12", "2026-12-20", GW.load_config(), 3625)
     assert d.allowed == 290 and "cap from the LIVE keys: 1 key(s) read, $2.00 left" in d.line and "the configured 3625 is only the fallback" in d.line
-    GW.reset_live()
+    __import__("conftest").reset_live()
     GW._LIVE.update({"done": True, "left_usd": None})
     d2 = GW.preflight("collect", 100000, {}, "2026-12", "2026-12-20", GW.load_config(), 3625)
     assert "cap from the configured total 3625" in d2.line
-    GW.reset_live()
+    __import__("conftest").reset_live()
 
 
 def test_no_fixed_dollar_allowance_or_key_count_is_left_in_the_bounds_check():

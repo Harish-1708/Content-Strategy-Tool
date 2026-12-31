@@ -1,7 +1,7 @@
 import pytest
 import yaml
 
-from contentintel.brands import (BrandError, brand_data_dir, list_brand_slugs, load_all,
+from contentintel.brands import (BrandError, brand_data_dir, list_brand_slugs,
                                  load_brand, validate_slug)
 
 
@@ -94,7 +94,6 @@ def test_listing_ignores_folders_without_a_profile(tmp_path):
     write_brand(tmp_path, "real")
     (tmp_path / "empty").mkdir()
     assert list_brand_slugs(tmp_path) == ["real"]
-    assert list(load_all(tmp_path)) == ["real"]
     assert list_brand_slugs(tmp_path / "missing") == []
 
 

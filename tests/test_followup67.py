@@ -16,7 +16,7 @@ def test_the_last_real_read_replaces_the_built_in_numbers_when_no_key_can_be_rea
     """No built-in number may decide while a real read exists: after a live read of 3 keys / $12, a run that reads nothing plans with 3 keys at $4 each and says so."""
     assert AB.last_known() is None and AB.usd_per_key() == AB.MONTH_USD_PER_KEY
     AB.set_live_pool(3, 12.0)
-    AB.reset_live_pool()                                                                  # a new process: nothing live, the file remains
+    __import__("conftest").reset_live_pool()                                                                  # a new process: nothing live, the file remains
     assert AB.live_keys() == 0 and AB.last_known()[:2] == (3, 12.0)
     assert AB.usd_per_key() == 4.0 and AB.plan(None)["voice"]["items"] == AB.plan(3)["voice"]["items"]
     AB.shared_items()

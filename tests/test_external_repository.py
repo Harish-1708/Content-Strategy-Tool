@@ -61,9 +61,9 @@ def other_repo(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)                                                                  # no services_extra.yaml here
     SV.NOTES.clear()
     yield pkg
-    SV.unregister_service("mailer_enrich") if "mailer_enrich" in OC.SERVICE_REGISTRY else None
+    __import__("conftest").unregister_service("mailer_enrich") if "mailer_enrich" in OC.SERVICE_REGISTRY else None
     if "outreach" in OC.PURPOSES:
-        SV.unregister_purpose("outreach")
+        __import__("conftest").unregister_purpose("outreach")
     sys.modules.pop("other_repo_pkg.collector", None)
     sys.modules.pop("other_repo_pkg", None)
     SV._PLUGINS_DONE = False
@@ -143,10 +143,10 @@ def test_a_repository_can_declare_services_and_purposes_in_a_yaml_file_with_no_c
         assert s["services"]["firecrawl"]["channels"] == {"scrape": False} and SV.allowed(s, "firecrawl", "outreach", "scrape")[0] is False
         assert "services.firecrawl.routes.outreach" in {c["key"] for c in SV.CONTROLS}
     finally:
-        SV.unregister_service("firecrawl")
+        __import__("conftest").unregister_service("firecrawl")
         for name in ("reporting", "outreach"):
             if name in OC.PURPOSES:
-                SV.unregister_purpose(name)
+                __import__("conftest").unregister_purpose(name)
 
 
 def test_a_missing_or_broken_declaration_file_never_stops_the_platform(tmp_path, monkeypatch):
@@ -174,17 +174,14 @@ def test_one_repositorys_failing_plugin_is_reported_and_does_not_stop_another(ot
     assert SV.load_plugins() == []                                                               # plugins are loaded once per process, not on every settings read
 
 
-def test_built_in_purposes_and_services_cannot_be_removed_and_a_purpose_registers_once():
-    for name in OC.BUILT_IN_PURPOSES:
-        with pytest.raises(ValueError, match="built-in purpose"):
-            SV.unregister_purpose(name)
+def test_a_purpose_registers_once():                                                             # ANSWERS K FINAL (31 Dec 2026): unregister_purpose was a test hook (now in conftest), so the built-in guard went with it
     before = OC.PURPOSES
     SV.register_purpose("temp_work")
     SV.register_purpose("temp_work")
     assert OC.PURPOSES == before + ("temp_work",)
     with pytest.raises(ValueError, match="lowercase"):
         SV.register_purpose("Bad Purpose")
-    SV.unregister_purpose("temp_work")
+    __import__("conftest").unregister_purpose("temp_work")
     assert OC.PURPOSES == before and OC._match_ok("purpose:competitors") and not OC._match_ok("purpose:temp_work")
 
 
@@ -226,6 +223,6 @@ def test_reading_the_settings_itself_applies_every_repositorys_registrations_wit
         assert s["services"]["mailer_enrich"]["channels"] == {"lookup": False} and s["services"]["firecrawl"]["channels"] == {"scrape": False}      # one came from a plugin, one from the declaration file
         assert s["services"]["scrapling"]["use_for"]["outreach"] is True and s["services"]["scrapling"]["use_for"]["reporting"] is True
     finally:
-        SV.unregister_service("firecrawl") if "firecrawl" in OC.SERVICE_REGISTRY else None
+        __import__("conftest").unregister_service("firecrawl") if "firecrawl" in OC.SERVICE_REGISTRY else None
         if "reporting" in OC.PURPOSES:
-            SV.unregister_purpose("reporting")
+            __import__("conftest").unregister_purpose("reporting")
