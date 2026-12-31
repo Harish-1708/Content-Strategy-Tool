@@ -4158,7 +4158,7 @@
      "title": "3XL"
     },
     {
-     "available": true,
+     "available": false,
      "compare_at_price": null,
      "id": 41053832773743,
      "options": [
@@ -6401,7 +6401,7 @@
      "title": "XL / Dark Athletic Grey"
     },
     {
-     "available": false,
+     "available": true,
      "compare_at_price": 89.0,
      "id": 26289326030948,
      "options": [

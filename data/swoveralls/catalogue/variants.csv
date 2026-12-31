@@ -114,7 +114,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 7097728827503,Mystery Swoveralls,41053832675439,XL,Size=XL,MYSTERY-XL,59.00,,true
 7097728827503,Mystery Swoveralls,41053832708207,2XL,Size=2XL,MYSTERY-2XL,59.00,,false
 7097728827503,Mystery Swoveralls,41053832740975,3XL,Size=3XL,MYSTERY-3XL,59.00,,false
-7097728827503,Mystery Swoveralls,41053832773743,4XL,Size=4XL,MYSTERY-4XL,59.00,,true
+7097728827503,Mystery Swoveralls,41053832773743,4XL,Size=4XL,MYSTERY-4XL,59.00,,false
 16057630621807,Mystery Swovie Shorts,69442249162863,XXS,Size=XXS,MYSTERY-SHORTS-XXS,47.00,,true
 16057630621807,Mystery Swovie Shorts,69442249195631,XS,Size=XS,MYSTERY-SHORTS-XS,47.00,,true
 16057630621807,Mystery Swovie Shorts,69442249228399,S,Size=S,MYSTERY-SHORTS-S,47.00,,true
@@ -183,7 +183,7 @@ product_id,product_title,variant_id,variant_title,options,sku,price,compare_at_p
 3223525392484,Swoveralls - Dark Athletic Grey,26289325932644,M / Dark Athletic Grey,Size=M; Color=Dark Athletic Grey,20-MED-DGRY,79.00,89.00,true
 3223525392484,Swoveralls - Dark Athletic Grey,26289325965412,L / Dark Athletic Grey,Size=L; Color=Dark Athletic Grey,20-LRG-DGRY,79.00,89.00,false
 3223525392484,Swoveralls - Dark Athletic Grey,26289325998180,XL / Dark Athletic Grey,Size=XL; Color=Dark Athletic Grey,20-XL-DGRY,79.00,89.00,false
-3223525392484,Swoveralls - Dark Athletic Grey,26289326030948,2XL / Dark Athletic Grey,Size=2XL; Color=Dark Athletic Grey,20-2XL-DGRY,79.00,89.00,false
+3223525392484,Swoveralls - Dark Athletic Grey,26289326030948,2XL / Dark Athletic Grey,Size=2XL; Color=Dark Athletic Grey,20-2XL-DGRY,79.00,89.00,true
 3223525392484,Swoveralls - Dark Athletic Grey,26289326063716,3XL / Dark Athletic Grey,Size=3XL; Color=Dark Athletic Grey,20-3XL-DGRY,79.00,89.00,true
 3223525392484,Swoveralls - Dark Athletic Grey,40859029045359,4XL / Dark Athletic Grey,Size=4XL; Color=Dark Athletic Grey,20-4XL-DGRY,79.00,89.00,true
 15607981703279,Swoveralls - Dino Forest Green,67789203636335,XS / Dino Forest Green,Size=XS; Color=Dino Forest Green,SWPANTS2-GNJ-XS,110.00,,false
