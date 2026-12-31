@@ -116,11 +116,6 @@ def repair_report(store, slug, now):
     return {"rows": len(rows), "unique": len(cands), "removed": removed, "keyless": len(keyless), "extra_keys": extras, "wrote": bool(removed)}
 
 
-def repair_discovery(store, slug, now):
-    """The number of duplicate rows removed (see repair_report)."""
-    return repair_report(store, slug, now)["removed"]
-
-
 def read_discovery(store, slug):
     """The discovery book for a brand: {'updated_at', 'candidates': [...]}. Missing or damaged means empty."""
     path = Path(store.dir(slug, create=False)) / "observatory" / "discovery.json"

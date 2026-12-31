@@ -137,9 +137,6 @@ class PoliteClient:
             site = self._sites[host] = _Site(delay=start)
         return site
 
-    def delay_for(self, host):
-        return self._site(host).delay
-
     def report(self):
         return {"sites": {h: {"requests": s.requests, "delay_seconds": round(s.delay, 1), "blocks": s.blocks, "waited_seconds": round(s.waited, 1)}
                           for h, s in sorted(self._sites.items())}, "events": list(self.events)}
