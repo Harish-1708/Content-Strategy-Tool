@@ -469,9 +469,15 @@ def run_collect_methods(args, store, now):
     _src_line = _GWs.adopt_recorded_live(now[:10])
     if _src_line:
         print(_src_line)
-    for line in lines + TW.method_accounting(store.data_dir, _totals, since) + AB.finish(store.data_dir, _totals, since, now[:10]) + _cmp + [TW.inspiration_line(store.data_dir, since), TW.apify_cap_line(store.load_usage(), now[:7], today=now[:10])] + TW.apify_gateway_lines(store.load_usage(), now[:7], now[:10]):
+    for line in lines + TW.method_accounting(store.data_dir, _totals, since) + AB.finish(store.data_dir, _totals, since, now[:10]) + _cmp + [TW.inspiration_line(store.data_dir, since), TW.apify_cap_line(store.load_usage(), now[:7], today=now[:10])] + TW.apify_gateway_lines(store.load_usage(), now[:7], now[:10]) + _platform_lines(store, since, now):
         print(line)
     return 0
+
+
+def _platform_lines(store, since, now):
+    """ANSWERS L (1 Jan 2027, owner requirement): the owner's $25 plan against the live pool, spent/cap per platform this month, and cost per kept item per platform this run (the reads are already saved by the Collect step)."""
+    from . import apify_platforms as APL
+    return APL.reconcile_lines(now[:10], store.data_dir, calls=[]) + APL.run_lines(store.data_dir, since, now[:10])
 
 
 def _brand_name(args, slug):

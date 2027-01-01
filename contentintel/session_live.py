@@ -25,7 +25,8 @@ PROVED_DAYS = 14                      # a passed check counts as live proof for 
 ACCEPTED, REJECTED, EXPIRED = "ACCEPTED", "REJECTED", "EXPIRED"
 NOT_SET_UP, BAD_CAPTURE, OFF = "NOT SET UP", "BAD CAPTURE", "OFF"
 CANNOT_CHECK, UNCONFIRMED, BLOCKED = "CANNOT CHECK", "UNCONFIRMED", "BLOCKED"
-ORDER = (ACCEPTED, UNCONFIRMED, REJECTED, EXPIRED, BAD_CAPTURE, BLOCKED, CANNOT_CHECK, NOT_SET_UP, OFF)
+HELD = "HELD"                         # ANSWERS L (1 Jan 2027, owner requirement): Instagram was deliberately NOT opened (not the pinned address, or inside the shared gap): not a failure, learns nothing, keeps the proof
+ORDER = (ACCEPTED, UNCONFIRMED, REJECTED, EXPIRED, BAD_CAPTURE, BLOCKED, CANNOT_CHECK, HELD, NOT_SET_UP, OFF)
 OWNER_ACTION = (REJECTED, EXPIRED, BAD_CAPTURE)           # the states a person has to fix (a new capture): they turn a check run red, a missing secret does not
 CLEARS_PROOF = (REJECTED, EXPIRED, BAD_CAPTURE, NOT_SET_UP)       # these states void an earlier proof; "cannot check", "blocked", "unconfirmed" and "off" learn nothing, so they keep it
 WALL = re.compile(r"login page|log in|sign in", re.I)
@@ -88,9 +89,16 @@ class SessionLedger:
             except (OSError, ValueError):
                 self.data = {}
 
-    def record(self, platform, state, reason, now, via="browser", evidence=None, expires_on="", days_left="", twscrape=None, secret="", checked=()):
+    def record(self, platform, state, reason, now, via="browser", evidence=None, expires_on="", days_left="", twscrape=None, secret="", checked=(), route_note=""):
         entry = self.data.setdefault(platform, {"state": "", "reason": "", "checked_at": "", "proved_on": ""})
         kept = ""
+        if platform == KEEP_PROOF_PLATFORM and state == REJECTED and entry.get("proved_on"):
+            # ANSWERS L (1 Jan 2027, owner requirement 5): Instagram's Sessions tab went blank after the 1 Jan rejection, though the check 14 minutes earlier had ACCEPTED the same capture from another
+            # GitHub address. A rejection from one runner's address says nothing about the last proof, so the date stays; the reason says which address (a hash) and route refused it.
+            kept = ("; this rejection is from this runner's address" + (f" and route ({route_note})" if route_note else "") + f"; the last proof, {str(entry['proved_on'])[:16]}"
+                    + (f" through {entry.get('proved_via')}" if entry.get("proved_via") else "") + ", is KEPT: it is not live proof while this rejection stands")
+            reason = f"{reason}{kept}"
+            entry["proof_kept_after_rejection"] = True
         if state in CLEARS_PROOF and entry.get("proved_on") and entry.get("proved_secret") and checked and entry["proved_secret"] not in set(checked):
             kept = (f"; the proof of {str(entry['proved_on'])[:16]} from the secret {entry['proved_secret']} is KEPT: that secret was not checked in this run "
                     f"(only {', '.join(checked)}), so this verdict says nothing about it")          # ANSWERS H1 (Acceptance #67: its login check read only the older secret and wiped the newer capture's proof)
@@ -105,6 +113,8 @@ class SessionLedger:
         if state == ACCEPTED:
             entry["proved_on"], entry["proved_via"] = now, via
             entry["proved_secret"] = str(secret or "")                                       # ANSWERS H1: which secret was proved (a NAME, never a value)
+            entry.pop("proof_kept_after_rejection", None)
+            entry.pop("held", None)
         elif state in CLEARS_PROOF and not kept:
             entry["proved_on"], entry["proved_via"] = "", ""
             entry.pop("proved_secret", None)
@@ -118,12 +128,18 @@ class SessionLedger:
     def proved(self, platform, now, via="browser"):
         """True only when a live check passed, the way asked about, within PROVED_DAYS and nothing since has voided it. The fallback chain reads through the BROWSER, so a session that was only
         proved through twscrape (a different route) is not proof for it."""
+        entry = self.data.get(platform) or {}
+        if entry.get("proof_kept_after_rejection"):     # ANSWERS L: a proof KEPT for the record after a rejection is shown, never used as live proof. REVIEW FIX: in EVERY later state (a later CANNOT CHECK, UNCONFIRMED or BLOCKED learns nothing and used to switch the kept proof back on as live proof); only a new ACCEPTED clears the mark
+            return False
         then, here = _parse(self.proved_on(platform)), _parse(_now(now))
         return bool(then and here and timedelta(0) <= here - then <= timedelta(days=PROVED_DAYS) and self.proved_via(platform) == via)
 
     def save(self):
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.path.write_text(json.dumps(self.data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+KEEP_PROOF_PLATFORM = "instagram"
 
 
 def switched_on(settings, platform):
@@ -154,6 +170,11 @@ def _worker_page(platform, url, settings, contact, python, environ, runner, *, w
     if wait_ms:
         adv["wait"] = min(int(wait_ms), 15000)                                          # a longer wait than the platform's usual one, for a second try at a page that was only half drawn (the worker caps it at 15 seconds)
     env = dict(environ)
+    if with_session and platform == INSTAGRAM:                                          # ANSWERS L (1 Jan 2027, owner requirement 1): the worker's logged-in Instagram reads (read, compare, the cookie reader) only from the ONE pinned address
+        from . import instagram_guard as _igg
+        _chk = _igg.check_address(environ, _instagram_site_cfg())
+        if not _chk["allowed"]:
+            raise K.Failure(K.NEED_SETUP, _chk["line"])
     if with_session:
         session = S.load(platform, environ)
         name, text = session.worker_env()
@@ -325,15 +346,41 @@ def _proof_look(platform, browser, site_cfg, ev, tag):
         signs[key] = found
     look["signs_found"] = signs
     picture = ""
+    logged_in = tag == "accepted" or bool(signs.get("logged_in_any"))                     # ANSWERS L2: a page that showed a logged-in state: no HTML kept, the picture pixelated as a whole
+    shown = [s for s in signs.get("logged_in_any") or []]
     shot = getattr(browser, "screenshot", None)
     if callable(shot):
         try:
-            picture = shot(f"sessions-check-{platform}-{tag}") or ""
+            if logged_in:
+                name = f"sessions-check-{platform}-{tag}"
+                try:
+                    picture = shot(name, logged_in=True, signs=shown) or ""
+                except TypeError:                                                        # a browser without the switch: the files it wrote are made private just below
+                    picture = shot(name) or ""
+            else:
+                picture = shot(f"sessions-check-{platform}-{tag}") or ""
         except Exception:                                                                # noqa: BLE001
             picture = ""
-    look["picture"] = Path(picture).name if picture else "none (the picture could not be taken)"
+    if logged_in:
+        saved = bool(picture) and Path(picture).is_file()
+        look["private"] = _privatise(browser, f"sessions-check-{platform}-{tag}", picture, shown)
+        if saved and not Path(picture).is_file():
+            picture = ""                                                                 # it could not be pixelated, so it was removed
+    look["picture"] = (Path(picture).name + (" (pixelated as a whole: a logged-in page; its HTML was left out on purpose)" if logged_in else "")) if picture else "none (the picture could not be taken)"
     ev["look"] = look                                                                    # kept apart from the verdict's evidence: it goes to the debug file and the log, never into the saved sessions_health.json
     return ev
+
+
+def _privatise(browser, name, picture, signs):
+    """ANSWERS L2: whatever the browser wrote for a logged-in page is made private: the HTML removed (a note in its place), the picture pixelated as a whole. Never changes a verdict."""
+    try:
+        from .debug_scrub import privatise_logged_in_proof
+        target = Path(picture) if picture and Path(picture).is_file() else (Path(str(browser.debug_dir)) / f"{name}.png" if getattr(browser, "debug_dir", None) else None)
+        if target is None:
+            return {"page": "no page was saved", "picture": "none"}
+        return privatise_logged_in_proof(target, signs)
+    except Exception as exc:                                                             # noqa: BLE001 - the workflow's scrub step leaves out any *-accepted.html before the upload as well
+        return {"page": f"could not be made private here ({exc.__class__.__name__}); the scrub step before the upload leaves it out", "picture": "see the scrub step"}
 
 
 def browser_proof(platform, spec, session, *, cfg_path="browser.yaml", opener=None, sleep=None):
@@ -413,6 +460,10 @@ def continue_click(platform, browser, site_cfg, ev, sleep, judge):
     """ANSWERS I2 (Muse, 29 Dec: 'no new capture until blue Continue is tried and still refused with evidence'): on the saved-profile page, click the ONE saved profile's blue Continue once (browser.click_saved_profile:
     never 'Use another profile', never 'Create new account', never a password), wait, and judge the page again. Returns None when the click is switched off or this browser cannot click, else
     {'state': 'ok' | 'login_wall' | 'challenge' | 'unknown' | 'not_clicked', 'said': words for the verdict}. ev['continue_click'] keeps what happened for the debug file and the log (names never)."""
+    from . import instagram_guard as _igg
+    if platform == _igg.SITE and _igg.one_capture_on(site_cfg):                          # ANSWERS L (1 Jan 2027, owner requirement 2): at Instagram's first login page the check stops; no Continue click
+        ev["continue_click"] = {"tried": False, "why": "one capture per run (browser.yaml instagram one_capture: true): after Instagram's first login page nothing more is tried"}
+        return None
     if os.environ.get(CONTINUE_CLICK_ENV, "1") == "0":
         ev["continue_click"] = {"tried": False, "why": f"switched off by the owner ({CONTINUE_CLICK_ENV}=0)"}
         return None
@@ -479,10 +530,21 @@ def facebook_continue_check(platform, spec, session, *, cfg_path="browser.yaml",
         if judge(browser) == "ok":
             return {"state": "ok", "said": "the rendered page, loaded with the same stored cookies, was already logged in (nothing needed clicking)", "evidence": ev}
         tried = continue_click(platform, browser, site_cfg, ev, sleep, judge)
-        try:
-            browser.screenshot(f"sessions-check-{platform}-after-continue")
-        except Exception:                                                                # noqa: BLE001
-            pass
+        name = f"sessions-check-{platform}-after-continue"
+        if tried and tried.get("state") == "ok":                                             # ANSWERS L2: the Continue click let it in: a logged-in page, so no HTML and a pixelated picture
+            try:
+                try:
+                    pic = browser.screenshot(name, logged_in=True, signs=["the site let the saved profile in"]) or ""
+                except TypeError:
+                    pic = browser.screenshot(name) or ""
+            except Exception:                                                            # noqa: BLE001
+                pic = ""
+            ev["private"] = _privatise(browser, name, pic, ["the site let the saved profile in"])
+        else:
+            try:
+                browser.screenshot(name)
+            except Exception:                                                            # noqa: BLE001
+                pass
         if tried is None:
             return {"state": "cannot", "said": "the Continue click could not be tried (this browser cannot click)", "evidence": ev}
         return {**tried, "evidence": ev}
@@ -550,7 +612,7 @@ def _write_proof_debug(platform, got, attempts):
         return f"{platform} debug: the debug file could not be written ({exc.__class__.__name__})"
 
 
-def check_platform(platform, settings, contact, python, *, environ=None, runner=subprocess.run, now="", ledger=None, offline=False, proof=None, continue_check=None):
+def check_platform(platform, settings, contact, python, *, environ=None, runner=subprocess.run, now="", ledger=None, offline=False, proof=None, continue_check=None, ig_site_cfg=None, shared_gap=False):
     """One platform's result as a dict: state (ACCEPTED, REJECTED, EXPIRED, BAD CAPTURE, CANNOT CHECK, UNCONFIRMED, NOT SET UP or OFF), why, expiry and the day it was last proved.
     `offline` makes no request (status only). Never raises."""
     environ = os.environ if environ is None else environ
@@ -558,16 +620,27 @@ def check_platform(platform, settings, contact, python, *, environ=None, runner=
     spec = S.PLATFORMS[platform]
     row = {"platform": platform, "label": spec["label"], "secret": spec["secret"], "can": spec["can"], "lifetime": spec["lifetime"], "state": "", "reason": "", "expires_on": "", "days_left": "", "proved_on": ""}
 
+    ig = {}                                                                              # ANSWERS L: Instagram's gate for this check (address verdict, shared page log, override), set below
+
     def done(state, reason, record=True, via="browser"):
         if row.get("from_secret") and state not in (OFF, NOT_SET_UP):
             reason = f"{reason} [session read from the secret {row['from_secret']}]"              # F24 2.7: which secret the checked session came from (a NAME, never a value): the login session or the older capture
         row.update(state=state, reason=reason, via=via)
+        if ig and record and not offline and state in LOADED_STATES and (row.get("evidence") or row.get("proof_attempts")) and not ig.get("recorded"):
+            _instagram_record(ig, row, state, reason, now, environ, ledger)                  # ANSWERS L (owner requirements 3 and 6): this load goes on the clock Acceptance and Collect share, with its telemetry
         if ledger is not None:
             if record and not offline:
-                checked = [a.get("secret_name") for a in row.get("proof_attempts") or [] if a.get("secret_name") and a.get("state") not in ("NOT USABLE", "NOT CHECKED")] or ([row["from_secret"]] if row.get("from_secret") else [])
+                checked = [a.get("secret_name") for a in row.get("proof_attempts") or [] if a.get("secret_name") and a.get("state") not in ("NOT USABLE", "NOT CHECKED", "NOT TRIED")] or ([row["from_secret"]] if row.get("from_secret") else [])
                 ledger.record(platform, state, reason, now, via=via, evidence=row.get("evidence"), expires_on=row.get("expires_on", ""), days_left=row.get("days_left", ""), twscrape=row.get("twscrape"),
+                              route_note=(f"address hash {ig['chk'].get('here_hash')}, {(row.get('evidence') or {}).get('fetched_with') or PROOF_ROUTE}" if ig.get("chk") else ""),          # ANSWERS L (owner requirement 5)
                               secret=row.get("from_secret", ""), checked=checked)          # ANSWERS H1
+                if ig.get("telemetry"):
+                    _att = ledger.data.setdefault(platform, {}).setdefault("attempts", [])
+                    _att.append(ig["telemetry"])
+                    del _att[:-10]
                 row["reason"] = ledger.data.get(platform, {}).get("reason", row["reason"]) if ledger.data.get(platform) else row["reason"]
+            elif state == HELD and not offline:
+                ledger.data.setdefault(platform, {"state": "", "reason": "", "checked_at": "", "proved_on": ""})["held"] = {"at": now, "why": " ".join(str(reason).split())[:REASON_LIMIT]}
             row["proved_on"], row["proved_via"] = ledger.proved_on(platform), ledger.proved_via(platform)
         return row
 
@@ -585,6 +658,10 @@ def check_platform(platform, settings, contact, python, *, environ=None, runner=
     if offline:
         proof = f"proved live on {ledger.proved_on(platform)[:10]}" if ledger is not None and ledger.proved(platform, now) else "not yet proved against the live site"
         return done("PRESENT", f"stored session present and not expired; {proof}", record=False)
+    if platform == INSTAGRAM:                                                            # ANSWERS L (1 Jan 2027, owner requirements 1, 3 and 4): the pinned address, then the shared gap (with the owner override), before Instagram is opened
+        held = _instagram_gate(ig, row, environ, now, ledger if shared_gap else None, ig_site_cfg)
+        if held:
+            return done(HELD, held, record=False)
     unavailable = ""
     if platform in BROWSER_PROOF:
         got = (proof or browser_proof)(platform, spec, session)
@@ -595,7 +672,14 @@ def check_platform(platform, settings, contact, python, *, environ=None, runner=
             unavailable = ""
         if got is not None:
             attempts = [_proof_attempt(row["from_secret"], session, got)]
-            if got["state"] == REJECTED:                                                  # ANSWERS N10: the first stored session was refused by the platform's own page: the next SET secret is checked too, so a newer capture is never ignored
+            if got["state"] in (REJECTED, BLOCKED) and platform == INSTAGRAM and ig.get("one_capture"):
+                # ANSWERS L (owner requirement 2): Instagram uses ONE capture per run: the next stored secret is NOT tried after the first login wall or challenge; it stays an offline backup, and the log says so
+                _untried = [name for name, _other in S.load_all(platform, environ, now) if name != row["from_secret"]]
+                for name in _untried:
+                    attempts.append({"secret_name": name, "state": "NOT TRIED", "reason": "one capture per run (browser.yaml instagram one_capture: true): kept as an offline backup, not loaded after the first refusal"})
+                if _untried:
+                    got = {**got, "reason": f"{got['reason']}; the other stored secret(s) {', '.join(_untried)} were NOT tried: one capture per run (browser.yaml instagram one_capture), they stay offline backups"}
+            elif got["state"] == REJECTED:                                                  # ANSWERS N10: the first stored session was refused by the platform's own page: the next SET secret is checked too, so a newer capture is never ignored
                 first = f"{row['from_secret'] or 'the first secret'} was REJECTED ({' '.join(str(got['reason']).split())[:140]})"
                 others = []
                 for name, other in S.load_all(platform, environ, now):
@@ -699,6 +783,90 @@ def check_platform(platform, settings, contact, python, *, environ=None, runner=
     return done(REJECTED, f"{reason}: the stored session was not accepted; capture a new one")
 
 
+INSTAGRAM = "instagram"
+LOADED_STATES = (ACCEPTED, REJECTED, BLOCKED, UNCONFIRMED, CANNOT_CHECK)          # the verdicts that followed a real page load (CANNOT CHECK only when evidence says a page was asked for)
+
+
+def _instagram_site_cfg(given=None, cfg_path="browser.yaml"):
+    if given is not None:
+        return given
+    try:
+        from . import browser as B
+        return (B.load_browser_settings(cfg_path).get("sites") or {}).get(INSTAGRAM) or {}
+    except Exception:                                                                    # noqa: BLE001 - no settings: the rules keep their defaults (both ON), no gap is known
+        return {}
+
+
+class _PageLogFile:
+    """The shared page log (read_gate.py) at a given path, read and written exactly as store.Store does it (same keys, two weeks of days kept)."""
+
+    def __init__(self, path):
+        self.path = Path(path)
+
+    def read_page_log(self):
+        try:
+            data = json.loads(self.path.read_text(encoding="utf-8")) if self.path.is_file() else {}
+        except (OSError, ValueError):
+            data = {}
+        data = data if isinstance(data, dict) else {}
+        return {k: (data.get(k) if isinstance(data.get(k), dict) else {}) for k in ("days", "cursor", "last", "outcomes", "history")}
+
+    def write_page_log(self, data):
+        keep = sorted(data.get("days", {}))[-14:]
+        body = {"days": {d: data["days"][d] for d in keep}, "cursor": data.get("cursor", {}), "last": data.get("last", {}), "outcomes": data.get("outcomes", {}), "history": data.get("history", {})}
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = self.path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(body, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        tmp.replace(self.path)
+
+
+def _instagram_gate(ig, row, environ, now, ledger, site_cfg=None):
+    """ANSWERS L (1 Jan 2027, owner requirements 1, 3 and 4): the Sessions check for Instagram (a) opens Instagram logged in only from the owner's ONE pinned address, and (b) asks the shared read gate first,
+    so Sessions, Acceptance and Collect keep ONE clock: inside the gap it does not open Instagram and reports the last recorded load instead (the owner override allows one load in a run started by hand).
+    Returns the HELD reason, or '' when the load may go ahead (then `ig` holds what the record after the load needs)."""
+    from . import instagram_guard as IGG
+    from . import read_gate as RG
+    cfg = _instagram_site_cfg(site_cfg)
+    chk = IGG.check_address(environ, cfg)
+    ig.update(chk=chk, cfg=cfg, one_capture=IGG.one_capture_on(cfg), lines=[chk["line"]])
+    row["guard_lines"] = ig["lines"]
+    if not chk["allowed"]:
+        return chk["line"]
+    if ledger is None:                                                                   # a single check outside check_all (the password backup's own check, older tests): only the address rule applies;
+        return ""                                                                        # check_all, which every Sessions run and Acceptance's sessions-check step use, turns the shared gap on
+    store = _PageLogFile(Path(ledger.path).parent / "page_log.json")                    # beside sessions_health.json: data/_shared/page_log.json in a run, the same file Collect and Acceptance use
+    page_log = store.read_page_log()
+    action, outcome, override_used, lines = IGG.gap_decision(page_log, cfg, now, environ)
+    ig["lines"].extend(lines)
+    if action != "read":
+        said = RG.reuse_row(INSTAGRAM, action, outcome, cfg, now, newer_proof=ledger.proved_on(INSTAGRAM))["detail"]
+        return (f"Instagram was NOT opened by the Sessions check: Sessions, Acceptance and Collect share one clock (min_hours_between_runs {cfg.get('min_hours_between_runs')}, max_pages_per_day {cfg.get('max_pages_per_day')}); "
+                f"the last recorded load: {said}. Nothing to do: it is checked after the gap (or once, by hand, with the owner override)")
+    if override_used:
+        IGG.mark_override_used()
+    ig.update(store=store, page_log=page_log, override=override_used, hours_since=IGG.hours_since_last(page_log, now))
+    return ""
+
+
+def _instagram_record(ig, row, state, reason, now, environ, ledger):
+    """ANSWERS L (owner requirements 3 and 6): record the Sessions check's Instagram load in the shared page log (by "Sessions check"), with its telemetry: hashes and counts, never a raw value."""
+    from . import instagram_guard as IGG
+    from . import read_gate as RG
+    ig["recorded"] = True
+    if "page_log" not in ig:
+        return
+    rg_state = {ACCEPTED: RG.OK, REJECTED: RG.LOGIN_WALL}.get(state) or (RG.WARNING if state == BLOCKED and "warning" in str(reason).lower() else RG.CHALLENGE if state == BLOCKED else RG.ERROR)
+    cc = (row.get("evidence") or {}).get("continue_click") or next((a.get("continue_click") for a in row.get("proof_attempts") or [] if a.get("continue_click")), None) or {}
+    tele = IGG.telemetry(environ, capture_value=environ.get(str(row.get("from_secret") or "")) or "", egress_hash=ig["chk"].get("here_hash", ""), continue_clicked=bool(cc.get("tried") and cc.get("clicked") and not str(cc.get("clicked")).startswith("nothing")),
+                         result=rg_state, hours_since=ig.get("hours_since"), override_used=ig.get("override", False))
+    ig["telemetry"] = tele
+    RG.record(ig["page_log"], INSTAGRAM, now, by="Sessions check", state=rg_state, pages=1, detail=f"Sessions check: {state}: {reason}", extra=tele)
+    try:
+        ig["store"].write_page_log(ig["page_log"])
+    except OSError as exc:
+        ig["lines"].append(f"Instagram: the shared page log could not be written ({exc.__class__.__name__}); the gap may not count this load")
+
+
 def _ambiguous(done, ledger, platform, reason):
     """No sign either way. Counted as doubt, not refusal, for UNCONFIRMED_LIMIT checks in a row; after that REJECTED, and it STAYS rejected while the page still gives no sign (the next check used to restart the count at 1, so a later check
     overwrote REJECTED with UNCONFIRMED: Sessions #39 said REJECTED and Acceptance #19, running the same check, said UNCONFIRMED 1 of 3). Only a clear logged-in page (ACCEPTED), a clear login wall or a new capture changes it."""
@@ -712,10 +880,11 @@ def _ambiguous(done, ledger, platform, reason):
     return done(REJECTED, f"no sign of being logged in was found on {streak} checks in a row (any doubt counts as not logged in): the stored session was not accepted; capture a new one")
 
 
-def check_all(settings, contact, python, *, platforms=None, environ=None, runner=subprocess.run, now="", ledger=None, offline=False):
-    """Every requested platform, each on its own and in the same order every time. Saves the ledger when it makes requests."""
+def check_all(settings, contact, python, *, platforms=None, environ=None, runner=subprocess.run, now="", ledger=None, offline=False, shared_gap=True):
+    """Every requested platform, each on its own and in the same order every time. Saves the ledger when it makes requests.
+    ANSWERS L (1 Jan 2027, owner requirement 3): `shared_gap` (ON) makes Instagram's check ask the shared read gate first and record its load, so Sessions, Acceptance and Collect keep one clock."""
     platforms = list(platforms or S.PLATFORMS)
-    rows = [check_platform(p, settings, contact, python, environ=environ, runner=runner, now=now, ledger=ledger, offline=offline) for p in platforms]
+    rows = [check_platform(p, settings, contact, python, environ=environ, runner=runner, now=now, ledger=ledger, offline=offline, shared_gap=shared_gap) for p in platforms]
     if ledger is not None and not offline:
         ledger.save()
     return rows
@@ -775,6 +944,7 @@ def format_report(rows, offline=False, discovery=""):
         lines.append(f"  {r['label']:<{width}}  {r['state']:<12} {r['reason']}{expiry}{proof}{_checked}")
         if not offline:
             lines.extend(_ev)
+            lines.extend("      " + gl for gl in (r.get("guard_lines") or []))                      # ANSWERS L: the fixed-address verdict, the shared gap and the owner override, in plain words (hashes, never an address)
             lines.extend("      " + dl for dl in (r.get("debug_lines") or []))                      # FOLLOW-UP 32 RF13: the full debug evidence of a state that judged nothing
     counts = {}
     for r in rows:
@@ -981,6 +1151,9 @@ def sessions_rows(ledger):
     rows = {}
     for platform, spec in S.PLATFORMS.items():
         got = ledger.data.get(platform) or {}
+        held = got.get("held") or {}
+        if held and str(held.get("at", "")) >= str(got.get("checked_at", "")):              # ANSWERS L: the last check HELD Instagram (not opened): say so, with the last real verdict, and keep the proof date
+            got = {**got, "state": HELD, "reason": f"{held.get('why', '')} (last real check: {got.get('state') or 'none'} at {str(got.get('checked_at') or 'never')[:16]}: {got.get('reason') or ''})"}
         ev = got.get("evidence") or {}
         tw = got.get("twscrape") or {}
         rows[platform] = {

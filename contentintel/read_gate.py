@@ -41,13 +41,16 @@ def _tidy(text, limit):
     return (text[:cut] if cut > limit // 2 else text[:limit].rsplit(" ", 1)[0]).rstrip(" ;:,.") + " ..."
 
 
-def record(page_log, site, now, *, by, state, pages=0, detail=""):
-    """Write one read into the page log: the clock (the gap counts from now), the day's page count, and the outcome. `page_log` is store.read_page_log()'s dict; the caller writes it back."""
+def record(page_log, site, now, *, by, state, pages=0, detail="", extra=None):
+    """Write one read into the page log: the clock (the gap counts from now), the day's page count, and the outcome. `page_log` is store.read_page_log()'s dict; the caller writes it back.
+    ANSWERS L (1 Jan 2027, owner requirement): `extra` adds the attempt's telemetry (workflow, the capture's and the address's short hashes, attempts, Continue clicked, hours since the last load, override): hashes only, never a value."""
     page_log.setdefault("last", {})[site] = now
     if pages:
         day = page_log.setdefault("days", {}).setdefault(str(now)[:10], {})
         day[site] = day.get(site, 0) + pages
     entry = {"at": now, "by": by, "state": state, "pages": pages, "detail": _tidy(detail, 400)}
+    if extra:
+        entry.update({k: v for k, v in dict(extra).items() if k not in entry})
     page_log.setdefault("outcomes", {})[site] = entry
     hist = page_log.setdefault("history", {}).setdefault(site, [])
     hist.append(entry)

@@ -45,3 +45,42 @@ def with_fallback(primary, base_url, *, notes=None, searcher=searx_search):
 
 def configured(environ=None):
     return (environ if environ is not None else os.environ).get("RUSTXNG_URL", "").strip()
+
+
+def ordered(providers, *, notes=None, say=print, num=10):
+    """ANSWERS L5 (1 Jan 2027, Brief #80: the story-bank refresh asked ONLY Serper; Serper was at its cap, so all 12 searches failed with CapReached and not one page was read, while Tavily and SerpApi
+    still had room and answered in Acceptance #74): one search function over `providers` ([(name, provider)] in the owner's order, research.yaml routing.web), each already wrapped in its own credit cap.
+    The first provider that answers without an error ends the query (an empty answer too, so no second provider's credits are spent on it); one that is at its cap, out of credits or refuses its key is skipped for the REST of this run (it is not asked again for every query) and the next one is asked, with
+    one plain line saying so; a provider that only failed this once is still asked next time. It returns the same [{url, title}] shape. With every provider used up it raises the last error, so the caller
+    still counts and names the failure exactly as before. With no provider it returns None (no search in this run, as before)."""
+    chain = [(str(n), p) for n, p in (providers or []) if p is not None]
+    if not chain:
+        return None
+    from .providers import AuthError, QuotaError
+    spent = {}
+
+    def search(query):
+        last = None
+        for name, prov in chain:
+            if name in spent:
+                continue
+            try:
+                got = prov.search(query, num=num)
+            except (QuotaError, AuthError) as exc:                                          # CapReached is a QuotaError: at its cap, nothing was asked
+                spent[name] = type(exc).__name__
+                last = exc
+                line = f"search: {name} cannot answer in this run ({type(exc).__name__}: {str(exc)[:160]}); the next search provider in research.yaml's order is asked instead"
+                if notes is not None:
+                    notes.append(line)
+                if say:
+                    say(line)
+                continue
+            except Exception as exc:                                                        # noqa: BLE001 - one failed search: the next provider answers this query, this one is asked again next time
+                last = exc
+                continue
+            return [{"url": r.url, "title": r.title} for r in (got or []) if getattr(r, "url", "")]          # an answer, even an empty one, ends the query: no second provider's credits are spent on it
+        if last is not None:
+            raise last
+        return []
+    search.spent = spent
+    return search

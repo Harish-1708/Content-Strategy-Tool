@@ -97,7 +97,7 @@ def intake_line(way, read, taken, kept):
 #   an owner-chosen mode (OWNER_MODES: a person asked for it)  -> allowed, labelled
 #   a declared reason that is neither                    -> REFUSED (the read is not made, the next route answers)
 #   nothing declared (a lane not yet classified)         -> allowed, counted as UNCLASSIFIED and listed so it can be classified from live evidence (owner switch require_trigger refuses them too)
-OWNER_MODES = ("OWNER_BACKEND", "OWNER_COMPARE", "ACCEPTANCE_PROBE", "NO_FREE_ROUTE")
+OWNER_MODES = ("OWNER_BACKEND", "OWNER_COMPARE", "ACCEPTANCE_PROBE", "NO_FREE_ROUTE", "OWNER_SPLIT")          # ANSWERS L (1 Jan 2027): OWNER_SPLIT = the owner's rule "Apify alongside the cookie": Instagram hashtags and discovery are read through Apify in the same run as the saved-login read of named profiles
 CALLS = []
 _CTX = {"trigger": None, "persist": False, "tried": [], "needs": None}
 _REQUIRE = {"on": True}                      # FOLLOW-UP 58 (strict order): ON by default: an Apify read whose lane declares no reason is REFUSED, never silently allowed
@@ -523,7 +523,7 @@ def persist(data_dir="data", at=""):
     except (OSError, ValueError):
         old = []
     for c in CALLS:
-        old.append({"at": at, "feature": c["feature"], "actor": c["actor"], "reason": c["trigger"], "allowed": c["allowed"], "asked": c["asked"], "read": c["got"], "skipped": int(c.get("skipped", 0)), "qskip": bool(c.get("qskip")), "arm": __import__("contentintel.ab_prefetch", fromlist=["arm"]).arm(), "usd": row_cost(c, str(at)[:10])[0], "usd_real": c.get("real_usd") is not None, "usd_kind": row_cost(c, str(at)[:10])[2], "failed": int(c.get("failed") or 0), "cost_basis": str(c.get("cost_basis") or "")})
+        old.append({"at": at, "feature": c["feature"], "actor": c["actor"], "reason": c["trigger"], "allowed": c["allowed"], "asked": c["asked"], "read": c["got"], "skipped": int(c.get("skipped", 0)), "qskip": bool(c.get("qskip")), "arm": __import__("contentintel.ab_prefetch", fromlist=["arm"]).arm(), "usd": row_cost(c, str(at)[:10])[0], "usd_real": c.get("real_usd") is not None, "usd_kind": row_cost(c, str(at)[:10])[2], "failed": int(c.get("failed") or 0), "cost_basis": str(c.get("cost_basis") or ""), "platform": __import__("contentintel.apify_platforms", fromlist=["platform_of"]).platform_of(c["actor"], c["feature"])})          # ANSWERS L: the platform each read is charged to (the owner's per-platform caps)
     del old[:-2000]
     try:
         from .store import _write_text

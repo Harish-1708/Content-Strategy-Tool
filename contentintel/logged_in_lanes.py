@@ -35,17 +35,23 @@ SERVERS = {                                                                     
     "lightpanda": ("lightpanda", ["serve", "--host", "127.0.0.1", "--port", "{port}"]),
     "obscura": ("obscura", ["serve", "--port", "{port}"]),
 }
-STATS = {}                                                                                      # lane -> {"attempted", "answered", "failed", "streak", "last_reason", "last_site"}
+STATS = {}                                                                                      # lane -> {"attempted", "answered", "failed", "streak", "last_reason", "last_site", "kind", "last_result", "seconds", "last_seconds"}
 
 
 def _stat(lane):
-    return STATS.setdefault(lane, {"attempted": 0, "answered": 0, "failed": 0, "streak": 0, "last_reason": "", "last_site": ""})
+    s = STATS.setdefault(lane, {"attempted": 0, "answered": 0, "failed": 0, "streak": 0, "last_reason": "", "last_site": ""})
+    for k, v in (("kind", "logged-in"), ("last_result", ""), ("seconds", 0.0), ("last_seconds", 0.0)):                 # ANSWERS L (owner requirement): the per-lane proof record: task kind, platform, result, seconds, failure reason
+        s.setdefault(k, v)
+    return s
 
 
-def note(lane, site, ok, reason=""):
+def note(lane, site, ok, reason="", seconds=0.0):
     s = _stat(lane)
     s["attempted"] += 1
     s["last_site"] = site
+    s["last_result"] = "answered" if ok else "failed"
+    s["last_seconds"] = round(float(seconds or 0), 2)
+    s["seconds"] = round(float(s.get("seconds") or 0) + float(seconds or 0), 2)
     if ok:
         s["answered"] += 1
         s["streak"] = 0
@@ -102,6 +108,8 @@ def open_lane_browser(lane, site, cfg, pacing, cookies_text, debug_dir, human=No
     cookies = browser_mod.parse_cookies(cookies_text)
     if not cookies:
         raise BrowserError(f"{lane}: no stored session to read with (a logged-in lane needs the cookie session)")
+    from . import instagram_guard as _igg                  # ANSWERS L (1 Jan 2027, owner requirement): a backup lane opens a logged-in Instagram page only from the ONE pinned address too
+    _igg.guard_open(site, cookies_text, cfg if isinstance(cfg, dict) and "sites" not in cfg else (cfg.get("sites") or {}).get(site))
     port = _free_port()
     from . import bakeoff as bakeoff_mod
     env = {**bakeoff_mod.outside_tool_env(), "LIGHTPANDA_DISABLE_TELEMETRY": "true"}             # the engine process gets no secret (AUDIT-FIX W15); the session reaches it only through the CDP cookie call below
@@ -228,18 +236,19 @@ class LaneLadder:
 
     def open(self, url):
         while True:
+            t0 = time.monotonic()
             try:
                 got = self._current.open(url)
             except (LoginWall, Challenge, AccountWarning) as exc:                               # a wall: the same session is never shown to another engine (one page, then stop at a wall)
-                note(self.lane, self._site, False, f"wall: {exc}")
+                note(self.lane, self._site, False, f"wall: {exc}", time.monotonic() - t0)
                 raise
             except BrowserError as exc:
-                note(self.lane, self._site, False, str(exc))
+                note(self.lane, self._site, False, str(exc), time.monotonic() - t0)
                 self._out(f"logged-in lane {self.lane}: {self._site}: could not open the page ({str(exc)[:120]}); the next lane is tried")
                 if not self.start():
                     raise BrowserError(f"{exc} (no other logged-in lane could take over: {'; '.join(self.reasons) or 'none left'})") from exc
                 continue
-            note(self.lane, self._site, True)
+            note(self.lane, self._site, True, "", time.monotonic() - t0)
             if self.lane != "chrome":
                 try:
                     chars = len(self._current.html() or "")
@@ -264,10 +273,16 @@ def open_logged_in(site, cfg, pacing, cookies_text, debug_dir, human=None, *, la
     """The Collect browser for one site. No cookies, or the lanes switched off: exactly the Chrome lane as before. Otherwise the ladder of lanes (see the module text)."""
     chrome = chrome_opener or (lambda: browser_mod.open_browser(site, cfg, pacing, cookies_text, debug_dir, human=human))
     lc = lanes_cfg if lanes_cfg is not None else config()
+    from . import engine_choice as EC
+    choice, _unknown = EC.current()
+    forced = EC.logged_in_lane(choice)
+    if str(cookies_text or "").strip() and not lc.get("enabled") and forced and forced != "chrome":        # ANSWERS L: the owner's master switch wins over a one-run choice: said plainly, and Chrome reads as before
+        out(f"browser choice {choice}: {site}: the logged-in lanes are switched off (browser_accounts.yaml logged_in_lanes.enabled: false), so logged-in pages are read with Chrome as before; switch the lanes on there to test {choice}")
     if not str(cookies_text or "").strip() or not lc.get("enabled"):                                 # logged out (no session), or the owner switched the lanes off: the Chrome lane exactly as before (its own cookie checks included)
         with chrome() as b:
             yield b
         return
+    EC.announce(out=out, lanes_cfg=lc)                                                             # ANSWERS L: the browser-choice line, once per run
     opener = lane_opener or open_lane_browser
     openers = {"chrome": chrome}
     for lane in ("lightpanda", "obscura"):
@@ -276,6 +291,13 @@ def open_logged_in(site, cfg, pacing, cookies_text, debug_dir, human=None, *, la
     off = [lane for lane in lc["order"] if lane not in order]
     if off:
         out(f"logged-in lanes: {site}: switched off by the owner (browser_accounts.yaml dummy_accounts): {', '.join(off)}")
+    if choice == "agent-browser":                                                                  # ANSWERS L (owner requirement): no unsafe lane is invented: the auto order reads, and the run says why
+        out(f"browser choice agent-browser: {site}: " + EC.NO_AB_LANE + f" ({' -> '.join(order)})")
+    elif forced:                                                                                   # ANSWERS L: the owner picked one lane for this run: only that lane reads (no other lane takes over), every wall rule unchanged
+        if forced not in order:
+            raise BrowserError(f"browser choice {forced}: {site} was not read because the {forced} lane is switched off by the owner (browser_accounts.yaml dummy_accounts: false); switch it on there, or start the run with browser auto")
+        order = [forced]
+        out(f"browser choice {forced}: {site}: logged-in pages are read with {forced} only (no other lane takes over, so this is {forced}'s own result; a login wall or a challenge still stops the read)")
     with ExitStack() as stack:
         ladder = LaneLadder(site, order, openers, stack, out=out)
         try:
@@ -295,7 +317,9 @@ def lines():
     for lane in LANES:
         s = STATS.get(lane)
         if s:
-            out.append(f"logged-in lane {lane}: attempted {s['attempted']}, answered {s['answered']}, failed {s['failed']}" + (f" (last reason: {s['last_reason'][:120]})" if s["failed"] else ""))
+            out.append(f"logged-in lane {lane}: attempted {s['attempted']}, answered {s['answered']}, failed {s['failed']}" + (f" (last reason: {s['last_reason'][:120]})" if s["failed"] else "")
+                       + f"; logged-in pages, {float(s.get('seconds') or 0):.1f} s in all" + (f", last {s.get('last_result') or '?'} on {s.get('last_site')}" if s.get("last_site") else "")
+                       + (f" [proven: {s['answered']} answered read(s)]" if int(s.get("answered") or 0) > 0 else " [not proven: 0 answered reads]"))          # ANSWERS L (owner requirement): a lane with no answered read is 'not proven', never 'working')
     return out
 
 
@@ -316,10 +340,17 @@ def save_evidence(path=EVIDENCE, now=None):
         before = (seen.get(run_key) or {}).get(lane, {"attempted": 0, "answered": 0, "failed": 0})          # the same run saving twice (two sites) adds only what is new since its last save
         for k in ("attempted", "answered", "failed"):
             rec[k] = int(rec.get(k, 0)) + int(s[k]) - int(before.get(k, 0))
+        rec["seconds"] = round(float(rec.get("seconds") or 0) + float(s.get("seconds") or 0) - float(before.get("seconds") or 0), 2)          # ANSWERS L: the proof record: kind, platform, result, seconds, reason, proven or not
+        rec["kind"] = "logged-in"
+        if s.get("last_site"):
+            rec["last_site"] = s["last_site"]
+        if s.get("last_result"):
+            rec["last_result"] = s["last_result"]
+        rec["status"] = "proven" if int(rec.get("answered") or 0) > 0 else "not proven"
         if s["last_reason"]:
             rec["last_reason"] = s["last_reason"]
         rec["last_at"] = now or time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime())
-    seen = {run_key: {lane: {k: s[k] for k in ("attempted", "answered", "failed")} for lane, s in STATS.items()}}
+    seen = {run_key: {lane: {**{k: s[k] for k in ("attempted", "answered", "failed")}, "seconds": float(s.get("seconds") or 0)} for lane, s in STATS.items()}}
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({"lanes": lanes, "_run_counted": seen, "updated_at": now or time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime())}, indent=1, sort_keys=True), encoding="utf-8")

@@ -10,13 +10,16 @@ import sys
 import time
 
 from . import bakeoff
+from . import engine_choice
 
 CHAIN = ("agent_browser", "lightpanda", "chrome")
 CHROME_COMMAND = f"{sys.executable} -m contentintel.engines chrome-dump {{url}}"
 
 
-def load_chain(path=bakeoff.CONFIG_FILE):
-    """(ordered list of (name, engine dict)), min words). The chain comes from bakeoff.yaml `chain:` (a list of engine names) with Chrome as an engine named `chrome` that defaults to this module's own command."""
+def load_chain(path=bakeoff.CONFIG_FILE, choice=None):
+    """(ordered list of (name, engine dict)), min words). The chain comes from bakeoff.yaml `chain:` (a list of engine names) with Chrome as an engine named `chrome` that defaults to this module's own command.
+    ANSWERS L (1 Jan 2027, owner requirement): `choice` is the run's browser choice (None: read it from CONTENTINTEL_BROWSER, see engine_choice.py). auto keeps the chain exactly as configured; a named engine gives a chain
+    of that ONE engine, marked forced, so read_page never falls back to another engine and a test of that engine is honest. Obscura can be forced although it is out of the chain (the owner wants to test it)."""
     import yaml
     data = yaml.safe_load(open(path, encoding="utf-8")) or {}
     engines = dict(data.get("engines") or {})
@@ -27,7 +30,17 @@ def load_chain(path=bakeoff.CONFIG_FILE):
         raise ValueError(f"{path}: chain names engine(s) that are not configured: {', '.join(unknown)}")
     if names[-1] != "chrome":
         raise ValueError(f"{path}: the chain must end with chrome, so a page is never left unread because a fast engine failed")
-    return [(n, engines[n]) for n in names], int(data.get("min_baseline_words", bakeoff.MIN_BASE_WORDS))
+    chain = [(n, engines[n]) for n in names]
+    value = choice if choice is not None else engine_choice.current()[0]
+    forced = engine_choice.public_engine(value)
+    if forced:                                                                                   # ANSWERS L: the owner picked one browser for this run: only that engine reads (an engine missing from bakeoff.yaml is reported NOT RUN by run_engine, never faked)
+        chain = [(forced, {**(engines.get(forced) or {"label": forced, "command": ""}), "forced": True})]
+    return chain, int(data.get("min_baseline_words", bakeoff.MIN_BASE_WORDS))
+
+
+def is_forced(chain):
+    """ANSWERS L: True when the chain is the one engine the run's browser choice forced (no fall-back, no breaker, no completeness probe)."""
+    return len(chain or []) == 1 and bool(chain[0][1].get("forced"))
 
 
 _HIDDEN = re.compile(r"<(script|style|noscript|template|svg)\b.*?</\1\s*>", re.I | re.S)
@@ -87,7 +100,26 @@ BREAKER_ON = True                            # the live proof switches it off: i
 
 
 def _stat(name):
-    return STATS.setdefault(name, {"asked": 0, "ok": 0, "failed": 0, "streak": 0, "last_why": ""})
+    s = STATS.setdefault(name, {"asked": 0, "ok": 0, "failed": 0, "streak": 0, "last_why": ""})
+    for k, v in (("kind", "public"), ("last_site", ""), ("last_result", ""), ("seconds", 0.0), ("last_seconds", 0.0)):                 # ANSWERS L (owner requirement): the per-engine proof record: task kind, site, result, seconds, failure reason
+        s.setdefault(k, v)
+    return s
+
+
+def _record(st, url, ok, secs, why=""):
+    """ANSWERS L: what this engine did on this page, kept on its proof record (the host only, never a full address with a query)."""
+    from urllib.parse import urlparse
+    st["last_site"] = (urlparse(str(url)).hostname or str(url))[:80]
+    st["last_result"] = "answered" if ok else "failed"
+    st["last_seconds"] = round(float(secs or 0), 2)
+    st["seconds"] = round(float(st.get("seconds") or 0) + float(secs or 0), 2)
+    if not ok:
+        st["last_why"] = why
+
+
+def proof_label(s):
+    """ANSWERS L (owner requirement): an engine with no answered read in this run is 'not proven', never 'working'."""
+    return f"[proven: {s['ok']} answered read(s)]" if int(s.get("ok") or 0) > 0 else "[not proven: 0 answered reads]"
 
 
 def class_line():
@@ -105,7 +137,8 @@ def stats_lines(chain=None):
     for n in order:
         s = STATS.get(n)
         if s:
-            parts.append(f"{n}: asked {s['asked']}, answered {s['ok']}, failed {s['failed']}" + (f" (last: {str(s['last_why'])[:60]})" if s["failed"] else "") + (" [not asked again this run]" if s["streak"] >= SKIP_AFTER and n != "chrome" else ""))
+            parts.append(f"{n}: asked {s['asked']}, answered {s['ok']}, failed {s['failed']}" + f", public pages, {float(s.get('seconds') or 0):.1f} s in all" + (f", last {s.get('last_result') or '?'} on {s['last_site']}" if s.get("last_site") else "")
+                         + (f" (last: {str(s['last_why'])[:60]})" if s["failed"] else "") + (" [not asked again this run]" if s["streak"] >= SKIP_AFTER and n != "chrome" else "") + " " + proof_label(s))
     return ["engine order: " + " -> ".join(order) + "; " + "; ".join(parts)] + class_line()
 
 
@@ -113,12 +146,13 @@ def read_page(url, chain, min_words=bakeoff.MIN_BASE_WORDS, *, force_fail=(), ru
     """{'html', 'engine', 'seconds', 'tried': [{'engine','ok','seconds','why'}], 'fell_back'} : the first engine that gives a usable page wins; html is '' and engine '' when every engine failed."""
     kw = {"runner": runner} if runner else {}
     tried = []
+    forced = is_forced(chain)                                                                    # ANSWERS L: the owner's browser choice named one engine: every page is asked of it (no breaker), and nothing else reads
     for name, engine in chain:
         if name in force_fail:
             tried.append({"engine": name, "ok": False, "seconds": 0.0, "why": "forced to fail for the fall-back proof", "words_raw": 0, "words_visible": 0, "source_check_words": [], "text_start": ""})
             continue
         st = _stat(name)
-        if BREAKER_ON and st["streak"] >= SKIP_AFTER and name != "chrome" and not force_fail:                 # failed twice in a row in this run: not asked again (Chrome is always asked)
+        if BREAKER_ON and st["streak"] >= SKIP_AFTER and name != "chrome" and not force_fail and not forced:                 # failed twice in a row in this run: not asked again (Chrome is always asked)
             tried.append({"engine": name, "ok": False, "seconds": 0.0, "why": f"not asked: it failed {st['streak']} reads in a row in this run ({str(st['last_why'])[:60]})", "words_raw": 0, "words_visible": 0, "source_check_words": [], "text_start": ""})
             continue
         html, secs, why = bakeoff.run_engine(engine, url, clock=clock, **kw)
@@ -135,16 +169,20 @@ def read_page(url, chain, min_words=bakeoff.MIN_BASE_WORDS, *, force_fail=(), ru
             if ok:
                 st["ok"] += 1
                 st["streak"] = 0
+                _record(st, url, True, secs)
                 tried.append({"engine": name, "ok": True, "seconds": secs, "why": "", **dbg})
                 result = {"html": html, "engine": name, "seconds": secs, "tried": tried, "fell_back": len(tried) > 1}
+                if forced:                                                                   # ANSWERS L: a forced read is that engine's own: no completeness probe by another engine
+                    result["forced"] = True
+                    return result
                 if not force_fail and completeness_cfg()["enabled"]:
                     _complete(result, chain, url, min_words, kw, clock, name, dbg["words_visible"])
                 return result
         st["failed"] += 1
         st["streak"] += 1
-        st["last_why"] = why
+        _record(st, url, False, secs, why)
         tried.append({"engine": name, "ok": False, "seconds": secs, "why": why, **dbg})
-    return {"html": "", "engine": "", "seconds": 0.0, "tried": tried, "fell_back": True}
+    return {"html": "", "engine": "", "seconds": 0.0, "tried": tried, "fell_back": not forced, **({"forced": True} if forced else {})}
 
 
 def completeness_cfg(path=None):
@@ -186,6 +224,11 @@ def _complete(result, chain, url, min_words, kw, clock, chosen_name, chosen_word
 def describe(result):
     first = result["tried"][0]["engine"] if result["tried"] else "?"
     fails = "; ".join(f"{t['engine']} failed ({t['why']})" for t in result["tried"] if not t["ok"])
+    if result.get("forced"):                                                                   # ANSWERS L: the run log names the engine the owner's browser choice forced, and says plainly that nothing else was tried
+        if result["engine"]:
+            return f"read by {result['engine']} in {result['seconds']} s (forced by the browser choice: no other engine is used in this run)"
+        why = next((t["why"] for t in result["tried"] if not t["ok"]), "") or "no reason given"
+        return f"not read: the browser choice forced {first} only and it failed ({why}); no other engine was tried, so this is {first}'s own result. Start the run with browser auto to read with the usual chain"
     if result["engine"]:
         return f"read by {result['engine']} in {result['seconds']} s" + (f" after {fails}" if fails else f" (first choice {first})") + (f"; {result['rule']}" if result.get("rule") else "")
     return f"no engine could read the page: {fails}"
@@ -308,6 +351,8 @@ def run_proof(urls, config=bakeoff.CONFIG_FILE, *, out=print, runner=None, debug
     global BREAKER_ON
     BREAKER_ON = False
     chain, min_words = load_chain(config)
+    if is_forced(chain):                                                                    # ANSWERS L: the owner picked one browser for this proof: that engine alone reads every address, so the proof is that engine's own
+        return forced_proof(urls, chain, min_words, out=out, runner=runner, debug_dir=debug_dir)
     fast = [n for n, _ in chain if n != "chrome"]
     ok = True
     saved = {}
@@ -342,10 +387,34 @@ def run_proof(urls, config=bakeoff.CONFIG_FILE, *, out=print, runner=None, debug
     return ok, urls
 
 
+def forced_proof(urls, chain, min_words=bakeoff.MIN_BASE_WORDS, *, out=print, runner=None, debug_dir="debug/engine-proof"):
+    """ANSWERS L (1 Jan 2027, owner requirement): the engine proof with ONE engine forced by the run's browser choice. Every address is read by that engine only (no fall-back, no breaker), and the verdict is
+    PROVEN only for the pages it really read; an engine that read none is NOT PROVEN with its own reasons. Returns (ok, urls): ok is True when it read every address."""
+    name = chain[0][0]
+    saved, got = {}, 0
+    for url in urls:
+        r = read_page(url, chain, min_words, runner=runner)
+        out(f"engine-proof: {url}: {describe(r)}")
+        for t in r["tried"]:
+            out(f"engine-proof: {url}: [forced {name}] {t['engine']}: {'ok' if t['ok'] else 'failed'} in {t['seconds']} s, {t['words_visible']} visible words ({t['words_raw']} in source)" + (f": {t['why']}" if t["why"] else ""))
+        got += 1 if r["engine"] else 0
+        saved[url] = {"forced": name, "read": bool(r["engine"]), "tried": r["tried"]}
+    verdict = "PROVEN" if urls and got == len(urls) else ("PARTLY PROVEN" if got else "NOT PROVEN")
+    out(f"engine-proof: {name} (forced by the browser choice): {verdict}: read {got} of {len(urls)} page(s) on its own; nothing else was tried, so these numbers are {name}'s alone")
+    if debug_dir and saved:
+        import json
+        os.makedirs(debug_dir, exist_ok=True)
+        with open(os.path.join(debug_dir, "engine-proof.json"), "w", encoding="utf-8") as fh:
+            json.dump(saved, fh, indent=1)
+        out(f"engine-proof: debug saved to {debug_dir}/engine-proof.json (uploaded as the engine-proof-debug artifact)")
+    return bool(urls) and got == len(urls), urls
+
+
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "chrome-dump":
         chrome_dump(sys.argv[2])
     elif len(sys.argv) >= 2 and sys.argv[1] == "proof":
+        engine_choice.announce()                                                           # ANSWERS L: the browser-choice line of this run
         urls = sys.argv[2:] or bakeoff.brand_urls()[:3]                                   # no addresses given: the brands' own shop home pages, three of them
         ok_, _ = run_proof(urls)
         sys.exit(0 if ok_ else 1)
