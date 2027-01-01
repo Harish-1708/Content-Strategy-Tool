@@ -54,6 +54,9 @@ def job_lines(shared_dir, now):
         rows = sorted(per[lane].items(), key=lambda kv: -kv[1][0])
         total = sum(v[0] for _p, v in rows)
         top = rows[0]
+        known = lane_fail.get(lane) or {}
+        if known:                                                               # ANSWERS L5 (Brief #80 read "AI job storyboard_json: answered by ovh (34 of 78 call(s))" although ovh answered 0 of its 34): once failures are recorded, the headline names the provider that ANSWERED most
+            top = sorted(rows, key=lambda kv: (-(kv[1][0] - known.get(kv[0], 0)), -kv[1][0]))[0]
         job = (ranks.get("jobs") or {}).get(lane) or {}
         used, measured_place = claude_last(job.get("ranking") or [], lane)
         order = [r.get("provider") for r in used]
@@ -62,11 +65,12 @@ def job_lines(shared_dir, now):
             else ("the measured order puts " + str(order[0]) + " first, but it did not answer most calls (a fallback took over)" if order else "no measured order for this job: the seeded order is used")
         if measured_place:
             why += f"; the measured order ranked Claude {measured_place} of {len(used)}; Claude is kept LAST (owner rule), so this is the order used"          # ANSWERS H6
-        fell = [f"{p} {v[0]}" for p, v in rows[1:]]
+        fell = [f"{p} {v[0]}" for p, v in rows if p != top[0]]
         claude = per[lane].get("claude")
-        known = lane_fail.get(lane) or {}
         answers = ("; calls answered (W09, ANSWERS H15): " + ", ".join(f"{p} {v[0] - known[p]} of {v[0]}" for p, v in rows if p in known)) if known else ""
-        out.append(f"AI job {lane}: answered by {top[0]} ({top[1][0]} of {total} call(s)); why: {why}; others used: " + (", ".join(fell) if fell else "none") + answers
+        nobody = bool(known) and all(v[0] - known.get(p, 0) <= 0 for p, v in rows if p in known) and all(p in known for p, _v in rows)
+        head = (f"NO provider answered ({total} call(s), none usable; most calls went to {rows[0][0]}, {rows[0][1][0]})" if nobody else f"answered by {top[0]} ({top[1][0]} of {total} call(s))")          # ANSWERS L5: a job nobody answered is said plainly, never credited to a provider
+        out.append(f"AI job {lane}: {head}; why: {why}; others used: " + (", ".join(fell) if fell else "none") + answers
                    + (f"; Claude (the last resort, or the lane's own lead): {claude[0]} call(s)" if claude else "; Claude: not used"))
     return out
 
