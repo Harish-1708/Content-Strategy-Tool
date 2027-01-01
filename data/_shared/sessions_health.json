@@ -1,7 +1,7 @@
 {
   "boss": {
     "cannot_check_streak": 0,
-    "checked_at": "2027-01-01T17:38:28Z",
+    "checked_at": "2027-01-01T17:57:20Z",
     "days_left": "",
     "evidence": {},
     "expires_on": "",
@@ -13,16 +13,16 @@
   },
   "facebook": {
     "cannot_check_streak": 0,
-    "checked_at": "2027-01-01T17:38:28Z",
+    "checked_at": "2027-01-01T17:57:20Z",
     "days_left": 364,
     "evidence": {
       "body_ids": [
         "splash-screen",
-        "mount_0_0_Jj",
+        "mount_0_0_7C",
         "B:0",
         "right_rail_container",
-        "B:1",
-        "S:1"
+        "u_0_0_H3",
+        "u_0_1_eA"
       ],
       "cookies_back": [
         "c_user",
@@ -49,8 +49,8 @@
         "xs"
       ],
       "fetched_with": "browser",
-      "html_chars": 2000000,
-      "html_truncated": true,
+      "html_chars": 1948579,
+      "html_truncated": false,
       "landed": "https://www.facebook.com/",
       "logged_in_found": [
         "logout"
@@ -66,7 +66,7 @@
       "login_word_in_address": "",
       "noscript": "",
       "password_field": false,
-      "scripts": 354,
+      "scripts": 332,
       "status": 200,
       "text_chars": 0,
       "title": "Facebook",
@@ -74,7 +74,7 @@
       "worker_error": ""
     },
     "expires_on": "2028-01-01",
-    "proved_on": "2027-01-01T17:38:28Z",
+    "proved_on": "2027-01-01T17:57:20Z",
     "proved_secret": "FACEBOOK_SESSION_B64",
     "proved_via": "browser",
     "reason": "the platform's own page showed a logged-in state [session read from the secret FACEBOOK_SESSION_B64]",
@@ -103,6 +103,10 @@
       "landed": "https://www.instagram.com/"
     },
     "expires_on": "2028-01-01",
+    "held": {
+      "at": "2027-01-01T17:57:20Z",
+      "why": "Instagram was NOT opened by the Sessions check: Sessions, Acceptance and Collect share one clock (min_hours_between_runs 12, max_pages_per_day 4); the last recorded load: proven by Sessions check's read at 17:38 UTC (0.3 h ago): Sessions check: ACCEPTED: the rendered Instagram page, loaded with the stored cookies, showed a logged-in state (check 1) [session read from the secret INSTAGRAM_LOGIN_SESSION]; not read again (inside the 12 hour gap). Nothing to do: it is checked after the gap (or once, by hand, with the owner override) [session read from the secret INSTAGRAM_LOGIN_SESSION]"
+    },
     "proved_on": "2027-01-01T17:38:28Z",
     "proved_secret": "INSTAGRAM_LOGIN_SESSION",
     "proved_via": "browser",
@@ -112,7 +116,7 @@
   },
   "linkedin": {
     "cannot_check_streak": 0,
-    "checked_at": "2027-01-01T17:38:28Z",
+    "checked_at": "2027-01-01T17:57:20Z",
     "days_left": 314,
     "evidence": {
       "body_ids": [],
@@ -177,7 +181,7 @@
   },
   "reddit": {
     "cannot_check_streak": 0,
-    "checked_at": "2027-01-01T17:38:28Z",
+    "checked_at": "2027-01-01T17:57:20Z",
     "days_left": 151,
     "evidence": {
       "body_ids": [
@@ -231,7 +235,7 @@
         "token_v2"
       ],
       "fetched_with": "browser",
-      "html_chars": 428091,
+      "html_chars": 428053,
       "html_truncated": false,
       "landed": "https://www.reddit.com/settings/",
       "logged_in_found": [
@@ -259,7 +263,7 @@
       "worker_error": ""
     },
     "expires_on": "2027-06-02",
-    "proved_on": "2027-01-01T17:38:28Z",
+    "proved_on": "2027-01-01T17:57:20Z",
     "proved_secret": "REDDIT_SESSION_B64",
     "proved_via": "browser",
     "reason": "the platform's own page showed a logged-in state [session read from the secret REDDIT_SESSION_B64]",
@@ -268,14 +272,14 @@
   },
   "tiktok": {
     "cannot_check_streak": 0,
-    "checked_at": "2027-01-01T17:38:28Z",
+    "checked_at": "2027-01-01T17:57:20Z",
     "days_left": 129,
     "evidence": {
       "fetched_with": "browser (rendered page, stored cookies)",
       "landed": "https://www.tiktok.com/"
     },
     "expires_on": "2027-05-11",
-    "proved_on": "2027-01-01T17:38:28Z",
+    "proved_on": "2027-01-01T17:57:20Z",
     "proved_secret": "TIKTOK_SESSION_B64",
     "proved_via": "browser",
     "reason": "the rendered TikTok page, loaded with the stored cookies, showed a logged-in state (check 1) [session read from the secret TIKTOK_SESSION_B64]",
@@ -284,16 +288,22 @@
   },
   "x": {
     "cannot_check_streak": 0,
-    "checked_at": "2027-01-01T17:38:28Z",
+    "checked_at": "2027-01-01T17:57:20Z",
     "days_left": 314,
     "evidence": {
       "body_ids": [
-        "challenge-error-text"
+        "react-root",
+        "layers",
+        "placeholder-e2lf4",
+        "accessible-list-0",
+        "id__69qehqk8l14",
+        "id__skh9xfel01b"
       ],
       "cookies_back": [
         "__cf_bm",
         "__cuid",
         "auth_token",
+        "cf_clearance",
         "ct0",
         "g_state",
         "gt",
@@ -318,45 +328,41 @@
         "twid"
       ],
       "fetched_with": "browser",
-      "html_chars": 47555,
+      "html_chars": 1234417,
       "html_truncated": false,
       "landed": "https://x.com/home",
-      "logged_in_found": [],
-      "logged_in_missing": [
+      "logged_in_found": [
         "\"isloggedin\":true",
         "data-testid=\"sidebarcolumn\"",
         "/compose/post",
         "aria-label=\"home timeline\""
       ],
+      "logged_in_missing": [],
       "logged_in_text_found": [],
       "logged_in_text_missing": [],
       "logged_out_in_text": [],
       "logged_out_only_in_code": [],
       "login_word_in_address": "",
-      "noscript": "Enable JavaScript and cookies to continue",
+      "noscript": "body { -ms-overflow-style: scrollbar; overflow-y: scroll; overscroll-behavior-y: none; } .errorContainer { background-color: #FFF; color: #0F1419; max-width: 600px; margin: 0 auto; padding: 10%; font-",
       "password_field": false,
-      "scripts": 3,
-      "status": 403,
-      "text_chars": 1297,
-      "title": "Just a moment...",
+      "scripts": 26,
+      "status": 200,
+      "text_chars": 1931,
+      "title": "Home / X",
       "visible_text_available": true,
-      "worker_error": "PLATFORM_BLOCKED: x.com still refused after 1 attempt(s) (a bot-check or challenge page was shown); marked failed and moved on"
+      "worker_error": ""
     },
     "expires_on": "2027-11-12",
-    "proved_on": "2026-12-30T10:47:40Z",
+    "proved_on": "2027-01-01T17:57:20Z",
     "proved_secret": "X_SESSION_B64",
     "proved_via": "browser",
-    "reason": "X (Twitter) showed a bot-check or challenge page to this runner, so the session itself could not be judged. This is the platform blocking the runner, not a bad session. The last-resort twscrape check could not judge it either: NoAccountError: No account available for queue UserByRestId; twscrape logged: Unknown error. Account timeouted for 15 minutes. Create issue please: https://github.com/vladkens/twscrape/issues If it mistake, you can unlock accounts with `twscrape reset_locks`. Err: HttpStatusError 403; username=session-check; queue=UserByRestId; backend=httpx; proxy=False. X has answered 403 to this runner's address on both routes (its web page and its profile interface) and has also accepted it (the check of 14 Nov 2026 reached x.com/home logged in), so it is intermittent: when it blocks, its session cannot be proved from GitHub's servers and only a different network address would change that [session read from the secret X_SESSION_B64]",
-    "state": "BLOCKED",
-    "twscrape": {
-      "detail": "NoAccountError: No account available for queue UserByRestId; twscrape logged: Unknown error. Account timeouted for 15 minutes. Create issue please: https://github.com/vladkens/twscrape/issues If it mistake, you can unlock accounts with `twscrape reset_locks`. Err: HttpStatusError 403; username=session-check; queue=UserByRestId; backend=httpx; proxy=False",
-      "state": "unreachable"
-    },
+    "reason": "the platform's own page showed a logged-in state [session read from the secret X_SESSION_B64]",
+    "state": "ACCEPTED",
     "unconfirmed_streak": 0
   },
   "xiaohongshu": {
     "cannot_check_streak": 0,
-    "checked_at": "2027-01-01T17:38:28Z",
+    "checked_at": "2027-01-01T17:57:20Z",
     "days_left": "",
     "evidence": {},
     "expires_on": "",

@@ -1,334 +1,334 @@
 {
-  "cursor": {
-    "instagram": 77,
-    "meta_ads": 1141,
-    "tiktok": 133
+ "cursor": {
+  "instagram": 77,
+  "meta_ads": 1141,
+  "tiktok": 133
+ },
+ "days": {
+  "2026-12-15": {
+   "instagram": 1,
+   "tiktok": 2
   },
-  "days": {
-    "2026-12-15": {
-      "instagram": 1,
-      "tiktok": 2
-    },
-    "2026-12-16": {
-      "instagram": 2,
-      "meta_ads": 45,
-      "tiktok": 2
-    },
-    "2026-12-17": {
-      "instagram": 1,
-      "tiktok": 1
-    },
-    "2026-12-18": {
-      "instagram": 1,
-      "tiktok": 1
-    },
-    "2026-12-19": {
-      "instagram": 2,
-      "meta_ads": 45,
-      "tiktok": 2
-    },
-    "2026-12-22": {
-      "instagram": 4,
-      "meta_ads": 45,
-      "tiktok": 4
-    },
-    "2026-12-23": {
-      "meta_ads": 45,
-      "tiktok": 2
-    },
-    "2026-12-24": {
-      "instagram": 1,
-      "meta_ads": 61,
-      "tiktok": 1
-    },
-    "2026-12-25": {
-      "meta_ads": 45,
-      "tiktok": 2
-    },
-    "2026-12-28": {
-      "meta_ads": 48,
-      "tiktok": 2
-    },
-    "2026-12-29": {
-      "meta_ads": 46,
-      "tiktok": 2
-    },
-    "2026-12-30": {
-      "instagram": 1,
-      "meta_ads": 24,
-      "tiktok": 1
-    },
-    "2026-12-31": {
-      "instagram": 1,
-      "tiktok": 1
-    },
-    "2027-01-01": {
-      "instagram": 2,
-      "tiktok": 1
-    }
+  "2026-12-16": {
+   "instagram": 2,
+   "meta_ads": 45,
+   "tiktok": 2
   },
-  "history": {
-    "instagram": [
-      {
-        "at": "2026-12-22T20:38:22Z",
-        "by": "collect",
-        "detail": "Collect read 2 page(s)",
-        "pages": 0,
-        "state": "ok"
-      },
-      {
-        "at": "2026-12-23T11:01:04Z",
-        "by": "collect",
-        "detail": "instagram: the site showed its login page, so the session in INSTAGRAM_LOGIN_SESSION was not accepted from this runner. The other captures (INSTAGRAM_SESSION_B64 and INSTAGRAM_COOKIES) were tried too and showed the login page as well. The saved profile harish_.1801 was clicked and the site still did not let it in (a password prompt is never filled in) ...",
-        "pages": 0,
-        "state": "login_wall"
-      },
-      {
-        "at": "2026-12-24T12:43:22Z",
-        "by": "acceptance",
-        "detail": "instagram: the site showed its login page, so the session in INSTAGRAM_LOGIN_SESSION was not accepted from this runner. The other captures (INSTAGRAM_SESSION_B64 and INSTAGRAM_COOKIES) were tried too and showed the login page as well. The saved profile harish_.1801 was clicked and the site still did not let it in (a password prompt is never filled in) ...",
-        "pages": 1,
-        "state": "login_wall"
-      },
-      {
-        "at": "2026-12-25T09:51:44Z",
-        "by": "collect",
-        "detail": "instagram: the site showed its login page, so the session in INSTAGRAM_LOGIN_SESSION was not accepted from this runner. The other captures (INSTAGRAM_SESSION_B64 and INSTAGRAM_COOKIES) were tried too and showed the login page as well. The saved profile harish_.1801 was clicked and the site still did not let it in (a password prompt is never filled in) ...",
-        "pages": 0,
-        "state": "login_wall"
-      },
-      {
-        "at": "2026-12-28T10:31:33Z",
-        "by": "collect",
-        "detail": "instagram: the site showed its login page, so the session in INSTAGRAM_LOGIN_SESSION was not accepted from this runner. The other captures (INSTAGRAM_SESSION_B64 and INSTAGRAM_COOKIES) were tried too and showed the login page as well. The saved profile harish_.1801 was clicked and the site still did not let it in (a password prompt is never filled in) ...",
-        "pages": 0,
-        "state": "login_wall"
-      },
-      {
-        "at": "2026-12-29T11:06:18Z",
-        "by": "collect",
-        "detail": "instagram: the site showed its login page, so the session in INSTAGRAM_LOGIN_SESSION was not accepted from this runner. The other captures (INSTAGRAM_SESSION_B64 and INSTAGRAM_COOKIES) were tried too and showed the login page as well. The saved profile harish_.1801 was clicked and the site still did not let it in (a password prompt is never filled in) ...",
-        "pages": 0,
-        "state": "login_wall"
-      },
-      {
-        "at": "2026-12-30T10:37:38Z",
-        "by": "acceptance",
-        "detail": "instagram: the site showed its login page, so the session in INSTAGRAM_LOGIN_SESSION was not accepted from this runner. The other captures (INSTAGRAM_SESSION_B64 and INSTAGRAM_COOKIES) were tried too and showed the login page as well. The saved profile (account name kept out of the log) was not found on the login page, so nothing was clicked ...",
-        "pages": 1,
-        "state": "login_wall"
-      },
-      {
-        "at": "2026-12-31T03:59:42Z",
-        "by": "acceptance",
-        "detail": "instagram: the site showed its login page, so the session in INSTAGRAM_LOGIN_SESSION was not accepted from this runner. The other captures (INSTAGRAM_SESSION_B64 and INSTAGRAM_COOKIES) were tried too and showed the login page as well. The saved profile (account name kept out of the log) was clicked and the site still did not let it in (a password prompt is never filled in) ...",
-        "pages": 1,
-        "state": "login_wall"
-      },
-      {
-        "at": "2027-01-01T03:46:11Z",
-        "by": "acceptance",
-        "detail": "instagram: the site showed its login page, so the session in INSTAGRAM_LOGIN_SESSION was not accepted from this runner. The other captures (INSTAGRAM_SESSION_B64 and INSTAGRAM_COOKIES) were tried too and showed the login page as well. The saved profile (account name kept out of the log) was not found on the login page, so nothing was clicked ...",
-        "pages": 1,
-        "state": "login_wall"
-      },
-      {
-        "at": "2027-01-01T17:38:28Z",
-        "attempts_in_run": 1,
-        "by": "Sessions check",
-        "capture_hash": "690f344dcb",
-        "continue_clicked": false,
-        "detail": "Sessions check: ACCEPTED: the rendered Instagram page, loaded with the stored cookies, showed a logged-in state (check 1) [session read from the secret INSTAGRAM_LOGIN_SESSION]",
-        "egress_hash": "7d6340a61f",
-        "hours_since_last": 13.9,
-        "override": false,
-        "pages": 1,
-        "result": "ok",
-        "run_id": "53174419628",
-        "state": "ok",
-        "workflow": "Stored login sessions"
-      }
-    ],
-    "meta_ads": [
-      {
-        "at": "2026-12-29T11:06:18Z",
-        "by": "collect",
-        "detail": "Collect read 7 page(s)",
-        "pages": 0,
-        "state": "ok"
-      },
-      {
-        "at": "2026-12-29T11:06:18Z",
-        "by": "collect",
-        "detail": "Collect read 9 page(s)",
-        "pages": 0,
-        "state": "ok"
-      },
-      {
-        "at": "2026-12-29T11:06:18Z",
-        "by": "collect",
-        "detail": "Collect read 7 page(s)",
-        "pages": 0,
-        "state": "ok"
-      },
-      {
-        "at": "2026-12-29T11:06:18Z",
-        "by": "collect",
-        "detail": "Collect read 9 page(s)",
-        "pages": 0,
-        "state": "ok"
-      },
-      {
-        "at": "2026-12-29T11:06:18Z",
-        "by": "collect",
-        "detail": "Collect read 6 page(s)",
-        "pages": 0,
-        "state": "ok"
-      },
-      {
-        "at": "2026-12-29T11:06:18Z",
-        "by": "collect",
-        "detail": "Collect read 8 page(s)",
-        "pages": 0,
-        "state": "ok"
-      },
-      {
-        "at": "2026-12-30T14:53:03Z",
-        "by": "collect",
-        "detail": "Collect read 7 page(s)",
-        "pages": 0,
-        "state": "ok"
-      },
-      {
-        "at": "2026-12-30T14:53:03Z",
-        "by": "collect",
-        "detail": "Collect read 7 page(s)",
-        "pages": 0,
-        "state": "ok"
-      },
-      {
-        "at": "2026-12-30T14:53:03Z",
-        "by": "collect",
-        "detail": "Collect read 1 page(s)",
-        "pages": 0,
-        "state": "ok"
-      },
-      {
-        "at": "2026-12-30T14:53:03Z",
-        "by": "collect",
-        "detail": "Collect read 9 page(s)",
-        "pages": 0,
-        "state": "ok"
-      }
-    ],
-    "tiktok": [
-      {
-        "at": "2026-12-22T08:21:55Z",
-        "by": "collect",
-        "detail": "Collect read 2 page(s)",
-        "pages": 0,
-        "state": "ok"
-      },
-      {
-        "at": "2026-12-22T20:38:22Z",
-        "by": "collect",
-        "detail": "Collect read 2 page(s)",
-        "pages": 0,
-        "state": "ok"
-      },
-      {
-        "at": "2026-12-23T11:01:04Z",
-        "by": "collect",
-        "detail": "Collect read 2 page(s)",
-        "pages": 0,
-        "state": "ok"
-      },
-      {
-        "at": "2026-12-24T12:43:22Z",
-        "by": "acceptance",
-        "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 67/100: vibeframes54 The latest episode of Georgie & Mandy's First\u2026",
-        "pages": 1,
-        "state": "ok"
-      },
-      {
-        "at": "2026-12-25T09:51:44Z",
-        "by": "collect",
-        "detail": "Collect read 2 page(s)",
-        "pages": 0,
-        "state": "ok"
-      },
-      {
-        "at": "2026-12-28T10:31:33Z",
-        "by": "collect",
-        "detail": "Collect read 2 page(s)",
-        "pages": 0,
-        "state": "ok"
-      },
-      {
-        "at": "2026-12-29T11:06:18Z",
-        "by": "collect",
-        "detail": "Collect read 2 page(s)",
-        "pages": 0,
-        "state": "ok"
-      },
-      {
-        "at": "2026-12-30T10:37:38Z",
-        "by": "acceptance",
-        "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: shane19723 #frasesmotivadoras #vive#yateolvide #vivir#parati",
-        "pages": 1,
-        "state": "ok"
-      },
-      {
-        "at": "2026-12-31T03:59:42Z",
-        "by": "acceptance",
-        "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 67/100: kenyasummer8 #capcut #capcutpioneer \u00a1El Hombre que Cuida de M\u00ed\u2026",
-        "pages": 1,
-        "state": "ok"
-      },
-      {
-        "at": "2027-01-01T03:46:11Z",
-        "by": "acceptance",
-        "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: sangre.musica.esp \ud83d\udc9b M\u00e1ndaselo a esa persona que es lo primero que\u2026",
-        "pages": 1,
-        "state": "ok"
-      }
-    ]
+  "2026-12-17": {
+   "instagram": 1,
+   "tiktok": 1
   },
-  "last": {
-    "instagram": "2027-01-01T17:38:28Z",
-    "meta_ads": "2026-12-30T14:53:03Z",
-    "tiktok": "2027-01-01T03:46:11Z"
+  "2026-12-18": {
+   "instagram": 1,
+   "tiktok": 1
   },
-  "outcomes": {
-    "instagram": {
-      "at": "2027-01-01T17:38:28Z",
-      "attempts_in_run": 1,
-      "by": "Sessions check",
-      "capture_hash": "690f344dcb",
-      "continue_clicked": false,
-      "detail": "Sessions check: ACCEPTED: the rendered Instagram page, loaded with the stored cookies, showed a logged-in state (check 1) [session read from the secret INSTAGRAM_LOGIN_SESSION]",
-      "egress_hash": "7d6340a61f",
-      "hours_since_last": 13.9,
-      "override": false,
-      "pages": 1,
-      "result": "ok",
-      "run_id": "53174419628",
-      "state": "ok",
-      "workflow": "Stored login sessions"
-    },
-    "meta_ads": {
-      "at": "2026-12-30T14:53:03Z",
-      "by": "collect",
-      "detail": "Collect read 9 page(s)",
-      "pages": 0,
-      "state": "ok"
-    },
-    "tiktok": {
-      "at": "2027-01-01T03:46:11Z",
-      "by": "acceptance",
-      "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: sangre.musica.esp \ud83d\udc9b M\u00e1ndaselo a esa persona que es lo primero que\u2026",
-      "pages": 1,
-      "state": "ok"
-    }
+  "2026-12-19": {
+   "instagram": 2,
+   "meta_ads": 45,
+   "tiktok": 2
+  },
+  "2026-12-22": {
+   "instagram": 4,
+   "meta_ads": 45,
+   "tiktok": 4
+  },
+  "2026-12-23": {
+   "meta_ads": 45,
+   "tiktok": 2
+  },
+  "2026-12-24": {
+   "instagram": 1,
+   "meta_ads": 61,
+   "tiktok": 1
+  },
+  "2026-12-25": {
+   "meta_ads": 45,
+   "tiktok": 2
+  },
+  "2026-12-28": {
+   "meta_ads": 48,
+   "tiktok": 2
+  },
+  "2026-12-29": {
+   "meta_ads": 46,
+   "tiktok": 2
+  },
+  "2026-12-30": {
+   "instagram": 1,
+   "meta_ads": 24,
+   "tiktok": 1
+  },
+  "2026-12-31": {
+   "instagram": 1,
+   "tiktok": 1
+  },
+  "2027-01-01": {
+   "instagram": 2,
+   "tiktok": 2
   }
+ },
+ "history": {
+  "instagram": [
+   {
+    "at": "2026-12-22T20:38:22Z",
+    "by": "collect",
+    "detail": "Collect read 2 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-23T11:01:04Z",
+    "by": "collect",
+    "detail": "instagram: the site showed its login page, so the session in INSTAGRAM_LOGIN_SESSION was not accepted from this runner. The other captures (INSTAGRAM_SESSION_B64 and INSTAGRAM_COOKIES) were tried too and showed the login page as well. The saved profile harish_.1801 was clicked and the site still did not let it in (a password prompt is never filled in) ...",
+    "pages": 0,
+    "state": "login_wall"
+   },
+   {
+    "at": "2026-12-24T12:43:22Z",
+    "by": "acceptance",
+    "detail": "instagram: the site showed its login page, so the session in INSTAGRAM_LOGIN_SESSION was not accepted from this runner. The other captures (INSTAGRAM_SESSION_B64 and INSTAGRAM_COOKIES) were tried too and showed the login page as well. The saved profile harish_.1801 was clicked and the site still did not let it in (a password prompt is never filled in) ...",
+    "pages": 1,
+    "state": "login_wall"
+   },
+   {
+    "at": "2026-12-25T09:51:44Z",
+    "by": "collect",
+    "detail": "instagram: the site showed its login page, so the session in INSTAGRAM_LOGIN_SESSION was not accepted from this runner. The other captures (INSTAGRAM_SESSION_B64 and INSTAGRAM_COOKIES) were tried too and showed the login page as well. The saved profile harish_.1801 was clicked and the site still did not let it in (a password prompt is never filled in) ...",
+    "pages": 0,
+    "state": "login_wall"
+   },
+   {
+    "at": "2026-12-28T10:31:33Z",
+    "by": "collect",
+    "detail": "instagram: the site showed its login page, so the session in INSTAGRAM_LOGIN_SESSION was not accepted from this runner. The other captures (INSTAGRAM_SESSION_B64 and INSTAGRAM_COOKIES) were tried too and showed the login page as well. The saved profile harish_.1801 was clicked and the site still did not let it in (a password prompt is never filled in) ...",
+    "pages": 0,
+    "state": "login_wall"
+   },
+   {
+    "at": "2026-12-29T11:06:18Z",
+    "by": "collect",
+    "detail": "instagram: the site showed its login page, so the session in INSTAGRAM_LOGIN_SESSION was not accepted from this runner. The other captures (INSTAGRAM_SESSION_B64 and INSTAGRAM_COOKIES) were tried too and showed the login page as well. The saved profile harish_.1801 was clicked and the site still did not let it in (a password prompt is never filled in) ...",
+    "pages": 0,
+    "state": "login_wall"
+   },
+   {
+    "at": "2026-12-30T10:37:38Z",
+    "by": "acceptance",
+    "detail": "instagram: the site showed its login page, so the session in INSTAGRAM_LOGIN_SESSION was not accepted from this runner. The other captures (INSTAGRAM_SESSION_B64 and INSTAGRAM_COOKIES) were tried too and showed the login page as well. The saved profile (account name kept out of the log) was not found on the login page, so nothing was clicked ...",
+    "pages": 1,
+    "state": "login_wall"
+   },
+   {
+    "at": "2026-12-31T03:59:42Z",
+    "by": "acceptance",
+    "detail": "instagram: the site showed its login page, so the session in INSTAGRAM_LOGIN_SESSION was not accepted from this runner. The other captures (INSTAGRAM_SESSION_B64 and INSTAGRAM_COOKIES) were tried too and showed the login page as well. The saved profile (account name kept out of the log) was clicked and the site still did not let it in (a password prompt is never filled in) ...",
+    "pages": 1,
+    "state": "login_wall"
+   },
+   {
+    "at": "2027-01-01T03:46:11Z",
+    "by": "acceptance",
+    "detail": "instagram: the site showed its login page, so the session in INSTAGRAM_LOGIN_SESSION was not accepted from this runner. The other captures (INSTAGRAM_SESSION_B64 and INSTAGRAM_COOKIES) were tried too and showed the login page as well. The saved profile (account name kept out of the log) was not found on the login page, so nothing was clicked ...",
+    "pages": 1,
+    "state": "login_wall"
+   },
+   {
+    "at": "2027-01-01T17:38:28Z",
+    "attempts_in_run": 1,
+    "by": "Sessions check",
+    "capture_hash": "690f344dcb",
+    "continue_clicked": false,
+    "detail": "Sessions check: ACCEPTED: the rendered Instagram page, loaded with the stored cookies, showed a logged-in state (check 1) [session read from the secret INSTAGRAM_LOGIN_SESSION]",
+    "egress_hash": "7d6340a61f",
+    "hours_since_last": 13.9,
+    "override": false,
+    "pages": 1,
+    "result": "ok",
+    "run_id": "53174419628",
+    "state": "ok",
+    "workflow": "Stored login sessions"
+   }
+  ],
+  "meta_ads": [
+   {
+    "at": "2026-12-29T11:06:18Z",
+    "by": "collect",
+    "detail": "Collect read 7 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-29T11:06:18Z",
+    "by": "collect",
+    "detail": "Collect read 9 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-29T11:06:18Z",
+    "by": "collect",
+    "detail": "Collect read 7 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-29T11:06:18Z",
+    "by": "collect",
+    "detail": "Collect read 9 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-29T11:06:18Z",
+    "by": "collect",
+    "detail": "Collect read 6 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-29T11:06:18Z",
+    "by": "collect",
+    "detail": "Collect read 8 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-30T14:53:03Z",
+    "by": "collect",
+    "detail": "Collect read 7 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-30T14:53:03Z",
+    "by": "collect",
+    "detail": "Collect read 7 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-30T14:53:03Z",
+    "by": "collect",
+    "detail": "Collect read 1 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-30T14:53:03Z",
+    "by": "collect",
+    "detail": "Collect read 9 page(s)",
+    "pages": 0,
+    "state": "ok"
+   }
+  ],
+  "tiktok": [
+   {
+    "at": "2026-12-22T20:38:22Z",
+    "by": "collect",
+    "detail": "Collect read 2 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-23T11:01:04Z",
+    "by": "collect",
+    "detail": "Collect read 2 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-24T12:43:22Z",
+    "by": "acceptance",
+    "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 67/100: vibeframes54 The latest episode of Georgie & Mandy's First…",
+    "pages": 1,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-25T09:51:44Z",
+    "by": "collect",
+    "detail": "Collect read 2 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-28T10:31:33Z",
+    "by": "collect",
+    "detail": "Collect read 2 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-29T11:06:18Z",
+    "by": "collect",
+    "detail": "Collect read 2 page(s)",
+    "pages": 0,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-30T10:37:38Z",
+    "by": "acceptance",
+    "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: shane19723 #frasesmotivadoras #vive#yateolvide #vivir#parati",
+    "pages": 1,
+    "state": "ok"
+   },
+   {
+    "at": "2026-12-31T03:59:42Z",
+    "by": "acceptance",
+    "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 67/100: kenyasummer8 #capcut #capcutpioneer ¡El Hombre que Cuida de Mí…",
+    "pages": 1,
+    "state": "ok"
+   },
+   {
+    "at": "2027-01-01T03:46:11Z",
+    "by": "acceptance",
+    "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: sangre.musica.esp 💛 Mándaselo a esa persona que es lo primero que…",
+    "pages": 1,
+    "state": "ok"
+   },
+   {
+    "at": "2027-01-01T17:51:59Z",
+    "by": "acceptance",
+    "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: user33836197zzzzz3 #hurricane #jamaica #weather #news #abcnews",
+    "pages": 1,
+    "state": "ok"
+   }
+  ]
+ },
+ "last": {
+  "instagram": "2027-01-01T17:38:28Z",
+  "meta_ads": "2026-12-30T14:53:03Z",
+  "tiktok": "2027-01-01T17:51:59Z"
+ },
+ "outcomes": {
+  "instagram": {
+   "at": "2027-01-01T17:38:28Z",
+   "attempts_in_run": 1,
+   "by": "Sessions check",
+   "capture_hash": "690f344dcb",
+   "continue_clicked": false,
+   "detail": "Sessions check: ACCEPTED: the rendered Instagram page, loaded with the stored cookies, showed a logged-in state (check 1) [session read from the secret INSTAGRAM_LOGIN_SESSION]",
+   "egress_hash": "7d6340a61f",
+   "hours_since_last": 13.9,
+   "override": false,
+   "pages": 1,
+   "result": "ok",
+   "run_id": "53174419628",
+   "state": "ok",
+   "workflow": "Stored login sessions"
+  },
+  "meta_ads": {
+   "at": "2026-12-30T14:53:03Z",
+   "by": "collect",
+   "detail": "Collect read 9 page(s)",
+   "pages": 0,
+   "state": "ok"
+  },
+  "tiktok": {
+   "at": "2027-01-01T17:51:59Z",
+   "by": "acceptance",
+   "detail": "login ok; 3 items (3 from the site's data, 0 only from page links) - #overalls was searched first (hashtag_via_search_first), instead of opening the tag page (typed into the search box, as a person would) - stealth: 1 page(s) read as tiktok through patchright with no proxy; human score 70/100: user33836197zzzzz3 #hurricane #jamaica #weather #news #abcnews",
+   "pages": 1,
+   "state": "ok"
+  }
+ }
 }
