@@ -28,6 +28,7 @@ import yaml
 from . import benchmarks as bench
 from . import apify_budget as AB
 from . import guards
+from . import instagram_guard as IGG          # ANSWERS L: ensure_session below follows the live code (one capture, fixed-address check)
 from . import main_page
 from . import contract
 from . import read_gate as RG
@@ -950,12 +951,24 @@ def ensure_session(browser, site, site_cfg, creds):
     #   never: never — a stealth session is cookie-only, so a missing or expired cookie means "nothing was read", never a
     #   fresh login from a new device and IP. The identity's own flag says the same thing, and either one stops the login.
     # A site's login can still stop at a security check or a warning; both are caught below and the account is rested.
-    handle = str(site_cfg.get("saved_profile") or "").strip()
+    handle = str(site_cfg.get("saved_profile") or "").strip()                                 # ANSWERS J9: the name is used to find the button, never printed: the log is public, and a name from browser.yaml is not masked by GitHub as a secret is
     chain = [f"{cookies_name} -> " + _STATE_WORDS.get(state, state)]                         # every link tried and what it gave, printed once below: the log names which one got the browser in
+    # ANSWERS L (1 Jan 2027, owner requirement 2): for Instagram only the FIRST configured capture is used in a run. On 1 Jan the Acceptance run met the login page and then tried every capture and the
+    # saved-profile Continue click from the same new address, which is the pattern a platform refuses. Now the first login wall stops the read: no Continue click, no second capture, no password.
+    one = site == IGG.SITE and IGG.one_capture_on(site_cfg) and bool(creds.get("cookies"))          # a capture was given and used: that one capture is the whole attempt
+    creds["_continue_clicked"] = False
+    if one and state == "login_wall":
+        skipped = [n for n in (creds.get("cookies_alt_from") if creds.get("cookies_alt") else "", creds.get("cookies_alt2_from") if creds.get("cookies_alt2") else "") if n]
+        creds["_one_capture_note"] = (" One capture per run (browser.yaml instagram one_capture: true): the read stopped at this first login page; the saved-profile Continue click was not tried"
+                                      + (f", and the other capture(s) {', '.join(skipped)} were not tried (kept as offline backups)" if skipped else "") + ", and no password is ever typed.")
+        chain.append("stopped here: one capture per run (no Continue click" + (f", not tried: {', '.join(skipped)}" if skipped else "") + ")")
+    if one:
+        handle = ""                                                                          # ANSWERS L: no saved-profile Continue click after Instagram's first login wall
     if state == "login_wall" and handle and not creds.get("_profile_tried") and hasattr(browser, "click_saved_profile"):
         creds["_profile_tried"] = True                                                      # one click on the owner's own saved profile, once per run: no password is typed, no other profile is touched
         clicked = browser.click_saved_profile(handle)
         if clicked:
+            creds["_continue_clicked"] = True
             browser.wait(6)
             check_warning(browser, site, site_cfg)
             after = session_state(browser, site_cfg)
@@ -970,11 +983,13 @@ def ensure_session(browser, site, site_cfg, creds):
         else:
             creds["_profile_failed"] = "The saved profile (account name kept out of the log) was not found on the login page, so nothing was clicked."
             chain.append("saved profile -> not found on the login page, nothing clicked")
-    if state == "login_wall" and not handle and f"{site.upper()}_PROFILE_USERNAME" in os.environ and hasattr(browser, "click_saved_profile") and not creds.get("_profile_tried"):
+    if state == "login_wall" and not handle and not one and f"{site.upper()}_PROFILE_USERNAME" in os.environ and hasattr(browser, "click_saved_profile") and not creds.get("_profile_tried"):
         creds["_profile_tried"] = True                                                      # ANSWERS J12: the name now comes only from the secret; when the secret is empty this is said, never guessed
         creds["_profile_failed"] = f"No saved profile was clicked: the secret {site.upper()}_PROFILE_USERNAME is empty, and the name is no longer kept in browser.yaml."
         chain.append(f"saved profile -> not tried: {site.upper()}_PROFILE_USERNAME is empty")
     for key, from_key in (("cookies_alt", "cookies_alt_from"), ("cookies_alt2", "cookies_alt2_from")):       # the existing captures, in order, after the stored session and the saved-profile click
+        if one:
+            continue                                                                        # ANSWERS L: one capture per run: the other captures stay offline backups
         if not (state == "login_wall" and creds.get(key) and not creds.get(f"_{key}_tried")):
             continue
         creds[f"_{key}_tried"] = True
@@ -1012,7 +1027,13 @@ def ensure_session(browser, site, site_cfg, creds):
     identity = getattr(browser, "identity", None)
     if identity is not None and not identity.get("allow_login", True):
         password_ok = False
+    if one:
+        password_ok = False                                                                  # ANSWERS L: never a password after Instagram's first login wall
     if state != "ok" and password_ok and creds.get("username") and creds.get("password") and site_cfg.get("login_steps"):
+        if site == IGG.SITE:                                                                 # ANSWERS L (owner requirement 1): a password login is a logged-in load too: only from the ONE pinned address
+            _chk = IGG.check_address(os.environ, site_cfg)
+            if not _chk["allowed"]:
+                raise IGG.InstagramHeld(_chk["line"])
         if cookies_given:
             print(f"::warning::{site}: the cookies in {cookies_name} were not accepted, so the username and password were used instead. "
                   f"Export fresh cookies into {cookies_name} soon.{cookie_facts(site, creds)}")
@@ -1033,11 +1054,13 @@ def ensure_session(browser, site, site_cfg, creds):
         browser.screenshot(f"login-wall-{site}")
         no_password = ""
         if creds.get("username") and creds.get("password"):
-            no_password = (" No password login was tried: " + ("this site's setting says never" if site_cfg.get("password_fallback") == "never" else "the identity is cookie-only (the stealth layer's rule: a missing or refused session means nothing is read, never a fresh login from a new device and address)" if identity is not None and not identity.get("allow_login", True) else "it was not allowed here") + ".") if not password_ok else ""
+            no_password = (" No password login was tried: " + ("one capture per run (browser.yaml instagram one_capture)" if one else "this site's setting says never" if site_cfg.get("password_fallback") == "never" else "the identity is cookie-only (the stealth layer's rule: a missing or refused session means nothing is read, never a fresh login from a new device and address)" if identity is not None and not identity.get("allow_login", True) else "it was not allowed here") + ".") if not password_ok else ""
         tried = creds.get("_alts_tried") or []
         both = (f" The other capture ({tried[0]}) was tried too and showed the login page as well." if len(tried) == 1 else f" The other captures ({' and '.join(tried)}) were tried too and showed the login page as well.") if creds.get("_alt_failed") and tried else ""
         if not both and creds.get("cookies") and site in ("instagram", "tiktok") and not creds.get("cookies_alt"):
             both = f" Only one capture was tried ({cookies_name}): no second capture was set in this step, so there was nothing to fall back to."
+        if one:
+            both = creds.get("_one_capture_note", "")
         both += (" " + creds["_profile_failed"]) if creds.get("_profile_failed") else ""
         both += (" " + creds["login_session_problem"] + ".") if creds.get("login_session_problem") else ""
         raise LoginWall(f"{site}: the site showed its login page, so the session in {cookies_name} was not accepted from this runner.{both} This cannot tell an expired session from one the site refuses from a datacenter address: "
