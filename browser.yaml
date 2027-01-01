@@ -122,7 +122,13 @@ sites:
     max_scrolls_per_page: 3          # scroll a little, not to the bottom
     max_pages_per_run: 2             # hashtag pages opened in one run; the next run carries on from where this one stopped
     max_pages_per_day: 4             # and never more than this many in a day, however often it is run
-    min_hours_between_runs: 12       # and the account is not read again until this many hours after it was last read (the gap)
+    min_hours_between_runs: 12       # and the account is not read again until this many hours after it was last read (the gap); since ANSWERS L the Sessions check shares this clock too
+    # ANSWERS L (1 Jan 2027, owner requirement; contentintel/instagram_guard.py). Both ON; set one to false to turn it off.
+    # fixed_address: a logged-in Instagram page is opened only from the ONE address in the repository variable INSTAGRAM_FIXED_ADDRESS; anything else is HELD (not failed) and Apify and public reads carry on.
+    # one_capture: only the first configured capture (INSTAGRAM_LOGIN_SESSION, else the next one that is set) is used in a run; at the first login wall or challenge the read stops: no saved-profile Continue
+    #   click, no second capture, no password. The other captures stay as offline backups and the log says they were not tried.
+    fixed_address: true
+    one_capture: true
     login_steps:
       - {goto: 'https://www.instagram.com/accounts/login/'}
       - {wait: 3}

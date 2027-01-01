@@ -32,3 +32,31 @@ keys:
   - {name: key3, secret: APIFY_TOKEN_3, account: "outspoken_hammock", lapses: "2026-12-18"}          # renews by itself (owner), so its date is the day its balance resets
   - {name: key4, secret: APIFY_TOKEN_4, account: "kaviya141701", lapses: "2027-01-01"}
   - {name: key5, secret: APIFY_TOKEN_5, account: "", lapses: ""}          # the fifth key (owner decision 2026-12-18): add it in GitHub as the secret APIFY_TOKEN_5; until it is added this run says so and the cap stays what the keys can pay
+# ANSWERS L (1 Jan 2027, owner decision): the Apify money split PER PLATFORM, a monthly (calendar month, UTC) cap for each (contentintel/apify_platforms.py). ALL ON; change a number here, no code change.
+# The owner's words: "Instagram $6 max of $25, TikTok $6, Meta $3.50, Reddit $2, X+LinkedIn $1, Inspiration/other $2, Acceptance $1.50, reserve $3". The $25 is a SPENDING PLAN inside the live pool
+# (on 1 Jan the five keys hold $30 a cycle: key 5 has a $10 allowance), so $5 of the pool is not assigned to any platform. Every Collect and Acceptance run prints the plan against the pool.
+platform_budget:
+  enabled: true
+  caps:
+    instagram: 6.00
+    tiktok: 6.00
+    meta: 3.50              # Facebook ads and Facebook pages
+    reddit: 2.00
+    x_linkedin: 1.00        # X and LinkedIn share this one cap
+    inspiration_other: 2.00 # Inspiration, Observatory, research tools and anything else
+    acceptance: 1.50        # every Acceptance probe, whatever its platform
+    reserve: 3.00           # used only when use_reserve is true
+  floor_calls: 1            # protected floor: each platform may always make its first call(s) of the month (while the pool holds at least floor_usd), and its floor is kept for it from the other platforms' spending
+  floor_usd: 0.25           # the smallest call Apify is ever given
+  protect_floors: true
+  use_reserve: false        # false = the reserve is never used automatically; true = a platform past its cap may spend from the reserve until the reserve is used
+# ANSWERS L (1 Jan 2027, owner decision): Instagram through the saved login AND Apify in the same run (contentintel/instagram_mix.py). ON; set enabled: false to go back to Apify only when the browser fails.
+# Named creators go in brands/<slug>/research.yaml under social: instagram: creators: [user names]; they are read with the saved login first, hashtags and discovery through Apify.
+instagram_mix:
+  enabled: true
+  profile_well_items: 3     # a named profile the saved login returned at least this many posts for is NOT asked of Apify again in the same run
+  hashtag_well_items: 1     # the same for a hashtag page the saved login read
+  per_creator_cap: 5        # at most this many posts of one creator are kept from a run (0 = no cap)
+  per_hashtag_cap: 10       # at most this many posts found through one hashtag (0 = no cap)
+  profile_actor: apify/instagram-scraper
+  profile_url: https://www.instagram.com/{name}/
