@@ -372,6 +372,7 @@ class OneCaptureBrowser:
 
 def test_a_login_wall_with_only_one_capture_available_says_so_and_with_two_says_both_were_tried(monkeypatch):
     cfg = _yaml.safe_load(_Path("browser.yaml").read_text(encoding="utf-8"))["sites"]["instagram"]
+    cfg = {**cfg, "one_capture": False}          # ANSWERS L (1 Jan 2027, owner requirement 2): Instagram now stops at its first login wall by default; this proves the older message for one_capture: false
     monkeypatch.setattr(C, "session_state", lambda b, c: "login_wall")
     monkeypatch.setattr(C, "check_warning", lambda *a, **k: None)
     with _pytest.raises(LoginWall) as e:

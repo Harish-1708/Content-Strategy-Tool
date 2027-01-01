@@ -12,6 +12,7 @@ from contentintel import sessions as S
 
 def test_a_refused_session_is_reported_as_not_accepted_never_as_expired_and_the_reason_no_password_was_tried_is_given(monkeypatch):
     cfg = yaml.safe_load(Path("browser.yaml").read_text(encoding="utf-8"))["sites"]["instagram"]
+    cfg = {**cfg, "one_capture": False}          # ANSWERS L (1 Jan 2027, owner requirement 2): Instagram now stops at its first login wall by default; this proves the older message for one_capture: false
     monkeypatch.setattr(C, "session_state", lambda b, c: "login_wall")
     monkeypatch.setattr(C, "check_warning", lambda *a, **k: None)
 

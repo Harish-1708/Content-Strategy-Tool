@@ -550,6 +550,7 @@ def test_a_stealth_session_never_logs_in_from_the_runner(cfg):
 
 def test_without_the_identity_the_same_wall_does_try_the_password_login(cfg):
     browser, site_cfg = _login_wall_world(cfg)
+    site_cfg = {**site_cfg, "one_capture": False}          # ANSWERS L (1 Jan 2027, owner requirement 2): Instagram now stops at its first login wall by default; this proves the older path for one_capture: false
     creds = {"cookies": "[{\"name\": \"sessionid\", \"value\": \"x\", \"domain\": \".instagram.com\"}]",
              "username": "dummy", "password": "secret"}
     with pytest.raises(B.BrowserError, match="could not find the username box"):

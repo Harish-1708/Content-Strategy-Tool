@@ -287,7 +287,7 @@ from contentintel import collectors as C
 from contentintel import sessions as SS
 from contentintel.browser import LoginWall
 
-IG_CFG = yaml.safe_load(Path("browser.yaml").read_text(encoding="utf-8"))["sites"]["instagram"]
+IG_CFG = {**yaml.safe_load(Path("browser.yaml").read_text(encoding="utf-8"))["sites"]["instagram"], "one_capture": False}          # ANSWERS L (1 Jan 2027, owner requirement 2): Instagram's default is now one capture (no Continue click, no second capture, no password after the first login wall); these tests keep proving the older chain for when the owner sets one_capture: false
 ALT = '[{"name": "sessionid", "value": "alt", "domain": ".instagram.com", "path": "/"}]'
 
 

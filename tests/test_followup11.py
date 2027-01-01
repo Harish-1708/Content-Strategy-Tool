@@ -18,7 +18,7 @@ from contentintel.providers import ProviderError
 from test_reviews import NOW, collect_args, store_with_products
 from test_followup10 import SHOP, YOTPO, JUDGE
 
-IG = {**yaml.safe_load(Path("browser.yaml").read_text(encoding="utf-8"))["sites"]["instagram"], "saved_profile": "dummy_profile.1"}          # ANSWERS J12: the real name lives only in the secret INSTAGRAM_PROFILE_USERNAME; tests use a made-up one
+IG = {**yaml.safe_load(Path("browser.yaml").read_text(encoding="utf-8"))["sites"]["instagram"], "saved_profile": "dummy_profile.1", "one_capture": False}          # ANSWERS L (1 Jan 2027, owner requirement 2): Instagram's default is now one capture (no Continue click, no second capture, no password after the first login wall); these tests keep proving the older chain for when the owner sets one_capture: false; ANSWERS J12: the real name lives only in the secret INSTAGRAM_PROFILE_USERNAME; tests use a made-up one
 
 
 # ---- reviews: a review-app 404 is not a gone product; readers say what they are missing ------------------------------------------------------------------------------------------------------------
