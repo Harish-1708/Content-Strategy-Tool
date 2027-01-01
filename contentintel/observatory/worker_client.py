@@ -15,7 +15,7 @@ from .. import guards, contract as K
 from .config import USER_AGENT_TOKEN
 
 EXPECTED_VERSION = "0.5"
-_PASS = ("PATH", "HOME", "LANG", "LC_ALL", "TMPDIR", "SYSTEMROOT", "PLAYWRIGHT_BROWSERS_PATH")
+_PASS = ("PATH", "HOME", "LANG", "LC_ALL", "TMPDIR", "SYSTEMROOT", "PLAYWRIGHT_BROWSERS_PATH", "CONTENTINTEL_BROWSER")          # ANSWERS L: the owner's browser choice (not a secret) reaches the worker, so its engine chain reads with the same choice
 _CODES = {"NEED_SETUP": K.NEED_SETUP, "NEED_LOGIN": K.NEED_LOGIN, "UPSTREAM_BROKEN": K.UPSTREAM_BROKEN, "TIMEOUT": K.TIMEOUT, "RATE_LIMITED": K.RATE_LIMITED,
           "PLATFORM_BLOCKED": K.PLATFORM_BLOCKED, "NOT_FOUND": K.NOT_FOUND, "BAD_INPUT": K.BAD_INPUT}
 
