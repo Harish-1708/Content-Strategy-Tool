@@ -286,3 +286,16 @@ def unregister_purpose(name):
     OC.PURPOSES = tuple(p for p in OC.PURPOSES if p != name)
     OC.AI_PURPOSES = tuple(p for p in OC.AI_PURPOSES if p != name)
     SV._refresh_controls()
+
+
+@pytest.fixture(autouse=True)
+def instagram_runs_from_the_pinned_address(monkeypatch):
+    """ANSWERS L (1 Jan 2027): a logged-in Instagram read now needs the runner's address to equal the owner's pinned one (instagram_guard.py). The tests written before it were about other things, so each test
+    starts on a made-up pinned address (a documentation address) that the fake address lookup also returns, with no owner override; the tests of the rule itself (test_answers_l_instagram.py) change both."""
+    from contentintel import instagram_guard as _igg
+    monkeypatch.setenv("INSTAGRAM_FIXED_ADDRESS", "203.0.113.10")
+    monkeypatch.delenv("INSTAGRAM_OWNER_OVERRIDE", raising=False)
+    monkeypatch.setattr(_igg, "LOOKUP", lambda: "203.0.113.10")
+    _igg._CACHE.clear(); _igg.RUN.update(loads=0, override_used=False)
+    yield
+    _igg._CACHE.clear(); _igg.RUN.update(loads=0, override_used=False)
