@@ -179,7 +179,7 @@ def test_i1_in_collect_the_chain_still_clicks_once_and_reports_the_login_wall_wh
     from contentintel import collectors as C
     import pytest
     monkeypatch.setenv("INSTAGRAM_PROFILE_USERNAME", "dummy_profile.1")                           # ANSWERS J12: the name comes only from the secret
-    ig = B.load_browser_settings(str(ROOT / "browser.yaml"))["sites"]["instagram"]
+    ig = {**B.load_browser_settings(str(ROOT / "browser.yaml"))["sites"]["instagram"], "one_capture": False}          # ANSWERS L (1 Jan 2027, owner requirement 2): Instagram's default is now one capture with no Continue click; this proves the click for when the owner sets one_capture: false
     b = _browser(HtmlPage(PAGE.replace("dummy.reader", ig["saved_profile"]), after=PAGE.replace("dummy.reader", ig["saved_profile"])))
     b.open = lambda url: None
     b.wait = lambda s: None
@@ -237,33 +237,42 @@ def _session():
     return SimpleNamespace(browser_cookies_json=lambda: '[{"name": "sessionid", "value": "x", "domain": ".instagram.example", "path": "/"}]')
 
 
-def _ig_proof(browser):
+def _ig_proof(browser, cfg_path=None):
     spec = {"label": "Instagram"}
-    return SL.browser_proof("instagram", spec, _session(), cfg_path=str(ROOT / "browser.yaml"), opener=_opener(browser), sleep=lambda s: None)
+    return SL.browser_proof("instagram", spec, _session(), cfg_path=str(cfg_path or ROOT / "browser.yaml"), opener=_opener(browser), sleep=lambda s: None)
 
 
-def test_i2_instagram_the_sessions_check_tries_continue_before_any_rejected_and_says_what_followed(monkeypatch):
+def _one_capture_off(tmp_path):
+    """ANSWERS L (1 Jan 2027, owner requirement 2): Instagram's default is now one capture with no Continue click; the I2 tests prove the click for when the owner sets one_capture: false."""
+    path = tmp_path / "browser.yaml"
+    path.write_text((ROOT / "browser.yaml").read_text(encoding="utf-8").replace("    one_capture: true\n", "    one_capture: false\n"), encoding="utf-8")
+    return path
+
+
+def test_i2_instagram_the_sessions_check_tries_continue_before_any_rejected_and_says_what_followed(monkeypatch, tmp_path):
     monkeypatch.setenv(SL.CONTINUE_CLICK_ENV, "1")
+    off = _one_capture_off(tmp_path)
     wall = {"text=Use another profile"}
     b = _ProofBrowser(wall, {'a[href="/direct/inbox/"]'})
-    got = _ig_proof(b)
+    got = _ig_proof(b, off)
     assert got["state"] == SL.ACCEPTED and "was clicked" in got["reason"] and "no password typed" in got["reason"] and len(b.clicked) == 1
     b = _ProofBrowser(wall, wall)
-    got = _ig_proof(b)
+    got = _ig_proof(b, off)
     assert got["state"] == SL.REJECTED and "the 'Continue <saved name>' button was clicked and the site then showed its login page again" in got["reason"] and len(b.clicked) == 1
     att = SL._proof_attempt("INSTAGRAM_LOGIN_SESSION", None, got)
     line = " ".join(SL.proof_debug_lines("instagram", [att]))
     assert "instagram debug 1: instagram Continue click: clicked the 'Continue <saved name>' button; after the click the page showed a password box" in line
 
 
-def test_i2_instagram_a_click_that_cannot_happen_keeps_todays_verdict(monkeypatch):
+def test_i2_instagram_a_click_that_cannot_happen_keeps_todays_verdict(monkeypatch, tmp_path):
+    off = _one_capture_off(tmp_path)
     wall = {"text=Use another profile"}
     b = _ProofBrowser(wall, wall, clicks=False)
-    got = _ig_proof(b)
+    got = _ig_proof(b, off)
     assert got["state"] == SL.REJECTED and "Continue button was not found on the page, so nothing was clicked" in got["reason"]
     monkeypatch.setenv(SL.CONTINUE_CLICK_ENV, "0")
     b = _ProofBrowser(wall, {'a[href="/direct/inbox/"]'})
-    got = _ig_proof(b)
+    got = _ig_proof(b, off)
     assert got["state"] == SL.REJECTED and b.clicked == [] and got["reason"].endswith("showed its login wall: the stored session was not accepted; capture a new one")
 
 

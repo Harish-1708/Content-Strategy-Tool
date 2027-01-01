@@ -50,14 +50,15 @@ def test_e1_the_saved_account_page_reads_as_the_login_page_even_beside_signed_in
 
 
 def test_e1_on_that_page_the_one_saved_profile_is_clicked_once_and_the_run_reads_logged_in(capsys):
+    ig = {**IG, "one_capture": False}          # ANSWERS L (1 Jan 2027, owner requirement 2): Instagram's default is now one capture with no Continue click; this proves the click for when the owner sets one_capture: false
     page = _Page({"text=Use another profile"}, after={IG["logged_in_any"][0]})
     creds = {"cookies": "x"}
-    assert C.ensure_session(page, "instagram", IG, creds) == "ok"
+    assert C.ensure_session(page, "instagram", ig, creds) == "ok"
     assert page.clicked == [IG["saved_profile"]] and creds["_profile_tried"] is True
     assert "clicked, the site let it in" in capsys.readouterr().out and not page.shots
     stays = _Page({"text=Use another profile"}, after={"text=Use another profile"})
     with pytest.raises(C.LoginWall):
-        C.ensure_session(stays, "instagram", IG, {"cookies": "x"})
+        C.ensure_session(stays, "instagram", ig, {"cookies": "x"})
     assert stays.clicked == [IG["saved_profile"]] and stays.shots == ["login-wall-instagram"]                       # one click only; then the login wall is reported, never a password
 
 

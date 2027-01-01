@@ -66,17 +66,22 @@ def _proof_by_expiry(verdicts, seen):
     return proof
 
 
-def _check(settings, ledger, env, proof, tmp_path, monkeypatch):
+# ANSWERS L (1 Jan 2027, owner requirement 2): Instagram now uses ONE capture per run (browser.yaml instagram one_capture: true), which directly replaces N10's "check the next stored secret too".
+# The N10 and N12 tests below keep proving that older route exactly as it was, for when the owner switches one_capture off; test_answers_l_instagram.py proves the new default (ON).
+ONE_CAPTURE_OFF = {"one_capture": False, "min_hours_between_runs": 12}
+
+
+def _check(settings, ledger, env, proof, tmp_path, monkeypatch, ig_site_cfg=None):
     monkeypatch.chdir(tmp_path)
     return SL.check_platform("instagram", settings, "c@example.com", sys.executable, environ=env, runner=lambda *a, **k: (_ for _ in ()).throw(AssertionError("the worker must not be asked")),
-                             now=NOW, ledger=ledger, proof=proof)
+                             now=NOW, ledger=ledger, proof=proof, ig_site_cfg=ig_site_cfg)
 
 
 # ---- N10: the next stored secret is checked when the first is refused -----------------------------------------------------------------------------------------
 
 def test_n10_a_refused_login_session_falls_back_to_the_newer_capture_and_the_verdict_names_both(settings, ledger, tmp_path, monkeypatch):
     seen = []
-    row = _check(settings, ledger, _two_secrets(), _proof_by_expiry({"2027-12-22": "REJECTED", "2027-12-23": "ACCEPTED"}, seen), tmp_path, monkeypatch)
+    row = _check(settings, ledger, _two_secrets(), _proof_by_expiry({"2027-12-22": "REJECTED", "2027-12-23": "ACCEPTED"}, seen), tmp_path, monkeypatch, ig_site_cfg=ONE_CAPTURE_OFF)
     assert seen == ["2027-12-22", "2027-12-23"]                                                                 # the first secret first, then the next one
     assert row["state"] == SL.ACCEPTED and row["expires_on"] == "2027-12-23" and row["from_secret"] == "INSTAGRAM_SESSION_B64"
     assert "INSTAGRAM_LOGIN_SESSION was REJECTED" in row["reason"] and "INSTAGRAM_SESSION_B64, was checked and the platform accepted it" in row["reason"]
@@ -88,7 +93,7 @@ def test_n10_a_refused_login_session_falls_back_to_the_newer_capture_and_the_ver
 
 def test_n10_both_refused_stays_rejected_and_says_the_second_was_checked_too(settings, ledger, tmp_path, monkeypatch):
     seen = []
-    row = _check(settings, ledger, _two_secrets(), _proof_by_expiry({"2027-12-22": "REJECTED", "2027-12-23": "REJECTED"}, seen), tmp_path, monkeypatch)
+    row = _check(settings, ledger, _two_secrets(), _proof_by_expiry({"2027-12-22": "REJECTED", "2027-12-23": "REJECTED"}, seen), tmp_path, monkeypatch, ig_site_cfg=ONE_CAPTURE_OFF)
     assert seen == ["2027-12-22", "2027-12-23"] and row["state"] == SL.REJECTED and row["from_secret"] == "INSTAGRAM_LOGIN_SESSION"
     assert "the next stored secret was checked as well: INSTAGRAM_SESSION_B64 was REJECTED too" in row["reason"]
 
@@ -162,7 +167,7 @@ def test_n12_every_proof_verdict_records_title_landing_signs_and_a_picture(tmp_p
 
 
 def test_n12_the_debug_file_names_secrets_and_cookies_but_never_holds_a_value(settings, ledger, tmp_path, monkeypatch):
-    row = _check(settings, ledger, _two_secrets(), _proof_by_expiry({"2027-12-22": "REJECTED", "2027-12-23": "ACCEPTED"}, []), tmp_path, monkeypatch)
+    row = _check(settings, ledger, _two_secrets(), _proof_by_expiry({"2027-12-22": "REJECTED", "2027-12-23": "ACCEPTED"}, []), tmp_path, monkeypatch, ig_site_cfg=ONE_CAPTURE_OFF)
     path = tmp_path / "debug" / "sessions-check" / "instagram.json"
     text = path.read_text(encoding="utf-8")
     body = json.loads(text)

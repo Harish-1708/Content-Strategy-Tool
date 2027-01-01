@@ -75,10 +75,15 @@ def test_h1_a_check_that_never_read_the_proved_secret_keeps_its_proof(tmp_path):
 
 
 def test_h1_a_check_that_read_the_proved_secret_and_was_refused_still_clears_the_proof(tmp_path):
+    # ANSWERS L (1 Jan 2027, owner requirement 5) directly replaces this for INSTAGRAM: a later REJECTED no longer blanks Instagram's proof date (it is kept for the record, never used as live proof).
+    # The H1 rule itself is unchanged for every other platform, proved here with TikTok; the Instagram side is proved in test_answers_l_instagram.py.
     SL, led = _ledger(tmp_path)
+    led.record("tiktok", SL.ACCEPTED, "logged in", "2026-12-24T12:55:00Z", secret="TIKTOK_SESSION_B64", checked=["TIKTOK_SESSION_B64"])
+    led.record("tiktok", SL.REJECTED, "login wall", "2026-12-25T11:54:00Z", secret="TIKTOK_SESSION_B64", checked=["TIKTOK_SESSION_B64"])
+    assert led.proved_on("tiktok") == "" and "proved_secret" not in led.data["tiktok"] and "KEPT" not in led.data["tiktok"]["reason"]
     led.record("instagram", SL.ACCEPTED, "logged in", "2026-12-24T12:55:00Z", secret="INSTAGRAM_LOGIN_SESSION", checked=["INSTAGRAM_LOGIN_SESSION"])
     led.record("instagram", SL.REJECTED, "login wall", "2026-12-25T11:54:00Z", secret="INSTAGRAM_SESSION_B64", checked=["INSTAGRAM_LOGIN_SESSION", "INSTAGRAM_SESSION_B64"])
-    assert led.proved_on("instagram") == "" and "proved_secret" not in led.data["instagram"] and "KEPT" not in led.data["instagram"]["reason"]
+    assert led.proved_on("instagram") == "2026-12-24T12:55:00Z" and "is KEPT" in led.data["instagram"]["reason"] and not led.proved("instagram", "2026-12-25T12:00:00Z")
 
 
 def test_h1_a_record_with_no_secret_names_behaves_as_before(tmp_path):

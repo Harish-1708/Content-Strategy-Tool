@@ -435,7 +435,7 @@ def with_mode(cfg, mode):
 
 def test_when_cookies_fail_a_refused_session_falls_back_to_the_password_and_says_so_without_secrets(cfg, capsys):
     b = LoginFake(cfg)
-    state = C.ensure_session(b, "instagram", with_mode(cfg, "when_cookies_fail"), {"cookies": COOKIES, "username": "u", "password": "SECRETPW"})
+    state = C.ensure_session(b, "instagram", {**with_mode(cfg, "when_cookies_fail"), "one_capture": False}, {"cookies": COOKIES, "username": "u", "password": "SECRETPW"})          # ANSWERS L (1 Jan 2027, owner requirement 2): Instagram's default is now one capture and no password after its first login wall; this proves the older fallback for when the owner sets one_capture: false
     out = capsys.readouterr().out
     assert state == "ok" and b.typed == ["u", "SECRETPW"]
     assert "::warning::instagram: the cookies in INSTAGRAM_COOKIES were not accepted" in out and "Export fresh cookies" in out
@@ -465,7 +465,7 @@ def test_the_fallback_needs_both_username_and_password(cfg):
 
 def test_a_security_check_after_the_fallback_login_stops_the_run_and_still_warns_first(cfg, capsys):
     with pytest.raises(B.Challenge, match="triggered a security check"):
-        C.ensure_session(LoginFake(cfg, after="challenge"), "instagram", with_mode(cfg, "when_cookies_fail"), {"cookies": COOKIES, "username": "u", "password": "p"})
+        C.ensure_session(LoginFake(cfg, after="challenge"), "instagram", {**with_mode(cfg, "when_cookies_fail"), "one_capture": False}, {"cookies": COOKIES, "username": "u", "password": "p"})          # ANSWERS L (1 Jan 2027, owner requirement 2): Instagram's default is now one capture and no password after its first login wall; this proves the older fallback for when the owner sets one_capture: false
     assert "::warning::instagram" in capsys.readouterr().out
 
 
@@ -473,7 +473,7 @@ def test_a_fallback_login_that_cannot_find_its_box_reports_the_cookies_and_the_p
     b = LoginFake(cfg)
     b.typeable = set()
     with pytest.raises(B.BrowserError) as seen:
-        C.ensure_session(b, "instagram", with_mode(cfg, "when_cookies_fail"), {"cookies": COOKIES, "username": "u", "password": "SECRETPW"})
+        C.ensure_session(b, "instagram", {**with_mode(cfg, "when_cookies_fail"), "one_capture": False}, {"cookies": COOKIES, "username": "u", "password": "SECRETPW"})          # ANSWERS L (1 Jan 2027, owner requirement 2): Instagram's default is now one capture and no password after its first login wall; this proves the older fallback for when the owner sets one_capture: false
     text = str(seen.value)
     assert "could not find the username box" in text and "1 cookies loaded" in text and "box(es)" in text
     assert "SECRETPW" not in text and "COOKIEVALUE" not in text and b.shots == ["login-form-instagram"]

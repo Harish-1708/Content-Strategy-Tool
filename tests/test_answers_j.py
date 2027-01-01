@@ -259,6 +259,7 @@ def test_j12_the_name_comes_from_the_secret_and_an_empty_secret_is_said_without_
     monkeypatch.setenv("INSTAGRAM_PROFILE_USERNAME", "")
     ig = B.load_browser_settings(str(ROOT / "browser.yaml"))["sites"]["instagram"]
     assert "saved_profile" not in ig                                                                   # nothing in the public file
+    ig = {**ig, "one_capture": False}          # ANSWERS L (1 Jan 2027, owner requirement 2): Instagram's default is now one capture with no Continue click; this proves the click for when the owner sets one_capture: false
     clicks = []
 
     class Br:
