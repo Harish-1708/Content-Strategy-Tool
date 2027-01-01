@@ -1,0 +1,18 @@
+{
+  "ask": "A New Year comfort push for first-time buyers",
+  "brief": {
+    "title": "New Year, New Comfort with Brandx",
+    "objective": "Get first-time buyers to try Brandx this New Year.",
+    "key_message": "This New Year, try Brandx for yourself: a one-piece made from 95% cotton and 5% spandex.",
+    "notes_for_creators": "Film in January light. Keep it cosy.",
+    "dos": ["Say it is New Year comfort.", "Show the Navy one-piece."],
+    "concepts": [
+      {"name": "New Year Reset", "hook": "New Year, new one-piece.", "alt_hook": "Start the New Year in Navy.", "script": "New year, same couch. I finally tried Brandx. It is soft.", "visual_direction": "Show the Navy one-piece on a Monday morning.", "cta": "Shop Brandx.", "angle": "Comfort.", "tests": "Hook A against hook B."},
+      {"name": "Fresh Start", "hook": "My New Year comfort pick.", "alt_hook": "New Year, softer mornings.", "script": "This is my New Year treat. Made for lazy Sundays.", "visual_direction": "Close-up of the fabric.", "cta": "Try Brandx.", "angle": "Treat yourself.", "tests": "Script length."}
+    ]
+  },
+  "products": {
+    "one-piece-navy": {"title": "Brandx One-Piece - Navy", "product_type": "One-piece", "body_text": "Made from 95% cotton and 5% spandex. Six pockets.", "tags": [],
+                       "variants": [{"options": [{"name": "Color", "value": "Navy"}, {"name": "Size", "value": "M"}], "price": 79.0}]}
+  }
+}
