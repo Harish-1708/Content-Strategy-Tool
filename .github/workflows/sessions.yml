@@ -8,6 +8,11 @@ name: Stored login sessions
 on:
   workflow_dispatch:
     inputs:
+      instagram_owner_override:
+        description: "ANSWERS L: yes = allow ONE logged-in Instagram load inside the 12 hour gap in this run (only the gap is skipped: the fixed address and one capture rules still hold; a second load is refused; recorded with override=true). Leave at no."
+        type: choice
+        options: ["no", "yes"]
+        default: "no"
       what:
         description: "check = a live check of each platform that has a stored session; list = what is stored (no request); read = one page through the chain (needs the platform and the address below); compare = the same page with no login and through the session, to see what the session adds (platform and address needed)"
         type: choice
@@ -102,6 +107,8 @@ jobs:
           READ_URL: ${{ inputs.url }}
           OBSERVATORY_CONTACT: ${{ secrets.OBSERVATORY_CONTACT }}
           INSTAGRAM_LOGIN_SESSION: ${{ secrets.INSTAGRAM_LOGIN_SESSION }}          # F23 2.7: tried first, like the collectors
+          INSTAGRAM_FIXED_ADDRESS: ${{ vars.INSTAGRAM_FIXED_ADDRESS }}          # ANSWERS L (1 Jan 2027, owner requirement): the ONE outgoing address logged-in Instagram reads may come from (a repository VARIABLE, not a secret); empty = Instagram logged-in reads are HELD
+          INSTAGRAM_OWNER_OVERRIDE: ${{ inputs.instagram_owner_override || 'no' }}          # ANSWERS L: one logged-in Instagram load inside the 12 hour gap, only in a run started by hand (a scheduled run ignores it)
           INSTAGRAM_SESSION_B64: ${{ secrets.INSTAGRAM_SESSION_B64 }}
           X_SESSION_B64: ${{ secrets.X_SESSION_B64 }}
           TIKTOK_SESSION_B64: ${{ secrets.TIKTOK_SESSION_B64 }}
@@ -133,6 +140,8 @@ jobs:
         env:          # ANSWERS-14: the stored-session and login secrets are handed to the scrub so their VALUES are removed from every page sample (names only are printed)
           INSTAGRAM_SESSION_B64: ${{ secrets.INSTAGRAM_SESSION_B64 }}
           INSTAGRAM_LOGIN_SESSION: ${{ secrets.INSTAGRAM_LOGIN_SESSION }}
+          INSTAGRAM_FIXED_ADDRESS: ${{ vars.INSTAGRAM_FIXED_ADDRESS }}          # ANSWERS L (1 Jan 2027, owner requirement): the ONE outgoing address logged-in Instagram reads may come from (a repository VARIABLE, not a secret); empty = Instagram logged-in reads are HELD
+          INSTAGRAM_OWNER_OVERRIDE: ${{ inputs.instagram_owner_override || 'no' }}          # ANSWERS L: one logged-in Instagram load inside the 12 hour gap, only in a run started by hand (a scheduled run ignores it)
           INSTAGRAM_PROFILE_USERNAME: ${{ secrets.INSTAGRAM_PROFILE_USERNAME }}          # ANSWERS H10: its value is redacted from the debug files like every *_USERNAME secret
           INSTAGRAM_COOKIES: ${{ secrets.INSTAGRAM_COOKIES }}
           INSTAGRAM_USERNAME: ${{ secrets.INSTAGRAM_USERNAME }}
@@ -168,6 +177,7 @@ jobs:
           for f in data/_shared/sessions_health.json data/_shared/sessions_reads.json; do
             if [ -f "$f" ]; then git add -f "$f"; else echo "Skipped (this kind of run does not write it): $f"; fi          # a file this kind of run does not write is only skipped; the other file is still saved
           done
+          if [ -f data/_shared/page_log.json ]; then git add -f data/_shared/page_log.json; fi          # ANSWERS L (1 Jan 2027): the Sessions check now keeps the Instagram clock it shares with Acceptance and Collect
           if git diff --cached --quiet; then
             echo "No changes to save (the stored results are already what this run found)."
           else

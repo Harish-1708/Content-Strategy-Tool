@@ -64,6 +64,16 @@ on:
         required: false
         default: '420'
         type: string
+      browser:                  # ANSWERS L (1 Jan 2027, owner requirement): which browser reads the pages in this run; a scheduled run has no box, so it is auto
+        description: "Browser for this run (ANSWERS L): auto = today's order (public: agent-browser, Lightpanda, Chrome; logged-in: Chrome, Lightpanda, Obscura). A named browser reads with that one only, no fall-back, to test it"
+        required: false
+        type: choice
+        default: auto
+        options: [auto, chrome, lightpanda, obscura, agent-browser]
+
+# ANSWERS L (1 Jan 2027, owner requirement): the browser box reaches every step as CONTENTINTEL_BROWSER (contentintel/engine_choice.py reads it); a scheduled run has no box, so it is auto
+env:
+  CONTENTINTEL_BROWSER: ${{ inputs.browser || 'auto' }}
 
 permissions:
   contents: write

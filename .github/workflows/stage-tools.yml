@@ -34,6 +34,16 @@ on:
         description: "bakeoff: public addresses, comma-separated (empty = the list in bakeoff.yaml; when that is empty too, the brands' own shop home pages, from the brand files)"
         required: false
         default: ""
+      browser:                  # ANSWERS L (1 Jan 2027, owner requirement): which browser reads the pages in this run; a scheduled run has no box, so it is auto
+        description: "Browser for engine-proof (ANSWERS L): auto = the whole chain; a named browser reads every address with that one only (no fall-back), to test it. bakeoff always compares every engine; agent-browser-trial is agent-browser"
+        required: false
+        type: choice
+        default: auto
+        options: [auto, chrome, lightpanda, obscura, agent-browser]
+
+# ANSWERS L (1 Jan 2027, owner requirement): the browser box reaches every step as CONTENTINTEL_BROWSER (contentintel/engine_choice.py reads it); a scheduled run has no box, so it is auto
+env:
+  CONTENTINTEL_BROWSER: ${{ inputs.browser || 'auto' }}
 
 permissions:
   contents: write
