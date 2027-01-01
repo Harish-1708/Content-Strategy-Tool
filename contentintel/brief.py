@@ -1004,7 +1004,12 @@ def counted_json(claude, budget, system, user, max_tokens, per_call=None):
 
 
 HOOK_REPAIR_SYSTEM = ("You rewrite short video hooks so each one follows ONE of the known hook formulas listed. Keep each hook's meaning and every fact, name, number and offer in it exactly; add no new claim, number, offer or superlative. "
-                      "A hook is spoken in about two seconds: at most 14 words. Answer JSON only: {\"hooks\": [{\"id\": string, \"hook\": string, \"formula\": the formula name you followed}]} with one entry per id given.")
+                      "A hook is spoken in about two seconds: at most 14 words. Answer JSON only: {\"concepts\": [{\"id\": string, \"hook\": string, \"formula\": the formula name you followed}]} with one entry per id given.")
+# ANSWERS L5 (1 Jan 2027, Brief #80: every free route of the brief_revise_json lane was turned down and Claude, the last route, came back empty, so 0 of 6 hooks were repaired): the lane checks every pool
+# answer against the brief's own shape (an object with a "concepts" list whose entries carry a "hook"), and the hook repair asked for {"hooks": [...]}, so EVERY free answer failed that check ("no route produced a
+# usable answer") and was also counted against the provider's health. The repair now asks for its answer in the lane's shape ("concepts", each with its id and hook), so the ranked free routes can answer; an
+# older answer under "hooks" is still read.
+HOOK_REPAIR_ANSWER_KEYS = ("concepts", "hooks")
 
 
 def _hook_targets(brief, library, kind=""):
@@ -1031,6 +1036,15 @@ def hook_shapes_block(library, kind=""):
     return ("Hook shapes: every spoken hook and alt_hook MUST follow ONE of these formulas, in at most 14 words. The examples show the shape only: copy no number, name, offer or claim from them.\n" + "\n".join(shapes))
 
 
+EMPTY_REWRITE = "no rewrite came back (the answer was empty)"
+
+
+def _refused_call(exc):
+    """ANSWERS L5: True when a ProviderError says the call was NOT made (the monthly Claude limit, the dollar caps, the allowance): the repair stops, as before. An empty or unusable answer is not a refusal."""
+    low = str(exc).lower()
+    return any(w in low for w in ("not asked", "limit is reached", "limit reached", "dollar cap", "allowance"))
+
+
 HOOK_REPAIR_ROUNDS = 3                                                                                  # item 6: a hook that still matches no formula is asked again (with what was wrong), then one at a time; every round stays inside the brief's call budget and time
 
 
@@ -1043,9 +1057,14 @@ def _hook_round(brief, library, ruleset, claude, budget, targets, why_by_id, sha
         user += "\n\n" + occasion_note(ask)                                                             # ANSWERS K6: the rewrite keeps (or adds) the ask's occasion
     try:
         got = counted_json(claude, budget, HOOK_REPAIR_SYSTEM, user, 700, **({"per_call": call_seconds} if call_seconds else {}))
+    except ProviderError as exc:                                                                          # ANSWERS L5 (Brief #80: "Claude: the answer had no text" ended the whole repair after ONE call)
+        if _refused_call(exc):
+            return [], {i: f"the rewrite could not be asked ({exc.__class__.__name__}: {str(exc)[:80]})" for i, _n, _f, _t in targets}
+        return [], {i: f"{EMPTY_REWRITE} ({exc.__class__.__name__}: {str(exc)[:80]})" for i, _n, _f, _t in targets}          # an empty answer is NO answer: the next round asks the ranked lane again (free routes first, Claude last)
     except Exception as exc:                                                                              # noqa: BLE001 - a failed repair leaves the hooks as written
         return [], {i: f"the rewrite could not be asked ({exc.__class__.__name__}: {str(exc)[:80]})" for i, _n, _f, _t in targets}
-    answers = {str(h.get("id")): h for h in ((got or {}).get("hooks") or []) if isinstance(h, dict)} if isinstance(got, dict) else {}
+    entries = next((got.get(k) for k in HOOK_REPAIR_ANSWER_KEYS if isinstance(got.get(k), list)), []) if isinstance(got, dict) else []
+    answers = {str(h.get("id")): h for h in entries if isinstance(h, dict)}
     changed, kept_why = [], {}
     digits = lambda x: set(re.findall(r"\d+", x))                                                       # noqa: E731
     for ident, n, field, old in targets:
@@ -1718,6 +1737,7 @@ def ready_blockers(review, brief, need_pass=True, need_model_fields=True):
     return why
 
 
+HELD_PLACEHOLDER = "[claim held for the owner: this line named a claim that is not cleared yet]"
 HOLD_FIELDS = ("title", "objective", "audience", "key_message", "tone", "notes_for_creators")                     # AUDIT-FIX C17: the same top-level fields gate_violations reads
 HOLD_CONCEPT_FIELDS = ("name", "hook", "alt_hook", "script", "visual_direction", "cta", "angle", "tests")          # AUDIT-FIX C17: the same concept fields gate_violations reads ('never' lines forbid, so they are not held; the offer is checked against the site on its own)
 _SENTENCES = re.compile(r"(?<=[.!?])\s+|\n+")
@@ -1736,6 +1756,54 @@ def licence_pending_claims(claims):
 
 _FACT_NUMBER = re.compile(r"\$?\s?\d+(?:[.,]\d+)?\s?%?")
 _CAP_WORD = re.compile(r"\b[A-Z][a-z]+\b")
+# ANSWERS L1 (1 Jan 2027, owner requirement): BR-0014 ("A New Year comfort push") lost its title, every concept name and every hook because the catalogue check read "New" and "Year" as product facts the
+# store had to show, and the same-fact sweep then dropped every sentence with "New" in it. Calendar words and occasion names are capitalised because English capitalises them, not because they name a product.
+_CALENDAR_WORDS = frozenset("january february march april may june july august september october november december monday tuesday wednesday thursday friday saturday sunday eve".split())
+_CLAUSE_OPENERS = frozenset(("a an the this that these those it its it's you your yours we our ours they their he she his her i my me us them there here now then so just try meet get make made "
+                             "go give take see say find feel keep let love wear pick grab shop start stop add bring one every each all both no not never always why how what when where who which "
+                             "because if but and or for with without from in on at by to of as yes wow imagine think picture forget ready").split())
+_COMMON_SHORT = frozenset(("new the and for you our try all one two get now day big top its own way use out too yes why how who any not our off old per can may set fit").split())          # ANSWERS L1: too common to chase through a whole brief as "the same fact"
+_NOT_FACT_SINGLE = frozenset(["year", "day", "christmas", "halloween", "thanksgiving", "easter", "valentine", "father", "mother"])          # occasion words on their own ("Black" is left out on purpose: it is also a colour)
+_OPENING = " \t\"'(\u201c\u2018[-\u2013\u2014*"
+
+
+def _occasion_blanked(sentence, ask=""):
+    """ANSWERS L1: the sentence with every occasion name of the K6 table ("New Year", "Father's Day", "Black Friday" ...) and, when the ask names an occasion, that occasion's own words ("Santa", "resolutions",
+    "Dads" ...) blanked out with spaces of the same length, so positions stay the same. Only the capitalised-word reading uses this text: every number is still read from the sentence itself."""
+    text = str(sentence or "")
+    blank = lambda m: " " * len(m.group(0))                                                          # noqa: E731
+    for rx in _OCCASION_IN_ASK.values():
+        text = rx.sub(blank, text)
+    occ = ask_occasion(ask)
+    if occ:
+        text = re.sub(r"(?<![A-Za-z])(?:" + _OCCASIONS[occ] + r")(?:['\u2019]?s)?(?![A-Za-z])", blank, text, flags=re.I)
+    return text
+
+
+def _is_not_fact_word(word):
+    """ANSWERS L1: a capitalised word that is never a product fact: a month, a day, an occasion word on its own, or a common word that only opens a clause."""
+    low = str(word or "").lower()
+    return low in _CALENDAR_WORDS or low in _NOT_FACT_SINGLE or low in _CLAUSE_OPENERS
+
+
+def _fact_words(sentence, brand_words=(), ask=""):
+    """ANSWERS L1: the capitalised words of a sentence that are product facts the catalogue must show (a colour, a product name). Left out, as before: the sentence's first word, the brand's own name and the
+    small number words. Left out now as well: occasion names and the ask's occasion words, months and days, and a common word that opens a clause after a colon ("...for yourself: This one ...").
+    A colour or a name after a colon is still a fact ("Colours: Purple" is checked)."""
+    text = str(sentence or "")
+    blanked = _occasion_blanked(text, ask)
+    skip = {w.lower() for w in brand_words or ()}
+    lead = len(text) - len(text.lstrip())                                                          # the first word, as before (a quoted first word is still checked)
+    out = []
+    for m in _CAP_WORD.finditer(blanked):
+        w = m.group(0)
+        before = text[:m.start()].rstrip(_OPENING)
+        if m.start() == lead or w.lower() in skip or w.lower() in _NUMBER_WORDS or w.lower() in _CALENDAR_WORDS or w.lower() in _NOT_FACT_SINGLE:
+            continue
+        if before.endswith(":") and w.lower() in _CLAUSE_OPENERS:
+            continue
+        out.append(w)
+    return out
 
 
 def catalogue_blob(products):
@@ -1801,12 +1869,12 @@ def _unprovable_claim_words(sentence, blob):
     return out
 
 
-def catalogue_supports(sentence, products, brand_words=()):
-    ok, why, _missing = catalogue_check(sentence, products, brand_words)
+def catalogue_supports(sentence, products, brand_words=(), ask=""):
+    ok, why, _missing = catalogue_check(sentence, products, brand_words, ask=ask)
     return ok, why
 
 
-def catalogue_check(sentence, products, brand_words=()):
+def catalogue_check(sentence, products, brand_words=(), ask=""):
     """ANSWERS I9 (owner rule, 29 Dec 2026, on BR-0011: check the claim against a source; drop or replace it if it cannot be proven): (True, why) only when every number in the sentence (a price, a percentage,
     any figure) and every capitalised word in it (a colour or a product name; the first word and the brand's own name aside) stand in the store's own catalogue. One fact the catalogue does not hold, or no
     fact to check at all, is (False, why): the sentence is then dropped, never kept on a guess."""
@@ -1815,8 +1883,7 @@ def catalogue_check(sentence, products, brand_words=()):
         return False, "there is no catalogue to check it against", []
     sentence_digits = _words_to_digits(sentence)          # ANSWERS J1: "six pockets" is checked as 6, the same fact as "6 pockets"
     numbers = [" ".join(n.replace(" ", "").split()) for n in _FACT_NUMBER.findall(sentence_digits) if any(ch.isdigit() for ch in n)]
-    skip = {w.lower() for w in brand_words or ()}
-    words = [w for i, w in enumerate(_CAP_WORD.findall(sentence)) if not (i == 0 and sentence.lstrip().startswith(w)) and w.lower() not in skip and w.lower() not in _NUMBER_WORDS]
+    words = _fact_words(sentence, brand_words, ask)                                                # ANSWERS L1: occasion names, months, days and clause openers are not product facts
     if not numbers and not words:
         return False, "it states nothing the catalogue can confirm", []
     unproven = _unprovable_claim_words(sentence, blob)                                              # ANSWERS I REVIEW: a catalogue cannot prove an award, press, ranking, health or customer claim just because a price or colour in the same sentence is real
@@ -1845,7 +1912,7 @@ def catalogue_check(sentence, products, brand_words=()):
     return True, f"every figure and name in it ({', '.join((numbers + words)[:6])}) is in the store's own catalogue", []
 
 
-def hold_unverified_claims(brief, reg, enabled=True, pending=(), products=None, brand_words=()):
+def hold_unverified_claims(brief, reg, enabled=True, pending=(), products=None, brand_words=(), ask=""):
     """FOLLOW-UP 54 (Brief #55: 'As seen on Shark Tank' stood in two scripts and the notes while the ledger said unverified): a sentence the gate matches to a claim that is NOT verified is taken out of the
     text creators receive (scripts, hooks, call to action, notes) and listed in brief['held_claims'] with the reason, until the owner verifies the claim or a source quotation is on its page. Nothing is deleted from
     the ledger or the bank; the held sentence is kept in the record. Returns the notes to print.
@@ -1860,8 +1927,10 @@ def hold_unverified_claims(brief, reg, enabled=True, pending=(), products=None, 
 
     def take_out(holder, field, sentence, claim, why):
         holder[field] = " ".join(holder[field].replace(sentence, " ").split())
-        if not holder[field] and field in HOLD_FIELDS:
-            holder[field] = "[claim held for the owner: this line named a claim that is not cleared yet]"
+        if not holder[field] and holder is brief and field == "title" and _title_from_ask(ask, reg, pending_norm):
+            holder[field] = _title_from_ask(ask, reg, pending_norm)                                # ANSWERS L1: an emptied title keeps the ask's own words (BR-0014's Drive file was named after the placeholder)
+        elif not holder[field] and field in HOLD_FIELDS:
+            holder[field] = HELD_PLACEHOLDER
         held.append({"where": field if holder is brief else f"concept {holder.get('name', '')} {field}", "sentence": sentence[:200], "claim": claim, "why": why[:200]})
 
     for field, holder in targets:
@@ -1873,9 +1942,9 @@ def hold_unverified_claims(brief, reg, enabled=True, pending=(), products=None, 
                 if f["result"] != "NEEDS_REVIEW" or not f.get("claim") or "unverified" not in str(f.get("why", "")).lower():
                     continue
                 sentence = f["sentence"]
-                if sentence and sentence in holder.get(field, "") and products is not None and catalogue_supports(sentence, products, brand_words)[0]:
+                if sentence and sentence in holder.get(field, "") and products is not None and catalogue_supports(sentence, products, brand_words, ask)[0]:
                     brief.setdefault("claims_checked", []).append({"where": field if holder is brief else f"concept {holder.get('name', '')} {field}", "sentence": sentence[:200], "claim": f["claim"],
-                                                                   "source": "the store's own catalogue (live feed)", "why": catalogue_supports(sentence, products, brand_words)[1][:200]})
+                                                                   "source": "the store's own catalogue (live feed)", "why": catalogue_supports(sentence, products, brand_words, ask)[1][:200]})
                     notes.append(f"unverified claim kept because the store's own catalogue shows it: \"{sentence[:80]}\" (owner rule 31 Dec 2026: never block a true store fact; listed for your review)")
                     continue
                 if sentence and sentence in holder.get(field, ""):
@@ -1884,7 +1953,7 @@ def hold_unverified_claims(brief, reg, enabled=True, pending=(), products=None, 
             for f in reg.gate(str(holder.get(field) or ""))["findings"]:                       # ANSWERS I9 (BR-0011): a BLOCKED claim is checked against the store's own catalogue; proven, it stays (said); not proven, it is dropped
                 if f["result"] != "BLOCKED" or not f.get("sentence") or f["sentence"] not in holder.get(field, "") or products is None:
                     continue
-                ok, reason = catalogue_supports(f["sentence"], products, brand_words)
+                ok, reason = catalogue_supports(f["sentence"], products, brand_words, ask)
                 if ok:
                     brief.setdefault("claims_checked", []).append({"where": field if holder is brief else f"concept {holder.get('name', '')} {field}", "sentence": f["sentence"][:200], "claim": f.get("claim") or "", "source": "the store's own catalogue (live feed)", "why": reason[:200]})
                     notes.append(f"blocked claim checked against the store's own catalogue and kept: \"{f['sentence'][:80]}\" ({reason[:120]})")
@@ -1892,7 +1961,7 @@ def hold_unverified_claims(brief, reg, enabled=True, pending=(), products=None, 
                     why = f"{str(f.get('why') or 'blocked by the claims gate')[:120]}; checked against the store's own catalogue: {reason}; so it is dropped (owner rule 29 Dec 2026)"
                     take_out(holder, field, f["sentence"], f.get("claim") or "", why)
                     notes.append(f"blocked claim dropped from the brief: \"{f['sentence'][:80]}\" ({reason[:120]})")
-                    dropped.append((f["sentence"], f.get("claim") or "", catalogue_check(f["sentence"], products, brand_words)[2]))
+                    dropped.append((f["sentence"], f.get("claim") or "", catalogue_check(f["sentence"], products, brand_words, ask=ask)[2]))
         for claim_text, low in pending_norm:
             for sentence in [x.strip() for x in _SENTENCES.split(str(holder.get(field) or "")) if x.strip()]:
                 if low and low in " ".join(sentence.lower().split()) and sentence in holder.get(field, ""):
@@ -1900,8 +1969,31 @@ def hold_unverified_claims(brief, reg, enabled=True, pending=(), products=None, 
                     take_out(holder, field, sentence, claim_text, why)
                     notes.append(f"claim held out of creator text: \"{sentence[:80]}\" ({why}); it comes back when the owner records the guidelines in the brand's claims file")
     if dropped and products is not None:
-        notes.extend(_drop_same_facts(brief, targets, dropped, products, brand_words, take_out, held))
+        notes.extend(_drop_same_facts(brief, targets, dropped, products, brand_words, take_out, held, ask=ask))
     return notes
+
+
+def _title_from_ask(ask, reg=None, pending_norm=()):
+    """ANSWERS L1: a readable title made from the ask's own words, for a title the claims hold would empty; '' when there is no ask, or when the ask itself names a claim the gate holds or a licence
+    whose guidelines are missing (then the placeholder stays, as before, so no held claim comes back through the title)."""
+    words = " ".join(str(ask or "").split())
+    if not words:
+        return ""
+    if reg is not None and any(f.get("result") in ("NEEDS_REVIEW", "BLOCKED") for f in (reg.gate(words) or {}).get("findings") or []):
+        return ""
+    if any(low and low in words.lower() for _t, low in pending_norm or ()):
+        return ""
+    words = words[:1].upper() + words[1:]
+    return words if len(words) <= 100 else words[:99].rstrip() + "\u2026"
+
+
+def file_title(title, ask=""):
+    """ANSWERS L1: the title part of the brief's Drive file name. The held-claim placeholder never goes into a file name (BR-0014's file was named '[claim held for the owner ...]'): the ask's own words
+    stand in for it, or 'brief' when there is no ask."""
+    text = str(title or "")
+    if not text.strip() or text.strip().startswith("[claim held for the owner"):
+        text = " ".join(str(ask or "").split()) or "brief"
+    return text
 
 
 REVIEW_KINDS = (                                                                                  # ANSWERS K claim rule (owner decision 31 Dec 2026): these kinds of line are listed for the owner's review, never removed for being one
@@ -1911,7 +2003,7 @@ REVIEW_KINDS = (                                                                
 )
 
 
-def review_flags(brief, products=None, brand_words=()):
+def review_flags(brief, products=None, brand_words=(), ask=""):
     """ANSWERS K claim rule (owner decision 31 Dec 2026: "keep strict, flag rating/price/social-proof for my review, never block a true store fact"): every sentence of the creator text that states a
     rating, a price or offer, or social proof is listed in brief['review_flags'] for the owner, with whether the store's own catalogue shows it. Nothing is taken out here: what the claims gate holds or
     drops is decided as before, and a line the catalogue shows is never dropped for being one of these kinds. Customer quotes are the customer's words and are not listed. Returns the notes to print."""
@@ -1923,14 +2015,14 @@ def review_flags(brief, products=None, brand_words=()):
             if not kinds or sentence in seen:
                 continue
             seen.add(sentence)
-            shown, why = catalogue_supports(sentence, products, brand_words) if products is not None else (False, "no catalogue to check it against")
+            shown, why = catalogue_supports(sentence, products, brand_words, ask) if products is not None else (False, "no catalogue to check it against")
             flags.append({"where": field if holder is brief else f"concept {holder.get('name', '')} {field}", "sentence": sentence[:200], "kinds": kinds,
                           "store_shows_it": bool(shown), "why": str(why)[:160]})
     for line in brief.get("dos") or []:
         kinds = [name for name, rx in REVIEW_KINDS if rx.search(str(line))]
         if kinds and str(line) not in seen:
             seen.add(str(line))
-            shown, why = catalogue_supports(str(line), products, brand_words) if products is not None else (False, "no catalogue to check it against")
+            shown, why = catalogue_supports(str(line), products, brand_words, ask) if products is not None else (False, "no catalogue to check it against")
             flags.append({"where": "dos", "sentence": str(line)[:200], "kinds": kinds, "store_shows_it": bool(shown), "why": str(why)[:160]})
     brief["review_flags"] = flags
     if not flags:
@@ -1956,11 +2048,13 @@ def _fact_patterns(sentence, missing):
             alt = "|".join(re.escape(x) for x in [num] + ([words[num]] if num in words else []))
             pats.append((f"{num} {m.group(1)}", re.compile(r"(?<![\d.])\$?(?:" + alt + r")%?\s+" + re.escape(m.group(1)) + r"\b", re.I)))
         elif fact[:1].isupper():
+            if (len(fact) <= 3 and fact.lower() in _COMMON_SHORT) or _is_not_fact_word(fact):
+                continue                                                                          # ANSWERS L1: "New" (BR-0014) or a month is too common to chase: every sentence with it would go
             pats.append((fact, re.compile(r"\b" + re.escape(fact) + r"\b")))
     return pats
 
 
-def _drop_same_facts(brief, targets, dropped, products, brand_words, take_out, held):
+def _drop_same_facts(brief, targets, dropped, products, brand_words, take_out, held, ask=""):
     """ANSWERS J2 (BR-0012, 29 Dec 2026: the key message was dropped for "6 pockets", but three scripts and a 'do' line still said "6 pockets"): once a blocked claim is dropped because the catalogue does not show
     one of its facts, every other sentence of the brief that states that same fact (scripts, hooks, visual direction, call to action, notes, the 'do' lines) is checked against the catalogue too, and dropped
     the same way when the catalogue does not show it. The claims gate matches whole claims; a script line that repeats one fact in other words slipped past it."""
@@ -1972,7 +2066,7 @@ def _drop_same_facts(brief, targets, dropped, products, brand_words, take_out, h
         text = str(holder.get(field) or "")
         for sentence in [x.strip() for x in _SENTENCES.split(text) if x.strip()]:
             hit = next(((label, claim) for label, pat, claim in pats if pat.search(sentence)), None)
-            if not hit or sentence not in str(holder.get(field) or "") or catalogue_check(sentence, products, brand_words)[0]:
+            if not hit or sentence not in str(holder.get(field) or "") or catalogue_check(sentence, products, brand_words, ask=ask)[0]:
                 continue
             why = f"it states the same fact as a dropped claim ({hit[0]}), which the store's own catalogue does not show; so it is dropped too (owner rule 29 Dec 2026)"
             take_out(holder, field, sentence, hit[1], why)
@@ -1980,7 +2074,7 @@ def _drop_same_facts(brief, targets, dropped, products, brand_words, take_out, h
     kept = []
     for line in brief.get("dos") or []:
         hit = next(((label, claim) for label, pat, claim in pats if pat.search(str(line))), None)
-        if hit and not catalogue_check(str(line), products, brand_words)[0]:
+        if hit and not catalogue_check(str(line), products, brand_words, ask=ask)[0]:
             held.append({"where": "dos", "sentence": str(line)[:200], "claim": hit[1], "why": f"it states the same fact as a dropped claim ({hit[0]}), which the store's own catalogue does not show"})
             notes.append(f"same unproven fact dropped from the 'do' lines: \"{str(line)[:80]}\" ({hit[0]})")
             continue
@@ -2363,11 +2457,11 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
         """The checks that run on the brief that won, and again on every automatic revision of it: the SEO stamp, the claims gate, the typography swap, the validator bank and the independent reviewer. Returns (violations, bank findings, review)."""
         SEO.stamp_brief(brief_obj, seo_info)
         if canon_reg is not None:
-            notes.extend(hold_unverified_claims(brief_obj, canon_reg, _hold_enabled(), pending=licence_pending_claims(getattr(brand, "claims", None)), products=products, brand_words=(getattr(brand, "name", "") or "").split()))
+            notes.extend(hold_unverified_claims(brief_obj, canon_reg, _hold_enabled(), pending=licence_pending_claims(getattr(brand, "claims", None)), products=products, brand_words=(getattr(brand, "name", "") or "").split(), ask=ask))
             found = list(found) + gate_violations(brief_obj, canon_reg)                                       # every claim in the brief goes through the gate
         else:
-            notes.extend(hold_unverified_claims(brief_obj, None, _hold_enabled(), pending=licence_pending_claims(getattr(brand, "claims", None))))     # AUDIT-FIX C17: a licence whose guidelines are not received is held even before the brand has a canon ledger
-        notes.extend(review_flags(brief_obj, products, (getattr(brand, "name", "") or "").split()))       # ANSWERS K claim rule: listed for the owner, nothing removed
+            notes.extend(hold_unverified_claims(brief_obj, None, _hold_enabled(), pending=licence_pending_claims(getattr(brand, "claims", None)), ask=ask))     # AUDIT-FIX C17: a licence whose guidelines are not received is held even before the brand has a canon ledger
+        notes.extend(review_flags(brief_obj, products, (getattr(brand, "name", "") or "").split(), ask))       # ANSWERS K claim rule: listed for the owner, nothing removed
         swapped = normalise_typography(brief_obj)
         if swapped:
             found = refresh_after_swap(found, brief_obj, ruleset, products, brand.claims)                                  # FOLLOW-UP 55: the findings were counted BEFORE the swap (Brief #56 reported 15 errors, 11 of them dashes already replaced); the character findings are re-checked on the swapped text
@@ -2378,7 +2472,7 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
         try:
             _hn, _hc = repair_hooks(brief_obj, library, ruleset, SR.for_job(claude_for(won["model"]), "brief_revise"), budget, max_seconds=(minutes * 60 * (float(getattr(settings, "brief_hook_repair_percent", HOOK_REPAIR_SHARE * 100)) / 100) if minutes else None), call_seconds=float(float(getattr(settings, "brief_hook_call_seconds", HOOK_CALL_SECONDS))), ask=ask)           # FOLLOW-UP 35 §2.3
             notes.extend(_hn)
-            if any("could not be asked" in str(x) for x in _hn):
+            if any("could not be asked" in str(x) or EMPTY_REWRITE in str(x) for x in _hn):                  # ANSWERS L5: an empty answer also says why the free pool did not answer
                 notes.extend("hook repair: pool: " + n for n in pool_notes_since(_hook_client, _hook_seen))     # ANSWERS K5: why the free pool did not answer, when Claude had to
             notes.extend(gap_lines(brief_obj, brief_obj.get("kind", ""), bool(stored_reviews)))
         except Exception as exc:                                                                                     # noqa: BLE001 - never stops a brief
@@ -2475,7 +2569,7 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
     if drive is not None:
         try:
             folder = drive.briefs_folder(drive.brand_folder(brand.name))
-            file_id = drive.upload(folder, f"{record['id']} - {safe_name(record['title'], 60)}.docx", docx, DOCX)
+            file_id = drive.upload(folder, f"{record['id']} - {safe_name(file_title(record['title'], record['ask']), 60)}.docx", docx, DOCX)          # ANSWERS L1: never the held-claim placeholder
             record["drive_link"] = file_url(file_id)
         except DriveError as exc:
             record["notes"].append(f"the file was not saved in Drive ({exc}); the copy in the repository is the only one")

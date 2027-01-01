@@ -31,6 +31,8 @@ from . import guards
 from . import main_page
 from . import contract
 from . import read_gate as RG
+from . import instagram_guard as IGG
+from . import instagram_mix as IGM
 from . import deepcheck
 from . import evidence as evidence_mod
 from .browser import AccountWarning, BrowserError, Challenge, LoginWall, describe_cookies, describe_form_facts, parse_cookies, site_pacing, site_scrolls
@@ -253,7 +255,7 @@ def parse_collect_config(data, where):
     tiktok = social.get("tiktok") or {}
     _keys(tiktok, ("hashtags", "profiles", "searches"), f"{where} social.tiktok")
     instagram = social.get("instagram") or {}
-    _keys(instagram, ("hashtags",), f"{where} social.instagram")
+    _keys(instagram, ("hashtags", "creators"), f"{where} social.instagram")          # ANSWERS L (1 Jan 2027, owner requirement): creators = the brand's named Instagram creators (user names), read with the saved login first (contentintel/instagram_mix.py)
     facebook = social.get("facebook") or {}
     _keys(facebook, ("pages",), f"{where} social.facebook")
     reddit = social.get("reddit") or {}
@@ -281,7 +283,8 @@ def parse_collect_config(data, where):
         "tiktok": {"hashtags": _strings(tiktok.get("hashtags"), f"{where} social.tiktok.hashtags"),
                    "profiles": _strings(tiktok.get("profiles"), f"{where} social.tiktok.profiles"),
                    "searches": _strings(tiktok.get("searches"), f"{where} social.tiktok.searches")},
-        "instagram": {"hashtags": _strings(instagram.get("hashtags"), f"{where} social.instagram.hashtags")},
+        "instagram": {"hashtags": _strings(instagram.get("hashtags"), f"{where} social.instagram.hashtags"),
+                      **({"creators": [c.strip().lstrip("@") for c in _strings(instagram.get("creators"), f"{where} social.instagram.creators")]} if instagram.get("creators") else {})},
         "facebook": {"pages": _strings(facebook.get("pages"), f"{where} social.facebook.pages")},
         "youtube": {"channels": _strings(youtube.get("channels"), f"{where} social.youtube.channels")},
         "reddit": {"searches": _strings(reddit.get("searches"), f"{where} social.reddit.searches"),
@@ -999,10 +1002,22 @@ def ensure_session(browser, site, site_cfg, creds):
     # A site's login can still stop at a security check or a warning; both are caught below and the account is rested.
     handle = str(site_cfg.get("saved_profile") or "").strip()                                 # ANSWERS J9: the name is used to find the button, never printed: the log is public, and a name from browser.yaml is not masked by GitHub as a secret is
     chain = [f"{cookies_name} -> " + _STATE_WORDS.get(state, state)]                         # every link tried and what it gave, printed once below: the log names which one got the browser in
+    # ANSWERS L (1 Jan 2027, owner requirement 2): for Instagram only the FIRST configured capture is used in a run. On 1 Jan the Acceptance run met the login page and then tried every capture and the
+    # saved-profile Continue click from the same new address, which is the pattern a platform refuses. Now the first login wall stops the read: no Continue click, no second capture, no password.
+    one = site == IGG.SITE and IGG.one_capture_on(site_cfg) and bool(creds.get("cookies"))          # a capture was given and used: that one capture is the whole attempt
+    creds["_continue_clicked"] = False
+    if one and state == "login_wall":
+        skipped = [n for n in (creds.get("cookies_alt_from") if creds.get("cookies_alt") else "", creds.get("cookies_alt2_from") if creds.get("cookies_alt2") else "") if n]
+        creds["_one_capture_note"] = (" One capture per run (browser.yaml instagram one_capture: true): the read stopped at this first login page; the saved-profile Continue click was not tried"
+                                      + (f", and the other capture(s) {', '.join(skipped)} were not tried (kept as offline backups)" if skipped else "") + ", and no password is ever typed.")
+        chain.append("stopped here: one capture per run (no Continue click" + (f", not tried: {', '.join(skipped)}" if skipped else "") + ")")
+    if one:
+        handle = ""                                                                          # ANSWERS L: no saved-profile Continue click after Instagram's first login wall
     if state == "login_wall" and handle and not creds.get("_profile_tried") and hasattr(browser, "click_saved_profile"):
         creds["_profile_tried"] = True                                                      # one click on the owner's own saved profile, once per run: no password is typed, no other profile is touched
         clicked = browser.click_saved_profile(handle)
         if clicked:
+            creds["_continue_clicked"] = True
             browser.wait(6)
             check_warning(browser, site, site_cfg)
             after = session_state(browser, site_cfg)
@@ -1017,11 +1032,13 @@ def ensure_session(browser, site, site_cfg, creds):
         else:
             creds["_profile_failed"] = "The saved profile (account name kept out of the log) was not found on the login page, so nothing was clicked."
             chain.append("saved profile -> not found on the login page, nothing clicked")
-    if state == "login_wall" and not handle and f"{site.upper()}_PROFILE_USERNAME" in os.environ and hasattr(browser, "click_saved_profile") and not creds.get("_profile_tried"):
+    if state == "login_wall" and not handle and not one and f"{site.upper()}_PROFILE_USERNAME" in os.environ and hasattr(browser, "click_saved_profile") and not creds.get("_profile_tried"):
         creds["_profile_tried"] = True                                                      # ANSWERS J12: the name now comes only from the secret; when the secret is empty this is said, never guessed
         creds["_profile_failed"] = f"No saved profile was clicked: the secret {site.upper()}_PROFILE_USERNAME is empty, and the name is no longer kept in browser.yaml."
         chain.append(f"saved profile -> not tried: {site.upper()}_PROFILE_USERNAME is empty")
     for key, from_key in (("cookies_alt", "cookies_alt_from"), ("cookies_alt2", "cookies_alt2_from")):       # the existing captures, in order, after the stored session and the saved-profile click
+        if one:
+            continue                                                                        # ANSWERS L: one capture per run: the other captures stay offline backups
         if not (state == "login_wall" and creds.get(key) and not creds.get(f"_{key}_tried")):
             continue
         creds[f"_{key}_tried"] = True
@@ -1059,7 +1076,13 @@ def ensure_session(browser, site, site_cfg, creds):
     identity = getattr(browser, "identity", None)
     if identity is not None and not identity.get("allow_login", True):
         password_ok = False
+    if one:
+        password_ok = False                                                                  # ANSWERS L: never a password after Instagram's first login wall
     if state != "ok" and password_ok and creds.get("username") and creds.get("password") and site_cfg.get("login_steps"):
+        if site == IGG.SITE:                                                                 # ANSWERS L (owner requirement 1): a password login is a logged-in load too: only from the ONE pinned address
+            _chk = IGG.check_address(os.environ, site_cfg)
+            if not _chk["allowed"]:
+                raise IGG.InstagramHeld(_chk["line"])
         if cookies_given:
             print(f"::warning::{site}: the cookies in {cookies_name} were not accepted, so the username and password were used instead. "
                   f"Export fresh cookies into {cookies_name} soon.{cookie_facts(site, creds)}")
@@ -1080,11 +1103,13 @@ def ensure_session(browser, site, site_cfg, creds):
         browser.screenshot(f"login-wall-{site}")
         no_password = ""
         if creds.get("username") and creds.get("password"):
-            no_password = (" No password login was tried: " + ("this site's setting says never" if site_cfg.get("password_fallback") == "never" else "the identity is cookie-only (the stealth layer's rule: a missing or refused session means nothing is read, never a fresh login from a new device and address)" if identity is not None and not identity.get("allow_login", True) else "it was not allowed here") + ".") if not password_ok else ""
+            no_password = (" No password login was tried: " + ("one capture per run (browser.yaml instagram one_capture)" if one else "this site's setting says never" if site_cfg.get("password_fallback") == "never" else "the identity is cookie-only (the stealth layer's rule: a missing or refused session means nothing is read, never a fresh login from a new device and address)" if identity is not None and not identity.get("allow_login", True) else "it was not allowed here") + ".") if not password_ok else ""
         tried = creds.get("_alts_tried") or []
         both = (f" The other capture ({tried[0]}) was tried too and showed the login page as well." if len(tried) == 1 else f" The other captures ({' and '.join(tried)}) were tried too and showed the login page as well.") if creds.get("_alt_failed") and tried else ""
         if not both and creds.get("cookies") and site in ("instagram", "tiktok") and not creds.get("cookies_alt"):
             both = f" Only one capture was tried ({cookies_name}): no second capture was set in this step, so there was nothing to fall back to."
+        if one:
+            both = creds.get("_one_capture_note", "")
         both += (" " + creds["_profile_failed"]) if creds.get("_profile_failed") else ""
         both += (" " + creds["login_session_problem"] + ".") if creds.get("login_session_problem") else ""
         raise LoginWall(f"{site}: the site showed its login page, so the session in {cookies_name} was not accepted from this runner.{both} This cannot tell an expired session from one the site refuses from a datacenter address: "
@@ -2041,12 +2066,48 @@ def run_collect(brands, store, *, browser_factory, creds, settings, browser_cfg,
 
     page_log = store.read_page_log()
     today, run_pages = now[:10], {}
+    ig_state = {}                                                      # ANSWERS L: this run's fixed-address verdict and owner override for Instagram (asked once, before the first logged-in page)
+    ig_mix_cfg = IGM.load_config()                                     # ANSWERS L (1 Jan 2027, owner requirement): Instagram through the saved login (named profiles) AND Apify (hashtags, discovery) in the same run
+    ig_browser_used = set()                                            # brands whose named profiles used the saved login in this run: their hashtags are not opened in the browser again (one logged-in read per run)
+    ig_seen = {}                                                       # brand -> Instagram shortcodes already kept in this run (a post found through a named profile and a hashtag is kept once)
+
+    def instagram_held(site, site_cfg, site_creds):
+        """ANSWERS L (1 Jan 2027, owner requirements 1 and 4): the line that HOLDS Collect's logged-in Instagram read (empty when it may go ahead). Asked once per run: the runner's address against the
+        owner's pinned one, then, inside the gap, the owner override (one load, only the gap skipped). A held read is not a failure: Apify and the public reads carry on."""
+        if site != IGG.SITE or not (site_creds or {}).get("cookies") or dry_run:
+            return ""
+        if "chk" not in ig_state:
+            ig_state["chk"] = IGG.check_address(os.environ, site_cfg)
+            print(ig_state["chk"]["line"])
+            if ig_state["chk"]["allowed"] and not ignore_gap and site_cfg.get("min_hours_between_runs"):
+                _a, _o, ov, lines = IGG.gap_decision(page_log, site_cfg, now, os.environ)
+                for line in lines:
+                    print(line)
+                if ov:
+                    ig_state["override"] = True
+                    IGG.mark_override_used()
+        return "" if ig_state["chk"]["allowed"] else ig_state["chk"]["line"]
+
+    def instagram_telemetry(site, result_word):
+        """ANSWERS L (owner requirement 6): hashes and counts for the page log, never a raw value (computed before the clock moves)."""
+        if site != IGG.SITE or "chk" not in ig_state:
+            return None
+        sc = creds.get(site, {}) or {}
+        return IGG.telemetry(os.environ, capture_value=os.environ.get(str(sc.get("cookies_from") or "")) or sc.get("cookies") or "", egress_hash=ig_state["chk"].get("here_hash", ""),
+                             continue_clicked=sc.get("_continue_clicked", False), result=result_word, hours_since=IGG.hours_since_last(page_log, now), override_used=ig_state.get("override", False))
+
+    def add_telemetry(site, extra):
+        """ANSWERS L: the attempt's telemetry goes into the entry just recorded (the outcome and the last history entry are the same record)."""
+        if extra and isinstance((page_log.get("outcomes") or {}).get(site), dict):
+            page_log["outcomes"][site].update({k: v for k, v in extra.items() if k not in page_log["outcomes"][site]})
 
     def page_budget(site, site_cfg):
         """Pages a careful site may still open: under its per-run cap and its per-day cap. None means no caps."""
         left = []
         if gap_left(site, site_cfg) > 0 and run_pages.get(site, 0) == 0:
             return 0                                                   # the gap since the account was last read has not passed: no page is opened (the next run continues)
+        if site == IGG.SITE and ig_state.get("override"):
+            left.append(1 - run_pages.get(site, 0))                    # ANSWERS L: the owner override allows ONE page inside the gap in this run, never more
         if site_cfg.get("max_pages_per_run"):
             left.append(site_cfg["max_pages_per_run"] - run_pages.get(site, 0))
         if site_cfg.get("max_pages_per_day"):
@@ -2057,6 +2118,8 @@ def run_collect(brands, store, *, browser_factory, creds, settings, browser_cfg,
         """Hours still to wait before the account may be read again (0 when no gap is set or it has passed): `min_hours_between_runs` in browser.yaml."""
         hours, last = site_cfg.get("min_hours_between_runs"), page_log.get("last", {}).get(site)
         if ignore_gap or not hours or not last:                       # the owner asked for this run to ignore the gap (Collect's ignore_cooldown): the page caps still apply
+            return 0
+        if site == IGG.SITE and ig_state.get("override"):            # ANSWERS L: the owner override (a run started by hand) skips only the gap, once
             return 0
         try:
             gone = (datetime.fromisoformat(now.replace("Z", "+00:00")) - datetime.fromisoformat(str(last).replace("Z", "+00:00"))).total_seconds() / 3600
@@ -2081,16 +2144,20 @@ def run_collect(brands, store, *, browser_factory, creds, settings, browser_cfg,
         day = page_log["days"].setdefault(today, {})
         day[site] = day.get(site, 0) + opened
         page_log["cursor"][site] = page_log["cursor"].get(site, 0) + stats.get("pages_planned", opened)
+        extra = instagram_telemetry(site, RG.OK) if opened else None       # ANSWERS L: before the clock moves, so the hours since the last load are true
         if opened:
             page_log.setdefault("last", {})[site] = now                    # when the account was last read: the gap is counted from here
             RG.record(page_log, site, now, by="collect", state=RG.OK, pages=0, detail=f"Collect read {opened} page(s)")          # how this read ended, for Acceptance to report from (the pages were counted just above)
+            add_telemetry(site, extra)          # how this read ended, for Acceptance to report from (the pages were counted just above)
         store.write_page_log(page_log)
 
     def note_blocked_read(site, exc, kind):
         """A read that met a login wall, a challenge or an account warning still touched the account: it starts the gap and is recorded with its outcome, so nothing else reads the account straight after."""
+        extra = instagram_telemetry(site, {"warning": RG.WARNING, "challenge": RG.CHALLENGE}.get(kind, RG.LOGIN_WALL))          # ANSWERS L: before the clock moves
         if dry_run:
             return
         RG.record(page_log, site, now, by="collect", state={"warning": RG.WARNING, "challenge": RG.CHALLENGE}.get(kind, RG.LOGIN_WALL), pages=0, detail=str(exc))
+        add_telemetry(site, extra)
         store.write_page_log(page_log)
 
     def rest_after(exc, site):
@@ -2184,7 +2251,9 @@ def run_collect(brands, store, *, browser_factory, creds, settings, browser_cfg,
                     result.notes.append(f"{brand.slug}: benchmark check: NOT RUN ({_exc.__class__.__name__}: {str(_exc)[:120]}); the owner's own skips still apply")
             follow = _follow_plan(brand, cfg, auto, state, settings, now) if settings.benchmarks_enabled else None
             tasks = plan_collections(cfg, auto, settings, follow)
+            tasks = IGM.with_named_profiles(tasks, cfg, Task, _key, ig_mix_cfg)             # ANSWERS L: the named Instagram profiles, ahead of the hashtags, so the careful pages go to them first
             tasks, retried = include_deferred_tasks(tasks, queue, brand.slug, sources)   # missed items first
+            tasks = [IGM.normalise_task(t) for t in tasks]                                 # ANSWERS L: a named-profile task rebuilt from the missed-items queue is a named-profile task again
             planned_pages = {str(p["page_id"]) for t in tasks for p in t.payload.get("pages", [])}
             for task in tasks:              # the list can grow: a brand found by a look-up is followed in the same run
                 if task.source not in sources:
@@ -2201,6 +2270,12 @@ def run_collect(brands, store, *, browser_factory, creds, settings, browser_cfg,
                     if any(resting.values()):
                         why = why or next(p["message"] for p in resting.values() if p)
                         routes = [r for r in routes if not resting[r]]
+                ig_named = IGM.is_named(task)                                              # ANSWERS L: a named-profile task (its Apify read asks for the profiles, never for hashtags)
+                ig_mix = task.source == "instagram" and ig_mix_cfg.get("enabled", True) and "apify" in routes and backend not in ("apify", "extra")          # ANSWERS L: Apify ALONGSIDE the saved login in the same run, not only when it fails (Apify-only and the owner's compare mode 'extra' keep their own rules)
+                if ig_mix and not ig_named and brand.slug in ig_browser_used and "browser" in routes:
+                    routes = [r for r in routes if r != "browser"]
+                    result.notes.append(f"{brand.slug}: instagram: the hashtags are read through Apify only in this run, because the saved login was used for the named profiles (one logged-in read per run)")
+                ig_path = ig_mix or ig_named
                 if not routes:
                     report.detail = why
                     if site in blocked and not dry_run:     # the site is already stopped this run: this task's seeds are missed too
@@ -2286,7 +2361,7 @@ def run_collect(brands, store, *, browser_factory, creds, settings, browser_cfg,
                     report.detail = "out of items under your monthly cap"
                     continue
                 if dry_run:
-                    picks = viable if backend == "extra" else viable[:1]
+                    picks = viable if backend == "extra" or ig_mix else viable[:1]          # ANSWERS L: the Instagram mix reads both routes
                     for pick_route, pick_n in picks:
                         ledger.charge("apify_items" if pick_route == "apify" else "collected_items", pick_n)
                     route, n = picks[0]
@@ -2307,6 +2382,13 @@ def run_collect(brands, store, *, browser_factory, creds, settings, browser_cfg,
                 for route, n in viable:
                     try:
                         if route == "apify":
+                            _ig_labels = None
+                            if ig_path:                                                # ANSWERS L: do not pay Apify for what the saved login already returned well in this run
+                                _ig_labels, _ig_line = IGM.seeds_for_apify(task, [r for _rt, _rr, _s in parts if _rt == "browser" for r in _rr], ig_mix_cfg)
+                                if _ig_line:
+                                    result.notes.append(f"{brand.slug}: {_ig_line}")
+                                if not _ig_labels:
+                                    continue
                             from . import apify_gateway as _GWc                       # FOLLOW-UP 72 item 9: EVERY Collect read asks the gateway first (own reserve, shared surplus, what others lend), is cut to what it may read, and a blocked or unanswerable decision means NO read (fail closed), never a read on the strength of a month total alone
                             _GWc.set_feature("collect")
                             try:
@@ -2319,22 +2401,37 @@ def run_collect(brands, store, *, browser_factory, creds, settings, browser_cfg,
                                 errors.append(f"Apify read for {task.source} NOT made: the gateway has no room for the collect feature ({_dec.allowed} may be read)")
                                 continue
                             n = min(n, int(_dec.allowed))
-                            raw = apify.run(settings.actors[task.source], apify_input(task, n), max_items=n,
-                                            max_cost_usd=settings.apify_max_cost_per_run_usd)
+                            if ig_path:                                                # ANSWERS L: only the profiles / hashtags the saved login did not return well; named profiles through the profile actor
+                                _actor, _payload = IGM.apify_request(task, _ig_labels, n, settings.actors, ig_mix_cfg)
+                            else:
+                                _actor, _payload = settings.actors[task.source], apify_input(task, n)
+                            _split = ig_mix and not (blocked_here or errors or site in blocked) and (any(_rt == "browser" for _rt, _rr, _s in parts) or (brand.slug in ig_browser_used and not ig_named))
+                            with IGM.reason("OWNER_SPLIT" if _split else None):          # ANSWERS L: the owner's 'alongside' rule is its own route reason; a refused or missing saved login keeps the lane's own reason
+                                raw = apify.run(_actor, _payload, max_items=n,
+                                                max_cost_usd=settings.apify_max_cost_per_run_usd)
                             if len(raw) > int(_dec.from_reserve):
                                 _GWc.note_borrow("collect", len(raw) - int(_dec.from_reserve))
                             ledger.charge("apify_items", len(raw))
                             store.save_usage(ledger.usage)               # spent is spent, even if nothing was readable
-                            rows, bad = normalize_items(task.source, raw)
+                            rows, bad = IGM.normalise(raw, task, _ig_labels, normalize_items) if ig_path else normalize_items(task.source, raw)          # ANSWERS L: each Instagram row says which profile or hashtag it came from (for the caps)
                             stats = {"json": len(rows), "links": 0, "unreadable": bad}
                         else:
+                            _held = instagram_held(site, site_cfg, site_creds)
+                            if _held:                                          # ANSWERS L: not this runner's address: the logged-in read is HELD (not failed); the next route (Apify) still runs
+                                errors.append(_held)
+                                if _held not in result.notes:
+                                    result.notes.append(_held)
+                                continue
                             budget = page_budget(site, site_cfg)
                             if budget is not None and budget <= 0:
                                 errors.append(cap_message(site, site_cfg))
                                 continue
                             if site not in opened:
                                 opened[site] = stack.enter_context(browser_factory(site))
-                            rows, stats = run_browser_task(opened[site], task, n, site_cfg, browser_cfg, site_creds,
+                            _bt, _bcfg = IGM.browser_view(task, site_cfg, ig_mix_cfg) if ig_named else (task, site_cfg)          # ANSWERS L: a named-profile task opens the profile pages, each labelled '@name'
+                            if ig_named:
+                                ig_browser_used.add(brand.slug)
+                            rows, stats = run_browser_task(opened[site], _bt, n, _bcfg, browser_cfg, site_creds,
                                                            page_budget=budget, cursor=page_log["cursor"].get(site, 0), secondary=secondary)
                             ledger.charge("collected_items", len(rows))
                             note_pages(site, stats)
@@ -2385,7 +2482,7 @@ def run_collect(brands, store, *, browser_factory, creds, settings, browser_cfg,
                     if rows:
                         seen(task.source, route, items=len(rows))
                         parts.append((route, rows, stats))
-                        if backend != "extra":
+                        if backend != "extra" and not ig_mix:                  # ANSWERS L: with the Instagram mix Apify still runs, for what the saved login did not return well
                             break
                         continue                                     # as an extra, the other route runs too
                     hard = True
@@ -2413,6 +2510,11 @@ def run_collect(brands, store, *, browser_factory, creds, settings, browser_cfg,
                     if len(parts) > 1:
                         rows, stats = merge_routes(parts)
                         via = "+".join(r for r, _, _ in parts)
+                    if ig_path and any(r == "apify" for r, _, _ in parts):         # ANSWERS L: merged, one row per shortcode, capped per creator and per hashtag, then on to the judge
+                        rows, _ig_fin = IGM.finish(rows, ig_mix_cfg, ig_seen.setdefault(brand.slug, set()))
+                        result.notes.append(f"{brand.slug}: {_ig_fin}")
+                    elif ig_path:
+                        ig_seen.setdefault(brand.slug, set()).update(IGM.shortcode(r) for r in rows if IGM.shortcode(r))          # the saved login's own rows, unchanged, so a later Apify read of the same brand does not keep them twice
                 if via is None:
                     report.status = "failed" if hard else "skipped"
                     report.detail = " | ".join(errors)[:400]

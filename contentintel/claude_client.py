@@ -71,6 +71,9 @@ class Claude(Provider):
         self._note_usage(body)                                                    # AUDIT-FIX C03: the tokens Anthropic reports are kept (per thread) so the routed client records them in the spending ledger
         parts = body.get("content") if isinstance(body, dict) else None
         text = "".join(p.get("text", "") for p in (parts or []) if isinstance(p, dict) and p.get("type") == "text").strip()
+        stop = body.get("stop_reason") if isinstance(body, dict) else None
+        if not text and stop == "max_tokens":                                     # ANSWERS L5 (Brief #80: 6 hook repairs and 4 revision calls said only "the answer had no text"): an answer that ran out of room before any text is a CUT-OFF answer, so it is asked again with twice the room
+            raise TruncatedError(f"{self.label}: the answer was cut off after {limit} tokens before any text came")
         if not text:
             raise ProviderError(f"{self.label}: the answer had no text")
         if isinstance(body, dict) and body.get("stop_reason") == "max_tokens":

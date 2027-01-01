@@ -284,6 +284,80 @@ def scrub_text(text, environ=None, counts=None, values=None, settings=None):
     return out
 
 
+LOGGED_IN_PIXEL_BLOCK = 32                                                                      # ANSWERS L2: one block of the whole-picture pixelation, in pixels (a line of text is about 14 pixels tall, so no letter survives)
+LOGGED_IN_NOTE_SUFFIX = ".page-left-out.txt"
+
+
+def pixelate_whole_picture(path, block=LOGGED_IN_PIXEL_BLOCK):
+    """ANSWERS L2 (1 Jan 2027, owner requirement: the tester read the signed-in person's first name, feed account names and suggested names in sessions-check-instagram-accepted.png although it was
+    masked; the repository is public and its run artifacts can be downloaded): the WHOLE picture is pixelated in place, in blocks of `block` pixels, so the page's layout stays visible and no text can be read.
+    Pillow is the picture library the tool already uses. (True, what was done) or (False, why); on False the picture is removed, never kept readable."""
+    path = Path(path)
+    try:
+        from PIL import Image
+        with Image.open(path) as im:
+            im.load()
+            rgb = im.convert("RGB")
+        w, h = rgb.size
+        small = rgb.resize((max(1, w // block), max(1, h // block)), Image.BOX)
+        small.resize((w, h), Image.NEAREST).save(path, "PNG")
+        return True, f"the whole picture was pixelated in {block}-pixel blocks (layout visible, no text readable)"
+    except Exception as exc:                                                                     # noqa: BLE001 - a picture that cannot be pixelated is not kept
+        try:
+            path.unlink()
+        except OSError:
+            pass
+        return False, f"the picture could not be pixelated ({exc.__class__.__name__}), so it was not saved"
+
+
+def leave_out_logged_in_page(stem, signs=(), why="the session check saw a logged-in page"):
+    """ANSWERS L2: the rendered HTML of a logged-in page is never kept for the debug file (feed account names, suggested names and places were readable in it). Any <stem>.html is removed and
+    <stem>.page-left-out.txt says it was left out on purpose and which signs were found (selectors only, never page text). Returns the note's path."""
+    stem = Path(stem)
+    for suffix in (".html", ".htm"):
+        try:
+            (stem.parent / (stem.name + suffix)).unlink()
+        except OSError:
+            pass
+    note = stem.parent / (stem.name + LOGGED_IN_NOTE_SUFFIX)
+    found = [str(x) for x in signs or () if str(x).strip()]
+    try:
+        note.parent.mkdir(parents=True, exist_ok=True)
+        note.write_text("The page's HTML was left out of the debug file on purpose (ANSWERS L2): " + why + ", and a logged-in page shows the account's own name, the accounts in its feed and suggested accounts.\n"
+                        + "Signs of a logged-in page found: " + (", ".join(found[:12]) if found else "none recorded here") + "\n"
+                        + "The picture next to it, if any, is pixelated as a whole so no name can be read. Nothing for the owner to do.\n", encoding="utf-8")
+    except OSError:
+        pass
+    return note
+
+
+def privatise_logged_in_proof(picture, signs=(), why="the session check saw a logged-in page"):
+    """ANSWERS L2: the debug files of ONE page that showed a logged-in state: its HTML left out (with a note), its picture pixelated as a whole (or removed when that cannot be done). Safe to call twice.
+    Returns {'page': ..., 'picture': ...} in plain words for the log."""
+    picture = Path(picture)
+    stem = picture.with_suffix("") if picture.suffix else picture
+    note = stem.parent / (stem.name + LOGGED_IN_NOTE_SUFFIX)
+    done_before = note.exists()
+    leave_out_logged_in_page(stem, signs, why)
+    out = {"page": "left out on purpose (a logged-in page)"}
+    png = stem.parent / (stem.name + ".png")
+    if not png.exists():
+        out["picture"] = "none"
+        return out
+    rep = _mask_report(stem.parent / (stem.name + ".mask.json"))
+    if done_before and rep.get("whole_picture") == "pixelated":
+        out["picture"] = "already pixelated as a whole"
+        return out
+    ok, said = pixelate_whole_picture(png)
+    out["picture"] = said
+    try:
+        rep.update({"whole_picture": "pixelated" if ok else "left out", "why": said})
+        (stem.parent / (stem.name + ".mask.json")).write_text(json.dumps(rep), encoding="utf-8")
+    except OSError:
+        pass
+    return out
+
+
 def _mask_report(path):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -302,6 +376,11 @@ def scrub_tree(root, environ=None, out=print, settings_path="browser.yaml"):
     sets = scrub_settings(settings_path)
     vals = secret_values(environ)
     left, left_pics = [], []
+    logged_in_pages = []
+    for page in sorted(p for p in root.rglob("*") if p.is_file() and re.search(r"-accepted\.html?$", p.name, re.I)):          # ANSWERS L2 (defence in depth): a logged-in page's HTML that was still written is never uploaded
+        said = privatise_logged_in_proof(page.with_suffix(".png"), (), "its name says the session check accepted it (a logged-in page)")
+        logged_in_pages.append(f"{page.relative_to(root)} (picture: {said['picture']})")
+    counts["logged_in_pages_left_out"] = len(logged_in_pages)
     files = sorted(p for p in root.rglob("*") if p.is_file())
     shows_account = set()                                                                        # pages (path without suffix) that show the account, read BEFORE they are scrubbed
     unnamed_profile_pages = set()                                                                # ANSWERS I CHECK: saved-profile pages on which no account name was recognised (the name may be one no pattern knows)
@@ -366,7 +445,8 @@ def scrub_tree(root, environ=None, out=print, settings_path="browser.yaml"):
         f"{counts.get('secret_values', 0)} value(s) of this run's own secrets ({len(vals)} secret value(s) known, by name only) replaced; "
         f"{counts['pictures_kept']} picture/video file(s) kept ({counts['pictures_masked']} of a page that showed the account, with its name and picture blurred before it was taken; a picture cannot be scrubbed as text)"
         + (f"; {counts['account_pictures_left_out']} picture(s) of a page that showed the account and were NOT masked, LEFT OUT (browser.yaml debug_scrub.leave_out_unmasked_account_pictures): {', '.join(left_pics[:10])}" if left_pics else "")
-        + (f"; LEFT OUT of the artifact (not readable as text, so not checkable, or a page that could show an unrecognised account name): {', '.join(left[:10])}" if left else ""))
+        + (f"; LEFT OUT of the artifact (not readable as text, so not checkable, or a page that could show an unrecognised account name): {', '.join(left[:10])}" if left else "")
+        + (f"; {len(logged_in_pages)} logged-in page(s) found still saved as HTML: their HTML LEFT OUT with a note in its place and their picture pixelated as a whole (ANSWERS L2; nothing for the owner to do): {', '.join(logged_in_pages[:10])}" if logged_in_pages else ""))
     return counts
 
 

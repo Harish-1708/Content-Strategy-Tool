@@ -655,6 +655,18 @@ def _ladder_run(call, actor, payload, max_items, max_cost_usd):
         asked, _yline = _YL.throttle(_GW.active() or "unassigned", actor, asked, floor=float(cfg.get("yield_floor", 0.5)), min_runs=int(cfg.get("yield_min_runs", 3)), lift_every=int(cfg.get("yield_lift_every", 3)))
         if _yline:
             print(_yline)                                                                    # FOLLOW-UP 65 item 3b: a throttle, a lift or a suspension is SAID (it used to act silently)
+    try:                                                                                     # ANSWERS L (1 Jan 2027, owner requirement): the owner's per-platform monthly caps (Instagram $6, TikTok $6, ... reserve $3), checked before any spend
+        from . import apify_platforms as _AP
+        _pd = _AP.check(actor, _GW.active() or "", asked, calls=RL.CALLS[:-1] if _AP.bound() else None)          # this read itself is the last call recorded: it is not counted against itself
+    except Exception:                                                                        # noqa: BLE001 - a check that cannot decide never stops a read the gateway already allowed
+        _pd = None
+    if _pd is not None:
+        if _pd.line:
+            print(_pd.line)
+        if not _pd.ok:
+            RL.CALLS[-1]["allowed"] = False
+            raise ProviderConfigError(_pd.line)
+        asked = min(int(asked), int(_pd.allowed))
     was = getattr(_LADDER, "active", False)
     _LADDER.active = True
     _REAL.update({"usd": None, "runs": 0, "missing": 0, "sync": 0})
@@ -875,6 +887,11 @@ def budget_report(client, today=""):
     live_known = [r for r in known if not (day and r.get("ends") and r["ends"] < day)]            # FOLLOW-UP 65 item 3d: with a date, a key whose cycle has ended is not money (its reading is stale); without one nothing is excluded (as before)
     left = sum(max(0.0, r["limit"] - r["used"]) for r in live_known)
     _AB.set_live_pool(*_AB.live_pool_from(known, day))                                              # the pacing numbers follow what the keys hold
+    try:
+        from . import apify_platforms as _AP
+        _AP.note_readings(readings)                                                                 # ANSWERS L: the per-platform reconciliation line adds up the same readings (this report's lines are unchanged)
+    except Exception:                                                                               # noqa: BLE001
+        pass
     lines = lines + bounds_lines(readings, identities=[c.identity() if hasattr(c, "identity") else None for c in clients])
     ends = {r["ends"] for r in known if r["ends"]}
     different = "; the keys' cycles end on different days (see each key), so this total is not one window" if len(ends) > 1 else ""

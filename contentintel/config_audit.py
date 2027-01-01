@@ -20,7 +20,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 
 LOADERS = {                                                                              # yaml file -> [(module, function)]: every loader that reads (part of) it
-    "apify_gateway.yaml": [("contentintel.apify_gateway", "load_config")],
+    "apify_gateway.yaml": [("contentintel.apify_gateway", "load_config"), ("contentintel.apify_platforms", "load_config"), ("contentintel.instagram_mix", "load_config")],          # ANSWERS L: the per-platform caps and the Instagram mix
     "inspiration.yaml": [("contentintel.inspiration", "load_config")],
     "quality.yaml": [("contentintel.dupgate", "load_config"), ("contentintel.gap_matrix", "lane_config"), ("contentintel.quality", "load_config"), ("contentintel.idea_decisions", "load_config")],          # ANSWERS-5: idea_auto_decide
     "concat.yaml": [("contentintel.concat_gate", "load_config")],

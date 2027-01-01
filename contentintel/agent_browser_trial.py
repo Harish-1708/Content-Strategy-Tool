@@ -56,6 +56,12 @@ def run_trial(store, now, site, url, cookie_text, site_cfg, *, pages=1, runner=s
     entry["gate"] = "allowed"
     if not (cookie_text or "").strip():
         return finish("NOT RUN", "no cookie session is set for " + site)
+    if site == "instagram":                                                              # ANSWERS L (1 Jan 2027, owner requirement 1): a logged-in Instagram page only from the owner's ONE pinned address
+        from . import instagram_guard as _igg
+        _chk = _igg.check_address(None, site_cfg)
+        if not _chk["allowed"]:
+            entry["gate"] = _chk["line"]
+            return finish("NOT RUN", _chk["line"])
     tmp = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False)
     try:
         tmp.write(storage_state(cookie_text))

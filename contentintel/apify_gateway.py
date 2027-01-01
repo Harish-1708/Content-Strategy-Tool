@@ -217,6 +217,13 @@ def live_total(cfg, usage, month, today, environ=None, client_factory=None):
             from . import apify_budget as _AB                                              # FOLLOW-UP 65 item 2: the pacing numbers (key count, dollars) follow what was just read, never a fixed 4 or 5 keys x 5 dollars
             _AB.set_live_pool(*_AB.live_pool_from(got, day))
             _LIVE["rows"] = [(r.get("limit"), r.get("used"), r.get("ends") or "", bool(r.get("ends") and r["ends"] < day)) for r in got]
+            _LIVE["names"] = [str(k) for k, r in rd.items() if isinstance(r, dict)]                 # ANSWERS L: which key each row is, for the per-platform reconciliation ('next key cycle to end')
+            try:
+                from . import apify_platforms as _AP
+                if not _AP._READINGS["rows"]:
+                    _AP.note_readings({k: (r if isinstance(r, dict) else None) for k, r in rd.items()})
+            except Exception:                                                              # noqa: BLE001 - a report aid never stops the cap
+                pass
             _record_live(cfg, month, day, _AB.live_pool_from(got, day))                         # AUDIT-FIX C29: kept for a later step of the same run (the summary has no keys)
     if _LIVE["left_usd"] is None:
         return None
@@ -234,7 +241,7 @@ def _record_live(cfg, month, day, pool):
     import json
     from datetime import datetime, timezone
     rec = {"at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "day": day, "month": month, "left_usd": _LIVE["left_usd"], "keys": _LIVE["keys"], "ended": _LIVE["ended"], "used0": _LIVE["used0"],
-           "rows": [list(r) for r in _LIVE.get("rows") or []], "pool": list(pool), "items_per_usd": cfg.get("items_per_usd", 145)}
+           "rows": [list(r) for r in _LIVE.get("rows") or []], "pool": list(pool), "items_per_usd": cfg.get("items_per_usd", 145), "names": list(_LIVE.get("names") or [])}
     try:
         path = _live_record_file()
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -258,7 +265,7 @@ def adopt_recorded_live(today):
         return "apify cap source: this summary step reads no Apify key and no live reading was recorded by an earlier step today, so the configured cap is the fallback below"
     if str(rec.get("day") or "") != str(today)[:10]:
         return f"apify cap source: the last recorded live reading is from {rec.get('day') or 'an unknown day'}, not today, so it is not used; the configured cap is the fallback below"
-    _LIVE.update({"done": True, "left_usd": left, "keys": int(rec.get("keys") or 0), "ended": int(rec.get("ended") or 0), "used0": int(rec.get("used0") or 0), "rows": [tuple(r) for r in rec.get("rows") or []]})
+    _LIVE.update({"done": True, "left_usd": left, "keys": int(rec.get("keys") or 0), "ended": int(rec.get("ended") or 0), "used0": int(rec.get("used0") or 0), "rows": [tuple(r) for r in rec.get("rows") or []], "names": [str(n) for n in rec.get("names") or []]})
     pool = rec.get("pool") or []
     if len(pool) == 2 and int(pool[0] or 0) > 0 and float(pool[1] or 0) > 0:
         from . import apify_budget as _AB

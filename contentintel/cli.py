@@ -20,6 +20,7 @@ from . import stage_cli as stage_mod
 from . import batch3_cli as batch3_mod
 from . import intel_cli as intel_mod
 from . import read_gate as read_gate_mod
+from . import instagram_guard as instagram_guard_mod
 from . import reviews_cli as reviews_mod
 from . import facebook_posts as facebook_mod
 from . import reddit_posts as reddit_mod
@@ -1633,8 +1634,22 @@ def _acceptance_context(args, store, registry, now):
         site_cfg = browser_cfg["sites"][site]
         careful = backend == "browser" and bool(site_cfg.get("min_hours_between_runs"))
         page_log = store.read_page_log() if careful else None
+        ig = backend == "browser" and site == instagram_guard_mod.SITE and bool((creds.get(site) or {}).get("cookies"))
+        ig_chk, ig_override = None, False
+        if ig:                                                                                      # ANSWERS L (1 Jan 2027, owner requirement 1): only from the owner's ONE pinned address; otherwise HELD, a skip that never turns Acceptance red
+            ig_chk = instagram_guard_mod.check_address(os.environ, site_cfg)
+            print(ig_chk["line"])
+            if not ig_chk["allowed"]:
+                return {"source": source, "ok": False, "detail": "skipped: HELD (not a route failure): " + ig_chk["line"]}
         if careful:                                                                                 # the one gate Collect uses too: inside the gap Acceptance reports from the last read instead of reading again
-            action, outcome = read_gate_mod.decide(page_log, site, site_cfg, now)
+            if ig:                                                                                  # ANSWERS L (owner requirements 3 and 4): the clock the Sessions check now shares too, plus the owner's one-load override
+                action, outcome, ig_override, _lines = instagram_guard_mod.gap_decision(page_log, site_cfg, now, os.environ)
+                for _line in _lines:
+                    print(_line)
+                if ig_override:
+                    instagram_guard_mod.mark_override_used()
+            else:
+                action, outcome = read_gate_mod.decide(page_log, site, site_cfg, now)
             if action != "read":
                 try:                                                                              # ANSWERS G N22: the Sessions check's last proof of this site's stored session, so a login wall older than a newer capture is not reported as the new capture failing
                     from . import session_live as _SLg
@@ -1648,7 +1663,13 @@ def _acceptance_context(args, store, registry, now):
                                                apify=apify, claude=None, backend=backend)
         row = next(r for r in rows if r["source"] == source)
         if careful:                                                                                 # this read is recorded like Collect's: the gap counts from it and Collect then waits its turn
-            read_gate_mod.record(page_log, site, now, by="acceptance", state=read_gate_mod.OK if row.get("ok") else read_gate_mod.classify(row.get("detail")), pages=1, detail=row.get("detail", ""))
+            _state = read_gate_mod.OK if row.get("ok") else read_gate_mod.classify(row.get("detail"))
+            _extra = None
+            if ig:                                                                                  # ANSWERS L (owner requirement 6): hashes and counts only, never a raw value
+                _sc = creds.get(site) or {}
+                _extra = instagram_guard_mod.telemetry(os.environ, capture_value=os.environ.get(str(_sc.get("cookies_from") or "")) or _sc.get("cookies") or "", egress_hash=(ig_chk or {}).get("here_hash", ""),
+                                                       continue_clicked=_sc.get("_continue_clicked", False), result=_state, hours_since=instagram_guard_mod.hours_since_last(page_log, now), override_used=ig_override)
+            read_gate_mod.record(page_log, site, now, by="acceptance", state=_state, pages=1, detail=row.get("detail", ""), extra=_extra)
             store.write_page_log(page_log)
         return row
 
@@ -1778,17 +1799,41 @@ def _acceptance_cmd(args, store):
     return 1 if failed else 0
 
 
+def _registry_search_chain(args, store):
+    """ANSWERS L5 (1 Jan 2027, owner: Brief #80 had more than one cause): [(name, provider)] for the story-bank refresh, the claim check and the foundation: every search provider the owner's switches allow
+    for discovery, in research.yaml's own web order (serper_dev, tavily, serpapi, ... by default), each wrapped in ITS OWN credit cap from research.yaml (AUDIT-FIX C05's shared ledger), so a provider at its
+    cap is never asked and the next one answers. It used to be Serper alone: at Serper's cap all 12 searches failed although Tavily and SerpApi had room."""
+    found = _search_providers(args, "discovery") or {}
+    config = getattr(args, "research_config", None) or "research.yaml"
+    try:
+        order = list(research_mod.load_settings(config).routing.get("web") or [])
+    except Exception:                                                                  # noqa: BLE001 - an unreadable research.yaml keeps the built-in order
+        order = list(research_mod.DEFAULTS["routing"]["web"])
+    if store is None:
+        from .store import Store
+        store = Store(getattr(args, "data_dir", None) or "data")
+    chain = []
+    for name in order:
+        if name == "serper_dev":
+            prov = _counted_serper(found.get("serper_dev"), args, store, "canon / foundation search")          # AUDIT-FIX C05: charged to the shared Serper cap (every Serper key set)
+        else:
+            prov = found.get(name)
+            prov = research_mod.CountedSearch(prov, store, "canon / foundation search", config_path=config) if prov is not None and not isinstance(prov, research_mod.CountedSearch) else prov          # its own cap, research.yaml providers.<name>
+        if prov is not None:
+            chain.append((name, prov))
+    return chain
+
+
 def _registry_clients(args, store):
     """(claude, search, get) for `canon --action refresh` and `foundation`: the routed AI client (free gateway first, Claude within its caps), Serper search under the owner's search switches, and a plain
     page fetch that says honestly what it is. Any of the three is None when it is not available in this run."""
     csettings = collectors_mod.load_collector_settings(getattr(args, "research_config", "research.yaml"))
     claude = _routed(_claude(csettings), "foundation", args, store)
-    try:
-        serper = _counted_serper(_search_providers(args, "discovery").get("serper_dev"), args, store, "canon / foundation search")          # AUDIT-FIX C05: charged to the shared Serper cap
-    except Exception:                                                                  # noqa: BLE001 - no search settings: no search
-        serper = None
-    search = (lambda query: [{"url": r.url, "title": r.title} for r in serper.search(query, num=10)]) if serper is not None else None
     from . import search_fallback as SF
+    try:
+        search = SF.ordered(_registry_search_chain(args, store))                       # ANSWERS L5 (Brief #80: Serper at its cap failed all 12 story-bank searches): research.yaml's web order, each under its own cap
+    except Exception:                                                                  # noqa: BLE001 - no search settings: no search
+        search = None
     search = SF.with_fallback(search, SF.configured())                                  # RUSTXNG_URL (the owner's own metasearch host) answers when Serper cannot; unset, nothing changes
     getter = _get()
 
@@ -1850,8 +1895,16 @@ def main(argv=None):
                     print(_l)
             _RL.persist_query_memory(_RUN.get("data_dir") or "data")
             from . import engines as _EN
+            from . import logged_in_lanes as _LLs
+            if _EN.STATS or _LLs.STATS or (argv or sys.argv[1:] or [''])[0] in ("collect", "brief", "intel", "offer", "sync", "acceptance", "request", "footage", "research", "observatory"):
+                from . import engine_choice as _ECs
+                _ECs.announce()                                                              # ANSWERS L (owner requirement): one line per run: the browser choice and what it meant for public and logged-in pages (once; a logged-in read may have said it already)
             if _EN.STATS or (argv or sys.argv[1:] or [''])[0] in ("collect", "brief", "intel", "offer", "sync"):
                 for _l in _EN.stats_lines(_EN.load_chain()[0]):                              # FOLLOW-UP 60 item 9 / 61 item 1: the engine-order counter, printed by every command that can read a page (also when none was read)
+                    print(_l)
+            if (argv or sys.argv[1:] or [''])[0] in ("collect", "acceptance"):
+                from . import apify_platforms as _APr
+                for _l in _APr.reconcile_lines(sync_mod.utc_now()[:10], _RUN.get("data_dir") or "data"):          # ANSWERS L (owner requirement): the $25 plan against the live pool, spent/cap per platform, cost per kept item; printed BEFORE this process's reads are saved, so none is counted twice
                     print(_l)
             from . import apify_gateway as _GWs
             _GWs.persist_steps(_RUN.get("data_dir") or "data", sync_mod.utc_now())                                    # FOLLOW-UP 73 item 9: the gateway decisions of this process, for the Collect result step (another process)
@@ -1866,6 +1919,9 @@ def main(argv=None):
             _job_report.print_jobs(str(Path(_RUN["data_dir"]) / "_shared") if _RUN.get("data_dir") else None)
         except Exception:                                                                    # noqa: BLE001 - a report line never fails a run
             pass
+        from . import apify_platforms as _APu
+        _APu.unbind()                                                                        # ANSWERS L: the per-platform caps apply inside a command run only
+        _APu._READINGS["rows"] = []
 
 
 def _main(argv=None):
@@ -1874,6 +1930,8 @@ def _main(argv=None):
     _RUN["research_config"] = getattr(args, "research_config", "research.yaml")                  # ANSWERS-11: the owner switch collectors.benchmarks.check_fit is read from this command's research file
     from . import yield_ledger as _YLbind
     _YLbind.bind(args.data_dir)                                                                 # FOLLOW-UP 74 item 8: the throttle (apify._ladder_run), the CLI's ledger report and the method accounting all read ONE ledger: the one in THIS command's data folder
+    from . import apify_platforms as _APbind
+    _APbind.bind(args.data_dir)                                                                 # ANSWERS L (1 Jan 2027, owner requirement): every Apify read of this command is checked against the owner's per-platform monthly caps, with the spend saved in THIS data folder
     store = Store(args.data_dir)
     try:
         if args.cmd == "sync":

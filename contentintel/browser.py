@@ -68,6 +68,7 @@ _TYPES = {
     "start_research": "strs", "still_working_any": "strs", "done_any": "strs", "response": "strs",
     "deep_research_clicks": "strs_list", "login_steps": "steps", "wait": "wait", "password_fallback": "fallback",
     "scroll_pause_seconds": "num", "deep_research_direct": "strs", "settle_images": "settle", "saved_profile": "handle",
+    "fixed_address": "bool", "one_capture": "bool",          # ANSWERS L (1 Jan 2027, owner requirement): Instagram's fixed-address and one-capture switches (instagram_guard.py), both ON
 }
 _REQUIRED = {
     "meta_ads": ["needs_login"],
@@ -760,8 +761,10 @@ class PlaywrightBrowser:
         except Exception:
             return ""
 
-    def screenshot(self, name):
+    def screenshot(self, name, logged_in=False, signs=()):
         """Save a picture and the page's HTML, for working out why something was not found.
+        ANSWERS L2 (1 Jan 2027): logged_in=True (the Sessions check saw a logged-in page) keeps NO HTML (a short note says it was left out on purpose, with the signs found) and the picture is
+        pixelated as a whole, so the layout shows and no name can be read; a login wall or a rejected page is saved as before.
         ANSWERS-14 follow-up: when the page shows the account (its name as the signed-in or saved account, or this run's *_USERNAME), the account's name and picture are BLURRED on the page just for the
         picture and put back straight after (browser.yaml debug_scrub.mask_account_in_pictures, ON); <name>.mask.json says how many elements were blurred (never the names). A picture that should have
         been masked and was not is left out of the artifact by the workflow's scrub step."""
@@ -790,6 +793,12 @@ class PlaywrightBrowser:
                         self.page.evaluate(UNMASK_JS)                                        # the page is put back exactly as it was
                     except Exception:                                                        # noqa: BLE001
                         pass
+            if logged_in:
+                from .debug_scrub import privatise_logged_in_proof
+                if report:
+                    (self.debug_dir / f"{name}.mask.json").write_text(json.dumps(report), encoding="utf-8")
+                privatise_logged_in_proof(self.debug_dir / f"{name}.png", signs)
+                return str(self.debug_dir / f"{name}.png") if (self.debug_dir / f"{name}.png").exists() else ""
             (self.debug_dir / f"{name}.html").write_text(scrub_text(raw), encoding="utf-8")
             if report:
                 (self.debug_dir / f"{name}.mask.json").write_text(json.dumps(report), encoding="utf-8")
@@ -951,6 +960,8 @@ def open_browser(site, cfg, pacing, cookies_text, debug_dir, headless=True, huma
     Playwright, no automation-hiding flag, --no-sandbox only. `identities_path` is for tests; runs use the identities file from browser.yaml.
     """
     cookies = parse_cookies(cookies_text)
+    from . import instagram_guard as _igg                  # ANSWERS L (1 Jan 2027, owner requirement): the last line of defence for every logged-in Instagram load: only from the ONE pinned address (HELD otherwise)
+    _igg.guard_open(site, cookies_text, (cfg.get("sites") or {}).get(site) if isinstance(cfg.get("sites"), dict) else cfg)
     stealth_cfg = cfg.get("stealth")
     identity = None
     if stealth_cfg and stealth_cfg.get("enabled"):
