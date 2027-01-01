@@ -903,7 +903,7 @@ MUTATIONS = [
      "a page that yielded nothing is reported as collected"),
     ('login-failure-not-switching-site-off', 'contentintel/collectors.py', '                        message = str(exc) + rest_after(exc, site)\n                        disabled[site] = message\n                        result.problems_for.append(site)', '                        message = str(exc) + rest_after(exc, site)\n                        result.problems_for.append(site)',
      'a failed login is retried by every later task'),
-    ('collect-dry-run-really-runs', 'contentintel/collectors.py', '                if dry_run:\n                    picks = viable if backend == "extra" else viable[:1]', '                if False:\n                    picks = viable if backend == "extra" else viable[:1]',
+    ('collect-dry-run-really-runs', 'contentintel/collectors.py', '                if dry_run:\n                    picks = viable if backend == "extra" or ig_mix else viable[:1]', '                if False:\n                    picks = viable if backend == "extra" or ig_mix else viable[:1]',
      'a dry run opens browsers'),
     ('deep-dry-run-really-runs', 'contentintel/collectors.py', '                    if dry_run:\n                        deep_runs += 1', '                    if False:\n                        deep_runs += 1', 'a dry run starts a Deep Research report'),
     ('cli-no-login-not-explained', 'contentintel/cli.py', '    if wanted and not [s for s in wanted if usable(s)]:', '    if False:', 'a run with no logins fails obscurely'),
@@ -1492,7 +1492,7 @@ MUTATIONS = [
      'a standing extra behaves like fallback'),
     ('u18-extra-no-apify-route', 'contentintel/collectors.py', 'if not deep and backend in ("apify", "fallback", "extra"):', 'if not deep and backend in ("apify", "fallback"):',
      'extra never uses Apify'),
-    ('u18-extra-stops-at-first-route', 'contentintel/collectors.py', '                        if backend != "extra":\n                            break', '                        if True:\n                            break',
+    ('u18-extra-stops-at-first-route', 'contentintel/collectors.py', '                        if backend != "extra" and not ig_mix:                  # ANSWERS L: with the Instagram mix Apify still runs, for what the saved login did not return well\n                            break', '                        if True:                  # ANSWERS L: with the Instagram mix Apify still runs, for what the saved login did not return well\n                            break',
      'extra stops after the first route that finds something'),
     ('u18-merge-found-via-lost', 'contentintel/collectors.py', 'out["found_via"] = " | ".join(dict.fromkeys(seen))', 'out["found_via"] = base.get("found_via", "")',
      'where an item was found from both is lost'),
@@ -1510,7 +1510,7 @@ MUTATIONS = [
      'the record does not say both routes were used'),
     ('u18-extra-detail-swapped', 'contentintel/collectors.py', 'f"{stats[\'routes\'].get(\'apify\', 0)} via Apify, {stats[\'common\']} found by both"', 'f"{stats[\'routes\'].get(\'browser\', 0)} via Apify, {stats[\'common\']} found by both"',
      'the report swaps the browser and Apify counts'),
-    ('u18-extra-dry-run-one-route', 'contentintel/collectors.py', 'picks = viable if backend == "extra" else viable[:1]', 'picks = viable[:1]',
+    ('u18-extra-dry-run-one-route', 'contentintel/collectors.py', 'picks = viable if backend == "extra" or ig_mix else viable[:1]', 'picks = viable[:1]',
      'a plan charges only one route for an extra run'),
     ('u18-extra-dry-run-text', 'contentintel/collectors.py', 'f"({settings.actors[task.source]}), merged")', 'f"({settings.actors[task.source]})")',
      'a plan does not say the results are merged'),
@@ -4471,12 +4471,93 @@ def related_tests(workdir, rel):
 BASELINE_TIMEOUT = int(os.environ.get("SABOTAGE_BASELINE_TIMEOUT", "3600"))         # ANSWERS N2 (Tests #1700, 22 Dec 2026): the clean copy runs the whole suite and gets its own, longer limit; one broken copy keeps SABOTAGE_TIMEOUT
 
 
+def def_tests(workdir, rel, old, limit=8):
+    """ANSWERS L6 (1 Jan 2027, Tests #1717: 46 checks ran into their 30-minute limit, the same ones every full run; 44 of them had no known catching file): the test files that name the FUNCTION or CLASS
+    the broken text sits in (the innermost first; a name found in at most 20 test files), most mentions first. The test that calls what is broken is found by name, instead of after the whole suite.
+    For a file that is not Python (a workflow), the test files that name that file (collect.yml), most mentions first. [] when nothing is found."""
+    import re as _re
+    _fill_test_texts(workdir)
+    src = ""
+    for base in (Path(workdir), ROOT):                                                  # the BROKEN copy no longer holds the old text, so the untouched project is read for it
+        try:
+            src = (base / rel).read_text(encoding="utf-8")
+        except OSError:
+            continue
+        if not old or old in src:
+            break
+    else:
+        return []
+    if not rel.endswith(".py"):
+        name = Path(rel).name
+        hits = sorted(((text.count(name), n) for n, text in _TEST_TEXTS.items() if name in text), key=lambda h: (-h[0], h[1]))
+        return [f"tests/{n}" for _c, n in hits[:limit]]
+    pos = src.find(old) if old else -1
+    if pos < 0:
+        return []
+    line = src[:pos].count("\n") + 1
+    import ast as _ast
+    try:
+        tree = _ast.parse(src)
+    except SyntaxError:
+        return []
+    names = sorted(((n.end_lineno - n.lineno, n.name) for n in _ast.walk(tree) if isinstance(n, (_ast.FunctionDef, _ast.AsyncFunctionDef, _ast.ClassDef)) and n.lineno <= line <= (n.end_lineno or n.lineno)))
+    out = []
+    for _size, name in names:
+        pat = _re.compile(r"\b" + _re.escape(name) + r"\b")
+        files = [(len(pat.findall(text)), n) for n, text in _TEST_TEXTS.items() if name in text and pat.search(text)]
+        if 0 < len(files) <= 20:
+            out += [f"tests/{n}" for _c, n in sorted(files, key=lambda h: (-h[0], h[1]))]
+    return list(dict.fromkeys(out))[:limit]
+
+
+def short_module_tests(workdir, rel, limit=12):
+    """ANSWERS L6 (Tests #1717: every contentintel/cli.py check timed out, because related_tests skips a module name shorter than 4 letters, 'cli' being part of countless words): for such a module, the test
+    files that IMPORT it by name (from contentintel import cli, contentintel.cli), most uses of 'cli.' first. [] for any other module."""
+    import re as _re
+    stem = Path(rel).stem
+    if not rel.endswith(".py") or rel.startswith("tests/") or len(stem) >= 4 or not stem.isidentifier():
+        return []
+    _fill_test_texts(workdir)
+    pkg = ".".join(Path(rel).with_suffix("").parts[:-1])
+    imp = _re.compile(r"from " + _re.escape(pkg) + r" import [^\n]*\b" + _re.escape(stem) + r"\b|\b" + _re.escape(pkg + "." + stem) + r"\b")
+    use = _re.compile(r"\b" + _re.escape(stem) + r"\.\w")
+    hits = sorted(((len(use.findall(text)), n) for n, text in _TEST_TEXTS.items() if imp.search(text)), key=lambda h: (-h[0], h[1]))
+    return [f"tests/{n}" for _c, n in hits[:limit]]
+
+
 def first_tests(workdir, rel, mid="", old=""):
-    """ANSWERS G N20: the files a broken copy runs first: the one that caught this bug last time (catch map), then the module's own tests, then the files that name what is broken. The whole suite still follows."""
+    """ANSWERS G N20: the files a broken copy runs first: the one that caught this bug last time (catch map), then the module's own tests, then the files that name what is broken. The whole suite still follows.
+    ANSWERS L6: right after the catch map, the files that name the function around the broken text; after the module's own tests, (for a module with a short name such as cli.py) the files that import it."""
     if os.environ.get("SABOTAGE_TESTS") or not rel:
         return []
     mapped = [CATCH_MAP[mid]] if mid in CATCH_MAP and (Path(workdir) / CATCH_MAP[mid]).is_file() else []
-    return list(dict.fromkeys(mapped + related_tests(workdir, rel) + word_tests(workdir, old)))
+    return list(dict.fromkeys(mapped + def_tests(workdir, rel, old) + related_tests(workdir, rel) + short_module_tests(workdir, rel) + word_tests(workdir, old)))          # ANSWERS L6: a file that names the broken FUNCTION runs before the files that only name its module
+
+
+CLEAN_SECONDS = None                                                                      # ANSWERS L6: how long the clean copy's whole suite took on THIS runner (set by main), the yardstick for one broken copy's whole-suite run
+FULL_FACTOR = float(os.environ.get("SABOTAGE_FULL_FACTOR", "1.75") or 1.75)               # ANSWERS L6: 4 broken copies run side by side, so one whole-suite run takes longer than the clean copy's run alone
+
+
+def full_suite_limit(left):
+    """ANSWERS L6 (Tests #1717: the clean copy's whole suite took 1596 to 2256 s on the runners, yet a broken copy that its first files did not catch had what was left of 1800 s for the SAME whole suite,
+    so every such check ended TIMEOUT by construction, whether a late file would have caught it or nothing would: SURVIVED could never be seen). The whole-suite run of one broken copy now gets at least the
+    measured clean time times SABOTAGE_FULL_FACTOR plus 5 minutes, never less than before, and never past the slice's hard stop (SABOTAGE_HARD_STOP_MINUTES from the runner's start, by default 30 minutes after
+    SABOTAGE_DEADLINE_MINUTES), so a slice still ends inside its job. A run cut by that limit is still TIMEOUT, never counted as caught."""
+    import time as _t
+    limit = int(left)
+    if CLEAN_SECONDS:
+        limit = max(limit, int(CLEAN_SECONDS * FULL_FACTOR) + 300)
+    hard = hard_stop_minutes()
+    if hard > 0:
+        limit = min(limit, int(STARTED + hard * 60 - _t.monotonic()))
+    return max(60, limit)
+
+
+def hard_stop_minutes():
+    raw = os.environ.get("SABOTAGE_HARD_STOP_MINUTES", "")
+    if raw.strip():
+        return float(raw)
+    return DEADLINE_MINUTES + 30 if DEADLINE_MINUTES > 0 else 0.0
 
 
 LAST_OUTPUT = {}
@@ -4499,8 +4580,13 @@ def run_tests(workdir, rel="", timeout=None, mid="", old=""):
                 LAST_OUTPUT[mid] = caught_by(proc.stdout)
             return proc.returncode, tail
         limit = max(60, int(limit - (_t.monotonic() - began)))
+    rest = os.environ.get("SABOTAGE_TESTS", "").split() or ["tests"]
+    if rel and mid:                                                                        # ANSWERS L6: a broken copy's whole-suite run (never the clean copy's)
+        limit = full_suite_limit(limit)
+        if first and rest == ["tests"]:
+            rest = [f"--ignore={f}" for f in first] + ["tests"]                            # the first files already PASSED in full on this copy: the rest of the suite runs, not those files a second time
     proc = subprocess.run(
-        base + (os.environ.get("SABOTAGE_TESTS", "").split() or ["tests"]),
+        base + rest,
         cwd=workdir, capture_output=True, text=True, timeout=limit)
     tail = (proc.stdout.strip().splitlines() or [""])[-1]
     if mid:
@@ -4616,6 +4702,7 @@ STARTED = _start_time.monotonic()
 
 
 def main():
+    global CLEAN_SECONDS
     from retargets69 import apply as _apply_retargets
     MUTATIONS[:], parked = _apply_retargets(MUTATIONS)
     from retargets74 import apply as _apply74                                       # Update 74 (follow-up 19 M9): the 32 checks whose target text had moved, retargeted; one retired
@@ -4628,7 +4715,10 @@ def main():
         work = Path(tmp) / "p"
         prepare_copy(work)
         try:
+            _clean_began = _start_time.monotonic()
             code, tail = run_tests(work, timeout=BASELINE_TIMEOUT)
+            CLEAN_SECONDS = _start_time.monotonic() - _clean_began                       # ANSWERS L6: the yardstick for a broken copy's whole-suite run
+            print(f"whole-suite time limit for one broken copy (ANSWERS L6): the clean copy took {CLEAN_SECONDS:.0f} s here, so a broken copy that its first files do not catch gets {full_suite_limit(int(os.environ.get('SABOTAGE_TIMEOUT', '1800'))):.0f} s for the rest of the suite (clean time x {FULL_FACTOR:g} + 300 s, never past the slice's hard stop); a run cut by it is TIMEOUT, never caught", flush=True)
         except subprocess.TimeoutExpired:                                          # ANSWERS N2: said plainly (it used to stop the runner with a traceback)
             code, tail = 1, f"did not finish in {BASELINE_TIMEOUT // 60} minutes (a time limit on this runner, not a failing test; SABOTAGE_BASELINE_TIMEOUT raises it)"
     print(f"Clean copy: {'PASS' if code == 0 else 'FAIL'}  ({tail})")
