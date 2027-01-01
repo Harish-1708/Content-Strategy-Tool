@@ -1,5 +1,4 @@
 {
- "health_at": "2027-01-01T15:30:28Z",
  "jobs": {
   "account_verify_json": {
    "excluded": [],
@@ -9777,429 +9776,632 @@
    "routes_tried": 52
   },
   "storyboard_json": {
-   "excluded": [],
-   "generated_at": "2027-01-01T15:30:28Z",
-   "generated_by": "health",
-   "not_measured": [],
+   "excluded": [
+    {
+     "failures": [
+      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': ['list of concepts to storyboard'], 'claim)",
+      "it answered, but the answer scored 0.75 (it starts: {'text': '**Concept 1 – Deep Pockets**\\n1. Visual: Close‑up of an adul)"
+     ],
+     "mean_score": 0.5,
+     "median_ms": 1178,
+     "model": "openai/gpt-oss-120b",
+     "passes": 0,
+     "provider": "groq",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.75 (it starts: {'text': '=== STORYBOARD 1: POCKETS ===\\n\\n1. Visual: Close-up of a ha)"
+     ],
+     "mean_score": 0.75,
+     "median_ms": 8730,
+     "model": "Mistral-Small-3.2-24B-Instruct-2506",
+     "passes": 0,
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.5 (it starts: {'text': 'No concepts provided.', 'needs_input': ['concepts'], 'claims)",
+      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': ['concepts for storyboard'], 'claims_used')"
+     ],
+     "mean_score": 0.375,
+     "median_ms": 969,
+     "model": "openai/gpt-oss-20b",
+     "passes": 0,
+     "provider": "groq",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.75 (it starts: {'text': 'Unfortunately, I cannot complete the task as it requires gen)",
+      "it answered, but the answer scored 0.75 (it starts: {'text': 'Unfortunately, I cannot complete the task as it requires gen)"
+     ],
+     "mean_score": 0.75,
+     "median_ms": 1511,
+     "model": "command-a-03-2025",
+     "passes": 0,
+     "provider": "cohere",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.5 (it starts: {'text': '**ERROR**: The provided text does not contain the required c)",
+      "it answered, but the answer scored 0.5 (it starts: {'text': \"**ERROR**: The method text you provided does not contain a b)"
+     ],
+     "mean_score": 0.5,
+     "median_ms": 4614,
+     "model": "command-r-plus-08-2024",
+     "passes": 0,
+     "provider": "cohere",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the answer is not valid JSON",
+      "the answer is not valid JSON"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "pollinations/mistral",
+     "passes": 0,
+     "provider": "pollinations",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the answer is not valid JSON",
+      "the answer is not valid JSON"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "pollinations/openai-fast",
+     "passes": 0,
+     "provider": "pollinations",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the answer is not valid JSON",
+      "the answer is not valid JSON"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "aihorde/any",
+     "passes": 0,
+     "provider": "aihorde",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the gateway could not be reached: timed out",
+      "All credentials for model google/gemma-4-31b-it are cooling down"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "requesty/google/gemma-4-31b-it",
+     "passes": 0,
+     "provider": "requesty",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "All 2 routed attempt(s) failed with upstream provider errors (provider_bad_request ×1, timeout ×1). Most of these failures are provider-side (stale models, exha"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "command-r-08-2024",
+     "passes": 0,
+     "provider": "cohere",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.75 (it starts: {'text': 'I can’t write the storyboards yet because the brief’s concep)"
+     ],
+     "mean_score": 0.75,
+     "median_ms": 5809,
+     "model": "DeepSeek-V4.1-Flash-1017",
+     "passes": 0,
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the provider could not be reached: The read operation timed out"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "Meta-Llama-3_3-70B-Instruct",
+     "passes": 0,
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': ['Concept details of the brief are missing)"
+     ],
+     "mean_score": 0.25,
+     "median_ms": 4047,
+     "model": "nemotron3-nano-30b",
+     "passes": 0,
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': ['brief concepts'], 'claims_used': []})"
+     ],
+     "mean_score": 0.25,
+     "median_ms": 2602,
+     "model": "gpt-oss-20b",
+     "passes": 0,
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': ['The specific concepts from the brief tha)"
+     ],
+     "mean_score": 0.25,
+     "median_ms": 2106,
+     "model": "gpt-oss-120b",
+     "passes": 0,
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.5 (it starts: {'text': 'Please provide the concepts for the storyboard so I can crea)"
+     ],
+     "mean_score": 0.5,
+     "median_ms": 5450,
+     "model": "Olala-v1.0-mini-7A1B",
+     "passes": 0,
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the provider's answer had no message"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "Qwen3.5-9B",
+     "passes": 0,
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the answer is not valid JSON"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "laguna-xs-2.1",
+     "passes": 0,
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the provider refused the request (often: more than its per-request token limit)",
+      "the provider refused the request (often: more than its per-request token limit)"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "Qwen3.8-27B",
+     "passes": 0,
+     "provider": "ovh",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': ['The brief concepts or campaign ideas to)",
+      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': ['The brief concepts or campaign ideas to)"
+     ],
+     "mean_score": 0.25,
+     "median_ms": 11432,
+     "model": "bazaarlink/auto:free",
+     "passes": 0,
+     "provider": "bazaarlink",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': [\"Specific details about the brand's found)"
+     ],
+     "mean_score": 0.25,
+     "median_ms": 3471,
+     "model": "Qwen2.5-VL-72B-Instruct",
+     "passes": 0,
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "All 1 routed attempt(s) failed with upstream provider errors (upstream_error ×1). This is a provider-side failure, not a problem with your request. Retry or che"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "gemma-4-26b-a4b-it",
+     "passes": 0,
+     "provider": "google",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check prov"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "gemini-3.5-flash",
+     "passes": 0,
+     "provider": "google",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.5 (it starts: {'text': 'I cannot write storyboards because the brief and its concept)",
+      "it answered, but the answer scored 0.75 (it starts: {'text': 'Three concepts from the brief, each storyboarded as a short)"
+     ],
+     "mean_score": 0.625,
+     "median_ms": 61045,
+     "model": "qwen/qwen3-coder:free",
+     "passes": 0,
+     "provider": "openrouter",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "All 1 routed attempt(s) failed with upstream provider errors (upstream_error ×1). This is a provider-side failure, not a problem with your request. Retry or che"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "gemma-4-31b-it",
+     "passes": 0,
+     "provider": "google",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.5 (it starts: {'text': 'Insufficient brief information to create storyboard.', 'need)",
+      "it answered, but the answer scored 0.5 (it starts: {'text': 'We need the brief with the concepts to create storyboards.',)"
+     ],
+     "mean_score": 0.5,
+     "median_ms": 7577,
+     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+     "passes": 0,
+     "provider": "openrouter",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.75 (it starts: {'text': 'Concept 1 – Deep Pockets\\n1. Visual: Front view of overalls,)",
+      "the answer is empty"
+     ],
+     "mean_score": 0.375,
+     "median_ms": 21686,
+     "model": "liquid/lfm-3-1.7b:free",
+     "passes": 0,
+     "provider": "openrouter",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': ['The brief with concepts to storyboard is)",
+      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': ['The brief with concepts to storyboard —)"
+     ],
+     "mean_score": 0.25,
+     "median_ms": 5975,
+     "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "passes": 0,
+     "provider": "openrouter",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.75 (it starts: {'text': \"1. Shot 1: Visual: Close-up of the fabric texture. Text: 'Or)",
+      "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check prov"
+     ],
+     "mean_score": 0.375,
+     "median_ms": 53734,
+     "model": "glm-4.7-flash",
+     "passes": 0,
+     "provider": "zhipu",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "All 1 routed attempt(s) failed with upstream provider errors (upstream_error ×1). This is a provider-side failure, not a problem with your request. Retry or che"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "passes": 0,
+     "provider": "kilo",
+     "runs": 1,
+     "status": "measured"
+    }
+   ],
+   "not_measured": [
+    {
+     "model": "prime-intellect/intellect-4:free",
+     "provider": "openrouter",
+     "status": "not measured",
+     "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
+    },
+    {
+     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "provider": "openrouter",
+     "status": "not measured",
+     "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
+    },
+    {
+     "model": "scaledown/toolcall:free",
+     "provider": "openrouter",
+     "status": "not measured",
+     "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
+    },
+    {
+     "model": "z-ai/glm-5.3:free",
+     "provider": "openrouter",
+     "status": "not measured",
+     "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
+    },
+    {
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "provider": "openrouter",
+     "status": "not measured",
+     "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
+    },
+    {
+     "model": "google/gemma-4-31b-it:free",
+     "provider": "openrouter",
+     "status": "not measured",
+     "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
+    },
+    {
+     "model": "google/gemma-4-26b-a4b-it:free",
+     "provider": "openrouter",
+     "status": "not measured",
+     "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
+    },
+    {
+     "model": "recursive/flint-v1.1:free",
+     "provider": "openrouter",
+     "status": "not measured",
+     "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
+    },
+    {
+     "model": "~recursive/flint-latest:free",
+     "provider": "openrouter",
+     "status": "not measured",
+     "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
+    },
+    {
+     "model": "z-ai/glm-4.5-air:free",
+     "provider": "openrouter",
+     "status": "not measured",
+     "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
+    },
+    {
+     "model": "~z-ai/glm-latest:free",
+     "provider": "openrouter",
+     "status": "not measured",
+     "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
+    },
+    {
+     "model": "particle-ai/particle-1:free",
+     "provider": "openrouter",
+     "status": "not measured",
+     "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
+    },
+    {
+     "model": "glm-4.5-flash",
+     "provider": "zhipu",
+     "status": "not measured",
+     "why": "the provider was resting for its free limit on every probe run (1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more provid): not measured, so it is not dropped; the next retest measures it"
+    },
+    {
+     "model": "google/gemma-4-26b-a4b-it:free",
+     "provider": "anyapi",
+     "status": "not measured",
+     "why": "the provider was resting for its free limit on every probe run (Rate limit reached: free-tier daily cap is shared across users. Switch to a paid model for best perf): not measured, so it is not dropped; the next retest measures it"
+    },
+    {
+     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+     "provider": "anyapi",
+     "status": "not measured",
+     "why": "the provider was resting for its free limit on every probe run (Rate limit reached: free-tier daily cap is shared across users. Switch to a paid model for best perf): not measured, so it is not dropped; the next retest measures it"
+    },
+    {
+     "model": "nvidia/nemotron-3.5-lightning:free",
+     "provider": "anyapi",
+     "status": "not measured",
+     "why": "the provider was resting for its free limit on every probe run (Rate limit reached: free-tier daily cap is shared across users. Switch to a paid model for best perf): not measured, so it is not dropped; the next retest measures it"
+    },
+    {
+     "model": "mistral-small-latest",
+     "provider": "mistral",
+     "status": "not measured",
+     "why": "the provider was resting for its free limit on every probe run (1 key is paused by provider free limits and comes back in about 24 hours. Add keys from more provide): not measured, so it is not dropped; the next retest measures it"
+    },
+    {
+     "model": "Qwen/Qwen3-8B",
+     "provider": "siliconflow",
+     "status": "not measured",
+     "why": "the provider was resting for its free limit on every probe run (1 key is paused by provider free limits and comes back in about 24 hours. Add keys from more provide): not measured, so it is not dropped; the next retest measures it"
+    },
+    {
+     "model": "THUDM/GLM-4-9B-0414",
+     "provider": "siliconflow",
+     "status": "not measured",
+     "why": "the provider was resting for its free limit on every probe run (1 key is paused by provider free limits and comes back in about 24 hours. Add keys from more provide): not measured, so it is not dropped; the next retest measures it"
+    }
+   ],
    "ranking": [
     {
-     "mean_score": 0.999,
-     "median_ms": 253,
-     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-     "passes": 1,
-     "provider": "cloudflare",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.967,
-     "median_ms": 449,
-     "model": "openai/gpt-oss-120b",
-     "passes": 1,
-     "provider": "groq",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.93,
-     "median_ms": 1364,
-     "model": "command-a-reasoning-08-2025",
-     "passes": 1,
-     "provider": "cohere",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.897,
-     "median_ms": 1978,
-     "model": "Mistral-Small-3.2-24B-Instruct-2506",
-     "passes": 1,
-     "provider": "ovh",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.883,
-     "median_ms": 316,
-     "model": "openai/gpt-oss-20b",
-     "passes": 1,
-     "provider": "groq",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.82,
-     "median_ms": 259,
-     "model": "command-a-03-2025",
-     "passes": 1,
-     "provider": "cohere",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.79,
-     "median_ms": 1284,
-     "model": "command-r-plus-08-2024",
-     "passes": 1,
-     "provider": "cohere",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.754,
-     "median_ms": 212,
-     "model": "pollinations/mistral",
-     "passes": 1,
-     "provider": "pollinations",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.752,
-     "median_ms": 1241,
-     "model": "kilo-auto/free",
-     "passes": 1,
-     "provider": "kilo",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.752,
-     "median_ms": 1454,
-     "model": "pollinations/openai-fast",
-     "passes": 1,
-     "provider": "pollinations",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.749,
-     "median_ms": 3667,
-     "model": "aihorde/any",
-     "passes": 1,
-     "provider": "aihorde",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.744,
-     "median_ms": 1878,
-     "model": "requesty/google/gemma-4-31b-it",
-     "passes": 1,
-     "provider": "requesty",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.743,
-     "median_ms": 156,
-     "model": "command-r-08-2024",
-     "passes": 1,
-     "provider": "cohere",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.739,
-     "median_ms": 529,
-     "model": "DeepSeek-V4.1-Flash-1017",
-     "passes": 1,
-     "provider": "ovh",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.739,
-     "median_ms": 565,
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 4129,
      "model": "qwen3-vl-30b-a3b",
      "passes": 1,
      "provider": "ovh",
-     "runs": 1
+     "runs": 1,
+     "status": "measured"
     },
     {
-     "mean_score": 0.738,
-     "median_ms": 742,
-     "model": "Meta-Llama-3_3-70B-Instruct",
-     "passes": 1,
-     "provider": "ovh",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.738,
-     "median_ms": 807,
-     "model": "nemotron3-nano-30b",
-     "passes": 1,
-     "provider": "ovh",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.738,
-     "median_ms": 862,
-     "model": "gpt-oss-20b",
-     "passes": 1,
-     "provider": "ovh",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.738,
-     "median_ms": 927,
-     "model": "nemotron3-omni-30b",
-     "passes": 1,
-     "provider": "ovh",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.738,
-     "median_ms": 987,
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 10961,
      "model": "Olala-v1.0-summarise",
      "passes": 1,
      "provider": "ovh",
-     "runs": 1
+     "runs": 1,
+     "status": "measured"
     },
     {
-     "mean_score": 0.738,
-     "median_ms": 1040,
-     "model": "gemma-4-26b-a4b",
-     "passes": 1,
-     "provider": "ovh",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.738,
-     "median_ms": 1023,
-     "model": "gpt-oss-120b",
-     "passes": 1,
-     "provider": "ovh",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.738,
-     "median_ms": 1124,
-     "model": "Olala-v1.0-mini-7A1B",
-     "passes": 1,
-     "provider": "ovh",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.737,
-     "median_ms": 1345,
-     "model": "Qwen3.6-27B",
-     "passes": 1,
-     "provider": "ovh",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.737,
-     "median_ms": 1618,
-     "model": "qwen3.6-35b-a3b",
-     "passes": 1,
-     "provider": "ovh",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.737,
-     "median_ms": 1607,
-     "model": "Qwen3.5-9B",
-     "passes": 1,
-     "provider": "ovh",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.736,
-     "median_ms": 2001,
-     "model": "laguna-xs-2.1",
-     "passes": 1,
-     "provider": "ovh",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.736,
-     "median_ms": 2187,
-     "model": "Qwen3.8-27B",
-     "passes": 1,
-     "provider": "ovh",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.736,
-     "median_ms": 2346,
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 18938,
      "model": "Qwen3.5-397B-A17B",
      "passes": 1,
      "provider": "ovh",
-     "runs": 1
+     "runs": 1,
+     "status": "measured"
     },
     {
-     "mean_score": 0.734,
-     "median_ms": 8360,
-     "model": "bazaarlink/auto:free",
-     "passes": 1,
-     "provider": "bazaarlink",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.733,
-     "median_ms": 3964,
-     "model": "Qwen2.5-VL-72B-Instruct",
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 21852,
+     "model": "Qwen3.6-27B",
      "passes": 1,
      "provider": "ovh",
-     "runs": 1
+     "runs": 1,
+     "status": "measured"
     },
     {
-     "mean_score": 0.722,
-     "median_ms": 1251,
-     "model": "openrouter/free",
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 25850,
+     "model": "qwen3.6-35b-a3b",
      "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
     },
     {
-     "mean_score": 0.716,
-     "median_ms": 1098,
-     "model": "gemma-4-26b-a4b-it",
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 41147,
+     "model": "gemma-4-26b-a4b",
      "passes": 1,
-     "provider": "google",
-     "runs": 1
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
     },
     {
-     "mean_score": 0.686,
-     "median_ms": 18853,
-     "model": "gemini-3.5-flash",
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 68771,
+     "model": "nemotron3-omni-30b",
      "passes": 1,
-     "provider": "google",
-     "runs": 1
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
     },
     {
-     "mean_score": 0.64,
-     "median_ms": 2349,
+     "failures": [
+      "it answered, but the answer scored 0.75 (it starts: {'text': \"Our storyboard for the Probe Brand soft overalls for adults)"
+     ],
+     "mean_score": 0.875,
+     "median_ms": 8838,
+     "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+     "passes": 1,
+     "provider": "cloudflare",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.75 (it starts: {'text': \"No concepts were included in the brief, so I can't write sto)"
+     ],
+     "mean_score": 0.875,
+     "median_ms": 22549,
+     "model": "kilo-auto/free",
+     "passes": 1,
+     "provider": "kilo",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.75 (it starts: {'text': 'The storyboard for each concept of the brief is being prepar)"
+     ],
+     "mean_score": 0.875,
+     "median_ms": 30980,
      "model": "glm-4.6v-flash",
      "passes": 1,
      "provider": "zhipu",
-     "runs": 1
+     "runs": 2,
+     "status": "measured"
     },
     {
-     "mean_score": 0.639,
-     "median_ms": 766,
-     "model": "qwen/qwen3-coder:free",
+     "failures": [
+      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': ['Explicit concepts from the brief (not fu)"
+     ],
+     "mean_score": 0.625,
+     "median_ms": 11561,
+     "model": "command-a-reasoning-08-2025",
+     "passes": 1,
+     "provider": "cohere",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': ['The brief with concepts to storyboard is)"
+     ],
+     "mean_score": 0.625,
+     "median_ms": 58417,
+     "model": "openrouter/free",
      "passes": 1,
      "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.63,
-     "median_ms": 52705,
-     "model": "gemma-4-31b-it",
-     "passes": 1,
-     "provider": "google",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.618,
-     "median_ms": 490,
-     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.618,
-     "median_ms": 494,
-     "model": "liquid/lfm-3-1.7b:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.618,
-     "median_ms": 515,
-     "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.618,
-     "median_ms": 629,
-     "model": "prime-intellect/intellect-4:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.618,
-     "median_ms": 872,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.617,
-     "median_ms": 1054,
-     "model": "scaledown/toolcall:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.617,
-     "median_ms": 1061,
-     "model": "z-ai/glm-5.3:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.617,
-     "median_ms": 1148,
-     "model": "nvidia/nemotron-3.5-lightning:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.616,
-     "median_ms": 1533,
-     "model": "google/gemma-4-31b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.616,
-     "median_ms": 1887,
-     "model": "google/gemma-4-26b-a4b-it:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.615,
-     "median_ms": 2378,
-     "model": "recursive/flint-v1.1:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.615,
-     "median_ms": 2439,
-     "model": "~recursive/flint-latest:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.614,
-     "median_ms": 2971,
-     "model": "z-ai/glm-4.5-air:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.612,
-     "median_ms": 4392,
-     "model": "~z-ai/glm-latest:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
-    },
-    {
-     "mean_score": 0.61,
-     "median_ms": 5182,
-     "model": "particle-ai/particle-1:free",
-     "passes": 1,
-     "provider": "openrouter",
-     "runs": 1
+     "runs": 2,
+     "status": "measured"
     }
    ],
-   "routes_tried": 52
+   "routes_tried": 42
   },
   "visual_review_json": {
    "excluded": [],
@@ -21631,11 +21833,36 @@
    "excluded": [
     {
      "failures": [
-      "it answered, but the answer scored 0.5 (it starts: {'text': 'No storyboard could be created because the brief did not spe)",
-      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': ['concepts'], 'claims_used': []})"
+      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': ['list of concepts to storyboard'], 'claim)",
+      "it answered, but the answer scored 0.75 (it starts: {'text': '**Concept 1 – Deep Pockets**\\n1. Visual: Close‑up of an adul)"
+     ],
+     "mean_score": 0.5,
+     "median_ms": 1178,
+     "model": "openai/gpt-oss-120b",
+     "passes": 0,
+     "provider": "groq",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.75 (it starts: {'text': '=== STORYBOARD 1: POCKETS ===\\n\\n1. Visual: Close-up of a ha)"
+     ],
+     "mean_score": 0.75,
+     "median_ms": 8730,
+     "model": "Mistral-Small-3.2-24B-Instruct-2506",
+     "passes": 0,
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.5 (it starts: {'text': 'No concepts provided.', 'needs_input': ['concepts'], 'claims)",
+      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': ['concepts for storyboard'], 'claims_used')"
      ],
      "mean_score": 0.375,
-     "median_ms": 740,
+     "median_ms": 969,
      "model": "openai/gpt-oss-20b",
      "passes": 0,
      "provider": "groq",
@@ -21644,40 +21871,27 @@
     },
     {
      "failures": [
-      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': ['The brief containing the concepts to sto)",
-      "it answered, but the answer scored 0.75 (it starts: {'text': 'No brief or concepts were included in your message, so there)"
+      "it answered, but the answer scored 0.75 (it starts: {'text': 'Unfortunately, I cannot complete the task as it requires gen)",
+      "it answered, but the answer scored 0.75 (it starts: {'text': 'Unfortunately, I cannot complete the task as it requires gen)"
+     ],
+     "mean_score": 0.75,
+     "median_ms": 1511,
+     "model": "command-a-03-2025",
+     "passes": 0,
+     "provider": "cohere",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.5 (it starts: {'text': '**ERROR**: The provided text does not contain the required c)",
+      "it answered, but the answer scored 0.5 (it starts: {'text': \"**ERROR**: The method text you provided does not contain a b)"
      ],
      "mean_score": 0.5,
-     "median_ms": 7386,
-     "model": "nvidia/nemotron-3.5-super-vl:free",
+     "median_ms": 4614,
+     "model": "command-r-plus-08-2024",
      "passes": 0,
-     "provider": "kilo",
-     "runs": 2,
-     "status": "measured"
-    },
-    {
-     "failures": [
-      "it answered, but the answer scored 0.5 (it starts: {'text': 'No concepts were provided in the brief, so storyboards canno)",
-      "All 1 routed attempt(s) failed with upstream provider errors (empty_completion ×1). This is a provider-side failure, not a problem with your request. Retry or c"
-     ],
-     "mean_score": 0.25,
-     "median_ms": 2717,
-     "model": "kilo-auto/free",
-     "passes": 0,
-     "provider": "kilo",
-     "runs": 2,
-     "status": "measured"
-    },
-    {
-     "failures": [
-      "the gateway could not be reached: timed out",
-      "the gateway could not be reached: timed out"
-     ],
-     "mean_score": 0.0,
-     "median_ms": 0,
-     "model": "bazaarlink/auto:free",
-     "passes": 0,
-     "provider": "bazaarlink",
+     "provider": "cohere",
      "runs": 2,
      "status": "measured"
     },
@@ -21697,19 +21911,6 @@
     {
      "failures": [
       "the answer is not valid JSON",
-      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': [], 'claims_used': []})"
-     ],
-     "mean_score": 0.125,
-     "median_ms": 3770,
-     "model": "aihorde/any",
-     "passes": 0,
-     "provider": "aihorde",
-     "runs": 2,
-     "status": "measured"
-    },
-    {
-     "failures": [
-      "the answer is not valid JSON",
       "the answer is not valid JSON"
      ],
      "mean_score": 0.0,
@@ -21722,13 +21923,135 @@
     },
     {
      "failures": [
-      "it answered, but the answer scored 0.75 (it starts: {'text': '### Concept 1: Deep Pockets\\n1. Visual: Close up of a hand p)"
+      "the answer is not valid JSON",
+      "the answer is not valid JSON"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "aihorde/any",
+     "passes": 0,
+     "provider": "aihorde",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the gateway could not be reached: timed out",
+      "All credentials for model google/gemma-4-31b-it are cooling down"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "requesty/google/gemma-4-31b-it",
+     "passes": 0,
+     "provider": "requesty",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "All 2 routed attempt(s) failed with upstream provider errors (provider_bad_request ×1, timeout ×1). Most of these failures are provider-side (stale models, exha"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "command-r-08-2024",
+     "passes": 0,
+     "provider": "cohere",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.75 (it starts: {'text': 'I can’t write the storyboards yet because the brief’s concep)"
      ],
      "mean_score": 0.75,
-     "median_ms": 24141,
-     "model": "glm-4.7-flash",
+     "median_ms": 5809,
+     "model": "DeepSeek-V4.1-Flash-1017",
      "passes": 0,
-     "provider": "zhipu",
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the provider could not be reached: The read operation timed out"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "Meta-Llama-3_3-70B-Instruct",
+     "passes": 0,
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': ['Concept details of the brief are missing)"
+     ],
+     "mean_score": 0.25,
+     "median_ms": 4047,
+     "model": "nemotron3-nano-30b",
+     "passes": 0,
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': ['brief concepts'], 'claims_used': []})"
+     ],
+     "mean_score": 0.25,
+     "median_ms": 2602,
+     "model": "gpt-oss-20b",
+     "passes": 0,
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': ['The specific concepts from the brief tha)"
+     ],
+     "mean_score": 0.25,
+     "median_ms": 2106,
+     "model": "gpt-oss-120b",
+     "passes": 0,
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.5 (it starts: {'text': 'Please provide the concepts for the storyboard so I can crea)"
+     ],
+     "mean_score": 0.5,
+     "median_ms": 5450,
+     "model": "Olala-v1.0-mini-7A1B",
+     "passes": 0,
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the provider's answer had no message"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "Qwen3.5-9B",
+     "passes": 0,
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "the answer is not valid JSON"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "laguna-xs-2.1",
+     "passes": 0,
+     "provider": "ovh",
      "runs": 1,
      "status": "measured"
     },
@@ -21747,51 +22070,64 @@
     },
     {
      "failures": [
-      "it answered, but the answer scored 0.5 (it starts: {'text': \"I cannot create the requested storyboards because the brief)"
+      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': ['The brief concepts or campaign ideas to)",
+      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': ['The brief concepts or campaign ideas to)"
      ],
-     "mean_score": 0.5,
-     "median_ms": 23855,
-     "model": "glm-4.5-flash",
+     "mean_score": 0.25,
+     "median_ms": 11432,
+     "model": "bazaarlink/auto:free",
      "passes": 0,
-     "provider": "zhipu",
-     "runs": 1,
-     "status": "measured"
-    },
-    {
-     "failures": [
-      "it answered, but the answer scored 0.0 (it starts: {})",
-      "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check prov"
-     ],
-     "mean_score": 0.0,
-     "median_ms": 25288,
-     "model": "gemini-3.5-flash",
-     "passes": 0,
-     "provider": "google",
+     "provider": "bazaarlink",
      "runs": 2,
      "status": "measured"
     },
     {
      "failures": [
-      "All credentials for model google/gemma-4-31b-it are cooling down"
+      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': [\"Specific details about the brand's found)"
      ],
-     "mean_score": 0.0,
-     "median_ms": 0,
-     "model": "requesty/google/gemma-4-31b-it",
+     "mean_score": 0.25,
+     "median_ms": 3471,
+     "model": "Qwen2.5-VL-72B-Instruct",
      "passes": 0,
-     "provider": "requesty",
+     "provider": "ovh",
      "runs": 1,
      "status": "measured"
     },
     {
      "failures": [
-      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': ['The specific marketing concepts or the b)"
+      "All 1 routed attempt(s) failed with upstream provider errors (upstream_error ×1). This is a provider-side failure, not a problem with your request. Retry or che"
      ],
-     "mean_score": 0.25,
-     "median_ms": 29440,
-     "model": "glm-4.6v-flash",
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "gemma-4-26b-a4b-it",
      "passes": 0,
-     "provider": "zhipu",
+     "provider": "google",
      "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check prov"
+     ],
+     "mean_score": 0.0,
+     "median_ms": 0,
+     "model": "gemini-3.5-flash",
+     "passes": 0,
+     "provider": "google",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.5 (it starts: {'text': 'I cannot write storyboards because the brief and its concept)",
+      "it answered, but the answer scored 0.75 (it starts: {'text': 'Three concepts from the brief, each storyboarded as a short)"
+     ],
+     "mean_score": 0.625,
+     "median_ms": 61045,
+     "model": "qwen/qwen3-coder:free",
+     "passes": 0,
+     "provider": "openrouter",
+     "runs": 2,
      "status": "measured"
     },
     {
@@ -21808,121 +22144,71 @@
     },
     {
      "failures": [
+      "it answered, but the answer scored 0.5 (it starts: {'text': 'Insufficient brief information to create storyboard.', 'need)",
+      "it answered, but the answer scored 0.5 (it starts: {'text': 'We need the brief with the concepts to create storyboards.',)"
+     ],
+     "mean_score": 0.5,
+     "median_ms": 7577,
+     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+     "passes": 0,
+     "provider": "openrouter",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.75 (it starts: {'text': 'Concept 1 – Deep Pockets\\n1. Visual: Front view of overalls,)",
+      "the answer is empty"
+     ],
+     "mean_score": 0.375,
+     "median_ms": 21686,
+     "model": "liquid/lfm-3-1.7b:free",
+     "passes": 0,
+     "provider": "openrouter",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': ['The brief with concepts to storyboard is)",
+      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': ['The brief with concepts to storyboard —)"
+     ],
+     "mean_score": 0.25,
+     "median_ms": 5975,
+     "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+     "passes": 0,
+     "provider": "openrouter",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.75 (it starts: {'text': \"1. Shot 1: Visual: Close-up of the fabric texture. Text: 'Or)",
+      "All 1 routed attempt(s) failed with upstream provider errors (timeout ×1). This is a provider-side failure, not a problem with your request. Retry or check prov"
+     ],
+     "mean_score": 0.375,
+     "median_ms": 53734,
+     "model": "glm-4.7-flash",
+     "passes": 0,
+     "provider": "zhipu",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
       "All 1 routed attempt(s) failed with upstream provider errors (upstream_error ×1). This is a provider-side failure, not a problem with your request. Retry or che"
      ],
      "mean_score": 0.0,
      "median_ms": 0,
-     "model": "gemma-4-26b-a4b-it",
+     "model": "nvidia/nemotron-3.5-super-vl:free",
      "passes": 0,
-     "provider": "google",
+     "provider": "kilo",
      "runs": 1,
      "status": "measured"
     }
    ],
-   "measured_at": "2026-12-31T14:02:39Z",
+   "measured_at": "2027-01-01T18:36:08Z",
    "not_measured": [
-    {
-     "model": "Mistral-Small-3.2-24B-Instruct-2506",
-     "provider": "ovh",
-     "status": "not measured",
-     "why": "the provider was resting for its free limit on every probe run (the provider answered 429: its free limit was reached): not measured, so it is not dropped; the next retest measures it"
-    },
-    {
-     "model": "gpt-oss-20b",
-     "provider": "ovh",
-     "status": "not measured",
-     "why": "the provider was resting for its free limit on every probe run (the provider answered 429: its free limit was reached): not measured, so it is not dropped; the next retest measures it"
-    },
-    {
-     "model": "Meta-Llama-3_3-70B-Instruct",
-     "provider": "ovh",
-     "status": "not measured",
-     "why": "the provider was resting for its free limit on every probe run (the provider answered 429: its free limit was reached): not measured, so it is not dropped; the next retest measures it"
-    },
-    {
-     "model": "nemotron3-nano-30b",
-     "provider": "ovh",
-     "status": "not measured",
-     "why": "the provider was resting for its free limit on every probe run (the provider answered 429: its free limit was reached): not measured, so it is not dropped; the next retest measures it"
-    },
-    {
-     "model": "Olala-v1.0-mini-7A1B",
-     "provider": "ovh",
-     "status": "not measured",
-     "why": "the provider was resting for its free limit on every probe run (the provider answered 429: its free limit was reached): not measured, so it is not dropped; the next retest measures it"
-    },
-    {
-     "model": "gpt-oss-120b",
-     "provider": "ovh",
-     "status": "not measured",
-     "why": "the provider was resting for its free limit on every probe run (the provider answered 429: its free limit was reached): not measured, so it is not dropped; the next retest measures it"
-    },
-    {
-     "model": "nemotron3-omni-30b",
-     "provider": "ovh",
-     "status": "not measured",
-     "why": "the provider was resting for its free limit on every probe run (the provider answered 429: its free limit was reached): not measured, so it is not dropped; the next retest measures it"
-    },
-    {
-     "model": "Olala-v1.0-summarise",
-     "provider": "ovh",
-     "status": "not measured",
-     "why": "the provider was resting for its free limit on every probe run (the provider answered 429: its free limit was reached): not measured, so it is not dropped; the next retest measures it"
-    },
-    {
-     "model": "gemma-4-26b-a4b",
-     "provider": "ovh",
-     "status": "not measured",
-     "why": "the provider was resting for its free limit on every probe run (the provider answered 429: its free limit was reached): not measured, so it is not dropped; the next retest measures it"
-    },
-    {
-     "model": "Qwen2.5-VL-72B-Instruct",
-     "provider": "ovh",
-     "status": "not measured",
-     "why": "the provider was resting for its free limit on every probe run (the provider answered 429: its free limit was reached): not measured, so it is not dropped; the next retest measures it"
-    },
-    {
-     "model": "Qwen3.6-27B",
-     "provider": "ovh",
-     "status": "not measured",
-     "why": "the provider was resting for its free limit on every probe run (the provider answered 429: its free limit was reached): not measured, so it is not dropped; the next retest measures it"
-    },
-    {
-     "model": "DeepSeek-V4.1-Flash-1017",
-     "provider": "ovh",
-     "status": "not measured",
-     "why": "the provider was resting for its free limit on every probe run (the provider answered 429: its free limit was reached): not measured, so it is not dropped; the next retest measures it"
-    },
-    {
-     "model": "qwen3.6-35b-a3b",
-     "provider": "ovh",
-     "status": "not measured",
-     "why": "the provider was resting for its free limit on every probe run (the provider answered 429: its free limit was reached): not measured, so it is not dropped; the next retest measures it"
-    },
-    {
-     "model": "Qwen3.5-397B-A17B",
-     "provider": "ovh",
-     "status": "not measured",
-     "why": "the provider was resting for its free limit on every probe run (the provider answered 429: its free limit was reached): not measured, so it is not dropped; the next retest measures it"
-    },
-    {
-     "model": "Qwen3.5-9B",
-     "provider": "ovh",
-     "status": "not measured",
-     "why": "the provider was resting for its free limit on every probe run (the provider answered 429: its free limit was reached): not measured, so it is not dropped; the next retest measures it"
-    },
-    {
-     "model": "laguna-xs-2.1",
-     "provider": "ovh",
-     "status": "not measured",
-     "why": "the provider was resting for its free limit on every probe run (the provider answered 429: its free limit was reached): not measured, so it is not dropped; the next retest measures it"
-    },
-    {
-     "model": "google/gemma-4-26b-a4b-it:free",
-     "provider": "openrouter",
-     "status": "not measured",
-     "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
-    },
     {
      "model": "prime-intellect/intellect-4:free",
      "provider": "openrouter",
@@ -21930,31 +22216,7 @@
      "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
     },
     {
-     "model": "liquid/lfm-3-1.7b:free",
-     "provider": "openrouter",
-     "status": "not measured",
-     "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
-    },
-    {
      "model": "nvidia/nemotron-3.5-super-vl:free",
-     "provider": "openrouter",
-     "status": "not measured",
-     "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
-    },
-    {
-     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-     "provider": "openrouter",
-     "status": "not measured",
-     "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
-    },
-    {
-     "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-     "provider": "openrouter",
-     "status": "not measured",
-     "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
-    },
-    {
-     "model": "qwen/qwen3-coder:free",
      "provider": "openrouter",
      "status": "not measured",
      "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
@@ -21972,7 +22234,7 @@
      "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
     },
     {
-     "model": "openrouter/free",
+     "model": "nvidia/nemotron-3.5-lightning:free",
      "provider": "openrouter",
      "status": "not measured",
      "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
@@ -21984,13 +22246,7 @@
      "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
     },
     {
-     "model": "nvidia/nemotron-3.5-lightning:free",
-     "provider": "openrouter",
-     "status": "not measured",
-     "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
-    },
-    {
-     "model": "~recursive/flint-latest:free",
+     "model": "google/gemma-4-26b-a4b-it:free",
      "provider": "openrouter",
      "status": "not measured",
      "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
@@ -22002,13 +22258,13 @@
      "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
     },
     {
-     "model": "z-ai/glm-4.5-air:free",
+     "model": "~recursive/flint-latest:free",
      "provider": "openrouter",
      "status": "not measured",
      "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
     },
     {
-     "model": "particle-ai/particle-1:free",
+     "model": "z-ai/glm-4.5-air:free",
      "provider": "openrouter",
      "status": "not measured",
      "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
@@ -22020,28 +22276,16 @@
      "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
     },
     {
-     "model": "command-a-reasoning-08-2025",
-     "provider": "cohere",
+     "model": "particle-ai/particle-1:free",
+     "provider": "openrouter",
      "status": "not measured",
-     "why": "monthly request limit reached (the provider's own cap)"
+     "why": "today's free allowance of openrouter is 88% used: not measured, so the retest does not burn what the other jobs need (run it again when the allowance has reset)"
     },
     {
-     "model": "command-a-03-2025",
-     "provider": "cohere",
+     "model": "glm-4.5-flash",
+     "provider": "zhipu",
      "status": "not measured",
-     "why": "monthly request limit reached (the provider's own cap)"
-    },
-    {
-     "model": "command-r-plus-08-2024",
-     "provider": "cohere",
-     "status": "not measured",
-     "why": "monthly request limit reached (the provider's own cap)"
-    },
-    {
-     "model": "command-r-08-2024",
-     "provider": "cohere",
-     "status": "not measured",
-     "why": "monthly request limit reached (the provider's own cap)"
+     "why": "the provider was resting for its free limit on every probe run (1 key is paused by provider free limits and comes back in about 2 minutes. Add keys from more provid): not measured, so it is not dropped; the next retest measures it"
     },
     {
      "model": "google/gemma-4-26b-a4b-it:free",
@@ -22065,46 +22309,154 @@
      "model": "mistral-small-latest",
      "provider": "mistral",
      "status": "not measured",
-     "why": "the provider was resting for its free limit on every probe run (1 key is paused by provider free limits and comes back in about 23 hours. Add keys from more provide): not measured, so it is not dropped; the next retest measures it"
+     "why": "the provider was resting for its free limit on every probe run (1 key is paused by provider free limits and comes back in about 24 hours. Add keys from more provide): not measured, so it is not dropped; the next retest measures it"
     },
     {
      "model": "Qwen/Qwen3-8B",
      "provider": "siliconflow",
      "status": "not measured",
-     "why": "the provider was resting for its free limit on every probe run (1 key is paused by provider free limits and comes back in about 23 hours. Add keys from more provide): not measured, so it is not dropped; the next retest measures it"
+     "why": "the provider was resting for its free limit on every probe run (1 key is paused by provider free limits and comes back in about 24 hours. Add keys from more provide): not measured, so it is not dropped; the next retest measures it"
     },
     {
      "model": "THUDM/GLM-4-9B-0414",
      "provider": "siliconflow",
      "status": "not measured",
-     "why": "the provider was resting for its free limit on every probe run (1 key is paused by provider free limits and comes back in about 23 hours. Add keys from more provide): not measured, so it is not dropped; the next retest measures it"
+     "why": "the provider was resting for its free limit on every probe run (1 key is paused by provider free limits and comes back in about 24 hours. Add keys from more provide): not measured, so it is not dropped; the next retest measures it"
     }
    ],
    "ranking": [
     {
      "failures": [],
      "mean_score": 1.0,
-     "median_ms": 18684,
+     "median_ms": 4129,
+     "model": "qwen3-vl-30b-a3b",
+     "passes": 1,
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 10961,
+     "model": "Olala-v1.0-summarise",
+     "passes": 1,
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 18938,
+     "model": "Qwen3.5-397B-A17B",
+     "passes": 1,
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 21852,
+     "model": "Qwen3.6-27B",
+     "passes": 1,
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 25850,
+     "model": "qwen3.6-35b-a3b",
+     "passes": 1,
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 41147,
+     "model": "gemma-4-26b-a4b",
+     "passes": 1,
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [],
+     "mean_score": 1.0,
+     "median_ms": 68771,
+     "model": "nemotron3-omni-30b",
+     "passes": 1,
+     "provider": "ovh",
+     "runs": 1,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.75 (it starts: {'text': \"Our storyboard for the Probe Brand soft overalls for adults)"
+     ],
+     "mean_score": 0.875,
+     "median_ms": 8838,
      "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-     "passes": 2,
+     "passes": 1,
      "provider": "cloudflare",
      "runs": 2,
      "status": "measured"
     },
     {
      "failures": [
-      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': ['list of concepts to storyboard'], 'claim)"
+      "it answered, but the answer scored 0.75 (it starts: {'text': \"No concepts were included in the brief, so I can't write sto)"
+     ],
+     "mean_score": 0.875,
+     "median_ms": 22549,
+     "model": "kilo-auto/free",
+     "passes": 1,
+     "provider": "kilo",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.75 (it starts: {'text': 'The storyboard for each concept of the brief is being prepar)"
+     ],
+     "mean_score": 0.875,
+     "median_ms": 30980,
+     "model": "glm-4.6v-flash",
+     "passes": 1,
+     "provider": "zhipu",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': ['Explicit concepts from the brief (not fu)"
      ],
      "mean_score": 0.625,
-     "median_ms": 1169,
-     "model": "openai/gpt-oss-120b",
+     "median_ms": 11561,
+     "model": "command-a-reasoning-08-2025",
      "passes": 1,
-     "provider": "groq",
+     "provider": "cohere",
+     "runs": 2,
+     "status": "measured"
+    },
+    {
+     "failures": [
+      "it answered, but the answer scored 0.25 (it starts: {'text': '', 'needs_input': ['The brief with concepts to storyboard is)"
+     ],
+     "mean_score": 0.625,
+     "median_ms": 58417,
+     "model": "openrouter/free",
+     "passes": 1,
+     "provider": "openrouter",
      "runs": 2,
      "status": "measured"
     }
    ],
-   "routes_tried": 17
+   "routes_tried": 42
   },
   "visual_review_json": {
    "excluded": [
@@ -23245,6 +23597,6 @@
    "routes_tried": 23
   }
  },
- "measured_at": "2026-12-31T14:02:39Z",
+ "measured_at": "2027-01-01T18:36:08Z",
  "pass_at": 0.8
 }
