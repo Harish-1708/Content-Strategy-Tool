@@ -1052,6 +1052,8 @@ def ensure_session(browser, site, site_cfg, creds):
                             f"Log in once in a normal browser and export the cookies into {cookies_name}")
     if state == "login_wall":
         browser.screenshot(f"login-wall-{site}")
+        if callable(getattr(browser, "end_read", None)):
+            browser.end_read()                                                       # ANSWERS M7: the login page's read ends here, not when the browser closes
         no_password = ""
         if creds.get("username") and creds.get("password"):
             no_password = (" No password login was tried: " + ("one capture per run (browser.yaml instagram one_capture)" if one else "this site's setting says never" if site_cfg.get("password_fallback") == "never" else "the identity is cookie-only (the stealth layer's rule: a missing or refused session means nothing is read, never a fresh login from a new device and address)" if identity is not None and not identity.get("allow_login", True) else "it was not allowed here") + ".") if not password_ok else ""
