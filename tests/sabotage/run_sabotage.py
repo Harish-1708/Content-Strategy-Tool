@@ -2717,7 +2717,7 @@ MUTATIONS = [
      'a long-running ad for something else is kept'),
     ('u31-neutral', 'contentintel/ideabank.py', 'judge the category from the brand context given, never from a fixed list', 'such as shoes, baby goods or outdoor gear',
      'the scoring text names one industry again'),
-    ('u31-cli-login', 'contentintel/cli.py', '    if not any((creds.get(site) or {}).get("cookies") for site in ("tiktok", "instagram") if site in creds):\n        return None', '    if False:\n        return None',
+    ('u31-cli-login', 'contentintel/cli.py', '    if not (creds.get("tiktok") or {}).get("cookies"):                  # ANSWERS M1: only TikTok may use its login here; the Instagram login is never presented by the video step (one try per run)\n        return None', '    if False:\n        return None',
      'the browser route is offered with no login'),
     ('u31-cli-browser-only', 'contentintel/cli.py', 'if (ytdlp or factory) else None', 'if ytdlp else None',
      'a login alone gives no video route'),

@@ -1067,6 +1067,9 @@ from answers_l_lc_mutations import U146C as _U146C
 from answers_l_ld_mutations import U146D as _U146D
 from answers_l_le_mutations import U146E as _U146E
 from answers_l_review_mutations import U147A as _U147A
+from answers_m_mutations import U148A as _U148A, RETIRED as _RETIRED_M
+from answers_m_review_mutations import U149A as _U149A
+from answers_m_check_mutations import U150A as _U150A
 from update70_mutations import U111A as _U111A        # Update 108 v55, follow-up 56
 MUTATIONS.extend(_U99A)
 MUTATIONS.extend(_U100A)
@@ -1117,10 +1120,14 @@ MUTATIONS.extend(_U143A)          # Answers K (31 Dec 2026)
 MUTATIONS.extend(_U144A)          # the developer's review of Answers K (31 Dec 2026)
 MUTATIONS.extend(_U145A)          # Answers K check (31 Dec 2026)
 MUTATIONS.extend(_U147A)          # the developer's review of Answers L (1 Jan 2027)
+MUTATIONS.extend(_U148A)          # Answers M (2 Jan 2027): one Instagram try per run across all steps, address hashes, Reddit, pool, Queue watch, brief fields
+MUTATIONS.extend(_U149A)          # the developer's review of Answers M (2 Jan 2027)
+MUTATIONS.extend(_U150A)          # the check of the developer's review of Answers M (2 Jan 2027)
 MUTATIONS.extend(_U146A + _U146B + _U146C + _U146D + _U146E)          # Answers L (1 Jan 2027): Instagram rules, browser choice, brief and debug fixes, Apify alongside the saved login, run fixes
+MUTATIONS[:] = [m for m in MUTATIONS if m[0] not in _RETIRED_M]          # Answers M (2 Jan 2027): two L3 breaks retired, M12 reversed their rule
 import retargets73                                                    # Update 73 v9: the checks the sabotage run called BAD, retargeted or retired (tests/sabotage/retargets73.py)
 retargets73.apply(MUTATIONS, U57_LOCAL, _U57, _U58, _U59, _U60, _U61, _U62, _U63, _U64, _U65, _U68, _U70, _U73K, _U73S, _U73T, _U73U, _U73V, _U73W, _U73X, _U73Y, _U73Z, _U73AA, _U73AB, _U73AC, _U73AD)
-UPDATED_IDS = {m[0] for m in [*U57_LOCAL, *_U57, *_U58, *_U59, *_U60, *_U61, *_U62, *_U63, *_U64, *_U65, *_U68, *_U70, *_U73K, *_U73S, *_U73T, *_U73U, *_U73V, *_U73W, *_U73X, *_U73Y, *_U73Z, *_U73AA, *_U73AB, *_U73AC, *_U73AD, *_U73AE, *_U73AF, *_U73AG, *_U73AH, *_U73AI, *_U73AJ, *_U73AK, *_U73AL, *_U73AM, *_U73AN, *_U73AO, *_U74A, *_U75A, *_U76A, *_U77A, *_U78A, *_U79A, *_U80A, *_U81A, *_U82A, *_U83A, *_U84A, *_U85A, *_U86A, *_U87A, *_U88A, *_U89A, *_U90A, *_U91A, *_U92A, *_U93A, *_U94A, *_U95A, *_U96A, *_U97A, *_U98A, *_U99A, *_U100A, *_U101A, *_U102A, *_U103A, *_U104A, *_U105A, *_U106A, *_U107A, *_U108A, *_U109A, *_U110A, *_U111A, *_U112A, *_U113A, *_U114A, *_U115A, *_U116A, *_U117A, *_U118A, *_U119A, *_U120A, *_U121A, *_U122A, *_U123A, *_U124A, *_U125A, *_U126A, *_U127A, *_U128A, *_U129A, *_U130A, *_U131A, *_U132A, *_U133A, *_U134A, *_U135A, *_U136A, *_U137A, *_U138A, *_U139A, *_U140A, *_U141A, *_U142A, *_U142C, *_U143A, *_U144A, *_U145A, *_U146A, *_U146B, *_U146C, *_U146D, *_U146E, *_U147A]} - set(SUPERSEDED)          # the checks written since Update 57: SABOTAGE_SET=updated runs only these
+UPDATED_IDS = {m[0] for m in [*U57_LOCAL, *_U57, *_U58, *_U59, *_U60, *_U61, *_U62, *_U63, *_U64, *_U65, *_U68, *_U70, *_U73K, *_U73S, *_U73T, *_U73U, *_U73V, *_U73W, *_U73X, *_U73Y, *_U73Z, *_U73AA, *_U73AB, *_U73AC, *_U73AD, *_U73AE, *_U73AF, *_U73AG, *_U73AH, *_U73AI, *_U73AJ, *_U73AK, *_U73AL, *_U73AM, *_U73AN, *_U73AO, *_U74A, *_U75A, *_U76A, *_U77A, *_U78A, *_U79A, *_U80A, *_U81A, *_U82A, *_U83A, *_U84A, *_U85A, *_U86A, *_U87A, *_U88A, *_U89A, *_U90A, *_U91A, *_U92A, *_U93A, *_U94A, *_U95A, *_U96A, *_U97A, *_U98A, *_U99A, *_U100A, *_U101A, *_U102A, *_U103A, *_U104A, *_U105A, *_U106A, *_U107A, *_U108A, *_U109A, *_U110A, *_U111A, *_U112A, *_U113A, *_U114A, *_U115A, *_U116A, *_U117A, *_U118A, *_U119A, *_U120A, *_U121A, *_U122A, *_U123A, *_U124A, *_U125A, *_U126A, *_U127A, *_U128A, *_U129A, *_U130A, *_U131A, *_U132A, *_U133A, *_U134A, *_U135A, *_U136A, *_U137A, *_U138A, *_U139A, *_U140A, *_U141A, *_U142A, *_U142C, *_U143A, *_U144A, *_U145A, *_U146A, *_U146B, *_U146C, *_U146D, *_U146E, *_U147A, *_U148A, *_U149A, *_U150A]} - set(SUPERSEDED) - set(_RETIRED_M)          # the checks written since Update 57: SABOTAGE_SET=updated runs only these
 
 
 _TEST_TEXTS = {}
