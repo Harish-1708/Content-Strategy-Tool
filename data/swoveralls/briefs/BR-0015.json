@@ -1,0 +1,570 @@
+{
+ "ask": "A New Year comfort push for first-time buyers",
+ "brief": "swoveralls-new-audience",
+ "built_by": "the pool (lane brief_json)",
+ "canon_version": {
+  "approved": {
+   "audience_beliefs": "canon-0011",
+   "category_narrative": "canon-0001",
+   "language": "canon-0007",
+   "message_house": "canon-0013",
+   "message_system": "canon-0014",
+   "positioning": "canon-0010",
+   "proof_points": "canon-0016",
+   "story_bank": "canon-0015",
+   "strategic_narrative": "canon-0012"
+  },
+  "digest": "00832bb36a4b",
+  "version": 32,
+  "waiting": []
+ },
+ "claude_models_configured": [
+  "claude-sonnet-5-5"
+ ],
+ "content": {
+  "audience": "First-time buyers purchasing Swoveralls for themselves, not as a gift.",
+  "claims_checked": [
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "Swoveralls - Midnight Black is $79.",
+    "source": "the store's own catalogue (live feed)",
+    "where": "concept Color indecision before New Year script",
+    "why": "every figure and name in it ($79, Midnight, Black) is in the store's own catalogue"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "Swoveralls - Navy is $79.",
+    "source": "the store's own catalogue (live feed)",
+    "where": "concept Made to live in this New Year script",
+    "why": "every figure and name in it ($79, Navy) is in the store's own catalogue"
+   },
+   {
+    "claim": "cl-ec320e8431",
+    "sentence": "Swoveralls - Dark Athletic Grey is $79.",
+    "source": "the store's own catalogue (live feed)",
+    "where": "concept First time wearing Swoveralls script",
+    "why": "every figure and name in it ($79, Dark, Athletic, Grey) is in the store's own catalogue"
+   },
+   {
+    "claim": "cl-e43e5a69a1",
+    "sentence": "Price: $79.",
+    "source": "the store's own catalogue (live feed)",
+    "where": "concept Sweatpants swap for New Year script",
+    "why": "every figure and name in it ($79) is in the store's own catalogue"
+   },
+   {
+    "claim": "cl-e43e5a69a1",
+    "sentence": "Each pair is $79.",
+    "source": "the store's own catalogue (live feed)",
+    "where": "concept New Year color showcase script",
+    "why": "every figure and name in it ($79) is in the store's own catalogue"
+   }
+  ],
+  "concepts": [
+   {
+    "alt_hook": "Steal this three-color Swoveralls pick this New Year.",
+    "angle": "Color choice doubt",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Comment COLOR and I will send the link.",
+    "format": "30 second vertical video",
+    "framing": "self",
+    "hook": "New Year, and I still can't pick a color.",
+    "name": "Color indecision before New Year",
+    "never": [
+     "Never claim the fabric feels soft or comfortable.",
+     "Never imply the size chart guarantees fit."
+    ],
+    "product": "swoveralls-midnight-black",
+    "quote": {
+     "attribution": "Amber H, 6 years ag (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-392f0693)",
+     "review_id": "RV-392f0693",
+     "text": "Fun! I love mine so much got a pair for the kids - they love them :) they do run a bit small - my 8 yr old is tall and they are a little short on her but still cute"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0053",
+      "url": "https://www.facebook.com/ads/library/?id=1549823193850928"
+     }
+    ],
+    "references": [
+     "IB-0053"
+    ],
+    "script": "New Year, and I still can't pick a color.\nMidnight Black, Navy, or Dark Athletic Grey.\nI keep going back and forth.\nHere is the size chart callout for fit confidence.\nproof needed: real customer quotes about color choice.\nSwoveralls - Midnight Black is $79.\nMaterials: 95% cotton, 5% spandex.\nPockets: 6.",
+    "size": "9:16 1080x1920",
+    "tests": "Tests whether a relatable color-choice hook drives first-time clicks.",
+    "visual_direction": "Single-take talking head in natural light, holding or pointing to the three color options, then a simple size chart callout."
+   },
+   {
+    "alt_hook": "New Year starts in what you already wear.",
+    "angle": "Everyday wear",
+    "awareness": "Warm",
+    "clips": [],
+    "cta": "Tap to shop Navy.",
+    "format": "30 second vertical video",
+    "framing": "self",
+    "hook": "New Year, same sweats, new plan.",
+    "name": "Made to live in this New Year",
+    "never": [
+     "Never call Swoveralls the comfiest apparel.",
+     "Never use vague quality claims without proof."
+    ],
+    "product": "swoveralls-navy",
+    "quote": {
+     "attribution": "Angela B, 6 years ag (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-4de644e6)",
+     "review_id": "RV-4de644e6",
+     "text": "great deal on a gift card Purchased a discounted swovie gift card during a xmas special they were offering, can't wait to use it!"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0148",
+      "url": "https://www.facebook.com/ads/library/?id=2295672337557508"
+     }
+    ],
+    "references": [
+     "IB-0148"
+    ],
+    "script": "New Year, same sweats, new plan.\nI want one thing I can wear all day.\nSwoveralls - Navy is $79.\nMaterials: 95% cotton, 5% spandex.\nPockets: 6.\nproof needed: real detail on fabric and fit.",
+    "size": "9:16 1080x1920",
+    "tests": "Tests an anti-trend, live-in message for first-time buyers.",
+    "visual_direction": "Single-take talking head in natural light, minimal editing, showing the Navy pair in an everyday home setting."
+   },
+   {
+    "alt_hook": "Nobody tells you first Swoveralls wear this New Year.",
+    "angle": "Skeptic to first wear",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Watch the full try-on.",
+    "format": "30 second vertical video",
+    "framing": "self",
+    "hook": "First time in Swoveralls this New Year.",
+    "name": "First time wearing Swoveralls",
+    "never": [
+     "Never imply a real person's identity or story.",
+     "Never claim the fit works for everyone."
+    ],
+    "product": "swoveralls-dark-athletic-grey",
+    "quote": {
+     "attribution": "Marisa T, 6 years ag (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-f5060520)",
+     "review_id": "RV-f5060520",
+     "text": "Kiddo loves it My 6 year old daughter is skinny and tall for her age and we have a hard time finding the perfect fit clothes wise for her. And she fit the youth 6 amazingly! And it‚Äôll last as she grows. She loved it so much that she wanted another pair and wear them now at least once a week."
+    },
+    "reference_links": [
+     {
+      "id": "IB-0498",
+      "url": "https://www.instagram.com/reel/DcLWqOBJdjV/"
+     }
+    ],
+    "references": [
+     "IB-0498"
+    ],
+    "script": "First time in Swoveralls this New Year.\nI was not sure what to expect.\nI put them on and kept wearing them.\nSwoveralls - Dark Athletic Grey is $79.\nMaterials: 95% cotton, 5% spandex.\nPockets: 6.\nproof needed: genuine first-wear reaction footage.",
+    "size": "9:16 1080x1920",
+    "tests": "Tests a first-timer reaction angle for new buyers.",
+    "visual_direction": "POV try-on from nervous first wear to keeping them on, with natural light and minimal cuts."
+   },
+   {
+    "alt_hook": "New Year swap: sweats to Swoveralls.",
+    "angle": "Comfort comparison",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "See the swap.",
+    "format": "15 second vertical video",
+    "framing": "self",
+    "hook": "Sweatpants for New Year, or Swoveralls?",
+    "name": "Sweatpants swap for New Year",
+    "never": [
+     "Never claim Swoveralls replace sweatpants for all uses.",
+     "Never state comfort performance without proof."
+    ],
+    "product": "swoveralls-midnight-black",
+    "quote": {
+     "attribution": "Dennis B, 6 months a (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-425200de)",
+     "review_id": "RV-425200de",
+     "text": "Fast, easy and convenient! Fast and easy to get a gift for a friend. Only thing I would say is a better layout for when you print it off."
+    },
+    "reference_links": [
+     {
+      "id": "IB-1467",
+      "url": "https://www.tiktok.com/@wuaymiy2/video/7718818406442536205"
+     }
+    ],
+    "references": [
+     "IB-1467"
+    ],
+    "script": "Sweatpants for New Year, or Swoveralls?\nSwap the sweats for Swoveralls - Midnight Black.\nMaterials: 95% cotton, 5% spandex.\nPockets: 6.\nPrice: $79.\nproof needed: comfort comparison footage.",
+    "size": "9:16 1080x1920",
+    "tests": "Tests a sweatpants-to-Swoveralls swap visual.",
+    "visual_direction": "Quick swap shot from sweatpants to Swoveralls, with fabric and pocket close-ups."
+   },
+   {
+    "alt_hook": "Three colors this New Year. Number two nobody does.",
+    "angle": "Desire trigger",
+    "awareness": "Cold",
+    "clips": [],
+    "cta": "Pick your color.",
+    "format": "6 second vertical video",
+    "framing": "self",
+    "hook": "New Year colors: pick one, wear it.",
+    "name": "New Year color showcase",
+    "never": [
+     "Never say buyers want them all.",
+     "Never imply limited stock or urgency."
+    ],
+    "product": "swoveralls-navy",
+    "quote": {
+     "attribution": "Dennis B, 6 months a (the rendered product page itself (reviews written into the page, no app request), 5 stars, RV-b8e29a04)",
+     "review_id": "RV-b8e29a04",
+     "text": "Comfiest overalls ever! Comfiest overalls ever!"
+    },
+    "reference_links": [
+     {
+      "id": "IB-0833",
+      "url": "https://www.tiktok.com/@chicher.style/video/7711286338451983629"
+     }
+    ],
+    "references": [
+     "IB-0833"
+    ],
+    "script": "New Year colors: pick one, wear it.\nMidnight Black.\nNavy.\nDark Athletic Grey.\nEach pair is $79.\nMaterials: 95% cotton, 5% spandex.\nPockets: 6.",
+    "size": "9:16 1080x1920",
+    "tests": "Tests a fast color-option showcase for first-time buyers.",
+    "visual_direction": "Fast cuts of the three colors, one color per shot, with the product name on screen."
+   }
+  ],
+  "deliverables": [
+   "5 vertical video concepts with hooks, alt_hooks, scripts, visual direction, CTAs, and product handles.",
+   "Creator notes for natural-light, minimal-edit talking head concepts."
+  ],
+  "done_when": [
+   "All 5 concept(s) are made, each with its main hook and its alt hook as a separate version to test",
+   "Every concept is delivered at its own size: 9:16 1080x1920",
+   "Nothing is said or shown that a concept's own Never list rules out",
+   "Every on-screen text follows the rules: no banned character or word, nothing the claims gate flagged",
+   "Each video is cut to the length its format names, with the hook in the first two seconds"
+  ],
+  "donts": [
+   "Do not use gift framing or buying for someone else.",
+   "Do not use em dashes or exclamation points.",
+   "Do not use the standalone word overalls.",
+   "Do not invent claims, results, quotes, offers, or prices."
+  ],
+  "dos": [
+   "Speak to the buyer as the wearer.",
+   "Name New Year in every hook and alt_hook.",
+   "Use only the listed product handles.",
+   "State only the approved catalogue facts and prices."
+  ],
+  "framing": {
+   "alternatives": [
+    "buyer"
+   ],
+   "confidence": 0.9,
+   "decision": "self",
+   "who": "First-time buyers buying Swoveralls for themselves",
+   "why": "The ask says first-time buyers and the owner rule says the request does not say gift, so the buyer is the wearer."
+  },
+  "held_back": [],
+  "held_claims": [],
+  "key_message": "A New Year comfort push built on the product name, catalogue facts, price, and the viewer's own moment.",
+  "kind": "video",
+  "notes_for_creators": "Keep the first two seconds focused on New Year and the wearer. Use natural light and minimal editing for concepts 1 and 2. Check with John before commissioning new footage for concept 2. Do not add comfort, fit, style, or quality claims; use proof needed gaps where proof would belong.",
+  "objective": "Introduce first-time buyers to Swoveralls as a New Year comfort purchase for themselves.",
+  "offer": "",
+  "offer_placement": "",
+  "review_flags": [
+   {
+    "kinds": [
+     "price"
+    ],
+    "sentence": "A New Year comfort push built on the product name, catalogue facts, price, and the viewer's own moment.",
+    "store_shows_it": false,
+    "where": "key_message",
+    "why": "it states nothing the catalogue can confirm"
+   },
+   {
+    "kinds": [
+     "price"
+    ],
+    "sentence": "Swoveralls - Midnight Black is $79.",
+    "store_shows_it": true,
+    "where": "concept Color indecision before New Year script",
+    "why": "every figure and name in it ($79, Midnight, Black) is in the store's own catalogue"
+   },
+   {
+    "kinds": [
+     "price"
+    ],
+    "sentence": "Swoveralls - Navy is $79.",
+    "store_shows_it": true,
+    "where": "concept Made to live in this New Year script",
+    "why": "every figure and name in it ($79, Navy) is in the store's own catalogue"
+   },
+   {
+    "kinds": [
+     "price"
+    ],
+    "sentence": "Swoveralls - Dark Athletic Grey is $79.",
+    "store_shows_it": true,
+    "where": "concept First time wearing Swoveralls script",
+    "why": "every figure and name in it ($79, Dark, Athletic, Grey) is in the store's own catalogue"
+   },
+   {
+    "kinds": [
+     "price"
+    ],
+    "sentence": "Price: $79.",
+    "store_shows_it": true,
+    "where": "concept Sweatpants swap for New Year script",
+    "why": "every figure and name in it ($79) is in the store's own catalogue"
+   },
+   {
+    "kinds": [
+     "price"
+    ],
+    "sentence": "Each pair is $79.",
+    "store_shows_it": true,
+    "where": "concept New Year color showcase script",
+    "why": "every figure and name in it ($79) is in the store's own catalogue"
+   },
+   {
+    "kinds": [
+     "price"
+    ],
+    "sentence": "State only the approved catalogue facts and prices.",
+    "store_shows_it": false,
+    "where": "dos",
+    "why": "it states nothing the catalogue can confirm"
+   }
+  ],
+  "seo": {
+   "edited_by_human": false,
+   "made_at": "2026-12-22T14:03:28Z",
+   "source": "seo port (auto-approved)",
+   "terms": [
+    "comfy overalls",
+    "warm overalls",
+    "soft overalls",
+    "bib overalls",
+    "dark athletic grey",
+    "midnight black",
+    "navy overalls",
+    "father's day gift",
+    "dad gift",
+    "day off"
+   ],
+   "title": "Father's Day Gift: Comfy Bib Overalls for Dad"
+  },
+  "title": "New Year Comfort Push for First-Time Buyers",
+  "tone": "Conversational, warm, and direct."
+ },
+ "created": "2027-01-02T00:21:26Z",
+ "drive_link": "https://drive.google.com/file/d/1Ah2EKSt_w1oYCz2KaSXbsqKj6FRaTc-L/view",
+ "framing": {
+  "alternatives": [
+   "buyer"
+  ],
+  "confidence": 0.9,
+  "decision": "self",
+  "who": "First-time buyers buying Swoveralls for themselves",
+  "why": "The ask says first-time buyers and the owner rule says the request does not say gift, so the buyer is the wearer."
+ },
+ "framing_gaps": [],
+ "id": "BR-0015",
+ "items": [
+  "IB-0053",
+  "IB-0148",
+  "IB-0327",
+  "IB-0389",
+  "IB-0410",
+  "IB-0423",
+  "IB-0428",
+  "IB-0429",
+  "IB-0496",
+  "IB-0498",
+  "IB-0550",
+  "IB-0556",
+  "IB-0671",
+  "IB-0692",
+  "IB-0695",
+  "IB-0708",
+  "IB-0721",
+  "IB-0724",
+  "IB-0741",
+  "IB-0825",
+  "IB-0829",
+  "IB-0833",
+  "IB-0854",
+  "IB-0895",
+  "IB-0904",
+  "IB-0919",
+  "IB-0935",
+  "IB-1147",
+  "IB-1262",
+  "IB-1318",
+  "IB-1342",
+  "IB-1358",
+  "IB-1416",
+  "IB-1431",
+  "IB-1432",
+  "IB-1433",
+  "IB-1434",
+  "IB-1435",
+  "IB-1436",
+  "IB-1437",
+  "IB-1438",
+  "IB-1439",
+  "IB-1453",
+  "IB-1467",
+  "IB-1471",
+  "IB-1482",
+  "IB-1483",
+  "IB-1496",
+  "IB-1525",
+  "IB-1527",
+  "IB-1533",
+  "IB-1544",
+  "IB-1556",
+  "IB-1561",
+  "IB-1574",
+  "IB-1597",
+  "IB-1601",
+  "IB-1606",
+  "IB-1613",
+  "IB-1617",
+  "IB-1618",
+  "IB-1625",
+  "IB-1653",
+  "IB-1655",
+  "IB-1669",
+  "IB-1709",
+  "IB-1715",
+  "IB-1740",
+  "IB-1745"
+ ],
+ "models": [
+  "the pool (lane brief_json)"
+ ],
+ "models_note": "models says WHO WROTE each draft (the pool, or Claude when the pool had no usable answer); claude_models_configured is the settings list of Claude models the writer would fall back to, not a statement that one wrote this brief. roles says, per role, the provider/model that answered each call: writer, reviewer and reviser (revision).",
+ "notes": [
+  "canon version v32 (00832bb36a4b) read live for this brief: 9 approved section(s) used",
+  "claims to spot-check (20; verified by the tool from ONE source, allowed in this brief; the owner ticks Decision = verified in the Claims tab after opening the source): cl-d897f9fe33 'First-year sales: Starter Story (founder) and Side Hustle School say ~$65,000; W'; cl-61ff0adfb8 'Kickstarter totals: $75,000 (Kickstarter) + $33,000 (Indiegogo) = ~$108,000 per '; cl-7a66919148 'Giveback org list on the About page'; cl-8a91e09cee 'Founder interviews beyond the above'; cl-d6fc8bfc22 'Customer interviews beyond Elizabeth and Lance'; cl-fb4c652379 'Swoveralls began because the founders wanted sweatpant overalls and they did not'; cl-1df9537de9 'Swoveralls have 6 pockets, including a hidden zipper pocket, adjustable shoulder'; cl-081b6b4883 'The Something 90s Swoveralls are made of 95% organic cotton and 5% spandex.' ...",
+  "variety: no customer quote is repeated inside this brief or against 37 quote(s) in the brand's saved briefs (0 replaced)",
+  "gap filled: concept 1 had no customer quote: given one word for word from stored review RV-392f0693",
+  "gap filled: concept 2 had no customer quote: given one word for word from stored review RV-4de644e6",
+  "gap filled: concept 3 had no customer quote: given one word for word from stored review RV-f5060520",
+  "gap filled: concept 4 had no customer quote: given one word for word from stored review RV-425200de",
+  "gap filled: concept 5 had no customer quote: given one word for word from stored review RV-b8e29a04",
+  "clips: not filled because clips belong to a cuts brief (this brief is 'video'); an empty clips list here is by design",
+  "writer: the pool (lane brief_json)",
+  "SEO terms: fresh (10 day(s) old, cadence 14); 10 term(s) from kilo/nvidia/nemotron-3.5-super-vl:free",
+  "blocked claim checked against the store's own catalogue and kept: \"Swoveralls - Midnight Black is $79.\" (every figure and name in it ($79, Midnight, Black) is in the store's own catalogue)",
+  "blocked claim checked against the store's own catalogue and kept: \"Swoveralls - Navy is $79.\" (every figure and name in it ($79, Navy) is in the store's own catalogue)",
+  "blocked claim checked against the store's own catalogue and kept: \"Swoveralls - Dark Athletic Grey is $79.\" (every figure and name in it ($79, Dark, Athletic, Grey) is in the store's own catalogue)",
+  "blocked claim checked against the store's own catalogue and kept: \"Price: $79.\" (every figure and name in it ($79) is in the store's own catalogue)",
+  "blocked claim checked against the store's own catalogue and kept: \"Each pair is $79.\" (every figure and name in it ($79) is in the store's own catalogue)",
+  "for your review: 7 rating, price or social-proof line(s) in the creator text (5 shown by the store's own catalogue): key_message: \"A New Year comfort push built on the product name, catalogue facts, pr\" (price); concept Color indecision before New Year script: \"Swoveralls - Midnight Black is $79.\" (price, the store shows it); concept Made to live in this New Year script: \"Swoveralls - Navy is $79.\" (price, the store shows it); concept First time wearing Swoveralls script: \"Swoveralls - Dark Athletic Grey is $79.\" (price, the store shows it); concept Sweatpants swap for New Year script: \"Price: $79.\" (price, the store shows it); concept New Year color showcase script: \"Each pair is $79.\" (price, the store shows it); and 1 more in the brief's review list",
+  "hook repair: 6 hook(s) matched no known formula; 3 rewritten in 5 call(s) (c3.alt_hook now follows 'Nobody Tells You'; c5.alt_hook now follows 'Numbered With A Favourite'; c1.alt_hook now follows 'The Steal'); kept as written: c2.hook: the rewrite added a number; c4.alt_hook: the rewrite still matches no formula; c4.hook: the rewrite still matches no formula",
+  "validator bank: 0 error(s) and 8 warning(s) (hook_no_formula, slop_word)",
+  "independent review: revise; Concept 5 (New Year color showcase) name: 'showcase' reads as AI-written (verbs); say 'show'.; Concept 5 (New Year color showcase) tests: 'showcase' reads as AI-written (verbs); say 'show'.",
+  "variety: no customer quote is repeated inside this brief or against 37 quote(s) in the brand's saved briefs (0 replaced)",
+  "clips: not filled because clips belong to a cuts brief (this brief is 'video'); an empty clips list here is by design",
+  "automatic revision 1 made the brief worse (0 error(s) against 0) and was not used",
+  "time spent: writer 39s, hook repair 85s, reviewer 14s, checks and reviewer 99s, hook repair 45s, reviewer 80s, automatic revision 1 156s; budget 35 minute(s)",
+  "references used: 5 of 69 approved item(s): IB-0053 (https://www.facebook.com/ads/library/?id=1549823193850928); IB-0148 (https://www.facebook.com/ads/library/?id=2295672337557508); IB-0498 (https://www.instagram.com/reel/DcLWqOBJdjV/); IB-0833 (https://www.tiktok.com/@chicher.style/video/7711286338451983629); IB-1467 (https://www.tiktok.com/@wuaymiy2/video/7718818406442536205)",
+  "images placed in the Word file: 4 (from 4 referenced item(s) with saved images); the writer is given the items' text and look notes, not the images themselves",
+  "clips: 0 attached; clips belong to a cuts brief only (this is a 'video' brief), so none are expected here; run a cuts brief to use the footage inventory"
+ ],
+ "offer_check": {},
+ "request_id": "",
+ "review": {
+  "checklist": {
+   "creator_can_shoot_it": true,
+   "hook_confirms_the_ask": true,
+   "no_unverifiable_claim": true,
+   "one_idea_per_concept": true,
+   "specific_not_vague": true
+  },
+  "problems": [
+   {
+    "issue": "'showcase' reads as AI-written (verbs); say 'show'.",
+    "where": "Concept 5 (New Year color showcase) name"
+   },
+   {
+    "issue": "'showcase' reads as AI-written (verbs); say 'show'.",
+    "where": "Concept 5 (New Year color showcase) tests"
+   }
+  ],
+  "verdict": "revise"
+ },
+ "revision": 0,
+ "revision_of": "",
+ "roles": {
+  "reviewer": [
+   "kilo/kilo-auto/free",
+   "bazaarlink/bazaarlink/auto:free"
+  ]
+ },
+ "rules_digest": "83ac74b2f988",
+ "rules_version": 2,
+ "status": "needs review",
+ "title": "New Year Comfort Push for First-Time Buyers",
+ "used_items": [
+  "IB-0053",
+  "IB-0148",
+  "IB-0498",
+  "IB-0833",
+  "IB-1467"
+ ],
+ "validator_findings": [
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 1 (Color indecision before New Year) hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 2 (Made to live in this New Year) hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 2 (Made to live in this New Year) alt hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 3 (First time wearing Swoveralls) hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 4 (Sweatpants swap for New Year) hook"
+  },
+  {
+   "message": "the hook matches none of the 47 known hook formulas, so there is no evidence about how this shape performs",
+   "rule": "hook_no_formula",
+   "severity": "warning",
+   "where": "concept 4 (Sweatpants swap for New Year) alt hook"
+  },
+  {
+   "message": "'showcase' reads as AI-written (verbs); say 'show'",
+   "rule": "slop_word",
+   "severity": "warning",
+   "where": "concept 5 (New Year color showcase) name"
+  },
+  {
+   "message": "'showcase' reads as AI-written (verbs); say 'show'",
+   "rule": "slop_word",
+   "severity": "warning",
+   "where": "concept 5 (New Year color showcase) tests"
+  }
+ ],
+ "violations": []
+}

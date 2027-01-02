@@ -556,5 +556,22 @@
     ]
    }
   }
+ },
+ {
+  "workflow": "brief",
+  "scope": "swoveralls",
+  "key": "BR-0015",
+  "day": "2027-01-02",
+  "metrics": {
+   "concepts": {
+    "taken": 69,
+    "kept": 5,
+    "examples": [
+     "Color indecision before New Year",
+     "Made to live in this New Year",
+     "First time wearing Swoveralls"
+    ]
+   }
+  }
  }
 ]
