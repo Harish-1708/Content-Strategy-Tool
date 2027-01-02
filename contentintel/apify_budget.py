@@ -226,6 +226,9 @@ def pool_reconcile_lines(rows):
     accounts = {r["account"] or r["name"] for r in counted}
     out.append("  total counted: " + (" + ".join(f"${r['counted']:.2f}" for r in counted) or "$0.00") + f" = ${total:.2f} on {len(counted)} key(s) / {len(accounts)} account(s)" + ("" if total == check else f"; MISMATCH with the rows (${check:.2f})")
                + (f"; not counted: {len(rows) - len(counted)} key(s) (" + ", ".join(f"{r['name']} {r['state'].replace('_', ' ')}" for r in rows if r["state"] != "counted") + ")" if len(rows) != len(counted) else ""))
+    if rows and all(r["state"] in ("no_secret", "unreadable") for r in rows):          # ANSWERS M10 (Collect #141's method step had no Apify secret and said all 5 keys had no money, right after the Collect step read $12.80 left)
+        out.append(f"  keys with no money to spend: NOT KNOWN in this step: none of the {len(rows)} key(s) could be read here (no secret set in this step, or Apify did not answer), so no key is called empty; the step that read the keys gives the live figures")
+        return out
     dry = [r for r in rows if r["counted"] < SMALLEST_CALL_USD]
     dry_accounts = {r["account"] or r["name"] for r in dry}
     out.append(f"  keys with no money to spend (under ${SMALLEST_CALL_USD:.2f}, counting not-counted keys): {len(dry)} key(s) on {len(dry_accounts)} account(s)" + (": " + ", ".join(r["name"] + "" for r in dry) if dry else ""))

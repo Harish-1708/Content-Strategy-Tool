@@ -32,6 +32,7 @@ from . import main_page
 from . import contract
 from . import read_gate as RG
 from . import instagram_guard as IGG
+from . import stealth as _stealth_mod                              # ANSWERS M2: the short address hash for public lines
 from . import instagram_mix as IGM
 from . import deepcheck
 from . import evidence as evidence_mod
@@ -1101,6 +1102,8 @@ def ensure_session(browser, site, site_cfg, creds):
                             f"Log in once in a normal browser and export the cookies into {cookies_name}")
     if state == "login_wall":
         browser.screenshot(f"login-wall-{site}")
+        if callable(getattr(browser, "end_read", None)):
+            browser.end_read()                                                       # ANSWERS M7: the login page's read ends here, not when the browser closes
         no_password = ""
         if creds.get("username") and creds.get("password"):
             no_password = (" No password login was tried: " + ("one capture per run (browser.yaml instagram one_capture)" if one else "this site's setting says never" if site_cfg.get("password_fallback") == "never" else "the identity is cookie-only (the stealth layer's rule: a missing or refused session means nothing is read, never a fresh login from a new device and address)" if identity is not None and not identity.get("allow_login", True) else "it was not allowed here") + ".") if not password_ok else ""
@@ -1777,7 +1780,7 @@ def _page_notes(stats):
                      f"{proxy}; human score {stealth.get('human_score')}/100")
         else:                                                                      # the layer is off: the read log still says what was read, and from where
             text += (f" - read log: {stealth['pages']} page(s) read through {stealth.get('engine')} (stealth off){proxy}; "
-                     f"egress IP {stealth.get('egress_ip') or 'not read'}; human score {stealth.get('human_score')}/100")
+                     f"egress address hash {_stealth_mod.address_hash(stealth.get('egress_ip'))}; human score {stealth.get('human_score')}/100")
     return text
 
 
@@ -2093,6 +2096,7 @@ def run_collect(brands, store, *, browser_factory, creds, settings, browser_cfg,
         if site != IGG.SITE or "chk" not in ig_state:
             return None
         sc = creds.get(site, {}) or {}
+        IGG.mark_result(result_word)                                   # ANSWERS M1: how this run's one logged-in Instagram try ended (anything but ok stops every later logged-in load in the run)
         return IGG.telemetry(os.environ, capture_value=os.environ.get(str(sc.get("cookies_from") or "")) or sc.get("cookies") or "", egress_hash=ig_state["chk"].get("here_hash", ""),
                              continue_clicked=sc.get("_continue_clicked", False), result=result_word, hours_since=IGG.hours_since_last(page_log, now), override_used=ig_state.get("override", False))
 
@@ -2603,7 +2607,7 @@ def format_collect_report(result, settings, ledger=None):
             if detail.get("human_score") is not None:
                 bits.append(f"human score {detail['human_score']}/100")
             if detail.get("egress_ip"):
-                bits.append(f"egress IP {detail['egress_ip']}")
+                bits.append(f"egress address hash {_stealth_mod.address_hash(detail['egress_ip'])}")          # ANSWERS M2: never the raw address in a public log
             lines.append("  " + "; ".join(bits))
             lines.append(f"    {detail['message'][:200]}")
             lines.append("    To clear it: log in once as the dummy account in a normal browser, clear the check "

@@ -916,7 +916,7 @@ def ideabank_hooks(args, store, *, environ=None, runner=subprocess.run):
 
         def read_facts(items, ids):
             with tempfile.TemporaryDirectory() as tmp:
-                jar = videofetch.cookie_file([environ.get("INSTAGRAM_COOKIES"), environ.get("TIKTOK_COOKIES")], Path(tmp) / "cookies.txt")
+                jar = videofetch.cookie_file([environ.get("TIKTOK_COOKIES")], Path(tmp) / "cookies.txt")          # ANSWERS M1 (Collect #141): the video facts never present an Instagram login (one logged-in Instagram try per run, across all steps); TikTok unchanged
                 return VMETA.enrich_items(items, ids, run=runner, followers=followers, cookies=jar, now=_now(), limit=int(environ.get("CONTENTINTEL_VIDEO_FACTS_LIMIT") or 40))
         facts = read_facts
     pace = (lambda path: PACE.analyse(path, runner)) if shutil.which("ffmpeg") and shutil.which("ffprobe") else None

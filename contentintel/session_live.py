@@ -857,6 +857,7 @@ def _instagram_record(ig, row, state, reason, now, environ, ledger):
         return
     rg_state = {ACCEPTED: RG.OK, REJECTED: RG.LOGIN_WALL}.get(state) or (RG.WARNING if state == BLOCKED and "warning" in str(reason).lower() else RG.CHALLENGE if state == BLOCKED else RG.ERROR)
     cc = (row.get("evidence") or {}).get("continue_click") or next((a.get("continue_click") for a in row.get("proof_attempts") or [] if a.get("continue_click")), None) or {}
+    IGG.mark_result(rg_state)                                                                           # ANSWERS M1: one logged-in Instagram try per run, across all steps
     tele = IGG.telemetry(environ, capture_value=environ.get(str(row.get("from_secret") or "")) or "", egress_hash=ig["chk"].get("here_hash", ""), continue_clicked=bool(cc.get("tried") and cc.get("clicked") and not str(cc.get("clicked")).startswith("nothing")),
                          result=rg_state, hours_since=ig.get("hours_since"), override_used=ig.get("override", False))
     ig["telemetry"] = tele

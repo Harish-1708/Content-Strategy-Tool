@@ -1731,9 +1731,17 @@ def enrich_items(bank, claude, brand, store, settings, budget):
 
 
 def clean_visuals(raw, wanted):
+    """{id: visual} from a picture review's answer. ANSWERS M12 (Pool retest #22: glm-4.6v-flash answered the one probe picture with the PROMPT'S example id 'IB-0001' instead of 'p1', so a usable review
+    scored 0; a real batch answered the same way would lose every picture): when `wanted` is the ordered list of the pictures sent and NONE of the answer's ids is one of them, but it holds exactly one entry
+    per picture, the entries are matched to the pictures in the order given (the prompt asks for that order). A set of ids keeps the old rule; a partial id match is never reordered."""
     out = {}
     items = raw.get("items") if isinstance(raw, dict) else raw
-    for entry in items if isinstance(items, list) else []:
+    items = items if isinstance(items, list) else []
+    if isinstance(wanted, (list, tuple)):
+        entries = [e for e in items if isinstance(e, dict)]
+        if entries and len(entries) == len(wanted) and not any(e.get("id") in wanted for e in entries):
+            items = [{**e, "id": w} for e, w in zip(entries, wanted)]
+    for entry in items:
         if not isinstance(entry, dict) or entry.get("id") not in wanted:
             continue
         look = str(entry.get("look") or "").strip().lower().replace(" ", "-")
@@ -1797,7 +1805,7 @@ def review_visuals(bank, claude, settings, budget, load_picture):
         calls += 1
         listing = "\n".join(f"Picture {n}: {i} (the ad says: {_clip(bank['items'][i]['title'] or bank['items'][i]['text'], 120) or 'nothing'})" for n, i in enumerate(batch, 1))
         try:
-            got = clean_visuals(claude.json_task_with_images(VISION_SYSTEM, f"The pictures, in order:\n{listing}", pictures, max_tokens=1800), set(batch))
+            got = clean_visuals(claude.json_task_with_images(VISION_SYSTEM, f"The pictures, in order:\n{listing}", pictures, max_tokens=1800), list(batch))          # ANSWERS M12: the order, so an answer with the prompt's example ids is matched by position
         except ProviderError as exc:
             if claude_ok and pooled and not str(getattr(claude, "last_route", "")).startswith("claude"):
                 budget.give_back()                                                          # Claude was never reached: not a Claude call

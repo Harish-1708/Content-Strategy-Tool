@@ -356,6 +356,15 @@ def guarded_instagram_lister(store, now, cookie_text, site_cfg, *, health_path="
         if cap and used_today >= cap:                                         # F15 item 5: the day's page cap is checked before EVERY profile (it was decided once per run, so 3 profiles could pass a cap of 4 that Collect and Acceptance had already used)
             mem["stop"] = f"careful mode: Instagram's {cap} page(s) for today are used ({used_today} read), so '{account}' and the profiles after it wait for tomorrow"
             return [], mem["stop"]
+        from . import instagram_guard as IGG
+        if str(cookie_text or "").strip():
+            try:
+                chk = IGG.guard_open("instagram", cookie_text, site_cfg)                   # ANSWERS M1 (owner rule 2 Jan 2027): the same backstop as every other logged-in Instagram load: fixed address, and one try per run
+            except IGG.InstagramHeld as exc:
+                mem["stop"] = str(exc)
+                return [], mem["stop"]
+        else:
+            chk = None
         posts, why = reader(account, cookie_text, launcher=launcher) if launcher else reader(account, cookie_text)
         mem["pages"] += 1
         page_log = store.read_page_log()
@@ -363,7 +372,13 @@ def guarded_instagram_lister(store, now, cookie_text, site_cfg, *, health_path="
         if not posts and ("LOCKED" in why or "security check" in why):
             outcome_state = RG.WARNING if "LOCKED" in why else RG.CHALLENGE
             mem["stop"] = why
-        RG.record(page_log, "instagram", now, by="footage", state=outcome_state, pages=1, detail=why or f"{len(posts)} post link(s)")
+        if outcome_state in (RG.LOGIN_WALL, RG.CHALLENGE, RG.WARNING) and not mem["stop"]:
+            mem["stop"] = f"Instagram showed {outcome_state.replace('_', ' ')} to this run's one logged-in try ({why or 'no detail'}), so no other profile is opened and the downloads carry no Instagram login (one try per run)"          # ANSWERS M1
+        extra = None
+        if chk is not None:
+            IGG.mark_result(outcome_state)                                                 # ANSWERS M1: a later load in this run (or a later step of it) knows how the try ended
+            extra = IGG.telemetry(None, capture_value=cookie_text, egress_hash=chk.get("here_hash", ""), result=outcome_state, hours_since=IGG.hours_since_last(page_log, now))
+        RG.record(page_log, "instagram", now, by="footage", state=outcome_state, pages=1, detail=why or f"{len(posts)} post link(s)", extra=extra)
         store.write_page_log(page_log)
         return posts, why
 

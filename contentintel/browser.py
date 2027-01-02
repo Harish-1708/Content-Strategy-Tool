@@ -554,6 +554,13 @@ class PlaywrightBrowser:
                              scroll_events=human.scrolls if human is not None else 0,
                              pauses=human.pauses if human is not None else 0)
 
+    def end_read(self):
+        """ANSWERS M7 (Collect #141: the Instagram login page's read showed 670 s, because it stayed the current read until the browser closed 11 minutes later, after the Apify reads): close the current
+        read-log entry now, so its time is the time the page was really looked at. Safe to call twice."""
+        if getattr(self, "read_log", None) is not None and getattr(self, "_current_read", None) is not None:
+            self._note_read()
+        self._current_read = None
+
     def finish_read_log(self):
         """Write the per-read log to the run's debug directory, if there is one. Never fails a run."""
         if self.read_log is None:

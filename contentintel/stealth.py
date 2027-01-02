@@ -601,6 +601,23 @@ def human_score(dwell_seconds, content_chars, mouse_moves, scroll_events, pauses
     return round(min(dwell + mouse + scroll + pause, 100.0))
 
 
+def address_hash(value):
+    """ANSWERS M2 (Collect #141, 2 Jan 2027: the public run log printed the runner's raw outgoing address; Acceptance #75's read log kept it raw too): the first 10 hex characters of sha256(address),
+    the same short hash instagram_guard prints, so two runs can still be told apart. Never the address itself. 'not read' when there is none."""
+    import hashlib
+    text = str(value or "").strip()
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:10] if text else "not read"
+
+
+def public_entry(entry):
+    """ANSWERS M2: a read-log entry as it may be written to a file (debug artifacts are downloadable from a public repository): egress_ip becomes egress_ip_hash."""
+    out = dict(entry)
+    if "egress_ip" in out:
+        raw = out.pop("egress_ip")
+        out["egress_ip_hash"] = address_hash(raw) if raw else None
+    return out
+
+
 class ReadLog:
     """One entry per page read, for tracing a future warning back to what the
     account actually did. Kept in memory during the run and written as JSONL
@@ -686,7 +703,7 @@ class ReadLog:
                 os.makedirs(parent, exist_ok=True)
             with open(path, "w", encoding="utf-8") as handle:
                 for entry in self.entries:
-                    handle.write(json.dumps(entry, sort_keys=True) + "\n")
+                    handle.write(json.dumps(public_entry(entry), sort_keys=True) + "\n")
         except OSError:
             return False
         return True

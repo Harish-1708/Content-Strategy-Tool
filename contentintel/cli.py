@@ -605,9 +605,14 @@ def _video_browser_factory(args):
         creds = _site_creds(browser_cfg, os.environ)
     except Exception:                                                     # no browser settings: yt-dlp alone is still tried
         return None
-    if not any((creds.get(site) or {}).get("cookies") for site in ("tiktok", "instagram") if site in creds):
+    if not (creds.get("tiktok") or {}).get("cookies"):                  # ANSWERS M1: only TikTok may use its login here; the Instagram login is never presented by the video step (one try per run)
         return None
-    return lambda site: (_BROWSER_FACTORY or _real_factory)(browser_cfg, creds, getattr(args, "debug_dir", None) or "debug")(site)
+
+    def factory(site):
+        if site == instagram_guard_mod.SITE:
+            raise browser_mod.BrowserError("the saved Instagram login is not presented by the video step (one logged-in Instagram try per run, across all steps, owner rule 2 Jan 2027); the cover picture is kept")
+        return (_BROWSER_FACTORY or _real_factory)(browser_cfg, creds, getattr(args, "debug_dir", None) or "debug")(site)
+    return factory
 
 
 def _ad_browser_factory(args):
@@ -665,7 +670,12 @@ def _decided(brand, store, args):
 
 
 def _cookie_secrets():
-    return {"instagram": os.environ.get("INSTAGRAM_COOKIES", ""), "tiktok": os.environ.get("TIKTOK_COOKIES", "")}
+    """The cookies the video step may hand to yt-dlp. ANSWERS M1 (Collect #141, 2 Jan 2027: yt-dlp presented INSTAGRAM_COOKIES, an older capture, after the run's one try had met Instagram's login page):
+    Instagram gets NONE (one logged-in Instagram try per run, across all steps, owner rule 2 Jan 2027: the main read is that try; videos are read logged out, Apify carries Instagram). TikTok is unchanged."""
+    if os.environ.get("INSTAGRAM_COOKIES") and not _RUN.get("ig_video_line_said"):
+        print(instagram_guard_mod.video_login_line())
+        _RUN["ig_video_line_said"] = True
+    return {"instagram": "", "tiktok": os.environ.get("TIKTOK_COOKIES", "")}
 
 
 def _skipped_brands(brand, brands_dir):
@@ -1667,6 +1677,7 @@ def _acceptance_context(args, store, registry, now):
             _extra = None
             if ig:                                                                                  # ANSWERS L (owner requirement 6): hashes and counts only, never a raw value
                 _sc = creds.get(site) or {}
+                instagram_guard_mod.mark_result(_state)                                             # ANSWERS M1: one logged-in Instagram try per run: a wall here stops every later logged-in load in the run
                 _extra = instagram_guard_mod.telemetry(os.environ, capture_value=os.environ.get(str(_sc.get("cookies_from") or "")) or _sc.get("cookies") or "", egress_hash=(ig_chk or {}).get("here_hash", ""),
                                                        continue_clicked=_sc.get("_continue_clicked", False), result=_state, hours_since=instagram_guard_mod.hours_since_last(page_log, now), override_used=ig_override)
             read_gate_mod.record(page_log, site, now, by="acceptance", state=_state, pages=1, detail=row.get("detail", ""), extra=_extra)

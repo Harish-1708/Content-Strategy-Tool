@@ -238,6 +238,16 @@ def _subn_new(rx, repl, text):
     return rx.sub(one, text), hits[0]
 
 
+_EGRESS_KV = re.compile(r'"egress_ip"\s*:\s*"(?P<ip>[0-9A-Fa-f:.]{3,45})"')                          # ANSWERS M2 (Acceptance #75's read log kept the runner's raw address)
+_EGRESS_TEXT = re.compile(r'egress IP (?P<ip>(?:\d{1,3}\.){3}\d{1,3}|[0-9A-Fa-f:]{3,45}:[0-9A-Fa-f]{1,4})')
+LOGGED_IN_CHECK_PAGE = re.compile(r"^check-(instagram|tiktok|facebook|x|twitter|reddit|linkedin|youtube_session|gemini)\.html?$", re.I)          # ANSWERS M3: an Acceptance page read WITH a login
+
+
+def _addr_hash(ip):
+    from .stealth import address_hash
+    return address_hash(ip)
+
+
 def scrub_text(text, environ=None, counts=None, values=None, settings=None):
     """The text with every secret value replaced; counts (a dict) is increased per kind: secret_values, cookies_headers, tokens, bearer_jwt, emails."""
     counts = counts if counts is not None else {}
@@ -275,6 +285,10 @@ def scrub_text(text, environ=None, counts=None, values=None, settings=None):
     bump("profile_pictures", n)
     out, n = _subn_new(_AVATAR_URL, "[PROFILE PICTURE REDACTED]", out)
     bump("profile_pictures", n)
+    out, n = _subn_new(_EGRESS_KV, lambda m: '"egress_ip_hash": "' + _addr_hash(m.group("ip")) + '"', out)          # ANSWERS M2: a raw outgoing address in a read log becomes its short hash
+    bump("addresses", n)
+    out, n = _subn_new(_EGRESS_TEXT, lambda m: "egress address hash " + _addr_hash(m.group("ip")), out)                # ANSWERS M2: and in a plain line
+    bump("addresses", n)
     out, n = _subn_new(_BEARER, lambda m: m.group(1) + " [REDACTED]", out)
     bump("bearer_jwt", n)
     out, n = _subn_new(_JWT, "[REDACTED JWT]", out)
@@ -380,6 +394,9 @@ def scrub_tree(root, environ=None, out=print, settings_path="browser.yaml"):
     for page in sorted(p for p in root.rglob("*") if p.is_file() and re.search(r"-accepted\.html?$", p.name, re.I)):          # ANSWERS L2 (defence in depth): a logged-in page's HTML that was still written is never uploaded
         said = privatise_logged_in_proof(page.with_suffix(".png"), (), "its name says the session check accepted it (a logged-in page)")
         logged_in_pages.append(f"{page.relative_to(root)} (picture: {said['picture']})")
+    for page in sorted(p for p in root.rglob("*") if p.is_file() and LOGGED_IN_CHECK_PAGE.search(p.name)):          # ANSWERS M3 (Acceptance #75 kept tiktok/check-tiktok.html and .png: a logged-in feed with a readable account name)
+        said = privatise_logged_in_proof(page.with_suffix(".png"), (), "the Acceptance check read this page with the stored login (a logged-in page)")
+        logged_in_pages.append(f"{page.relative_to(root)} (picture: {said['picture']})")
     counts["logged_in_pages_left_out"] = len(logged_in_pages)
     files = sorted(p for p in root.rglob("*") if p.is_file())
     shows_account = set()                                                                        # pages (path without suffix) that show the account, read BEFORE they are scrubbed
@@ -441,7 +458,7 @@ def scrub_tree(root, environ=None, out=print, settings_path="browser.yaml"):
             counts["changed"] += 1
             path.write_text(clean, encoding="utf-8")
     out(f"debug scrub (ANSWERS-14): {root}: {counts['files']} text file(s) checked, {counts['changed']} changed: {counts.get('cookies_headers', 0)} cookie/auth header value(s), {counts.get('tokens', 0)} token/session/password value(s), "
-        f"{counts.get('bearer_jwt', 0)} bearer/JWT value(s), {counts.get('emails', 0)} e-mail address(es), {counts.get('account_names', 0)} account name(s), {counts.get('profile_pictures', 0)} profile picture address(es), "
+        f"{counts.get('bearer_jwt', 0)} bearer/JWT value(s), {counts.get('emails', 0)} e-mail address(es), {counts.get('addresses', 0)} raw outgoing address(es) hashed, {counts.get('account_names', 0)} account name(s), {counts.get('profile_pictures', 0)} profile picture address(es), "
         f"{counts.get('secret_values', 0)} value(s) of this run's own secrets ({len(vals)} secret value(s) known, by name only) replaced; "
         f"{counts['pictures_kept']} picture/video file(s) kept ({counts['pictures_masked']} of a page that showed the account, with its name and picture blurred before it was taken; a picture cannot be scrubbed as text)"
         + (f"; {counts['account_pictures_left_out']} picture(s) of a page that showed the account and were NOT masked, LEFT OUT (browser.yaml debug_scrub.leave_out_unmasked_account_pictures): {', '.join(left_pics[:10])}" if left_pics else "")

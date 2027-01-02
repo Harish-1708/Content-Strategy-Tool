@@ -216,14 +216,17 @@ def collect_brand(brand, cfg, store, now, run_id, *, apify=None, tokens=(), arch
         if apify is not None and not state.get("dead") and state.get("calls_" + brand.slug, 0) < MAX_ACTOR_CALLS:
             state["calls_" + brand.slug] = state.get("calls_" + brand.slug, 0) + 1
             try:
-                if state.get("token_actor_dead"):                                         # the token actor already refused this run: go straight to the lane that answered, no second wasted call
-                    raise RuntimeError("the token actor refused earlier in this run")
+                if state.get("token_actor_dead"):                                         # the token actor already failed this run: go straight to the lane that answered, no second wasted call
+                    raise RuntimeError(f"the token actor was not asked again: earlier in this run it {state.get('token_actor_why') or 'did not answer'}")          # ANSWERS M4: the real reason, not 'refused' (Collect #141 said refused for an 'Invalid input' answer)
                 raw = _read_with_actor(apify, tokens[0] if tokens else "", query, sub, per_query)
                 rows = [r for r in (normalize_post(d, query) for d in raw if isinstance(d, dict)) if r]
                 via = "apify"
                 notes.append(f"{brand.slug}: the Reddit actor returned {len(raw)} item(s) for {query!r}{' in r/' + sub if sub else ''}, {len(rows)} usable")
             except Exception as exc:                                                    # noqa: BLE001 - a refusal or an outage is a note, then the no-login actors, then the archive
                 token_ran = not state.get("token_actor_dead")                           # F27 2.6: when the token actor really ran for this search, the no-login run after it is a second paid run and is counted
+                if token_ran:                                                           # ANSWERS M4: say what the token actor really answered (the trudax actor answers "Invalid input" to a search without the login cookie it asks for)
+                    state["token_actor_why"] = ("rejected the request as 'Invalid input' (the actor asks for a Reddit login cookie we do not send)" if "Invalid input" in str(exc)
+                                                else f"failed ({exc.__class__.__name__}: {str(exc)[:120]})")
                 notes.append(f"{brand.slug}: the Reddit actor failed ({exc.__class__.__name__}: {str(exc)[:300]})")
                 try:
                     raw, used, said_n = _read_no_login(apify, query, sub, per_query, state, brand.slug, first_counted=not token_ran) if not state.get("no_login_dead") else ([], "", [])

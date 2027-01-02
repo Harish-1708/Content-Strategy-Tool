@@ -1407,6 +1407,60 @@ def reviewer_facts(brief, stored_reviews, violations):
     return facts
 
 
+def findings_added_by_swap(before, brief, ruleset, products, claims=()):
+    """ANSWERS M REVIEW (R1, 2 Jan 2027): the exact checks ran on the text BEFORE the reviewer's word swaps (M11), so a word the reviewer asked for that breaks a rule of the brief (a banned phrase in a hook, a
+    banned character, a claim) was never checked. The same exact checks on the brief as it now stands; only a finding that was NOT there before the swaps is returned, so no earlier finding is dropped or doubled."""
+    def key(v):
+        return (str(v.get("where")), str(v.get("rule")), str(v.get("message")))
+    seen = {key(v) for v in before or [] if isinstance(v, dict)}
+    return [v for v in check_brief(brief, ruleset, products, claims) if key(v) not in seen]
+
+
+_SWAP_ISSUE = re.compile(r"^'(?P<find>[^']{2,40})' reads as AI-written \([^)]*\); say '(?P<say>[^']{1,40})'\.?$")
+_SWAP_WHERE = re.compile(r"^Concept (?P<n>\d+)\b.*?\b(?P<field>name|hook|alt_hook|script|cta|angle|tests|visual_direction)$")
+_SWAP_TOP = ("title", "key_message", "objective")
+
+
+def apply_reviewer_word_swaps(review, brief):
+    """ANSWERS M11 (Brief #81, BR-0015: the only reviewer problems were "'showcase' reads as AI-written (verbs); say 'show'" in concept 5's name and tests; the automatic revision rewrote the whole brief,
+    came back with more reviewer problems and was not used, so the brief stayed 'needs review'): a reviewer problem that is ONLY a word swap it names itself ("'X' reads as AI-written ...; say 'Y'"), in one
+    named field of one concept (or the title, key message or objective), is made by the tool, exactly as the reviewer asked: whole words only, the first letter's case kept, and never in a field that holds a quotation.
+    The problem is then settled and set aside with a note; when no other problem is left, the verdict becomes pass, said plainly. Anything else the reviewer said is left as it was. Returns (review, notes)."""
+    problems = (review or {}).get("problems") or []
+    if not problems or review.get("verdict") != "revise":
+        return review, []
+    keep, done = [], []
+    concepts = brief.get("concepts") or []
+    for p in problems:
+        issue, where = " ".join(str(p.get("issue", "")).split()), " ".join(str(p.get("where", "")).split())
+        m, w = _SWAP_ISSUE.match(issue), _SWAP_WHERE.match(where)
+        top = where.lower().replace(" ", "_") if where.lower().replace(" ", "_") in _SWAP_TOP else ""
+        holder, field = None, ""
+        if m and w and 1 <= int(w.group("n")) <= len(concepts) and isinstance(concepts[int(w.group("n")) - 1], dict):
+            holder, field = concepts[int(w.group("n")) - 1], w.group("field")
+        elif m and top:
+            holder, field = brief, top
+        text = holder.get(field) if holder is not None else None
+        if not isinstance(text, str) or re.search(r'["\u201c\u201d]', text):          # a field that holds a quotation is never touched (a customer's words stay word for word)
+            keep.append(p)
+            continue
+        find, say = m.group("find"), m.group("say")
+        rx = re.compile(r"(?<![A-Za-z])" + re.escape(find) + r"(?![A-Za-z])", re.I)
+        new = rx.sub(lambda mm: (say[:1].upper() + say[1:]) if mm.group(0)[:1].isupper() else say, text)
+        if new == text:
+            keep.append(p)
+            continue
+        holder[field] = new
+        done.append(f"{where}: '{find}' -> '{say}'")
+    if not done:
+        return review, []
+    out = dict(review, problems=keep)
+    if not keep:
+        out["verdict"] = "pass"
+        out["why"] = ("every reviewer problem was a word swap the reviewer named itself, and the tool made each one exactly as asked" + (f"; {review['why']}" if review.get("why") else ""))
+    return out, ["reviewer word swap(s) made by the tool exactly as the reviewer asked (whole words, never in a quote): " + "; ".join(done) + ("; no reviewer problem is left, so the verdict is pass" if not keep else f"; {len(keep)} other reviewer problem(s) stay")]
+
+
 def drop_contradicted(review, brief, stored_reviews, violations):
     """F25 2.4: reviewer problems the tool's exact checks contradict are set aside, never silently: returns (review, [what was set aside and why]).
     A quote problem is set aside when every quote in the brief verifies word for word; a claim problem that names a phrase is set aside when no text a creator is shown contains that phrase (it can only be in a Don'ts line). The verdict becomes a pass only when nothing else is left."""
@@ -2148,7 +2202,26 @@ def fix_concept_counts(lines, count):
 
 
 FIELDS_SYSTEM = ("You complete the missing top-level fields of a creative brief. You are given the ask and the concepts that were already written. "
-                 "Reply with JSON only: {\"objective\": \"...\", \"audience\": \"...\", \"key_message\": \"...\"}. Each is ONE short sentence taken from the ask and the concepts; invent no fact, offer, number or claim that is not in them.")
+                 "Reply with JSON only: {\"concepts\": [{\"id\": the field name (objective, audience or key_message), \"hook\": that field's ONE short sentence}]}, one entry per missing field. "
+                 "Each sentence is taken from the ask and the concepts; invent no fact, offer, number or claim that is not in them.")
+# ANSWERS M9 (the same fault as the hook repair's, fixed for it in ANSWERS L5): the brief's call goes through a lane that checks every answer against the brief's own shape (an object with a "concepts" list whose
+# entries carry a "hook"), and the fields call asked for {"objective": ..., "audience": ..., "key_message": ...}, so EVERY free answer failed that check and only Claude, the last route, could answer. The call now
+# asks for its answer in the lane's shape (one "concepts" entry per field: its id and, under "hook", the field's sentence); an older flat answer is still read.
+FIELD_IDS = ("objective", "audience", "key_message")
+
+
+def _field_answers(raw):
+    """ANSWERS M9: {field: sentence} from the lane-shaped answer (concepts entries with id + hook) or from the older flat answer."""
+    if not isinstance(raw, dict):
+        return {}
+    got = {}
+    for entry in raw.get("concepts") or []:
+        if isinstance(entry, dict) and str(entry.get("id") or "").strip().lower().replace(" ", "_") in FIELD_IDS:
+            got[str(entry["id"]).strip().lower().replace(" ", "_")] = entry.get("hook") or entry.get("text") or ""
+    for f in FIELD_IDS:
+        if f not in got and raw.get(f):
+            got[f] = raw.get(f)
+    return got
 
 
 def ask_missing_fields(brief, ask, brand_name, claude, budget, per_call=90):
@@ -2163,8 +2236,9 @@ def ask_missing_fields(brief, ask, brand_name, claude, budget, per_call=90):
     except (BriefError, ProviderError) as exc:
         return [f"missing field(s) {', '.join(missing)}: one short field-level call was tried and failed ({str(exc)[:100]}); they stay empty and stay rule errors"]
     filled = []
+    answers = _field_answers(raw)
     for f in missing:
-        v = " ".join(str((raw or {}).get(f) or "").split())[:300] if isinstance(raw, dict) else ""
+        v = " ".join(str(answers.get(f) or "").split())[:300]
         if v:
             brief[f] = v
             filled.append(f)
@@ -2491,6 +2565,37 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
         lap("reviewer", review_started)
         _CLOCK["routes"].append(("reviewer", str(getattr(getattr(review_client, "_routed", review_client), "last_route", "") or "")))
         rev, set_aside = drop_contradicted(rev, brief_obj, stored_reviews, found)
+        try:
+            _before_swaps = check_brief(brief_obj, ruleset, products, brand.claims) if (rev.get("verdict") == "revise" and rev.get("problems")) else None
+        except Exception:                                                                                  # noqa: BLE001 - the checks never stop a brief; without a "before" no swap is made
+            _before_swaps = None
+        rev, swapped = apply_reviewer_word_swaps(rev, brief_obj) if _before_swaps is not None else (rev, [])          # ANSWERS M11: a reviewer problem that is only a word swap it names is made by the tool
+        notes.extend(swapped)
+        if swapped:                                                                                        # ANSWERS M REVIEW R1: the swapped-in words go through the same exact checks; a NEW finding stays on the brief
+            _added, _unchecked = [], []                                                                    # ANSWERS M CHECK (2 Jan 2027): each check is tried on its own, so one that fails never drops what another found
+            try:
+                _added = findings_added_by_swap(_before_swaps, brief_obj, ruleset, products, brand.claims)
+            except Exception as exc:                                                                       # noqa: BLE001
+                _unchecked.append(f"the brief rules ({exc.__class__.__name__})")
+            if canon_reg is not None:
+                try:
+                    _known = {(str(v.get("where")), str(v.get("rule")), str(v.get("message"))) for v in list(found) + _added if isinstance(v, dict)}
+                    _added += [v for v in gate_violations(brief_obj, canon_reg) if isinstance(v, dict) and (str(v.get("where")), str(v.get("rule")), str(v.get("message"))) not in _known]
+                except Exception as exc:                                                                   # noqa: BLE001
+                    _unchecked.append(f"the claims gate ({exc.__class__.__name__})")
+            try:                                                                                           # ANSWERS M CHECK: the validator bank (hook length, missing fields, invisible characters) also ran before the swaps
+                _bank_seen = {(str(v.get("where")), str(v.get("rule"))) for v in errors_of(bank or [])}
+                bank = list(VALIDATORS.brief_bank(brief_obj, library))
+                _added += [v for v in errors_of(bank) if (str(v.get("where")), str(v.get("rule"))) not in _bank_seen]
+            except Exception as exc:                                                                       # noqa: BLE001
+                _unchecked.append(f"the validator bank ({exc.__class__.__name__})")
+            if _added:
+                found = list(found) + [v for v in _added if v not in (bank or [])]
+                notes.append(f"a reviewer word swap broke {len(_added)} rule(s) of the brief ({'; '.join(str(v.get('where')) + ': ' + str(v.get('rule')) for v in _added[:3])}): the finding stays, so the brief is not passed")
+            if _unchecked:                                                                                 # ANSWERS M CHECK: words nobody checked never make a brief ready
+                found = list(found) + [{"where": "reviewer word swaps", "rule": "swap_not_rechecked", "severity": "error",
+                                        "message": "the words the tool swapped in at the reviewer's request could not be checked again by " + " and ".join(_unchecked) + ": a person reads them before the brief is used"}]
+                notes.append(f"the exact checks could not be repeated after the reviewer's word swaps ({'; '.join(_unchecked)}): the swaps stand and the brief is not passed; it is left for review")
         if set_aside:
             notes.append("reviewer problem(s) set aside because the tool's own exact checks contradict them: " + " | ".join(x[:220] for x in set_aside))
         notes.append(f"independent review: {rev['verdict']}" + ("".join(f"; {p['where']}: {p['issue']}" for p in rev["problems"][:4]) if rev["problems"] else "") + (f" ({rev['why']})" if rev.get("why") else ""))
@@ -2534,7 +2639,8 @@ def make_brief(brand, store, *, brief_name, ask, ruleset, decisions, claude_for,
             notes.append(f"automatic revision {round_no}: {after[0]} error(s) and {'a revise verdict' if after[1] else 'no revise verdict'} left (was {before[0]} and {'a revise verdict' if before[1] else 'none'})" + (f"; {'; '.join(model_notes2[:3])}" if model_notes2 else ""))
         else:
             del notes[saved_notes:]
-            notes.append(f"automatic revision {round_no} made the brief worse ({after[0]} error(s) against {before[0]}) and was not used")
+            notes.append(f"automatic revision {round_no} was not better and was not used: {after[0]} error(s) against {before[0]}, {'a revise verdict' if after[1] else 'no revise verdict'} against {'a revise verdict' if before[1] else 'none'}, "
+                         f"{len(review2.get('problems') or [])} reviewer problem(s) against {len(review.get('problems') or [])}")          # ANSWERS M11 (Brief #81 said 'made the brief worse (0 error(s) against 0)': the reviewer problems decided it, and the note did not say so)
             break
     if _CLOCK["laps"]:
         notes.append("time spent: " + ", ".join(f"{n} {sec}s" for n, sec in _CLOCK["laps"]) + (f"; budget {minutes} minute(s)" if minutes else "; no time budget"))

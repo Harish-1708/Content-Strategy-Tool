@@ -73,6 +73,9 @@ BREAKER_AFTER = 2                 # AUDIT-FIX C26: consecutive timeouts / connec
 _RUN = {"fails": 0, "open": False, "full_refused": False}
 
 
+RETRY_PAUSE_SECONDS = 8                                                            # ANSWERS M4: the pause before the one retry of a timed-out archive question
+
+
 def search(query, n=10, *, subreddit="", since_days=365, http=None, now=None):
     """(rows, note): up to n archive posts matching query, best-scored first. Never raises: a refusal, a timeout or an unreadable answer is the note and rows is [].
     FOLLOW-UP 65 item 3c (Collect #120: the archive answered HTTP 422 / 403 for every brand): HTTP 422 means the archive rejected a PARAMETER of the query, so the same question is asked ONCE more with only the search words, the size and the subreddit (no sort or date window), and the note says both answers.
@@ -102,6 +105,13 @@ def search(query, n=10, *, subreddit="", since_days=365, http=None, now=None):
             if _RUN["fails"] >= BREAKER_AFTER and not _RUN["open"]:
                 _RUN["open"] = True
                 print(f"reddit archive: {BREAKER_AFTER} timeouts or connection failures in a row ({exc.__class__.__name__}): the archive is skipped for the rest of this run; the other Reddit routes and sources carry on")
+        key = "retried_" + str(query) + "|" + str(subreddit)
+        if guarded and not _RUN["open"] and exc.__class__.__name__ in ("TimeoutError", "timeout", "ReadTimeout", "ConnectTimeout") and not _RUN.get(key):
+            _RUN[key] = True                                                       # ANSWERS M4 (Collect #141: Swoveralls read 0 Reddit posts after one archive time-out, so the step exited 1): ONE more try of the same question after a short pause; the breaker above still counts it
+            import time as _time
+            _time.sleep(RETRY_PAUSE_SECONDS)
+            rows, said = search(query, n, subreddit=subreddit, since_days=since_days, http=None, now=now)
+            return rows, f"the Reddit archive timed out once and was asked again after {RETRY_PAUSE_SECONDS:g} s: {said}"
         return [], f"{note_prefix}the Reddit archive could not be reached ({exc.__class__.__name__})"
     if guarded:
         _RUN["fails"] = 0                                                          # any answer from the archive closes the count

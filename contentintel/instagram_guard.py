@@ -12,6 +12,10 @@ in a few minutes is exactly what a platform refuses. So, for Instagram only (oth
 3. One shared gap: the Sessions check asks read_gate first and records its load, so Sessions, Acceptance and Collect share one clock (min_hours_between_runs, 12, unchanged).
 4. Owner override: INSTAGRAM_OWNER_OVERRIDE = yes/true (a workflow input, default no) lets ONE logged-in load happen inside the gap in that run (only the gap is skipped), loudly, recorded with override=true; a
    second load in the same run is refused even with it; a scheduled run ignores it.
+5. ANSWERS M1 (Collect #141, 2 Jan 2027: after Instagram showed its login page, the video-saving step opened Instagram four more times with a saved login and yt-dlp presented an older capture; none of it
+   went through the shared clock): ONE logged-in Instagram try per workflow run, across ALL its steps (owner confirmation 2 Jan 2027). Once a try in this run ended with anything but a logged-in page (a login
+   page, a check, a hold), no later step or browser in the same run presents the saved login again (guard_open refuses it, whoever asks); the video step never presents the Instagram login at all (it reads
+   videos logged out, and Apify carries Instagram). A later step of the same run sees the earlier try in the page log (same GITHUB_RUN_ID).
 6. Telemetry: every logged-in attempt records the workflow, the capture's hash, the address's hash, the attempts in this run, whether Continue was clicked, the result and the hours since the last load. Never a raw value.
 """
 from __future__ import annotations
@@ -31,7 +35,8 @@ HELD = "held"
 
 LOOKUP = None                                 # tests put a fake here: a callable that returns the address text (or None); runs leave it None and ask ECHO_URL
 _CACHE = {}                                   # one lookup per run (per route): the address does not change in between
-RUN = {"loads": 0, "override_used": False}    # logged-in Instagram loads opened by THIS process, and whether the owner override was spent in it
+RUN = {"loads": 0, "override_used": False, "result": ""}    # logged-in Instagram loads opened by THIS process, whether the owner override was spent in it, and (ANSWERS M1) how this process's try ended
+PAGE_LOG_PATH = "data/_shared/page_log.json"  # ANSWERS M1: where a later step of the same run finds the earlier try (store.read_page_log writes this file); tests point it elsewhere
 
 
 class InstagramHeld(BrowserError):
@@ -199,6 +204,54 @@ def telemetry(environ=None, *, capture_value="", egress_hash="", continue_clicke
             "override": bool(override_used)}
 
 
+def mark_result(result):
+    """ANSWERS M1: how this process's logged-in Instagram try ended ('ok', 'login_wall', 'challenge', 'held', ...). Anything but 'ok' stops every later logged-in Instagram load in the run."""
+    RUN["result"] = str(result or "")
+
+
+def _page_log_at(path):
+    import json
+    try:
+        with open(path, encoding="utf-8") as handle:
+            data = json.load(handle)
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def run_try(page_log=None, environ=None):
+    """ANSWERS M1: (tried, result, line) for THIS workflow run's logged-in Instagram try, from this process and from the page log (an earlier step of the same run, same GITHUB_RUN_ID)."""
+    environ = os.environ if environ is None else environ
+    if RUN["result"]:
+        return True, RUN["result"], f"this step's logged-in Instagram try already ended ({RUN['result'].replace('_', ' ')})"
+    run_id = _env(environ, "GITHUB_RUN_ID")
+    if not run_id:
+        return False, "", ""
+    page_log = _page_log_at(PAGE_LOG_PATH) if page_log is None else page_log
+    hist = ((page_log or {}).get("history") or {}).get(SITE) or []
+    mine = [h for h in hist if isinstance(h, dict) and str(h.get("run_id") or "") == run_id]
+    if not mine:
+        return False, "", ""
+    last = mine[-1]
+    state = str(last.get("state") or last.get("result") or "unknown")
+    return True, state, f"an earlier step of this run ({last.get('workflow') or last.get('by') or 'a step'}, {str(last.get('at', ''))[11:16] or '?'} UTC) already made this run's logged-in Instagram try ({state.replace('_', ' ')})"
+
+
+def one_try_refusal(page_log=None, environ=None):
+    """ANSWERS M1: the line that REFUSES another logged-in Instagram load in this run (empty when none is refused): the run's one try already ended with anything but a logged-in page."""
+    tried, state, line = run_try(page_log, environ)
+    if not tried or state == RG.OK:
+        return ""
+    return (f"Instagram logged-in load REFUSED (one try per run, owner rule 2 Jan 2027): {line}, so the saved login is not presented again in this run by any step; "
+            "Apify and the logged-out reads carry Instagram. Nothing to do: the next run tries again after the gap.")
+
+
+def video_login_line():
+    """ANSWERS M1: the one line the video step prints: it never presents the Instagram login."""
+    return ("Instagram videos: read WITHOUT the saved login (one logged-in Instagram try per run, across all steps, owner rule 2 Jan 2027: the main read is that try); "
+            "a video Instagram refuses logged out keeps its cover picture, and Apify carries Instagram. TikTok videos are unchanged.")
+
+
 def guard_open(site, cookies_text, site_cfg=None, environ=None):
     """Called where a browser is opened WITH cookies (browser.open_browser, logged_in_lanes.open_logged_in): the last line of defence for every logged-in Instagram load, whoever asks for it.
     Raises InstagramHeld when the address is not the pinned one; counts the load otherwise (the telemetry's attempts in this run). Other sites, and Instagram without cookies, pass.
@@ -206,6 +259,9 @@ def guard_open(site, cookies_text, site_cfg=None, environ=None):
     if site != SITE or not str(cookies_text or "").strip():
         return None
     environ = os.environ if environ is None else environ
+    refused = one_try_refusal(None, environ)                                  # ANSWERS M1: the run's one try already met a login page, a check or a hold: no step opens it again
+    if refused:
+        raise InstagramHeld(refused)
     chk = check_address(environ, site_cfg)
     if not chk["allowed"]:
         raise InstagramHeld(chk["line"])
