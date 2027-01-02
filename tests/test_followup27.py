@@ -138,7 +138,7 @@ def test_a_brief_the_reviewer_rejects_is_revised_by_the_tool_before_it_is_saved(
 def test_an_automatic_revision_that_is_worse_is_not_used_and_the_limit_is_a_setting(store, swov, ruleset, usable):
     claude = claude_with(good_brief(), REVISE, BAD, BAD, PASS)
     record = make(store, swov, ruleset, {"claude-sonnet-5-5": claude}, settings=IB.IdeaBankSettings())
-    assert record["status"] == "needs review" and record["content"]["title"] == "Father's Day comfort" and any("automatic revision 1 made the brief worse" in n for n in record["notes"])
+    assert record["status"] == "needs review" and record["content"]["title"] == "Father's Day comfort" and any("automatic revision 1 was not better and was not used" in n for n in record["notes"])          # ANSWERS M11: the note now gives the errors, the verdict and the reviewer problems it compared
     claude = claude_with(good_brief(), REVISE)
     record = make(store, swov, ruleset, {"claude-sonnet-5-5": claude}, settings=IB.IdeaBankSettings(brief_auto_revisions=0))
     assert record["status"] == "needs review" and len(claude.json_calls) == 2 and not any("automatic revision" in n for n in record["notes"])

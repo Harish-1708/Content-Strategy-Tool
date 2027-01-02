@@ -78,7 +78,7 @@ def test_the_read_log_works_with_the_layer_switched_off_and_names_the_route(tmp_
 def test_the_run_report_names_a_read_without_the_layer_as_a_read_log_not_as_stealth():
     stats = {"stealth": {"pages": 3, "identity": None, "engine": "plain", "proxy": None, "egress_ip": "203.0.113.7", "human_score": 35}}
     text = C._page_notes(stats)
-    assert "read log: 3 page(s) read through plain (stealth off) with no proxy; egress IP 203.0.113.7; human score 35/100" in text and "stealth:" not in text
+    assert "read log: 3 page(s) read through plain (stealth off) with no proxy; egress address hash fec52565aa; human score 35/100" in text and "stealth:" not in text and "203.0.113.7" not in text          # ANSWERS M2
     stats["stealth"].update(identity="instagram", engine="patchright")
     assert " - stealth: 3 page(s) read as instagram through patchright with no proxy; human score 35/100" in C._page_notes(stats)
 

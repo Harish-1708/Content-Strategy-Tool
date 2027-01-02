@@ -232,10 +232,11 @@ def test_l3_an_answer_of_the_real_shape_with_the_pictures_own_id_scores():
     assert score({"items": [{"id": "p1", "visual_hook": "A plain square, no text.", "look": "graphic", "quality": "ok"}]}) == 0.5
 
 
-def test_l3_pool_retest_21s_answers_named_the_prompts_example_id_not_the_picture_so_they_score_0_as_the_real_job_drops_them():
+def test_l3_pool_retest_21s_answers_named_the_prompts_example_id_and_are_now_matched_by_position_in_the_probe_and_the_real_job():
     from contentintel import ideabank as IBK
     score = _visual_score()
-    copied = {"items": [{"id": "IB-0001", "visual_hook": "A red square.", "look": "graphic", "quality": "good"}]}          # the shape Pool retest #21 printed for Qwen2.5-VL and glm-4.6v-flash
-    assert score(copied) == 0.0 and IBK.clean_visuals(copied, {"p1"}) == {}                      # the real picture review throws the same answer away: the score tells the truth
+    copied = {"items": [{"id": "IB-0001", "visual_hook": "A red square.", "look": "graphic", "quality": "good"}]}          # the shape Pool retest #21 and #22 printed for Qwen2.5-VL and glm-4.6v-flash
+    assert score(copied) == 1.0 and IBK.clean_visuals(copied, ["p1"])["p1"]["visual_hook"] == "A red square."          # ANSWERS M12: one picture, one entry, no id of its own: matched by position, in the probe AND the real job
+    assert IBK.clean_visuals(copied, {"p1"}) == {}                                                   # a set (no order known) keeps the old rule
     assert '"id": "IB-0001"' in IBK.VISION_SYSTEM                                                    # where that id came from: the prompt's own example
     assert score({}) == 0.0 and score({"items": [{"id": "p1", "look": "graphic"}]}) == 0.0 and score("nothing") == 0.0

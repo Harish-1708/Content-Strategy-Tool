@@ -296,6 +296,7 @@ def instagram_runs_from_the_pinned_address(monkeypatch):
     monkeypatch.setenv("INSTAGRAM_FIXED_ADDRESS", "203.0.113.10")
     monkeypatch.delenv("INSTAGRAM_OWNER_OVERRIDE", raising=False)
     monkeypatch.setattr(_igg, "LOOKUP", lambda: "203.0.113.10")
-    _igg._CACHE.clear(); _igg.RUN.update(loads=0, override_used=False)
+    _igg._CACHE.clear(); _igg.RUN.update(loads=0, override_used=False, result="")          # ANSWERS M1: how the last test's Instagram try ended never carries into the next test
+    monkeypatch.setattr(_igg, "PAGE_LOG_PATH", "tests/fixtures/no-such-page-log.json")          # ANSWERS M1: a test never reads the repository's real page log for the one-try rule
     yield
-    _igg._CACHE.clear(); _igg.RUN.update(loads=0, override_used=False)
+    _igg._CACHE.clear(); _igg.RUN.update(loads=0, override_used=False, result="")

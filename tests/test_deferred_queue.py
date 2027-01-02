@@ -145,7 +145,7 @@ def test_skip_details_carry_the_human_score_and_egress_ip(tmp_path, store, swov,
     detail = result.skipped_sources["tiktok"]
     assert (detail["human_score"], detail["egress_ip"], detail["engine"]) == (76, "57.151.122.144", "patchright")
     text = C.format_collect_report(result, settings)
-    assert "human score 76/100" in text and "egress IP 57.151.122.144" in text
+    assert "human score 76/100" in text and "egress address hash ecead565cd" in text and "57.151.122.144" not in text          # ANSWERS M2: the public report shows the address's hash, never the address
 
 
 def test_a_login_wall_is_skipped_the_same_way(tmp_path, store, swov, cfg, settings):

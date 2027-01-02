@@ -731,7 +731,7 @@ def test_the_video_download_is_used_when_yt_dlp_is_there_and_skipped_when_it_is_
 def test_the_instagram_and_tiktok_logins_are_taken_from_the_secrets(monkeypatch):
     monkeypatch.setenv("INSTAGRAM_COOKIES", "ig")
     monkeypatch.setenv("TIKTOK_COOKIES", "tt")
-    assert cli._cookie_secrets() == {"instagram": "ig", "tiktok": "tt"}
+    assert cli._cookie_secrets() == {"instagram": "", "tiktok": "tt"}          # ANSWERS M1 (2 Jan 2027, owner rule: one logged-in Instagram try per run, across all steps): the video step never hands yt-dlp the Instagram login; TikTok's still comes from its secret
     monkeypatch.delenv("INSTAGRAM_COOKIES")
     monkeypatch.delenv("TIKTOK_COOKIES")
     assert cli._cookie_secrets() == {"instagram": "", "tiktok": ""}
