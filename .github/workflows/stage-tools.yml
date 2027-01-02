@@ -94,7 +94,7 @@ jobs:
 
       - name: Install Obscura (bake-off engine)
         id: coe_install_obscura_bake_off_engine
-        if: inputs.action == 'bakeoff'
+        if: inputs.action == 'bakeoff' || inputs.action == 'engine-proof'
         continue-on-error: true
         run: |
           mkdir -p "$HOME/bin"

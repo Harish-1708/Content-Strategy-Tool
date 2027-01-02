@@ -80,6 +80,8 @@ jobs:
           stalled=0
           while IFS=$'\t' read -r id name num event created br; do
             [ -z "${id:-}" ] && continue
+            own="$(qapi "repos/$REPO/actions/runs/$id/jobs?per_page=100" --paginate --jq '.jobs[] | .status' 2>/dev/null | sort | uniq -c | awk '{printf "%s %s; ", $1, $2}' || true)"          # ANSWERS M6 (Queue watch #72 called Tests #1719 "waiting 306 min, no lock holder" while its own sabotage slices were running): the run's OWN jobs are read first
+            if printf '%s' "$own" | grep -Eq '(in_progress|completed)'; then echo "  running: $name #$num ($event) shows as waiting only because some of its own jobs wait for a free runner; its jobs: ${own% ; }: NOT stalled (the run has started)." | tee -a "$RUNNER_TEMP/qw/stall.txt"; continue; fi
             age=$(( (now - $(date -u -d "$created" +%s 2>/dev/null || echo "$now")) / 60 ))
             file="$(grep -lx "name: $name" .github/workflows/*.yml 2>/dev/null | head -1 || true)"          # ANSWERS N13 (Queue watch #26, #28): a name with no workflow file (grep finds nothing) ended this step with no message under bash -e and pipefail
             group="$(group_of "$file" "$event" "${br:-main}")"            # FOLLOW-UP 70 item 13: the workflow's REAL concurrency group, whatever it is called (not only catalogue-data and tests-)
