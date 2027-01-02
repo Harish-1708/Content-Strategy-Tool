@@ -204,7 +204,7 @@ def probes():
     extra["idea_decide_json"] = [(_IDS.SYSTEM, _IDS.PROBE_USER, _IDS.probe_score)]          # ANSWERS-5: the clear fit is use with high confidence, the unrelated tyre shop is skip
 
     def visual_score(out):                                           # AUDIT-FIX C22: a usable picture review of the one probe picture scores 0.5; saying it is red (it is a red square) scores the other 0.5
-        got = IBK.clean_visuals(out, {"p1"})
+        got = IBK.clean_visuals(out, ["p1"])                                  # ANSWERS M12: an answer that copied the prompt's example id is matched by position (one picture, one entry)
         return 0.0 if "p1" not in got else round(0.5 + 0.5 * ("red" in got["p1"]["visual_hook"].lower()), 3)
     extra["visual_review_json"] = [(IBK.VISION_SYSTEM, {"text": "The pictures, in order:\nPicture 1: p1 (the ad says: nothing)", "images": [probe_png()]}, visual_score)]
     from .. import benchmark_check as _BC
@@ -333,8 +333,15 @@ def retest_jobs(previous, report, now):
 
 
 def save(path, report, now, retest=None):
+    """Write the measured orders. ANSWERS M5 (Pool retest #22, 1 Jan 2027, removed health_at again, which Provider health #56 had written 4 hours before): every other top-level key the file already holds
+    (health_at and any future one written by another run) is kept; only measured_at, pass_at, jobs and jobs_retest are this save's own."""
     Path(path).parent.mkdir(parents=True, exist_ok=True)
-    data = {"measured_at": now, "pass_at": PASS_AT, "jobs": report}
+    try:
+        before = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        before = {}
+    data = {k: v for k, v in (before if isinstance(before, dict) else {}).items() if k not in ("measured_at", "pass_at", "jobs", "jobs_retest")}
+    data.update({"measured_at": now, "pass_at": PASS_AT, "jobs": report})
     if retest is not None:
         data["jobs_retest"] = retest                                                 # AUDIT-FIX C14
     Path(path).write_text(json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
