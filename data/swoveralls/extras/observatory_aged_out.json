@@ -1,114 +1,6 @@
 {
  "items": [
   {
-   "at": "2026-11-23T15:32:51Z",
-   "key": "event:ob-3fd5c6491f335542",
-   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
-   "title": "Emmafy: Glossy - The Wipe-Clean Tote Bag added to Gifts (position 1)"
-  },
-  {
-   "at": "2026-11-23T15:32:51Z",
-   "key": "event:ob-3cf5e38fe1085b03",
-   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
-   "title": "Emmafy: Move – The trendy sling bag removed from BOGO"
-  },
-  {
-   "at": "2026-11-23T15:32:51Z",
-   "key": "event:ob-3b522ebd9bd872da",
-   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
-   "title": "Emmafy: New product: Denim Collar Sweatshirt at $59.90 (in clothing, solo)"
-  },
-  {
-   "at": "2026-11-23T15:32:51Z",
-   "key": "event:ob-389b627aa02796d2",
-   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
-   "title": "Emmafy: New product: Keyly – The Wristlet Keychain Wallet at $39.97 (in gofree-accessories, bags, gofree-and-wallet)"
-  },
-  {
-   "at": "2026-11-23T15:32:51Z",
-   "key": "event:ob-33d3462b5bce1e03",
-   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
-   "title": "Emmafy: GoFree - Halloween Edition added to BOGO (position 19)"
-  },
-  {
-   "at": "2026-11-23T15:32:51Z",
-   "key": "event:ob-32eca42cb95f7cef",
-   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
-   "title": "Emmafy: Cute Cat Ear Plush Hat went on sale: $29.97 (was $74.97, 60% off)"
-  },
-  {
-   "at": "2026-11-23T15:32:51Z",
-   "key": "event:ob-2ea5e055c7186eb5",
-   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
-   "title": "Emmafy: RFID Blocking Passport Wallet removed from BOGO"
-  },
-  {
-   "at": "2026-11-23T15:32:51Z",
-   "key": "event:ob-2c991182aa6d5b20",
-   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
-   "title": "Emmafy: CupHolder - Crossbody bag removed from BOGO"
-  },
-  {
-   "at": "2026-11-23T15:32:51Z",
-   "key": "event:ob-28a683c39feda491",
-   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
-   "title": "Emmafy: New page page: https://emmafy.com/pages/bf-clothing-lst1-vgpzqy"
-  },
-  {
-   "at": "2026-11-23T15:32:51Z",
-   "key": "event:ob-246d7814943f969d",
-   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
-   "title": "Emmafy: New page page: https://emmafy.com/pages/beary-lst8-sns9wv"
-  },
-  {
-   "at": "2026-11-23T15:32:51Z",
-   "key": "event:ob-14341c84f769fc21",
-   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
-   "title": "Emmafy: New product: Coiny – The Quilted Card Pouch at $29.97 (in gofree-and-wallet, wallets)"
-  },
-  {
-   "at": "2026-11-23T15:32:51Z",
-   "key": "event:ob-12a445a99fe5c279",
-   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
-   "title": "Emmafy: Starry – The Holographic Toiletry Bag removed from BOGO"
-  },
-  {
-   "at": "2026-11-23T15:32:51Z",
-   "key": "event:ob-0f14f2ffd0f221ab",
-   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
-   "title": "Emmafy: New page page: https://emmafy.com/pages/checkered-sherpa-jacket-lst4-rakh2n"
-  },
-  {
-   "at": "2026-11-23T15:32:51Z",
-   "key": "event:ob-0e67d87ef6f7d5d5",
-   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
-   "title": "Emmafy: New page page: https://emmafy.com/pages/checkered-sherpa-jacket-lst3-a90111"
-  },
-  {
-   "at": "2026-11-23T15:32:51Z",
-   "key": "event:ob-0bd0a22f8286b110",
-   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
-   "title": "Emmafy: Starry – The Holographic Toiletry Bag: $39.97 to $29.97 (-25.0%)"
-  },
-  {
-   "at": "2026-11-23T15:32:51Z",
-   "key": "event:ob-05a494042fb25e60",
-   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
-   "title": "Emmafy: New page page: https://emmafy.com/pages/hooded-shacket-lst4-kfg41l"
-  },
-  {
-   "at": "2026-11-16T13:15:07Z",
-   "key": "event:ob-e7b535bcc1b192c1",
-   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
-   "title": "Emmafy: New page page: https://emmafy.com/pages/gemmy-lst13-7secrets-db-mvdil8"
-  },
-  {
-   "at": "2026-11-16T13:15:07Z",
-   "key": "event:ob-d5dc614ee7172de8",
-   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
-   "title": "Emmafy: CrushKit – Travel Toiletry Bag: $99.94 to $59.97 (-40.0%)"
-  },
-  {
    "at": "2026-11-16T13:15:07Z",
    "key": "event:ob-cb9d122e54e64d1c",
    "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
@@ -1799,6 +1691,114 @@
    "key": "event:ob-a2e9b194b018f37e",
    "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
    "title": "Emmafy: New page page: https://emmafy.com/pages/beary-lst6-29sedw"
+  },
+  {
+   "at": "2026-11-23T15:32:51Z",
+   "key": "event:ob-89a7dec24ce4624e",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "Emmafy: JewelCase - Jewelry Travel Organizer Case removed from BOGO"
+  },
+  {
+   "at": "2026-11-23T15:32:51Z",
+   "key": "event:ob-869bff69b0ae9f74",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "Emmafy: Beary – The Warmest Bear Hat added to BOGO (position 14)"
+  },
+  {
+   "at": "2026-11-23T15:32:51Z",
+   "key": "event:ob-8663f9774f706c53",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "Emmafy: 4 new products appeared together: Belty – The Chunky Buckle Belt, Denim Collar Sweatshirt, Coiny – The Quilted Card Pouch, Keyly – The Wristlet Keychain Wallet"
+  },
+  {
+   "at": "2026-11-23T15:32:51Z",
+   "key": "event:ob-8618e04322333161",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "Emmafy: New page page: https://emmafy.com/pages/hooded-shacket-lst3-e0tiur"
+  },
+  {
+   "at": "2026-11-23T15:32:51Z",
+   "key": "event:ob-7f0abfdcd3435814",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "Emmafy: New page page: https://emmafy.com/pages/hooded-shacket-lst2-iobowy"
+  },
+  {
+   "at": "2026-11-23T15:32:51Z",
+   "key": "event:ob-7a18c98eb6b5ecba",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "Emmafy: Wipey – The Cutest Wipes Bag went on sale: $19.97 (was $49.97, 60% off)"
+  },
+  {
+   "at": "2026-11-23T15:32:51Z",
+   "key": "event:ob-71c5a9706b4a57bf",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "Emmafy: Plaidy – The Everyday Crossbody Bag: discount 50% to 60%"
+  },
+  {
+   "at": "2026-11-23T15:32:51Z",
+   "key": "event:ob-691273418f303ce6",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "Emmafy: Tooly – The Travel Hair Tool Pouch: $29.97 to $24.97 (-16.7%)"
+  },
+  {
+   "at": "2026-11-23T15:32:51Z",
+   "key": "event:ob-67c40bd5e0ed1ea7",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "Emmafy: New page page: https://emmafy.com/pages/packly-lst1-vhqqo6"
+  },
+  {
+   "at": "2026-11-23T15:32:51Z",
+   "key": "event:ob-66886abafc4e9c78",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "Emmafy: Clutchy - Halloween Edition added to BOGO (position 42)"
+  },
+  {
+   "at": "2026-11-23T15:32:51Z",
+   "key": "event:ob-64486d0e75861597",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "Emmafy: TravelSmart - The roomiest carry-on bag added to BOGO (position 13)"
+  },
+  {
+   "at": "2026-11-23T15:32:51Z",
+   "key": "event:ob-62da7f01e421bb69",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "Emmafy: Wipey – The Cutest Wipes Bag: $24.97 to $19.97 (-20.0%)"
+  },
+  {
+   "at": "2026-11-23T15:32:51Z",
+   "key": "event:ob-5bd76eb510987b71",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "Emmafy: Slouchy – The Coziest Boot Socks (5 Pairs) added to BOGO (position 34)"
+  },
+  {
+   "at": "2026-11-23T15:32:51Z",
+   "key": "event:ob-5a5c4b9f6ce7fd56",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "Emmafy: New page page: https://emmafy.com/pages/winter-clothing-lst1-p5u0wm"
+  },
+  {
+   "at": "2026-11-23T15:32:51Z",
+   "key": "event:ob-4f61a891379fa863",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "Emmafy: Vaulty – The Large Capacity RFID Blocking Wallet removed from BOGO"
+  },
+  {
+   "at": "2026-11-23T15:32:51Z",
+   "key": "event:ob-48958e45e2459281",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "Emmafy: Cardy – The Holds-Everything Wristlet Wallet went on sale: $39.97 (was $99.97, 60% off)"
+  },
+  {
+   "at": "2026-11-23T15:32:51Z",
+   "key": "event:ob-4677ab13ca959045",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "Emmafy: Magny – The DIY Photo Magnets added to Best sellers (position 2)"
+  },
+  {
+   "at": "2026-11-23T15:32:51Z",
+   "key": "event:ob-460415df6325a41c",
+   "reason": "older than the 14-day window of the bring-in step, so it was not judged: run observatory-ideas with --days 60 to bring it in",
+   "title": "Emmafy: Plaidy – The Everyday Crossbody Bag: $24.97 to $29.97 (+20.0%)"
   }
  ],
  "note": "findings older than the bring-in window: recorded here with the reason, never silently dropped"

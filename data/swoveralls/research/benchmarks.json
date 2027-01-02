@@ -340,6 +340,43 @@
    "reason": "the only advertiser page named exactly this",
    "source": "auto",
    "status": "resolved"
+  },
+  "temu": {
+   "candidates": [
+    {
+     "ads": 7,
+     "likes": 12983639,
+     "name": "Temu",
+     "page_id": "101886952638461"
+    },
+    {
+     "ads": 1,
+     "likes": 522593,
+     "name": "Temu United Kingdom",
+     "page_id": "109646568690873"
+    },
+    {
+     "ads": 1,
+     "likes": 402628,
+     "name": "Temu Argentina",
+     "page_id": "595563866970512"
+    },
+    {
+     "ads": 1,
+     "likes": 193702,
+     "name": "Temu Japan",
+     "page_id": "106065232510739"
+    }
+   ],
+   "checked_at": "2027-01-02T04:28:53Z",
+   "kind": "benchmark",
+   "name": "Temu",
+   "page_id": "101886952638461",
+   "page_likes": 12983639,
+   "page_name": "Temu",
+   "reason": "the only advertiser page named exactly this",
+   "source": "auto",
+   "status": "resolved"
   }
  },
  "version": 1

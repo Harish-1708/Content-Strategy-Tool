@@ -81,6 +81,33 @@
    ],
    "human": false
   },
+  "IB-0071": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "French ad promotes low-sugar snacks, useful for sugar-reduction messaging.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "French ad promotes low-sugar snacks, useful for sugar-reduction messaging.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0241": {
    "ai_decided": true,
    "current": {
@@ -211,6 +238,33 @@
      "confidence": 0.86,
      "decision": "use",
      "reason": "Shows a clear healthy‑snack message that aligns with Defi Snacks' positioning.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0328": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.87,
+    "decision": "use",
+    "reason": "Travel‑snack scenario with high views offers a relatable situational hook.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.87,
+     "decision": "use",
+     "reason": "Travel‑snack scenario with high views offers a relatable situational hook.",
      "source": "ai"
     }
    ],
@@ -594,6 +648,33 @@
    ],
    "human": false
   },
+  "IB-0616": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "use",
+    "reason": "Gift guide format with brand tags offers a clear inspiration for holiday gifting content.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "use",
+     "reason": "Gift guide format with brand tags offers a clear inspiration for holiday gifting content.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0647": {
    "ai_decided": true,
    "current": {
@@ -670,6 +751,33 @@
      "confidence": 0.95,
      "decision": "use",
      "reason": "This TikTok post directly features Defi Snacks in a high-protein recipe, demonstrating how to use their products in appealing content.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0692": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Another internal competitor‑finding note, not a usable creative example.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Another internal competitor‑finding note, not a usable creative example.",
      "source": "ai"
     }
    ],
@@ -999,6 +1107,33 @@
    ],
    "human": false
   },
+  "IB-0941": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.88,
+    "decision": "use",
+    "reason": "High‑engagement TikTok using keyword‑comment for a free resource shows an effective engagement hook.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.88,
+     "decision": "use",
+     "reason": "High‑engagement TikTok using keyword‑comment for a free resource shows an effective engagement hook.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0942": {
    "ai_decided": true,
    "current": {
@@ -1080,6 +1215,33 @@
    ],
    "human": false
   },
+  "IB-0956": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Internal competitor‑finding note, not a creative piece to inspire content.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Internal competitor‑finding note, not a creative piece to inspire content.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0963": {
    "ai_decided": true,
    "current": {
@@ -1102,6 +1264,33 @@
      "confidence": 0.88,
      "decision": "use",
      "reason": "Highlights protein-rich, low-sugar chocolate drinks that align with Defi's health positioning.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0967": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.88,
+    "decision": "use",
+    "reason": "High-protein, lactose-free milk messaging aligns with Defi Snacks’ protein focus.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.88,
+     "decision": "use",
+     "reason": "High-protein, lactose-free milk messaging aligns with Defi Snacks’ protein focus.",
      "source": "ai"
     }
    ],
@@ -2588,6 +2777,33 @@
    ],
    "human": false
   },
+  "IB-1416": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Viral challenge format with massive reach provides a strong template for gamified content.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Viral challenge format with massive reach provides a strong template for gamified content.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1442": {
    "ai_decided": true,
    "current": {
@@ -2614,7 +2830,61 @@
     }
    ],
    "human": false
+  },
+  "IB-1499": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "High-protein breakfast box showcases quick, protein-packed snack concept.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "High-protein breakfast box showcases quick, protein-packed snack concept.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1502": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "TikTok product reveal demonstrates grab‑and‑go appeal.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "TikTok product reveal demonstrates grab‑and‑go appeal.",
+     "source": "ai"
+    }
+   ],
+   "human": false
   }
  },
- "updated": "2026-12-30T15:16:58Z"
+ "updated": "2027-01-02T05:01:37Z"
 }

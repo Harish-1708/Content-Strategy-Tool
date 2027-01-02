@@ -54,6 +54,49 @@
    "source": "serper_review",
    "status": "resolved"
   },
+  "builtbar": {
+   "candidates": [
+    {
+     "ads": 1,
+     "likes": 1671409,
+     "name": "Zebronics",
+     "page_id": "165386946807313"
+    },
+    {
+     "ads": 3,
+     "likes": 460286,
+     "name": "Ray-Ban Meta",
+     "page_id": "101509672597106"
+    },
+    {
+     "ads": 1,
+     "likes": 16771,
+     "name": "Mateus Silva0",
+     "page_id": "1065130393361397"
+    },
+    {
+     "ads": 1,
+     "likes": 4340,
+     "name": "Castagna Cucine",
+     "page_id": "105591468848293"
+    },
+    {
+     "ads": 1,
+     "likes": 3464,
+     "name": "TMBill",
+     "page_id": "294463467591284"
+    }
+   ],
+   "checked_at": "2027-01-02T04:28:53Z",
+   "kind": "benchmark",
+   "name": "Built Bar",
+   "page_id": "",
+   "page_likes": 0,
+   "page_name": "",
+   "reason": "other advertisers turned up, but none has a name like this one",
+   "source": "auto",
+   "status": "unresolved"
+  },
   "chobani": {
    "candidates": [
     {
@@ -498,6 +541,31 @@
    "page_id": "108793830738831",
    "page_likes": 47,
    "page_name": "Purposefuel Foods",
+   "reason": "the only advertiser page named exactly this",
+   "source": "auto",
+   "status": "resolved"
+  },
+  "questnutrition": {
+   "candidates": [
+    {
+     "ads": 9,
+     "likes": 1141744,
+     "name": "Quest Nutrition",
+     "page_id": "109793645727352"
+    },
+    {
+     "ads": 1,
+     "likes": 54469,
+     "name": "Meaghers Pharmacy",
+     "page_id": "255708311314"
+    }
+   ],
+   "checked_at": "2027-01-02T04:28:53Z",
+   "kind": "benchmark",
+   "name": "Quest Nutrition",
+   "page_id": "109793645727352",
+   "page_likes": 1141744,
+   "page_name": "Quest Nutrition",
    "reason": "the only advertiser page named exactly this",
    "source": "auto",
    "status": "resolved"

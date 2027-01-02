@@ -115,6 +115,33 @@
    ],
    "human": true
   },
+  "IB-0150": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "maybe",
+    "reason": "Story‑driven ad copy shows emotional branding that could be adapted",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "maybe",
+     "reason": "Story‑driven ad copy shows emotional branding that could be adapted",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0181": {
    "ai_decided": false,
    "current": {
@@ -1163,6 +1190,33 @@
    ],
    "human": false
   },
+  "IB-0709": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "maybe",
+    "reason": "Outfit poll format offers interactive content ideas",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "maybe",
+     "reason": "Outfit poll format offers interactive content ideas",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0715": {
    "ai_decided": true,
    "current": {
@@ -1347,6 +1401,60 @@
      "confidence": 0.88,
      "decision": "skip",
      "reason": "jeans ad unrelated to overalls",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0758": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Cat‑centric cozy post unrelated to apparel",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Cat‑centric cozy post unrelated to apparel",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0803": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Trans glow‑up content unrelated to overalls.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Trans glow‑up content unrelated to overalls.",
      "source": "ai"
     }
    ],
@@ -1703,6 +1811,33 @@
    ],
    "human": false
   },
+  "IB-0910": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "maybe",
+    "reason": "User‑generated family photo with overalls provides social‑proof inspiration",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "maybe",
+     "reason": "User‑generated family photo with overalls provides social‑proof inspiration",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0919": {
    "ai_decided": true,
    "current": {
@@ -1973,6 +2108,33 @@
    ],
    "human": false
   },
+  "IB-1081": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "use",
+    "reason": "Viral family overalls challenge demonstrates effective coordinated styling",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "use",
+     "reason": "Viral family overalls challenge demonstrates effective coordinated styling",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1111": {
    "ai_decided": true,
    "current": {
@@ -2081,6 +2243,33 @@
    ],
    "human": false
   },
+  "IB-1208": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "maybe",
+    "reason": "Cozy outfit synced to trending song offers a template for lifestyle reels",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "maybe",
+     "reason": "Cozy outfit synced to trending song offers a template for lifestyle reels",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1215": {
    "ai_decided": true,
    "current": {
@@ -2157,6 +2346,33 @@
      "confidence": 0.9,
      "decision": "use",
      "reason": "Viral styling challenge with tens of thousands of views provides a proven format for quick outfit combos.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1264": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Promotes a competitor’s product, not relevant",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Promotes a competitor’s product, not relevant",
      "source": "ai"
     }
    ],
@@ -2837,6 +3053,33 @@
    ],
    "human": false
   },
+  "IB-1372": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.85,
+    "decision": "maybe",
+    "reason": "Emotional relatability can be repurposed for brand storytelling",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.85,
+     "decision": "maybe",
+     "reason": "Emotional relatability can be repurposed for brand storytelling",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1373": {
    "ai_decided": true,
    "current": {
@@ -2940,6 +3183,33 @@
      "confidence": 0.9,
      "decision": "skip",
      "reason": "Same game‑trailer concept; not applicable to clothing brand.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1387": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Spooky content misaligned with family apparel brand.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Spooky content misaligned with family apparel brand.",
      "source": "ai"
     }
    ],
@@ -3426,6 +3696,33 @@
      "confidence": 0.88,
      "decision": "use",
      "reason": "TikTok cabin‑vibe overalls video has strong reach and aligns with lifestyle aspiration branding.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1461": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Gaming winter outfit, no overalls focus.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Gaming winter outfit, no overalls focus.",
      "source": "ai"
     }
    ],
@@ -4160,6 +4457,33 @@
    ],
    "human": false
   },
+  "IB-1619": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "use",
+    "reason": "High‑engagement family matching outfits can inspire coordinated overalls campaigns",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "use",
+     "reason": "High‑engagement family matching outfits can inspire coordinated overalls campaigns",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1625": {
    "ai_decided": true,
    "current": {
@@ -4268,6 +4592,33 @@
    ],
    "human": false
   },
+  "IB-1656": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Garden editorial unrelated to overalls.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Garden editorial unrelated to overalls.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1669": {
    "ai_decided": true,
    "current": {
@@ -4290,6 +4641,60 @@
      "confidence": 0.87,
      "decision": "use",
      "reason": "High‑performing TikTok series hook demonstrates effective mini‑series format for fashion content.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1674": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Family travel styling, no overalls.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Family travel styling, no overalls.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1685": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Baggy pants and polo, not overalls.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Baggy pants and polo, not overalls.",
      "source": "ai"
     }
    ],
@@ -4402,7 +4807,61 @@
     }
    ],
    "human": false
+  },
+  "IB-1782": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Kids fashion, not overalls.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Kids fashion, not overalls.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1794": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Focus on knitwear and denim, not overalls.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Focus on knitwear and denim, not overalls.",
+     "source": "ai"
+    }
+   ],
+   "human": false
   }
  },
- "updated": "2026-12-30T15:16:58Z"
+ "updated": "2027-01-02T05:01:37Z"
 }

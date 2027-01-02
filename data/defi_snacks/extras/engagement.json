@@ -1,12 +1,12 @@
 {
- "ads": 1729,
- "at": "2026-12-30T15:12:27Z",
+ "ads": 1817,
+ "at": "2027-01-02T04:56:37Z",
  "by_basis": {
   "words": 16
  },
  "lines": [
-  "Public engagement matched to 16 of 1729 ad(s) (1% coverage); a proxy only.",
-  "Page-level signal (not a per-ad match): 2 Page(s) have both ads and 3+ collected posts; chobani: 7 posts, median 99 reactions / 149 comments / 2 shares, 3 ad(s); theconsciousbar: 16 posts, median 28 reactions / 0 comments / 0 shares, 62 ad(s)",
+  "Public engagement matched to 16 of 1817 ad(s) (1% coverage); a proxy only.",
+  "Page-level signal (not a per-ad match): 2 Page(s) have both ads and 3+ collected posts; chobani: 7 posts, median 99 reactions / 149 comments / 2 shares, 3 ad(s); theconsciousbar: 16 posts, median 28 reactions / 0 comments / 0 shares, 67 ad(s)",
   "Public engagement is a PROXY for resonance (reactions, comments, shares), not for conversion: a post people like is not necessarily a post that sold.",
   "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be.",
   "Ad run duration (days an ad has run in the public Ad Library) is a resonance proxy, not performance: advertisers tend to keep ads that work for them, but the Library shows no spend, sales or results."
@@ -27,7 +27,7 @@
    "posts": 7
   },
   {
-   "ads": 62,
+   "ads": 67,
    "median_comments": 0.0,
    "median_engagement": 33.0,
    "median_reactions": 28.0,
@@ -38,20 +38,20 @@
   },
   {
    "ads": 0,
-   "median_comments": 2,
-   "median_engagement": 65,
-   "median_reactions": 12,
-   "median_shares": 1,
+   "median_comments": 2.0,
+   "median_engagement": 67.0,
+   "median_reactions": 13.0,
+   "median_shares": 1.0,
    "own": true,
    "page": "defisnacks",
-   "posts": 63
+   "posts": 64
   }
  ],
  "run_duration": {
-  "ads": 1729,
+  "ads": 1817,
   "long_days": 30,
-  "long_runners": 1441,
-  "long_share": 0.8334,
+  "long_runners": 1519,
+  "long_share": 0.836,
   "longest": [
    {
     "days": 1282,
@@ -79,33 +79,33 @@
     "title": "Direct Local Manufacturer of your Packaging Requirements. Industrial Crates, Jer"
    }
   ],
-  "median_days": 106.0,
+  "median_days": 107.0,
   "own": {},
   "pages": [
    {
-    "ads": 190,
-    "long_runners": 190,
-    "median_days": 134.5,
+    "ads": 198,
+    "long_runners": 198,
+    "median_days": 146.0,
     "own": false,
     "page": "Liquid Death"
    },
    {
-    "ads": 140,
-    "long_runners": 140,
-    "median_days": 71.0,
+    "ads": 148,
+    "long_runners": 148,
+    "median_days": 78.0,
     "own": false,
     "page": "Graza"
    },
    {
-    "ads": 113,
-    "long_runners": 113,
-    "median_days": 292.0,
+    "ads": 116,
+    "long_runners": 116,
+    "median_days": 293.5,
     "own": false,
     "page": "Troovy Foods"
    },
    {
-    "ads": 103,
-    "long_runners": 76,
+    "ads": 112,
+    "long_runners": 80,
     "median_days": 58.0,
     "own": false,
     "page": "The Whole Truth Foods"
@@ -125,8 +125,8 @@
     "page": "Hungryroot"
    },
    {
-    "ads": 62,
-    "long_runners": 62,
+    "ads": 67,
+    "long_runners": 67,
     "median_days": 125.0,
     "own": false,
     "page": "The Conscious Bar"
@@ -167,7 +167,7 @@
     "page": "Alibaba.com"
    }
   ],
-  "with_days": 1729
+  "with_days": 1817
  },
  "share": 0.01
 }

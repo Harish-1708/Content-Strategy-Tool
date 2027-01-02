@@ -65,6 +65,17 @@
    "page_name": "SKIMS",
    "reason": "SKIMS is a consumer apparel brand whose advertising is a useful benchmark.",
    "verdict": "keep"
+  },
+  "temu": {
+   "by": "ai:kilo/kilo-auto/free",
+   "checked_at": "2027-01-02T04:28:53Z",
+   "confidence": 0.7,
+   "kind": "cross_industry",
+   "name": "Temu",
+   "page_id": "101886952638461",
+   "page_name": "Temu",
+   "reason": "Temu is a consumer-facing e-commerce brand whose ads can serve as a cross-industry benchmark.",
+   "verdict": "keep"
   }
  },
  "version": 1

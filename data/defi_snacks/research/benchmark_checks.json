@@ -152,6 +152,17 @@
    "reason": "Purposefuel Foods unclear if it is a consumer brand",
    "verdict": "review"
   },
+  "questnutrition": {
+   "by": "ai:kilo/kilo-auto/free",
+   "checked_at": "2027-01-02T04:28:53Z",
+   "confidence": 0.95,
+   "kind": "direct",
+   "name": "Quest Nutrition",
+   "page_id": "109793645727352",
+   "page_name": "Quest Nutrition",
+   "reason": "Quest Nutrition is a consumer protein snack brand and a direct rival worth benchmarking.",
+   "verdict": "keep"
+  },
   "rxbar": {
    "by": "ai:bazaarlink/bazaarlink/auto:free",
    "checked_at": "2026-12-23T11:01:04Z",

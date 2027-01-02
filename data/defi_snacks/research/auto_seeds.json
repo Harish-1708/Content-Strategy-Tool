@@ -1,51 +1,53 @@
 {
- "generated_at": "2026-12-30T14:53:03Z",
+ "generated_at": "2027-01-02T04:28:53Z",
  "model": "claude-sonnet-5-5",
- "profile": "Brand: Defi Snacks (defi-snacks.com), a shopify store with 14 products on sale or coming soon.\nother: 14 products, $14.99-$209.99. Families: 2-Flavor Crispy Superfood Patty Variety Pack, 3-Flavor Protein Superfood Shake Variety Pack, Bourbon Flavored Vanilla Chocolate Protein Superfood Shake, Build Your Own: Variety Pack, Dark Chocolate Crispy Superfood Bite, Dark Chocolate Pink Himalayan Salt Crispy Superfood Patty, Dark Chocolate Pink Himalayan Salt Protein Superfood Shake, DEFI Dark Chocolate Crispy Superfood Bite, DEFI Milk Chocolate Crispy Superfood Bite, DEFI Milk Chocolate Peanut Butter Crunch Crispy Superfood Bite, Matcha Chocolate Protein Superfood Shake, Milk Chocolate Crispy Superfood Bite. 1 on sale.\nAllergens mentioned: Milk, Milk and Peanuts.",
- "profile_hash": "6b600ac76b5839a9",
+ "profile": "Brand: Defi Snacks (defi-snacks.com), a shopify store with 17 products on sale or coming soon.\nother: 17 products, $14.99-$209.99. Families: 2-Flavor Crispy Superfood Patty Variety Pack, 3-Flavor Protein Superfood Shake Variety Pack, 4-Flavor Variety Pack, Bourbon Flavored Vanilla Chocolate Protein Superfood Shake, Build Your Own: Variety Pack, Dark Chocolate Crispy Superfood Bite, Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite, Dark Chocolate Pink Himalayan Salt Crispy Superfood Patty, Dark Chocolate Pink Himalayan Salt Protein Superfood Shake, DEFI Dark Chocolate Crispy Superfood Bite, DEFI Dark Chocolate Pink Himalayan Salt Crispy Superfood Bite, DEFI Milk Chocolate Crispy Superfood Bite. 1 on sale.\nAllergens mentioned: Milk, Milk and Peanuts.",
+ "profile_hash": "c7e2858b9caee0e9",
  "seeds": {
   "benchmarks": [
    "The Whole Truth Foods",
+   "Quest Nutrition",
    "Good Protein",
-   "Troovy Foods",
    "The Conscious Bar",
-   "Liquid Death",
-   "Nike",
-   "Hungryroot",
-   "SnackCrate"
+   "Built Bar",
+   "OLIPOP",
+   "Graza",
+   "Liquid Death"
   ],
-  "context": "Defi Snacks is a Shopify store offering 14 superfood‑based snack and shake products ranging from $14.99 to $209.99. The line includes crispy superfood bites, protein superfood shakes, and variety packs with flavors like dark chocolate, matcha, and bourbon‑vanilla. Products contain allergens such as milk and peanuts. The brand targets health‑conscious consumers looking for high‑protein, functional snacks.",
+  "context": "Defi Snacks is a Shopify store selling 17 chocolate-based protein superfood products, including crispy superfood bites, patties, and protein shakes in flavors such as dark chocolate, milk chocolate, bourbon flavored vanilla chocolate, and pink Himalayan salt. Prices range from $14.99 to $209.99, with 2-, 3-, and 4-flavor variety packs plus a build-your-own variety pack among the offerings. Products contain milk and peanuts, and one product is currently on sale.",
   "instagram_hashtags": [
-   "superfood",
-   "protein",
-   "snack",
-   "keto",
-   "healthylifestyle"
+   "highprotein",
+   "proteinsnacks",
+   "superfoods",
+   "cleaneating",
+   "healthydessert"
   ],
   "keywords": {
    "adjacent": [
-    "keto snack",
-    "healthy beverage"
+    "protein powder",
+    "meal replacement shake",
+    "healthy chocolate"
    ],
    "cross_industry": [
-    "short form video",
-    "influencer unboxing"
+    "mushroom coffee",
+    "pre-workout supplement"
    ],
    "direct": [
-    "protein snack",
-    "superfood shake"
+    "protein snacks",
+    "chocolate protein bites",
+    "protein shake"
    ]
   },
   "questions": [
-   "Which ad hooks, formats, and angles are currently performing best across top consumer brands in any industry, and how could Defi Snacks adapt them to its superfood snack and shake product line and brand voice?",
-   "What creative messaging and visual themes resonate most with health‑focused shoppers when promoting high‑protein, allergen‑aware snack bundles like Defi Snacks' variety packs?"
+   "Which ad hooks, formats and creative angles are performing best right now across the strongest consumer brands in any industry (such as Liquid Death, Graza, OLIPOP and The Whole Truth Foods), and how could Defi Snacks adapt them to market its chocolate protein superfood bites, patties and shakes to health-conscious snackers?",
+   "Who are the leading direct-to-consumer competitors in chocolate-covered protein snacks and superfood protein shakes, what are their price points, claims and best-performing Meta ads, and what positioning gaps could Defi Snacks exploit given its $14.99-$209.99 range and variety pack offering?"
   ],
   "tiktok_hashtags": [
-   "superfood",
-   "protein",
-   "snack",
-   "keto",
-   "healthylifestyle"
+   "proteinsnacks",
+   "highprotein",
+   "foodtok",
+   "whatieatinaday",
+   "healthysnackideas"
   ]
  },
  "version": 2

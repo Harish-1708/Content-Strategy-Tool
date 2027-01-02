@@ -7,7 +7,7 @@
  "BuyItForLife": {
   "dropped": 0,
   "kept": 0,
-  "last": "2026-12-30"
+  "last": "2027-01-02"
  },
  "Cozy": {
   "dropped": 0,
@@ -22,7 +22,7 @@
  "GiftIdeas": {
   "dropped": 0,
   "kept": 0,
-  "last": "2026-12-30"
+  "last": "2027-01-02"
  },
  "Luxury": {
   "dropped": 0,
@@ -62,22 +62,27 @@
  "frugalmalefashion": {
   "dropped": 0,
   "kept": 0,
-  "last": "2026-12-24"
+  "last": "2027-01-02"
  },
  "gifts": {
   "dropped": 10,
   "kept": 0,
-  "last": "2026-12-30"
+  "last": "2027-01-02"
  },
  "hoodies": {
   "dropped": 0,
   "kept": 0,
   "last": "2026-12-28"
  },
+ "loungewear": {
+  "dropped": 0,
+  "kept": 0,
+  "last": "2027-01-02"
+ },
  "malefashionadvice": {
-  "dropped": 105,
-  "kept": 19,
-  "last": "2026-12-30"
+  "dropped": 111,
+  "kept": 20,
+  "last": "2027-01-02"
  },
  "malegrooming": {
   "dropped": 0,

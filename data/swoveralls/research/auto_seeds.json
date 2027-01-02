@@ -1,51 +1,52 @@
 {
- "generated_at": "2026-12-30T14:53:03Z",
+ "generated_at": "2027-01-02T04:28:53Z",
  "model": "claude-sonnet-5-5",
- "profile": "Brand: Swoveralls (swoveralls.com), a shopify store with 55 products on sale or coming soon.\ncore: 45 products, $59-$149. Families: Swoveralls, Swovie Shorts, Comfyalls, Corduroy Swoveralls, Grid Fleece Swoveralls, Thick Fleece Swoveralls, Mystery Swoveralls. 28 limited edition, 26 new, 17 on sale.\nkids: 6 products, $43.99-$49. Families: Kids Swoveralls. 2 limited edition, 4 new, 2 on sale.\nmerch: 4 products, $36. Families: The Free Your Waistband Beanie, The Free Your Waistband Hat, The Good At Naps Hat. 4 new.\nMaterials seen: spandex, cotton, polyester.\nPocket claims: 2, 5, 6, 7.\nAudiences hinted: kids (6 products).",
- "profile_hash": "4aea87c578c636e0",
+ "profile": "Brand: Swoveralls (swoveralls.com), a shopify store with 61 products on sale or coming soon.\ncore: 49 products, $59-$149. Families: Swoveralls, Swovie Shorts, Comfyalls, Corduroy Swoveralls, Grid Fleece Swoveralls, Thick Fleece Swoveralls, Mystery Swoveralls. 32 limited edition, 30 new, 17 on sale.\nkids: 8 products, $43.99-$59. Families: Kids Swoveralls. 4 limited edition, 6 new, 2 on sale.\nmerch: 4 products, $36. Families: The Free Your Waistband Beanie, The Free Your Waistband Hat, The Good At Naps Hat. 4 new.\nMaterials seen: spandex, cotton, polyester.\nPocket claims: 2, 5, 6, 7.\nAudiences hinted: kids (8 products).",
+ "profile_hash": "e4233c1423691068",
  "seeds": {
   "benchmarks": [
    "Madepants",
+   "Gymshark",
    "The Oodie",
    "SKIMS",
-   "Gymshark",
-   "lululemon",
-   "Allbirds ME",
    "Dollar Shave Club",
-   "Cotopaxi"
+   "Allbirds ME",
+   "Cotopaxi",
+   "Temu"
   ],
-  "context": "Swoveralls is a Shopify store offering 55 products, primarily jumpsuit-style overalls for adults priced $59‑$149 and kids overalls priced $43.99‑$49. The line includes limited‑edition, new, and sale items across multiple fabric blends (spandex, cotton, polyester) and pocket configurations (2‑7 pockets). The brand also sells a small merch line of hats and beanies. Its target audience includes adults seeking comfortable loungewear and families with children.",
+  "context": "Swoveralls sells a range of unisex and kids overalls, shorts, and fleece garments priced between $36 and $149. The core collection includes 49 adult items with 32 limited‑edition pieces and multiple pocket options (2‑7 pockets). The kids line offers 8 styles priced $43.99‑$59, and the merch line adds hats and beanies at $36. Materials used are spandex, cotton, and polyester. The brand emphasizes limited‑edition drops and functional pockets.",
   "instagram_hashtags": [
-   "swoveralls",
-   "cozyfashion",
-   "loungewear",
-   "familystyle",
-   "limitededition"
+   "cozyvibes",
+   "comfortwear",
+   "streetstyle",
+   "kidsfashion",
+   "sustainablefabric"
   ],
   "keywords": {
    "adjacent": [
-    "cozy beanies",
-    "kids jumpsuits"
+    "cozy loungewear",
+    "athleisure shorts"
    ],
    "cross_industry": [
     "limited edition drops",
-    "comfort lifestyle ads"
+    "pocket utility",
+    "family matching outfits"
    ],
    "direct": [
     "oversized jumpsuits",
     "unisex loungewear",
-    "spandex overalls"
+    "comfort overalls"
    ]
   },
   "questions": [
-   "Which ad hooks, formats, and angles are currently performing best across top consumer brands in any industry, and how could Swoveralls adapt those creative strategies to its comfort‑focused overalls and family‑oriented voice?",
-   "What creative themes and targeting tactics are most effective for promoting limited‑edition, multi‑pocket jumpsuits to both adult loungewear shoppers and parents buying kids’ overalls?"
+   "Which ad hooks, formats, and angles are currently performing best across top consumer brands in any industry, and how could Swoveralls adapt those creative strategies to its limited‑edition, pocket‑focused product line and family‑friendly voice?",
+   "What audience segments (e.g., parents buying for kids, adult comfort seekers) respond most to messaging around limited‑edition drops and multi‑pocket functionality for overalls?"
   ],
   "tiktok_hashtags": [
-   "swoveralls",
-   "cozyfashion",
+   "comfyfashion",
    "loungewear",
-   "familystyle",
+   "oversizedstyle",
+   "familymatching",
    "limitededition"
   ]
  },

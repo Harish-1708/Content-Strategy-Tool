@@ -1,11 +1,11 @@
 {
- "ads": 1401,
- "at": "2026-12-30T15:12:27Z",
+ "ads": 1461,
+ "at": "2027-01-02T04:56:37Z",
  "by_basis": {},
  "lines": [
-  "Public engagement matched to 0 of 1401 ad(s) (0% coverage); a proxy only.",
-  "Why: 409 of the 1401 ad(s) come from a Page that also has a collected post, but no ad repeats the words of a post (an ad is paid copy, a post is the Page's own caption), so there was nothing to carry a post's reactions to an ad.",
-  "Page-level signal (not a per-ad match): 5 Page(s) have both ads and 3+ collected posts; carpe: 3 posts, median 36 reactions / 7 comments / 1 shares, 15 ad(s); barefootdreams: 20 posts, median 11 reactions / 1 comments / 1 shares, 115 ad(s); cozyearth: 13 posts, median 9 reactions / 9 comments / 2 shares, 109 ad(s); chubbies: 21 posts, median 6 reactions / 0 comments / 0 shares, 102 ad(s); duderobe: 21 posts, median 2 reactions / 1 comments / 0 shares, 67 ad(s)",
+  "Public engagement matched to 0 of 1461 ad(s) (0% coverage); a proxy only.",
+  "Why: 425 of the 1461 ad(s) come from a Page that also has a collected post, but no ad repeats the words of a post (an ad is paid copy, a post is the Page's own caption), so there was nothing to carry a post's reactions to an ad.",
+  "Page-level signal (not a per-ad match): 5 Page(s) have both ads and 3+ collected posts; carpe: 3 posts, median 36 reactions / 7 comments / 1 shares, 15 ad(s); barefootdreams: 20 posts, median 11 reactions / 1 comments / 1 shares, 120 ad(s); cozyearth: 13 posts, median 9 reactions / 9 comments / 2 shares, 114 ad(s); chubbies: 21 posts, median 6 reactions / 0 comments / 0 shares, 107 ad(s); duderobe: 22 posts, median 2.5 reactions / 1 comments / 0 shares, 68 ad(s)",
   "Public engagement is a PROXY for resonance (reactions, comments, shares), not for conversion: a post people like is not necessarily a post that sold.",
   "A dark post (an ad shown only as an ad, never published on the Page) has no public post, so it cannot be matched: the coverage line says how many ads could be.",
   "Ad run duration (days an ad has run in the public Ad Library) is a resonance proxy, not performance: advertisers tend to keep ads that work for them, but the Library shows no spend, sales or results."
@@ -26,7 +26,7 @@
    "posts": 3
   },
   {
-   "ads": 115,
+   "ads": 120,
    "median_comments": 1.0,
    "median_engagement": 16.0,
    "median_reactions": 11.0,
@@ -36,7 +36,7 @@
    "posts": 20
   },
   {
-   "ads": 109,
+   "ads": 114,
    "median_comments": 9,
    "median_engagement": 34,
    "median_reactions": 9,
@@ -46,7 +46,7 @@
    "posts": 13
   },
   {
-   "ads": 102,
+   "ads": 107,
    "median_comments": 0,
    "median_engagement": 7,
    "median_reactions": 6,
@@ -56,21 +56,21 @@
    "posts": 21
   },
   {
-   "ads": 67,
-   "median_comments": 1,
-   "median_engagement": 4,
-   "median_reactions": 2,
-   "median_shares": 0,
+   "ads": 68,
+   "median_comments": 1.0,
+   "median_engagement": 5.0,
+   "median_reactions": 2.5,
+   "median_shares": 0.0,
    "own": true,
    "page": "duderobe",
-   "posts": 21
+   "posts": 22
   }
  ],
  "run_duration": {
-  "ads": 1401,
+  "ads": 1461,
   "long_days": 30,
-  "long_runners": 1129,
-  "long_share": 0.8059,
+  "long_runners": 1183,
+  "long_share": 0.8097,
   "longest": [
    {
     "days": 957,
@@ -98,68 +98,68 @@
     "title": "Industrial Strength For Home Use Multi-Needle Embroidery Machine"
    }
   ],
-  "median_days": 74.0,
+  "median_days": 75.0,
   "own": {
-   "ads": 67,
-   "long_runners": 36,
-   "median_days": 33.0,
+   "ads": 68,
+   "long_runners": 37,
+   "median_days": 33.5,
    "own": true,
    "page": "DudeRobe"
   },
   "pages": [
    {
-    "ads": 125,
-    "long_runners": 89,
-    "median_days": 89.0,
+    "ads": 130,
+    "long_runners": 94,
+    "median_days": 90.0,
     "own": false,
     "page": "Gymshark"
    },
    {
-    "ads": 120,
-    "long_runners": 75,
-    "median_days": 40.0,
+    "ads": 125,
+    "long_runners": 80,
+    "median_days": 41.0,
     "own": false,
     "page": "The Oodie"
    },
    {
-    "ads": 115,
-    "long_runners": 115,
-    "median_days": 217.0,
+    "ads": 120,
+    "long_runners": 120,
+    "median_days": 218.5,
     "own": false,
     "page": "Barefoot Dreams"
    },
    {
-    "ads": 109,
-    "long_runners": 80,
-    "median_days": 48.0,
+    "ads": 114,
+    "long_runners": 85,
+    "median_days": 50.0,
     "own": false,
     "page": "Cozy Earth"
    },
    {
-    "ads": 107,
-    "long_runners": 107,
-    "median_days": 147.0,
+    "ads": 112,
+    "long_runners": 112,
+    "median_days": 151.5,
     "own": false,
     "page": "Liquid Death"
    },
    {
-    "ads": 102,
-    "long_runners": 102,
+    "ads": 107,
+    "long_runners": 107,
     "median_days": 77.0,
     "own": false,
     "page": "Chubbies"
    },
    {
-    "ads": 75,
-    "long_runners": 60,
-    "median_days": 49.0,
+    "ads": 78,
+    "long_runners": 63,
+    "median_days": 51.0,
     "own": false,
     "page": "Amazon India"
    },
    {
-    "ads": 67,
-    "long_runners": 36,
-    "median_days": 33.0,
+    "ads": 68,
+    "long_runners": 37,
+    "median_days": 33.5,
     "own": true,
     "page": "DudeRobe"
    },
@@ -171,28 +171,28 @@
     "page": "Pocket FM Stories"
    },
    {
-    "ads": 32,
-    "long_runners": 3,
-    "median_days": 24.0,
+    "ads": 36,
+    "long_runners": 7,
+    "median_days": 25.0,
     "own": false,
     "page": "Amazon.co.uk"
    },
    {
-    "ads": 29,
-    "long_runners": 29,
-    "median_days": 150.0,
+    "ads": 31,
+    "long_runners": 31,
+    "median_days": 153.0,
     "own": false,
     "page": "Mattel Creations"
    },
    {
-    "ads": 28,
-    "long_runners": 28,
-    "median_days": 63.5,
+    "ads": 30,
+    "long_runners": 30,
+    "median_days": 64.5,
     "own": false,
     "page": "Lee Anne Benjamin"
    }
   ],
-  "with_days": 1401
+  "with_days": 1461
  },
  "share": 0.0
 }

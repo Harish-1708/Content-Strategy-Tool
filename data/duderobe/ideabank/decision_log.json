@@ -1,5 +1,32 @@
 {
  "rows": {
+  "IB-0048": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.88,
+    "decision": "use",
+    "reason": "Competitor ad detailing features and positioning of a similar lounge set",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.88,
+     "decision": "use",
+     "reason": "Competitor ad detailing features and positioning of a similar lounge set",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0088": {
    "ai_decided": true,
    "current": {
@@ -22,6 +49,33 @@
      "confidence": 0.91,
      "decision": "use",
      "reason": "High‑engagement seasonal showcase of a cozy, heated robe aligns with DudeRobe's product vibe",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0149": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Irrelevant gaming‑gift content not aligned with DudeRobe’s market",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Irrelevant gaming‑gift content not aligned with DudeRobe’s market",
      "source": "ai"
     }
    ],
@@ -130,6 +184,33 @@
      "confidence": 0.9,
      "decision": "use",
      "reason": "Meta ad for Oodie Lounge Set is a direct product competitor reference.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0250": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: cohere/command-r-08-2024",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: cohere/command-r-08-2024",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Niche-specific gag may not align with DudeRobe's target audience.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: cohere/command-r-08-2024",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Niche-specific gag may not align with DudeRobe's target audience.",
      "source": "ai"
     }
    ],
@@ -725,6 +806,33 @@
    ],
    "human": false
   },
+  "IB-0495": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: cohere/command-r-08-2024",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: cohere/command-r-08-2024",
+    "confidence": 0.85,
+    "decision": "skip",
+    "reason": "Survey-based approach may not fit DudeRobe's brand identity.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: cohere/command-r-08-2024",
+     "confidence": 0.85,
+     "decision": "skip",
+     "reason": "Survey-based approach may not fit DudeRobe's brand identity.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0505": {
    "ai_decided": true,
    "current": {
@@ -774,6 +882,33 @@
      "confidence": 0.88,
      "decision": "use",
      "reason": "Successful giveaway format can be adapted to drive engagement and sales for DudeRobe collections.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0530": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: cohere/command-r-08-2024",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: cohere/command-r-08-2024",
+    "confidence": 0.9,
+    "decision": "skip",
+    "reason": "Dictionary definition hook might be too subtle for DudeRobe's audience.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: cohere/command-r-08-2024",
+     "confidence": 0.9,
+     "decision": "skip",
+     "reason": "Dictionary definition hook might be too subtle for DudeRobe's audience.",
      "source": "ai"
     }
    ],
@@ -860,6 +995,33 @@
    ],
    "human": false
   },
+  "IB-0587": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "Directly features a robe in a festive setting, highly relevant.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "Directly features a robe in a festive setting, highly relevant.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0588": {
    "ai_decided": true,
    "current": {
@@ -914,6 +1076,33 @@
    ],
    "human": false
   },
+  "IB-0592": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: cohere/command-r-08-2024",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: cohere/command-r-08-2024",
+    "confidence": 0.85,
+    "decision": "skip",
+    "reason": "Holiday-themed content may not align with DudeRobe's year-round focus.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: cohere/command-r-08-2024",
+     "confidence": 0.85,
+     "decision": "skip",
+     "reason": "Holiday-themed content may not align with DudeRobe's year-round focus.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0601": {
    "ai_decided": true,
    "current": {
@@ -936,6 +1125,33 @@
      "confidence": 0.85,
      "decision": "use",
      "reason": "Color palette showcase provides inspiration for seasonal color stories.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0615": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "Competitor insight on pop‑culture collaboration useful for strategic planning",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "Competitor insight on pop‑culture collaboration useful for strategic planning",
      "source": "ai"
     }
    ],
@@ -1287,6 +1503,33 @@
      "confidence": 0.88,
      "decision": "use",
      "reason": "Shows cozy morning routine with loungewear, aligning with DudeRobe’s comfort positioning.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0714": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.88,
+    "decision": "use",
+    "reason": "Direct POV of cozy robe setting aligns with DudeRobe’s product.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.88,
+     "decision": "use",
+     "reason": "Direct POV of cozy robe setting aligns with DudeRobe’s product.",
      "source": "ai"
     }
    ],
@@ -1832,6 +2075,33 @@
    ],
    "human": false
   },
+  "IB-0906": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: cohere/command-r-08-2024",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: cohere/command-r-08-2024",
+    "confidence": 0.85,
+    "decision": "skip",
+    "reason": "Family-focused content may not align with DudeRobe's brand.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: cohere/command-r-08-2024",
+     "confidence": 0.85,
+     "decision": "skip",
+     "reason": "Family-focused content may not align with DudeRobe's brand.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-0910": {
    "ai_decided": true,
    "current": {
@@ -1962,6 +2232,33 @@
      "confidence": 0.9,
      "decision": "use",
      "reason": "TikTok loungewear content with high engagement, good for inspiration.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-0959": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.85,
+    "decision": "use",
+    "reason": "User seeks a hooded bathrobe, directly relevant to product.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.85,
+     "decision": "use",
+     "reason": "User seeks a hooded bathrobe, directly relevant to product.",
      "source": "ai"
     }
    ],
@@ -2966,6 +3263,33 @@
    ],
    "human": false
   },
+  "IB-1040": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: cohere/command-r-08-2024",
+    "decision": "skip",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: cohere/command-r-08-2024",
+    "confidence": 0.85,
+    "decision": "skip",
+    "reason": "Matching outfits theme might not fit DudeRobe's brand image.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: cohere/command-r-08-2024",
+     "confidence": 0.85,
+     "decision": "skip",
+     "reason": "Matching outfits theme might not fit DudeRobe's brand image.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
   "IB-1044": {
    "ai_decided": true,
    "current": {
@@ -3505,7 +3829,88 @@
     }
    ],
    "human": false
+  },
+  "IB-1188": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-120b",
+    "confidence": 0.86,
+    "decision": "use",
+    "reason": "Clear product demo with trending sound that showcases lounge set softness",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-120b",
+     "confidence": 0.86,
+     "decision": "use",
+     "reason": "Clear product demo with trending sound that showcases lounge set softness",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1205": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: cohere/command-r-08-2024",
+    "decision": "maybe",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: cohere/command-r-08-2024",
+    "confidence": 0.85,
+    "decision": "maybe",
+    "reason": "Competitor's product launch strategy could inspire DudeRobe's own product introductions.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: cohere/command-r-08-2024",
+     "confidence": 0.85,
+     "decision": "maybe",
+     "reason": "Competitor's product launch strategy could inspire DudeRobe's own product introductions.",
+     "source": "ai"
+    }
+   ],
+   "human": false
+  },
+  "IB-1223": {
+   "ai_decided": true,
+   "current": {
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "decision": "use",
+    "source": "ai"
+   },
+   "first": {
+    "at": "2027-01-02T05:01:37Z",
+    "by": "AI: groq/openai/gpt-oss-20b",
+    "confidence": 0.9,
+    "decision": "use",
+    "reason": "High relevance and score; showcases rotating outfits and WFH lifestyle that can inspire robe rotation content.",
+    "source": "ai"
+   },
+   "history": [
+    {
+     "at": "2027-01-02T05:01:37Z",
+     "by": "AI: groq/openai/gpt-oss-20b",
+     "confidence": 0.9,
+     "decision": "use",
+     "reason": "High relevance and score; showcases rotating outfits and WFH lifestyle that can inspire robe rotation content.",
+     "source": "ai"
+    }
+   ],
+   "human": false
   }
  },
- "updated": "2026-12-30T15:16:58Z"
+ "updated": "2027-01-02T05:01:37Z"
 }

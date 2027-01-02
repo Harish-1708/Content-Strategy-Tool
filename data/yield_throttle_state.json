@@ -1,22 +1,26 @@
 {
+ "collect/aolmo/reddit-lite": {
+  "lifts": 0,
+  "throttled_in_a_row": 1
+ },
  "collect/apify/facebook-posts-scraper": {
   "lifts": 0,
   "throttled_in_a_row": 3
  },
  "collect/apify/instagram-hashtag-scraper": {
+  "lifts": 4,
+  "throttled_in_a_row": 1
+ },
+ "collect/clockworks/tiktok-scraper": {
   "lifts": 3,
   "throttled_in_a_row": 2
  },
- "collect/clockworks/tiktok-scraper": {
-  "lifts": 2,
-  "throttled_in_a_row": 3
- },
  "collect/hyperbach/apify-reddit-api": {
-  "lifts": 3,
-  "throttled_in_a_row": 1
+  "lifts": 5,
+  "throttled_in_a_row": 0
  },
  "collect/trudax/reddit-scraper-lite": {
   "lifts": 1,
-  "throttled_in_a_row": 2
+  "throttled_in_a_row": 3
  }
 }
