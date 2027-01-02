@@ -1,6 +1,6 @@
 {
  "brand": "swoveralls",
- "count": 66,
+ "count": 68,
  "products": [
   {
    "allergens": "",
@@ -2444,6 +2444,432 @@
      "price": 129.0,
      "sku": "SWPANTSGRID-042-4XL",
      "title": "4XL / Moss"
+    }
+   ]
+  },
+  {
+   "allergens": "",
+   "audience_hints": [
+    "kids"
+   ],
+   "audience_stated": "",
+   "category": "kids",
+   "description": "Limited Edition Dino Print in Forest Green Kids Swoveralls are BACK. Same butter soft french terry as the grown up pairs, along with no waistband to fight with, and adjustable straps that survive growth spurts. 5 pockets for rocks, snacks, and whatever else ends up in your washing machine. Details & Fit Super soft fabric blend Deep front bib and side pockets Jogger Pant Cuff Adjustable Straps - grows with your child Zipper fly Unisex Sizing Materials & Care 95% organic cotton, 5% spandex Lead-free buckles & buttons Swoveralls are pre-washed to prevent shrinkage Machine wash cold, tumble dry on low We recommend turning them inside out to prevent pilling",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 660
+     }
+    },
+    "features": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      "Super soft fabric blend",
+      "Deep front bib and side pockets",
+      "Jogger Pant Cuff",
+      "Adjustable Straps - grows with your child",
+      "Zipper fly",
+      "Unisex Sizing",
+      "95% organic cotton, 5% spandex",
+      "Lead-free buckles & buttons",
+      "Swoveralls are pre-washed to prevent shrinkage",
+      "Machine wash cold, tumble dry on low",
+      "We recommend turning them inside out to prevent pilling"
+     ]
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 6
+     }
+    },
+    "materials": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "consistent": true,
+      "items": [
+       {
+        "label": "organic cotton",
+        "material": "cotton",
+        "percent": 95
+       },
+       {
+        "label": "spandex",
+        "material": "spandex",
+        "percent": 5
+       }
+      ],
+      "total": 100
+     }
+    },
+    "pocket_claims": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      {
+       "count": 5,
+       "phrase": "5 pockets"
+      }
+     ]
+    }
+   },
+   "family": "Kids Swoveralls",
+   "flags": [
+    "limited_edition",
+    "new"
+   ],
+   "handle": "kids-swoveralls-dino-forest-green",
+   "image_count": 6,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/vk-kids-dino-forest-green_1_kid-on-model_be1e8548-403b-44ac-84c4-87d1337e8cc1.jpg?v=1795174743",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/vk-kids-dino-forest-green_2_flat-lay_ead28d05-7964-4e2b-a03c-839644f7d25c.jpg?v=1795174743",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/vk-kids-dino-forest-green_3_fabric-closeup_fa95f0c3-ca60-4f56-b90d-a409f03ffa2b.jpg?v=1795174742",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/vk-kids-dino-forest-green_4_kid-in-room_650cfba4-8ce2-43ec-96b4-d6b557c65abd.jpg?v=1795174743",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/vk-kids-dino-forest-green_5_strap-detail_e0dd2ed6-b7ed-4df2-a0c2-291f2ece5c07.jpg?v=1795174743",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/vk-kids-dino-forest-green_6_pocket-label_9a67e748-a3bd-421b-8c21-f219deb97c5d.jpg?v=1795174743"
+   ],
+   "in_stock": true,
+   "ingredients": "",
+   "materials": "cotton 95%; spandex 5%",
+   "missing_expected": [],
+   "missing_required": [],
+   "on_sale": false,
+   "pocket_claims": "5",
+   "price_max": 59.0,
+   "price_min": 59.0,
+   "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/vk-kids-dino-forest-green_1_kid-on-model_be1e8548-403b-44ac-84c4-87d1337e8cc1.jpg?v=1795174743",
+   "product_id": "15607880384623",
+   "readiness": "ready",
+   "status": "active",
+   "tags": [
+    "Active",
+    "ag-youth",
+    "All",
+    "color-family:GREEN",
+    "igg26_fashion_forward",
+    "Kids",
+    "LimitedSW",
+    "New",
+    "pod-configurator",
+    "reserve",
+    "size_guide_kids",
+    "TargetCategory:Rompers and Jumpsuits",
+    "TargetPlus"
+   ],
+   "title": "Kids Swoveralls - Dino Forest Green",
+   "url": "https://swoveralls.com/products/kids-swoveralls-dino-forest-green",
+   "variant_count": 5,
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 67788838240367,
+     "options": [
+      {
+       "name": "Size",
+       "value": "4/5Y"
+      },
+      {
+       "name": "Color",
+       "value": "Dino Forest Green"
+      }
+     ],
+     "price": 59.0,
+     "sku": "SWKIDS-GNJ-4",
+     "title": "4/5Y / Dino Forest Green"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 67788838273135,
+     "options": [
+      {
+       "name": "Size",
+       "value": "6/7Y"
+      },
+      {
+       "name": "Color",
+       "value": "Dino Forest Green"
+      }
+     ],
+     "price": 59.0,
+     "sku": "SWKIDS-GNJ-6",
+     "title": "6/7Y / Dino Forest Green"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 67788838305903,
+     "options": [
+      {
+       "name": "Size",
+       "value": "8/9Y"
+      },
+      {
+       "name": "Color",
+       "value": "Dino Forest Green"
+      }
+     ],
+     "price": 59.0,
+     "sku": "SWKIDS-GNJ-8",
+     "title": "8/9Y / Dino Forest Green"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 67788838338671,
+     "options": [
+      {
+       "name": "Size",
+       "value": "10/11Y"
+      },
+      {
+       "name": "Color",
+       "value": "Dino Forest Green"
+      }
+     ],
+     "price": 59.0,
+     "sku": "SWKIDS-GNJ-10",
+     "title": "10/11Y / Dino Forest Green"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 67788838371439,
+     "options": [
+      {
+       "name": "Size",
+       "value": "12/13Y"
+      },
+      {
+       "name": "Color",
+       "value": "Dino Forest Green"
+      }
+     ],
+     "price": 59.0,
+     "sku": "SWKIDS-GNJ-12",
+     "title": "12/13Y / Dino Forest Green"
+    }
+   ]
+  },
+  {
+   "allergens": "",
+   "audience_hints": [
+    "kids"
+   ],
+   "audience_stated": "",
+   "category": "kids",
+   "description": "Limited Edition Dino Print in Navy Kids Swoveralls are BACK. Same butter soft french terry as the grown up pairs, along with no waistband to fight with, and adjustable straps that survive growth spurts. 5 pockets for rocks, snacks, and whatever else ends up in your washing machine. Details & Fit Super soft fabric blend Deep front bib and side pockets Jogger Pant Cuff Adjustable Straps - grows with your child Zipper fly Unisex Sizing Materials & Care 95% organic cotton, 5% spandex Lead-free buckles & buttons Swoveralls are pre-washed to prevent shrinkage Machine wash cold, tumble dry on low We recommend turning them inside out to prevent pilling",
+   "excluded": false,
+   "excluded_reason": null,
+   "fact_conflicts": [],
+   "facts": {
+    "description": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "chars": 652
+     }
+    },
+    "features": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      "Super soft fabric blend",
+      "Deep front bib and side pockets",
+      "Jogger Pant Cuff",
+      "Adjustable Straps - grows with your child",
+      "Zipper fly",
+      "Unisex Sizing",
+      "95% organic cotton, 5% spandex",
+      "Lead-free buckles & buttons",
+      "Swoveralls are pre-washed to prevent shrinkage",
+      "Machine wash cold, tumble dry on low",
+      "We recommend turning them inside out to prevent pilling"
+     ]
+    },
+    "images": {
+     "source": "catalogue_images",
+     "status": "stated",
+     "value": {
+      "count": 6
+     }
+    },
+    "materials": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": {
+      "consistent": true,
+      "items": [
+       {
+        "label": "organic cotton",
+        "material": "cotton",
+        "percent": 95
+       },
+       {
+        "label": "spandex",
+        "material": "spandex",
+        "percent": 5
+       }
+      ],
+      "total": 100
+     }
+    },
+    "pocket_claims": {
+     "source": "catalogue_description",
+     "status": "stated",
+     "value": [
+      {
+       "count": 5,
+       "phrase": "5 pockets"
+      }
+     ]
+    }
+   },
+   "family": "Kids Swoveralls",
+   "flags": [
+    "limited_edition",
+    "new"
+   ],
+   "handle": "kids-swoveralls-dino-navy",
+   "image_count": 6,
+   "images": [
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/vk-kids-dino-navy_1_kid-on-model_f2bff8c7-be5e-442a-8813-0ef7f6778342.jpg?v=1795174738",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/vk-kids-dino-navy_2_flat-lay_3ca69898-3905-47b8-b194-574e47e8128f.jpg?v=1795174738",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/vk-kids-dino-navy_3_fabric-closeup_8de85f3a-c887-4a19-99de-00804d5cdee1.jpg?v=1795174738",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/vk-kids-dino-navy_4_kid-on-stool_75668cb3-a3fa-4523-8cb8-fe839d2295c0.jpg?v=1795174738",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/vk-kids-dino-navy_5_strap-detail_8ffa7fef-fb15-4ff2-9bf2-77b5283b4d96.jpg?v=1795174739",
+    "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/vk-kids-dino-navy_6_pocket-label_6401ba54-88fd-4ce3-a53e-2309e463ccb4.jpg?v=1795174738"
+   ],
+   "in_stock": true,
+   "ingredients": "",
+   "materials": "cotton 95%; spandex 5%",
+   "missing_expected": [],
+   "missing_required": [],
+   "on_sale": false,
+   "pocket_claims": "5",
+   "price_max": 59.0,
+   "price_min": 59.0,
+   "primary_image": "https://cdn.shopify.com/s/files/1/0047/6862/8836/files/vk-kids-dino-navy_1_kid-on-model_f2bff8c7-be5e-442a-8813-0ef7f6778342.jpg?v=1795174738",
+   "product_id": "15607879794799",
+   "readiness": "ready",
+   "status": "active",
+   "tags": [
+    "Active",
+    "ag-youth",
+    "All",
+    "color-family:BLUE",
+    "igg26_fashion_forward",
+    "Kids",
+    "LimitedSW",
+    "New",
+    "pod-configurator",
+    "reserve",
+    "size_guide_kids",
+    "TargetCategory:Rompers and Jumpsuits",
+    "TargetPlus"
+   ],
+   "title": "Kids Swoveralls - Dino Navy",
+   "url": "https://swoveralls.com/products/kids-swoveralls-dino-navy",
+   "variant_count": 5,
+   "variants": [
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 67788836012143,
+     "options": [
+      {
+       "name": "Size",
+       "value": "4/5Y"
+      },
+      {
+       "name": "Color",
+       "value": "Dino Navy"
+      }
+     ],
+     "price": 59.0,
+     "sku": "SWKIDS-DIN-4",
+     "title": "4/5Y / Dino Navy"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 67788836044911,
+     "options": [
+      {
+       "name": "Size",
+       "value": "6/7Y"
+      },
+      {
+       "name": "Color",
+       "value": "Dino Navy"
+      }
+     ],
+     "price": 59.0,
+     "sku": "SWKIDS-DIN-6",
+     "title": "6/7Y / Dino Navy"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 67788836077679,
+     "options": [
+      {
+       "name": "Size",
+       "value": "8/9Y"
+      },
+      {
+       "name": "Color",
+       "value": "Dino Navy"
+      }
+     ],
+     "price": 59.0,
+     "sku": "SWKIDS-DIN-8",
+     "title": "8/9Y / Dino Navy"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 67788836110447,
+     "options": [
+      {
+       "name": "Size",
+       "value": "10/11Y"
+      },
+      {
+       "name": "Color",
+       "value": "Dino Navy"
+      }
+     ],
+     "price": 59.0,
+     "sku": "SWKIDS-DIN-10",
+     "title": "10/11Y / Dino Navy"
+    },
+    {
+     "available": true,
+     "compare_at_price": null,
+     "id": 67788836143215,
+     "options": [
+      {
+       "name": "Size",
+       "value": "12/13Y"
+      },
+      {
+       "name": "Color",
+       "value": "Dino Navy"
+      }
+     ],
+     "price": 59.0,
+     "sku": "SWKIDS-DIN-12",
+     "title": "12/13Y / Dino Navy"
     }
    ]
   },

@@ -456,3 +456,5 @@
 {"at": "2027-01-01T06:54:50Z", "details": {}, "handle": "swoveralls-checkered-green-cream", "product_id": "15607948410991", "title": "Swoveralls - Checkered Green/Cream", "type": "new"}
 {"at": "2027-01-01T06:54:50Z", "details": {"product": null, "variants_restocked": [], "variants_sold_out": ["4XL"]}, "handle": "mystery-swovie-shorts", "product_id": "16057630621807", "title": "Mystery Swovie Shorts", "type": "availability"}
 {"at": "2027-01-01T06:54:50Z", "details": {"product": null, "variants_restocked": [], "variants_sold_out": ["2XL / Dark Athletic Grey", "L / Dark Athletic Grey", "XL / Dark Athletic Grey"]}, "handle": "swoveralls-dark-athletic-grey", "product_id": "3223525392484", "title": "Swoveralls - Dark Athletic Grey", "type": "availability"}
+{"at": "2027-01-02T01:08:58Z", "details": {}, "handle": "kids-swoveralls-dino-forest-green", "product_id": "15607880384623", "title": "Kids Swoveralls - Dino Forest Green", "type": "new"}
+{"at": "2027-01-02T01:08:58Z", "details": {}, "handle": "kids-swoveralls-dino-navy", "product_id": "15607879794799", "title": "Kids Swoveralls - Dino Navy", "type": "new"}
