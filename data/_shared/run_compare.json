@@ -573,5 +573,42 @@
     ]
    }
   }
+ },
+ {
+  "workflow": "inspiration",
+  "scope": "all",
+  "key": "2027-01-02T06:16:50Z",
+  "day": "2027-01-02",
+  "metrics": {
+   "kept": {
+    "taken": 48,
+    "kept": 1,
+    "examples": [
+     "Healthy winter snack for your Chhoti chhoti bhook #winterre…"
+    ]
+   }
+  }
+ },
+ {
+  "workflow": "collect",
+  "scope": "all",
+  "key": "2027-01-02T04:28:51Z",
+  "day": "2027-01-02",
+  "metrics": {
+   "primary": {
+    "taken": 144,
+    "kept": 40,
+    "examples": [
+     "defi_snacks: These 3 Ingredient Blueberry Yogurt Clusters a…",
+     "defi_snacks: 21g Protein. Rich In Fiber.",
+     "defi_snacks: Yes, you can eat the whole tray 🤩 42 сheesy bi…"
+    ]
+   },
+   "ai": {
+    "taken": 0,
+    "kept": 0,
+    "examples": []
+   }
+  }
  }
 ]

@@ -4402,6 +4402,93 @@
    "adapted": {
     "defi_snacks": {
      "claims_needed": [],
+     "concept": "WinterBite",
+     "cta": "Indulge in the warmth of Defi Snacks this winter",
+     "hook": "Healthy winter snack for your small hunger",
+     "moments": [
+      "Crunching into a warm Defi Snacks treat on a chilly afternoon",
+      "Savoring the aroma of roasted goodness",
+      "Sharing a plate of Defi Snacks with loved ones by the fireplace",
+      "Enjoying a quick Defi Snacks pick-me-up at the office",
+      "Relishing the flavors of a perfectly roasted Defi Snacks snack"
+     ],
+     "music_feel": "Light, upbeat instrumental with a hint of folk rhythm",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "duderobe": {
+     "claims_needed": [],
+     "concept": "DudeRobe Delight",
+     "cta": "Wrap yourself in comfort with DudeRobe",
+     "hook": "Cozy winter pick-me-up for your downtime",
+     "moments": [
+      "Snuggling up in a DudeRobe on a chilly winter morning",
+      "Savoring a warm cup of coffee on a snowy day",
+      "Relaxing with a good book and a DudeRobe after a long day",
+      "Enjoying a calming bath with DudeRobe's comfort",
+      "Unwinding with a DudeRobe and a favorite hobby"
+     ],
+     "music_feel": "Light, upbeat instrumental with a hint of acoustic rhythm",
+     "status": "proposal: nothing here is canon, posted or sent"
+    },
+    "swoveralls": {
+     "claims_needed": [],
+     "concept": "Swoveralls Winter Delight",
+     "cta": "Get your Swoveralls today and stay cozy this winter",
+     "hook": "Cozy winter pick-me-up for your little moments",
+     "moments": [
+      "Snuggling up by the fireplace in Swoveralls",
+      "Sharing laughter with loved ones while wearing Swoveralls",
+      "Enjoying a warm cup of coffee on a chilly winter morning in Swoveralls",
+      "Having a relaxing winter stroll wearing Swoveralls",
+      "Cuddling up with a good book and a pair of Swoveralls"
+     ],
+     "music_feel": "Light, upbeat instrumental with a hint of folk rhythm",
+     "status": "proposal: nothing here is canon, posted or sent"
+    }
+   },
+   "found_at": "2027-01-02T06:16:50Z",
+   "id": "youtube-02d3ea6f",
+   "marketing": {
+    "creative": true,
+    "originality": 0.45,
+    "resonance": 0.82,
+    "score": 0.714,
+    "trend": 0.85,
+    "trend_basis": "9,068,776 views; 283,312 likes; 720 comments",
+    "v": 2,
+    "verdict": "strong",
+    "why": "A quick healthy winter snack tutorial has clear snack-craving utility and strong public traction, though the recipe format is familiar."
+   },
+   "mechanism": {
+    "emotion": "warm, comforting, satisfying",
+    "fit": 0.92,
+    "format": "short cooking tutorial",
+    "hook": "‘Healthy winter snack for your small hunger’ – a quick, tasty fix for the mid‑day craving",
+    "music_feel": "light, upbeat instrumental with a hint of Indian folk rhythm",
+    "occasions": [
+     "winter",
+     "snacking",
+     "health‑conscious meals",
+     "quick prep",
+     "holiday gatherings"
+    ],
+    "structure": "intro + ingredient list + step‑by‑step roasting instructions + final reveal + call‑to‑action",
+    "why": "Its concise, step‑by‑step format with a clear, relatable hook makes it universally adaptable for any brand’s quick‑recipe or snack promotion."
+   },
+   "not_adapted": [],
+   "signals": {
+    "comments": 720,
+    "likes": 283312,
+    "views": 9068776
+   },
+   "source": "youtube",
+   "title": "Healthy winter snack for your Chhoti chhoti bhook #winterrecipe #healthysnacks #nutrition #roasted",
+   "url": "https://www.youtube.com/watch?v=WbOHfxNeDCg"
+  },
+  {
+   "adapted": {
+    "defi_snacks": {
+     "claims_needed": [],
      "concept": "DiveIntoFlavor",
      "cta": "Join the flavor quest with Defi Snacks",
      "hook": "Unravel the mystery, one bite at a time",
@@ -5725,92 +5812,6 @@
    "source": "youtube",
    "title": "Songs that bring you back to summer 2016!",
    "url": "https://www.youtube.com/watch?v=XFtrgREKF64"
-  },
-  {
-   "adapted": {
-    "defi_snacks": {
-     "claims_needed": [],
-     "concept": "Nostalgic Bites",
-     "cta": "Indulge in the nostalgic taste of Defi Snacks",
-     "hook": "Remember the taste of childhood?",
-     "moments": [
-      "Laughing with friends over a bag of Defi Snacks",
-      "Family road trips with Defi Snacks as the perfect companion",
-      "Late-night studying fueled by Defi Snacks",
-      "Summer camps where Defi Snacks were the favorite treat",
-      "Special movie nights with Defi Snacks as the cozy snack"
-     ],
-     "music_feel": "Mellow, acoustic guitar",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "duderobe": {
-     "claims_needed": [],
-     "concept": "DudeRobe Memories",
-     "cta": "Get your DudeRobe and make more memories",
-     "hook": "Remember those cozy nights in...",
-     "moments": [
-      "Laughing with friends in a DudeRobe after a game",
-      "Snuggling up with a loved one in a DudeRobe on a cold winter morning",
-      "Having a movie marathon in a DudeRobe on a rainy day",
-      "Sharing a DudeRobe with siblings on a family vacation",
-      "Wearing a DudeRobe to a music festival with friends"
-     ],
-     "music_feel": "Mellow, acoustic guitar",
-     "status": "proposal: nothing here is canon, posted or sent"
-    },
-    "swoveralls": {
-     "claims_needed": [],
-     "concept": "Nostalgic Comfort",
-     "cta": "Get your cozy Swoveralls today and relive the comfort",
-     "hook": "Do you remember lazy Sundays in your favorite Swoveralls?",
-     "moments": [
-      "Playing backyard games in Swoveralls on a sunny afternoon",
-      "Having a family picnic while wearing Swoveralls",
-      "Lounging around the house in cozy Swoveralls on a rainy day",
-      "Running through sprinklers in Swoveralls on a hot summer day",
-      "Cuddling up by the fireplace in Swoveralls on a cold winter night"
-     ],
-     "music_feel": "Mellow, acoustic guitar",
-     "status": "proposal: nothing here is canon, posted or sent"
-    }
-   },
-   "found_at": "2026-12-16T05:06:00Z",
-   "id": "youtube-7c200f48",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.695,
-    "trend": 0.7,
-    "trend_basis": "16896448 views, 318544 likes, 37222 comments",
-    "v": 2,
-    "verdict": "worth testing",
-    "why": "The nostalgia montage format with a POV reminiscence hook and quick cuts of retro clips can evoke strong feelings of nostalgia, warmth, and sentimentality in audiences, making it a compelling mechanis"
-   },
-   "mechanism": {
-    "emotion": "Nostalgia, warmth, sentimental",
-    "fit": 0.9,
-    "format": "Nostalgia montage",
-    "hook": "POV reminiscence",
-    "music_feel": "Mellow, acoustic",
-    "occasions": [
-     "Throwbacks",
-     "Anniversaries",
-     "Holidays"
-    ],
-    "structure": "Quick cuts of retro clips",
-    "why": "The mechanism works by evoking a universal feeling of nostalgia, making it easily reusable across various brands and occasions."
-   },
-   "not_adapted": [],
-   "signals": {
-    "comments": 37222,
-    "likes": 318544,
-    "posted": "2026-05-25",
-    "views": 16896448
-   },
-   "source": "youtube",
-   "title": "2010s YouTube Nostalgia 🥹",
-   "url": "https://www.youtube.com/watch?v=wYgJ0Z55tHs"
   }
  ],
  "judged_this_run": 48,
@@ -5818,1569 +5819,6 @@
  "marketing_version": 2,
  "note": "PROPOSALS only: ideas from outside the brands' own corner, judged on mechanism and on marketing, and adapted per brand; nothing is canon, posted or sent",
  "pending": [
-  {
-   "mech": {
-    "emotion": "Empathetic, practical, and motivating",
-    "fit": 0.85,
-    "format": "Short-form vertical listicle with a problem-first hook and three quick tips",
-    "hook": "Relatable question naming a common afternoon pain point",
-    "music_feel": "Light upbeat background track that supports energy without distracting",
-    "occasions": [
-     "workday productivity",
-     "afternoon slump",
-     "back-to-routine",
-     "wellness campaigns"
-    ],
-    "structure": "Hook -> three numbered actionable tips -> benefit/CTA",
-    "why": "The numbered problem-solution format is brand-agnostic and easy to adapt to any product or audience."
-   },
-   "ref": {
-    "id": "youtube-9ae77917",
-    "scout": {
-     "angle": "Relatable scenario hook: the 3pm winter slump at a desk, hand reaches for a DEFI bite, energy returns — a neighbour of t",
-     "angle_key": "relatable scenario hook the 3pm winter slump at a desk hand reaches for a defi bite energy",
-     "lane": "proven",
-     "parent": "",
-     "query": "afternoon slump snack break video"
-    },
-    "signals": {
-     "comments": 0,
-     "likes": 0,
-     "views": 42
-    },
-    "source": "youtube",
-    "text": "Description:",
-    "title": "Afternoon Slump? Try These 3 Tips to Boost Your Focus”Feeling sluggish in the afternoon?",
-    "url": "https://www.youtube.com/watch?v=CopVFAFlO5c"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Playful embarrassment and shared amusement",
-    "fit": 0.75,
-    "format": "Short clip of a fill-in-the-blank prompt with crowd-sourced funny answers and a host's escalating reaction",
-    "hook": "No shame in admitting you once ate a whole ___!",
-    "music_feel": "Energetic live-audience laughter with light game-show ambience",
-    "occasions": [
-     "engagement posts",
-     "UGC prompts",
-     "polls",
-     "humor campaigns",
-     "community challenges"
-    ],
-    "structure": "Open with a relatable confession prompt, reveal multiple unexpected answers, then build to a visible laughter or reaction payoff",
-    "why": "A confession prompt plus surprising answers and visible reaction creates participatory humor that any brand can adapt."
-   },
-   "ref": {
-    "id": "web-a9427181",
-    "scout": {
-     "angle": "Defiant confession: admit you ate the whole pack on a cozy winter night, then show the empty bag and the calm aftermath ",
-     "angle_key": "defiant confession admit you ate the whole pack on a cozy winter night then show the empty",
-     "lane": "proven",
-     "parent": "",
-     "query": "I ate the whole bag confession video"
-    },
-    "signals": {
-     "posted": "6 months a"
-    },
-    "source": "web",
-    "text": "No shame in admitting you once ate a whole _____! Hilarious Answers That Had Steve Harvey CRYING With Laughter!",
-    "title": "No shame in admitting you once ate a whole _____!",
-    "url": "https://www.youtube.com/watch?v=IkJ1WgFw5OY"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Amusement and mild shock",
-    "fit": 0.75,
-    "format": "Short vertical confession video with a bold on-screen confession and a comedic twist",
-    "hook": "A provocative 'darkest/wildest confession' line that sets up an absurd reveal",
-    "music_feel": "Light, punchy trending audio or minimal beat that keeps focus on the joke",
-    "occasions": [
-     "evergreen humor",
-     "product confessions",
-     "social engagement prompts",
-     "brand personality content"
-    ],
-    "structure": "Confession setup -> unexpected punchline or reversal -> quick reaction or loop",
-    "why": "The confession-plus-twist mechanism is subject-agnostic and can carry any brand's playful secret or product truth."
-   },
-   "ref": {
-    "id": "instagram-b9740d77",
-    "scout": {
-     "angle": "Defiant confession: admit you ate the whole pack on a cozy winter night, then show the empty bag and the calm aftermath ",
-     "angle_key": "defiant confession admit you ate the whole pack on a cozy winter night then show the empty",
-     "lane": "proven",
-     "parent": "",
-     "query": "I ate the whole bag confession video"
-    },
-    "signals": {
-     "posted": "3 years ag"
-    },
-    "source": "instagram",
-    "text": "Bro is a vegan now cuz he ate all the meat. Video by DesiDose | confession on November 07, 2026. Your darkest and wildest confession!!",
-    "title": "Confession #fyp #funny #chat #ig #vegan #confession",
-    "url": "https://www.instagram.com/reel/C1Dj8SmIlDt/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Playful, energizing, empowering, and lightly humorous",
-    "fit": 0.85,
-    "format": "Short POV vertical video with a relatable desk moment, quick cut to a gamified action challenge, and a clear win payoff",
-    "hook": "POV: 3PM slump at your desk, then a playful alternative to another coffee",
-    "music_feel": "Upbeat, punchy, game-like electronic with momentum",
-    "occasions": [
-     "afternoon slump",
-     "workplace wellness",
-     "fitness challenges",
-     "productivity resets",
-     "gamified brand campaigns"
-    ],
-    "structure": "Relatable pain point -> unexpected gamified trigger -> quantified physical action -> satisfying boss-defeat payoff",
-    "why": "The mechanism turns a common low-energy moment into a simple, measurable, rewarding action that any brand can adapt to its own product or habit."
-   },
-   "ref": {
-    "id": "youtube-bce298ed",
-    "scout": {
-     "angle": "Relatable scenario hook: the 3pm winter slump at a desk, hand reaches for a DEFI bite, energy returns — a neighbour of t",
-     "angle_key": "relatable scenario hook the 3pm winter slump at a desk hand reaches for a defi bite energy",
-     "lane": "proven",
-     "parent": "",
-     "query": "3pm desk slump snack"
-    },
-    "signals": {
-     "comments": 0,
-     "likes": 3,
-     "views": 488
-    },
-    "source": "youtube",
-    "text": "Instead of coffee nr. 5, my phone sends me a boss fight. 12 lunges = 12 hits, and the Morel Monarch goes down. 🍄👑",
-    "title": "POV: 3PM slump at your desk ☕⚔️",
-    "url": "https://www.youtube.com/watch?v=XrMH0PwAXcY"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "cozy longing and comfort",
-    "fit": 0.72,
-    "format": "aesthetic mood-board montage of cozy rainy-day moments",
-    "hook": "POV: a nostalgic rainy day",
-    "music_feel": "soft lo-fi or acoustic rain ambience",
-    "occasions": [
-     "autumn",
-     "winter",
-     "rainy season",
-     "cozy home campaigns",
-     "self-care",
-     "beverage or book promotions"
-    ],
-    "structure": "quick cuts of small warm details (window, tea, books, rain) with minimal text overlay",
-    "why": "The mechanism is a mood-driven montage of small sensory moments that can be re-skinned for many cozy or seasonal products."
-   },
-   "ref": {
-    "id": "web-3aafec66",
-    "signals": {},
-    "source": "web",
-    "text": "Nostalgic rainy day. Discover Pinterest's best ideas and inspiration for Nostalgic rainy day. Get inspired and try out new things.",
-    "title": "Nostalgic Rainy Day",
-    "url": "https://www.pinterest.com/ideas/nostalgic-rainy-day/922417988758/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "playful self-aware humor and relatability",
-    "fit": 0.85,
-    "format": "vertical talking-head confession/storytime with a curiosity-gap hook",
-    "hook": "Why I do a small relatable habit, framed as a morning confession",
-    "music_feel": "light upbeat casual morning background",
-    "occasions": [
-     "breakfast",
-     "snack",
-     "morning routine",
-     "relatable lifestyle",
-     "food and beverage",
-     "wellness"
-    ],
-    "structure": "hook question -> escalating justification -> punchline or relatable payoff",
-    "why": "The mechanism turns an ordinary daily habit into a curiosity-driven, self-deprecating confession that any brand can adapt to its own product ritual."
-   },
-   "ref": {
-    "id": "tiktok-c2327f8b",
-    "scout": {
-     "angle": "Defiant confession: admit you ate the whole pack on a cozy winter night, then show the empty bag and the calm aftermath ",
-     "angle_key": "defiant confession admit you ate the whole pack on a cozy winter night then show the empty",
-     "lane": "proven",
-     "parent": "",
-     "query": "I ate the whole bag confession video"
-    },
-    "signals": {
-     "posted": "1 month ag"
-    },
-    "source": "tiktok",
-    "text": "Why I Eat the Whole Biscuit Pack — Relatable Morning Confession. A funny morning confession about eating an entire TikTok video from court (@",
-    "title": "Why I Eat the Whole Biscuit Pack — Relatable Morning ...",
-    "url": "https://www.tiktok.com/@court.whitwell/video/7712380860766489878"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "warm nostalgia, comfort, and longing",
-    "fit": 0.85,
-    "format": "vertical short-form nostalgia montage with on-screen text and ambient rain visuals",
-    "hook": "a named cozy memory plus a comforting claim, such as 'rainy school day nostalgia' and 'these days were so peaceful'",
-    "music_feel": "soft lo-fi or ambient with rain texture and slow tempo",
-    "occasions": [
-     "back-to-school",
-     "rainy season",
-     "autumn/winter cozy",
-     "nostalgia campaigns",
-     "wellness",
-     "education"
-    ],
-    "structure": "gentle sequence of small sensory moments with text overlays and no hard call to action",
-    "why": "The specific memory is just a wrapper for a reusable cozy-nostalgia montage format that can attach to many seasonal or comfort-led messages."
-   },
-   "ref": {
-    "id": "instagram-6cbe4a11",
-    "signals": {
-     "posted": "3 months a"
-    },
-    "source": "instagram",
-    "text": "rainy school day nostalgia🌧️ · These days were so peaceful · elementary school nostalgia · Even the rainy days back then brought us comfort",
-    "title": "rainy school day nostalgia🌧️",
-    "url": "https://www.instagram.com/p/DdE1JOTCLLS/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Practical, energizing, and empowering",
-    "fit": 0.85,
-    "format": "Vertical short-form educational listicle with quick cuts of products and bold on-screen text",
-    "hook": "Problem-first hook promising a fast fix for the afternoon slump and sharper focus",
-    "music_feel": "Bright, upbeat, light instrumental with steady momentum",
-    "occasions": [
-     "workday productivity",
-     "afternoon slump",
-     "back-to-work routines",
-     "study sessions",
-     "healthy habit resets"
-    ],
-    "structure": "Hook -> three snack options each paired with a benefit -> save/share CTA",
-    "why": "The mechanism is a reusable problem-solution listicle that pairs quick visual examples with clear benefits and a saveable takeaway."
-   },
-   "ref": {
-    "id": "youtube-c54c114a",
-    "scout": {
-     "angle": "Relatable scenario hook: the 3pm winter slump at a desk, hand reaches for a DEFI bite, energy returns — a neighbour of t",
-     "angle_key": "relatable scenario hook the 3pm winter slump at a desk hand reaches for a defi bite energy",
-     "lane": "proven",
-     "parent": "",
-     "query": "3pm desk slump snack"
-    },
-    "signals": {
-     "comments": 0,
-     "likes": 4,
-     "views": 168
-    },
-    "source": "youtube",
-    "text": "💼⚡ Desk Snacks: Boost Energy, Beat the Slump, Stay Sharp",
-    "title": "Desk Snacks: Boost Energy, Beat the Slump, Stay Sharp  #healthtips #shortsvideo #healthy #nutrition",
-    "url": "https://www.youtube.com/watch?v=E7yGqDlpOtc"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "wistful comfort and longing",
-    "fit": 0.65,
-    "format": "stock-image moodboard / visual library",
-    "hook": "rainy-day nostalgia as a searchable aesthetic",
-    "music_feel": "soft lo-fi with rain ambience",
-    "occasions": [
-     "autumn",
-     "rainy season",
-     "cozy campaigns",
-     "back-to-school",
-     "holiday gifting"
-    ],
-    "structure": "grid of cozy, rain-soaked, nostalgic scenes",
-    "why": "The rainy-nostalgia aesthetic is a transferable mood cue, though it depends on brand tone and season."
-   },
-   "ref": {
-    "id": "web-41da4973",
-    "signals": {},
-    "source": "web",
-    "text": "Find & Download Free Graphic Resources for Rainy day nostalgia Vectors, Stock Photos & PSD files. ✓ Free for commercial use ✓ High Quality Images.",
-    "title": "Rainy day nostalgia Images - Free Download on ...",
-    "url": "https://www.magnific.com/free-photos-vectors/rainy-day-nostalgia"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Longing/nostalgia",
-    "fit": 0.8,
-    "format": "Cinematic POV montage with text-led nostalgia hook",
-    "hook": "A place-name longing hook ('Missing X') over atmospheric rainy visuals",
-    "music_feel": "Melancholic ambient/cinematic with rain texture",
-    "occasions": [
-     "rainy season",
-     "autumn",
-     "winter",
-     "travel nostalgia",
-     "city lifestyle",
-     "cozy campaigns"
-    ],
-    "structure": "Short sequence of intimate, evocative rainy-street moments building a nostalgic mood rather than a plot",
-    "why": "The reusable engine is a place-based longing hook plus atmospheric montage that sells mood, not product."
-   },
-   "ref": {
-    "id": "tiktok-a3785e3d",
-    "signals": {
-     "posted": "3 months a"
-    },
-    "source": "tiktok",
-    "text": "Set against rainy Tokyo streets, the video pairs intimate emotion with evocative visuals and a nostalgic mood.",
-    "title": "Missing Tokyo: Rainy Nostalgia Cinematic Short",
-    "url": "https://www.tiktok.com/@myriam.aest/video/7684631705960975629"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Vulnerable, liberating, anti-shame, and relatable",
-    "fit": 0.75,
-    "format": "Short vertical talking-head confession with direct-to-camera storytelling and on-screen text",
-    "hook": "A vulnerable 'confession time' admission of an extreme personal restriction that creates curiosity and relatability",
-    "music_feel": "Minimal, soft, or absent background music to keep an intimate conversational ton",
-    "occasions": [
-     "New Year wellness resets",
-     "Mental Health Awareness Month",
-     "holiday food seasons",
-     "back-to-school routines",
-     "brand myth-busting campaigns"
-    ],
-    "structure": "Confession hook -> reveal the real issue is not the item -> reframe with a simple principle -> normalize or give permission in the ending",
-    "why": "The confession-to-reframe-to-permission arc can carry many taboo, habit, or misconception topics beyond food."
-   },
-   "ref": {
-    "id": "instagram-24081a38",
-    "scout": {
-     "angle": "Defiant confession: admit you ate the whole pack on a cozy winter night, then show the empty bag and the calm aftermath ",
-     "angle_key": "defiant confession admit you ate the whole pack on a cozy winter night then show the empty",
-     "lane": "proven",
-     "parent": "",
-     "query": "I ate the whole bag confession video"
-    },
-    "signals": {
-     "posted": "5 months a"
-    },
-    "source": "instagram",
-    "text": "I once went TEN YEARS without eating a donut. the problem wasn't the donut. Food loses its power when you stop putting. And sometimes I eat the ...",
-    "title": "Confession time... I once went TEN YEARS without eating a ...",
-    "url": "https://www.instagram.com/reel/DbbLW1NjJqM/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Relatable relief and practical satisfaction",
-    "fit": 0.85,
-    "format": "Vertical UGC-style desk product demo with a problem-solution swap",
-    "hook": "Relatable afternoon-crash question plus a 'not coffee' curiosity gap",
-    "music_feel": "Light upbeat background track, likely chill lo-fi or pop",
-    "occasions": [
-     "workday afternoons",
-     "office snacking",
-     "productivity resets",
-     "back-to-work routines",
-     "desk lunches"
-    ],
-    "structure": "Name the pain point, show the old habit, introduce the swap, close on the product and satisfying consumption",
-    "why": "The relatable problem-solution swap format transfers easily to many everyday habit-replacement products."
-   },
-   "ref": {
-    "id": "youtube-71851323",
-    "scout": {
-     "angle": "Relatable scenario hook: the 3pm winter slump at a desk, hand reaches for a DEFI bite, energy returns — a neighbour of t",
-     "angle_key": "relatable scenario hook the 3pm winter slump at a desk hand reaches for a defi bite energy",
-     "lane": "proven",
-     "parent": "",
-     "query": "3pm desk slump snack"
-    },
-    "signals": {
-     "comments": 0,
-     "likes": 0,
-     "views": 26
-    },
-    "source": "youtube",
-    "text": "Afternoon crash hitting at your desk? I swapped vending machine chips for these.",
-    "title": "My 3PM Slump Fix Not Coffee  Sea Salt Cashews Desk Snack #shorts",
-    "url": "https://www.youtube.com/watch?v=QTvap10NU1o"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "playful, festive, helpful, and cozy",
-    "fit": 0.75,
-    "format": "Short-form listicle or carousel showing themed clear snack bags with close-up ingredient callouts",
-    "hook": "Creative snack bag ideas for every occasion",
-    "music_feel": "light upbeat instrumental or cheerful seasonal jingle",
-    "occasions": [
-     "Halloween",
-     "parties",
-     "birthdays",
-     "holidays",
-     "school events",
-     "gifting"
-    ],
-    "structure": "Occasion-based title -> quick themed examples -> close-up bag shots -> ingredient lists -> simple assembly tips",
-    "why": "The reusable mechanism is a visually scannable, occasion-themed assortment format that turns simple items into giftable moments."
-   },
-   "ref": {
-    "id": "web-82381a5e",
-    "scout": {
-     "angle": "Defiant confession: admit you ate the whole pack on a cozy winter night, then show the empty bag and the calm aftermath ",
-     "angle_key": "defiant confession admit you ate the whole pack on a cozy winter night then show the empty",
-     "lane": "proven",
-     "parent": "",
-     "query": "empty snack bag confession cozy night"
-    },
-    "signals": {
-     "posted": "May 10, 20"
-    },
-    "source": "web",
-    "text": "One idea is to use clear bags and fill them with a mix of Halloween-themed goodies. These could include candy corn, gummy worms, and chocolate ...",
-    "title": "Creative Snack Bag Ideas for Every Occasion",
-    "url": "https://www.lemon8-app.com/experience/creative-snack-bag-ideas?region=us"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Wistful nostalgia and cozy melancholy",
-    "fit": 0.85,
-    "format": "Short vertical sensory montage with a text prompt",
-    "hook": "A direct nostalgic question that invites the viewer to recall a specific sensory memory",
-    "music_feel": "Soft ambient or lo-fi with rain sounds and gentle piano",
-    "occasions": [
-     "rainy season",
-     "autumn",
-     "winter",
-     "cozy nights",
-     "memory-driven campaigns"
-    ],
-    "structure": "Slow cuts of rain details (patters, blurred lights) paired with minimal memory-prompt text",
-    "why": "The mechanism is a sensory nostalgia prompt that can be swapped to any weather, season, or memory trigger."
-   },
-   "ref": {
-    "id": "tiktok-2f4ac04f",
-    "signals": {
-     "posted": "1 week ago"
-    },
-    "source": "tiktok",
-    "text": "This brief clip centers on the feeling of nostalgia tied to rain: soft patters, blurred lights, and the memory prompts that a rainy scene can ...",
-    "title": "Can you remember the rain — nostalgic rain video moments",
-    "url": "https://www.tiktok.com/@le4hcqlistoo/video/7720375341847416078"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "wistful comfort and gentle nostalgia",
-    "fit": 0.85,
-    "format": "short vertical nostalgia montage with caption-led sensory POV",
-    "hook": "opens with a universal slowed-down feeling ('the whole day felt slower when it rained') then lists small sensory micro-moments",
-    "music_feel": "soft lo-fi or ambient with a slow, rain-like rhythm",
-    "occasions": [
-     "rainy season",
-     "back-to-school",
-     "cozy at-home",
-     "commute",
-     "slow-living campaigns"
-    ],
-    "structure": "caption sets mood; sequence of quiet rainy-day vignettes (grey sky, classroom, car wipers, arriving home) building toward a cozy payoff",
-    "why": "The mechanism turns ordinary weather into shared nostalgic comfort through a sensory POV montage, reusable across any brand selling coziness, routine, or homecoming."
-   },
-   "ref": {
-    "id": "instagram-bb9dcad6",
-    "signals": {
-     "posted": "1 month ag"
-    },
-    "source": "instagram",
-    "text": "The whole day felt slower when it rained. Grey skies, quiet classrooms, car rides with the wipers going back and forth, and coming home to ...",
-    "title": "rainy day nostalgia!!✨ - nostalgiacore (@nostalg1ac0re)",
-    "url": "https://www.instagram.com/p/DfavM_gDiUY/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Shared afternoon exhaustion with mild self-aware humor",
-    "fit": 0.75,
-    "format": "Short vertical POV workplace micro-story",
-    "hook": "A time-stamped relatable pain point ('Slump hits at 3pm') followed by a question about a habitual fix",
-    "music_feel": "Low-energy, slightly dragging beat that lifts when the fix appears",
-    "occasions": [
-     "weekday afternoons",
-     "office workdays",
-     "productivity slumps",
-     "back-to-work"
-    ],
-    "structure": "Escalating fatigue cues (time -> heavy eyes -> chair pulling) building toward a vending-machine temptation or product moment",
-    "why": "The time-stamped, escalating fatigue hook is brand-agnostic and can frame any afternoon energy or focus solution."
-   },
-   "ref": {
-    "id": "youtube-ce8185c1",
-    "scout": {
-     "angle": "Relatable scenario hook: the 3pm winter slump at a desk, hand reaches for a DEFI bite, energy returns — a neighbour of t",
-     "angle_key": "relatable scenario hook the 3pm winter slump at a desk hand reaches for a defi bite energy",
-     "lane": "proven",
-     "parent": "",
-     "query": "3pm desk slump snack"
-    },
-    "signals": {
-     "comments": 0,
-     "likes": 0,
-     "views": 21
-    },
-    "source": "youtube",
-    "text": "Eyes heavy. The desk chair starts pulling.",
-    "title": "Slump hits at 3pm. Vending card out again?",
-    "url": "https://www.youtube.com/watch?v=DitNXwJV1yg"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "practical, wholesome, playful convenience",
-    "fit": 0.75,
-    "format": "Pinterest idea-pin carousel/grid of snack-bag variations",
-    "hook": "Start with a simple wholesome base, then show creative upgrades",
-    "music_feel": "light upbeat instrumental or silent visual-first",
-    "occasions": [
-     "lunchbox",
-     "after-school",
-     "parties",
-     "travel",
-     "picnics"
-    ],
-    "structure": "Base ingredients -> multiple themed snack-bag builds (party tray, on-the-go) with labels",
-    "why": "The base-plus-variations format turns simple ingredients into many reusable snack occasions."
-   },
-   "ref": {
-    "id": "web-f7ab8cf8",
-    "scout": {
-     "angle": "Defiant confession: admit you ate the whole pack on a cozy winter night, then show the empty bag and the calm aftermath ",
-     "angle_key": "defiant confession admit you ate the whole pack on a cozy winter night then show the empty",
-     "lane": "proven",
-     "parent": "",
-     "query": "empty snack bag confession cozy night"
-    },
-    "signals": {},
-    "source": "web",
-    "text": "Find and save ideas about creative snack bag ideas on. Wholesome crackers, fruit, and a cheese stick become the base. Chips party tray, Chips on the go party, ...",
-    "title": "Creative Snack Bag Ideas",
-    "url": "https://www.pinterest.com/ideas/creative-snack-bag-ideas/958610024270/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Cozy, indulgent, relatable self-care",
-    "fit": 0.85,
-    "format": "Short-form POV inventory/reveal video showing a bedside bag and its contents with quick cuts and on-screen text",
-    "hook": "A curiosity-driven question ('What's in your bedside bag?') paired with a practical late-night convenience promise",
-    "music_feel": "Light, upbeat lo-fi or playful instrumental",
-    "occasions": [
-     "late-night",
-     "dorm move-in",
-     "cozy season",
-     "self-care",
-     "snack gifting"
-    ],
-    "structure": "State the craving problem, reveal the bag, itemize snacks, then land on the payoff of staying in bed",
-    "why": "The mechanism is a simple problem-reveal-payoff inventory format that can be reused for many small-storage or convenience products."
-   },
-   "ref": {
-    "id": "tiktok-c360fb91",
-    "scout": {
-     "angle": "Defiant confession: admit you ate the whole pack on a cozy winter night, then show the empty bag and the calm aftermath ",
-     "angle_key": "defiant confession admit you ate the whole pack on a cozy winter night then show the empty",
-     "lane": "proven",
-     "parent": "",
-     "query": "empty snack bag confession cozy night"
-    },
-    "signals": {
-     "posted": "1 month ag"
-    },
-    "source": "tiktok",
-    "text": "Having a small stash of your favorite treats right by your bed means you can satisfy a late-night craving without having to get up. This simple ...",
-    "title": "What's in Your Bedside Bag? The Ultimate Snack Storage Idea",
-    "url": "https://www.tiktok.com/@krashhh0064/video/7707088577951272223"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Cozy, calm, nostalgic, safe; longing for comfort",
-    "fit": 0.85,
-    "format": "Short vertical montage of ambient rainy-day moments (POV/lifestyle clips)",
-    "hook": "Immediate sensory cue—rain on a window or umbrella plus a cozy visual—promises a mood rather than a product",
-    "music_feel": "Lo-fi/chill ambient with soft rain SFX; low tempo, warm, unobtrusive",
-    "occasions": [
-     "rainy season",
-     "cozy home",
-     "self-care",
-     "autumn/winter",
-     "slow living",
-     "comfort products"
-    ],
-    "structure": "3-6 micro-moments (rain, warm drink, window, street, cozy interior) with slow cuts and minimal text; soft brand reveal or CTA at the end",
-    "why": "The mood-first montage is product-agnostic and can carry any brand that sells comfort, warmth, or indoor rituals."
-   },
-   "ref": {
-    "id": "instagram-f24c79e1",
-    "signals": {},
-    "source": "instagram",
-    "text": "Watch short videos about rainy day montage from people around the world.",
-    "title": "Rainy Day Montage",
-    "url": "https://www.instagram.com/popular/rainy-day-montage/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Practical relief and everyday convenience",
-    "fit": 0.78,
-    "format": "Vertical short-form retail promo with on-screen text, product shots, and price/CTA",
-    "hook": "A dual-occasion problem-solution line that promises both lunchbox and afternoon-slump needs are handled",
-    "music_feel": "Likely upbeat, light, functional retail background music",
-    "occasions": [
-     "back-to-school",
-     "workday afternoon slump",
-     "lunchbox packing",
-     "budget grocery shopping",
-     "desk snack restock"
-    ],
-    "structure": "Hook naming two everyday pain points -> two quick usage scenarios (school bag/desk drawer) -> product + price -> store CTA",
-    "why": "The reusable mechanism is a concise two-context problem-solution hook paired with a low-friction product-and-price CTA."
-   },
-   "ref": {
-    "id": "youtube-4e84cd7f",
-    "scout": {
-     "angle": "Relatable scenario hook: the 3pm winter slump at a desk, hand reaches for a DEFI bite, energy returns — a neighbour of t",
-     "angle_key": "relatable scenario hook the 3pm winter slump at a desk hand reaches for a defi bite energy",
-     "lane": "proven",
-     "parent": "",
-     "query": "3pm desk slump snack"
-    },
-    "signals": {
-     "comments": 0,
-     "likes": 0,
-     "views": 3
-    },
-    "source": "youtube",
-    "text": "🎒 Lunchbox sorted, 3pm slump solved! Toss The Market Grocer Pretzel Salted 200g in the school bag or keep one in your desk drawer. Just $3.89 at Foodworks Mitchell. 💼",
-    "title": "Lunchbox & 3pm Snack Sorted: Salted Pretzels | Foodworks Mitchell #Shorts",
-    "url": "https://www.youtube.com/watch?v=gtf2qI-VyWA"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "cozy, wistful, calm",
-    "fit": 0.8,
-    "format": "vertical aesthetic story slides/moodboard montage with rain overlays and text prompts",
-    "hook": "POV: it's raining and everything slows down",
-    "music_feel": "soft ambient with rain sounds, gentle piano or lo-fi",
-    "occasions": [
-     "rainy season",
-     "cozy campaigns",
-     "home and lifestyle",
-     "wellness",
-     "fashion"
-    ],
-    "structure": "3-5 sensory moments (window, coffee, umbrella, reflection, cozy close) building a rainy-day atmosphere",
-    "why": "The weather-mood mechanism turns any product into a sensory, atmospheric story without needing a literal rain narrative."
-   },
-   "ref": {
-    "id": "web-2d8b92d6",
-    "signals": {
-     "posted": "2 days ago"
-    },
-    "source": "web",
-    "text": "Rain story ideas. Discover Pinterest's best ideas and inspiration for Rain story ideas. Get inspired and try out new things.",
-    "title": "Rain Story Ideas",
-    "url": "https://www.pinterest.com/ideas/rain-story-ideas/925999157548/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "cozy indulgence with playful spicy excitement",
-    "fit": 0.65,
-    "format": "vertical POV late-night snack close-up with a quick bite-and-reaction beat",
-    "hook": "a casual 'late night snacks' label plus an exaggerated 'soooo...' reaction to a spicy bite",
-    "music_feel": "minimal or ASMR-forward with ambient late-night quiet",
-    "occasions": [
-     "late-night cravings",
-     "snack launches",
-     "comfort food",
-     "cultural food discovery",
-     "casual hangouts"
-    ],
-    "structure": "set the craving/setting, show the snack in close-up, take a bite, then deliver an immediate sensory reaction",
-    "why": "The reusable mechanism is an intimate, sensory snack reaction that turns a simple bite into a craveable moment."
-   },
-   "ref": {
-    "id": "tiktok-9d5418ed",
-    "scout": {
-     "angle": "Defiant confession: admit you ate the whole pack on a cozy winter night, then show the empty bag and the calm aftermath ",
-     "angle_key": "defiant confession admit you ate the whole pack on a cozy winter night then show the empty",
-     "lane": "proven",
-     "parent": "",
-     "query": "empty snack bag confession cozy night"
-    },
-    "signals": {
-     "posted": "2 weeks ag"
-    },
-    "source": "tiktok",
-    "text": "The video presents a late night snack featuring Maggie Ko Achar, described as a spicy Nepali snack. The creator labels the snack as \"soooo ...",
-    "title": "late night snacks",
-    "url": "https://www.tiktok.com/@mommailena/video/7717449542731320589"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Humorous, vulnerable, guilty-pleasure relatability",
-    "fit": 0.72,
-    "format": "Short-form talking-head confession reel filmed in a hotel room, with a direct CTA to the full story",
-    "hook": "A late-night, relatable 'struggle' confession that immediately reveals an embarrassing but harmless specific detail",
-    "music_feel": "Quiet, intimate, minimal or ambient late-night room tone",
-    "occasions": [
-     "late-night content",
-     "travel and hotel stays",
-     "snack and food humor",
-     "relatable confession series",
-     "social engagement campaigns"
-    ],
-    "structure": "Hook with intimate setting and confession -> hyper-specific absurd detail -> tease/CTA to hear the complete story",
-    "why": "The reusable mechanism is an intimate, specific, low-stakes confession with a cliffhanger CTA, which can adapt to many brands and topics beyond snacks."
-   },
-   "ref": {
-    "id": "instagram-ffeca95d",
-    "scout": {
-     "angle": "Defiant confession: admit you ate the whole pack on a cozy winter night, then show the empty bag and the calm aftermath ",
-     "angle_key": "defiant confession admit you ate the whole pack on a cozy winter night then show the empty",
-     "lane": "proven",
-     "parent": "",
-     "query": "empty snack bag confession cozy night"
-    },
-    "signals": {
-     "posted": "1 month ag"
-    },
-    "source": "instagram",
-    "text": "I ate a whole bowl of Doritos. Which was about 1/2 bag — of the Costco sized bag. Hear the whole story on Confession Calls! Confession session ...",
-    "title": "Late night confessions from a hotel room. The struggle is ...",
-    "url": "https://www.instagram.com/reel/DfQLkcOyXIU/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Relaxation, sensory satisfaction, and ASMR tingles; low-stakes comfort",
-    "fit": 0.82,
-    "format": "Short-form ASMR sensory video with close-up hands interacting with products and packaging, emphasizing tactile sounds in",
-    "hook": "Title and thumbnail promise specific satisfying ASMR triggers (pop, crinkle, crunch) in a cozy car-and-snack scenario",
-    "music_feel": "No music; quiet ambient ASMR with crisp, close-mic tactile sounds",
-    "occasions": [
-     "stress relief",
-     "late-night scrolling",
-     "product texture demos",
-     "unboxing",
-     "snack launches",
-     "packaging reveals"
-    ],
-    "structure": "No narrative; a sequence of repetitive sensory moments with minimal cuts and ambient audio",
-    "why": "The reusable mechanism is turning ordinary product interaction into satisfying ASMR sound moments rather than selling a specific item"
-   },
-   "ref": {
-    "id": "youtube-fa086696",
-    "scout": {
-     "angle": "Equate the snack with a universally satisfying micro-action: pair a bubble-wrap pop with a DEFI bite snap in split-scree",
-     "angle_key": "equate the snack with a universally satisfying micro action pair a bubble wrap pop with a ",
-     "lane": "transfer",
-     "parent": "",
-     "query": "bubble wrap pop vs snack crunch asmr"
-    },
-    "signals": {
-     "comments": 0,
-     "likes": 12,
-     "views": 2025
-    },
-    "source": "youtube",
-    "text": "Bubble Wrapper Car & Snacks ASMR 🚗🍿 Pop, Crinkle & Crunch Sounds #shorts",
-    "title": "Bubble Wrapper Car & Snacks ASMR 🚗🍿 Pop, Crinkle & Crunch Sounds #shorts",
-    "url": "https://www.youtube.com/watch?v=VDGyGaS3Lx8"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Festive, crafty, helpful, and low-pressure",
-    "fit": 0.75,
-    "format": "Pinterest idea-pin gallery of themed snack-pack inspiration",
-    "hook": "Practical, colorful 'snack packing ideas' framed as easy DIY party/gift solutions",
-    "music_feel": "Light, upbeat, DIY/tutorial-friendly background energy",
-    "occasions": [
-     "Halloween",
-     "parties",
-     "classroom treats",
-     "gifting",
-     "birthdays",
-     "holiday gatherings"
-    ],
-    "structure": "Scannable list of small themed concepts (candy gifts, treat bags, party favors) shown as visual examples",
-    "why": "The reusable mechanism is a themed micro-idea gallery that makes ordinary packaging feel festive, shareable, and easy to copy."
-   },
-   "ref": {
-    "id": "web-749d1058",
-    "scout": {
-     "angle": "Defiant confession: admit you ate the whole pack on a cozy winter night, then show the empty bag and the calm aftermath ",
-     "angle_key": "defiant confession admit you ate the whole pack on a cozy winter night then show the empty",
-     "lane": "proven",
-     "parent": "",
-     "query": "empty snack bag confession cozy night"
-    },
-    "signals": {
-     "posted": "2 days ago"
-    },
-    "source": "web",
-    "text": "Snack packing ideas ; Colorful Halloween Candy Gifts · Diy Halloween Treat Bags · Halloween Candy Gift Bags · Halloween Party Favor Ideas ; Party Snack Bags.",
-    "title": "Snack Packing Ideas",
-    "url": "https://www.pinterest.com/ideas/snack-packing-ideas/952540495581/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Communal recognition with mild anxiety and cozy self-deprecation",
-    "fit": 0.85,
-    "format": "Short vertical list video with on-screen text enumerating niche-identity micro-habits",
-    "hook": "A specific community twist on a widely shared mood or routine",
-    "music_feel": "Low-energy, unobtrusive background track that supports reading rather than drivi",
-    "occasions": [
-     "Sunday reset",
-     "seasonal transitions",
-     "back-to-school",
-     "new routines",
-     "identity-based community campaigns"
-    ],
-    "structure": "Quick sequence of small relatable confessions that escalate from mundane to emotionally recognizable, ending on a punchy shared truth",
-    "why": "The niche-edition relatable list format can be reused by almost any brand to turn a universal feeling into a shareable, identity-specific moment."
-   },
-   "ref": {
-    "id": "tiktok-7cc939fb",
-    "scout": {
-     "angle": "Defiant confession: admit you ate the whole pack on a cozy winter night, then show the empty bag and the calm aftermath ",
-     "angle_key": "defiant confession admit you ate the whole pack on a cozy winter night then show the empty",
-     "lane": "proven",
-     "parent": "",
-     "query": "empty snack bag confession cozy night"
-    },
-    "signals": {
-     "posted": "2 weeks ag"
-    },
-    "source": "tiktok",
-    "text": "A quick list of small, relatable Sunday-night habits that capture the 'sunday scaries' mood many feel: Lead These short confessions read ...",
-    "title": "Relatable Sunday Night Habits (Theatre Kid Edition)",
-    "url": "https://www.tiktok.com/@ellamottt/video/7718828715915955470"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "cozy indulgence and anticipation",
-    "fit": 0.75,
-    "format": "slow-paced POV montage with text overlay and stacked offer list",
-    "hook": "poetic 'slow night' line followed by concrete happy-hour deals",
-    "music_feel": "low-tempo lounge or ambient",
-    "occasions": [
-     "happy hour",
-     "weeknight dining",
-     "date night",
-     "after-work",
-     "Monday specials"
-    ],
-    "structure": "atmospheric table/food/drink shots -> price offers -> CTA",
-    "why": "The mechanism pairs a mood-setting opening with tangible value and a clear CTA, making it reusable for food, drink, and hospitality promotions."
-   },
-   "ref": {
-    "id": "instagram-cb3da5ca",
-    "scout": {
-     "angle": "Defiant confession: admit you ate the whole pack on a cozy winter night, then show the empty bag and the calm aftermath ",
-     "angle_key": "defiant confession admit you ate the whole pack on a cozy winter night then show the empty",
-     "lane": "proven",
-     "parent": "",
-     "query": "empty snack bag confession cozy night"
-    },
-    "signals": {
-     "posted": "11 months "
-    },
-    "source": "instagram",
-    "text": "@confessionshou happy hour, you have my attention! 00 $7 drinks, half-off appetizers, $1 oysters on Monday, AND $10 hookah on Monday. And ...",
-    "title": "Some nights are meant to be taken in slowly. From the table ...",
-    "url": "https://www.instagram.com/reel/DUMOjnJEcVl/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "sensory satisfaction, craving, calm ASMR",
-    "fit": 0.82,
-    "format": "vertical ASMR close-up with macro product interaction and no dialogue",
-    "hook": "immediate satisfying sound and visual of wrapper popping and snack crunch",
-    "music_feel": "no music; raw ambient ASMR sounds like crinkles, pops, and crunches",
-    "occasions": [
-     "product launches",
-     "packaging reveals",
-     "snack and food promos",
-     "unboxing",
-     "sensory campaigns",
-     "late-night cravings"
-    ],
-    "structure": "tight shots of hands opening and popping packaging, sound-first pacing, quick satisfying beats, loopable ending",
-    "why": "The sound-first, close-up sensory interaction is a reusable ASMR mechanism for any tactile or consumable product."
-   },
-   "ref": {
-    "id": "youtube-50c8db18",
-    "scout": {
-     "angle": "Equate the snack with a universally satisfying micro-action: pair a bubble-wrap pop with a DEFI bite snap in split-scree",
-     "angle_key": "equate the snack with a universally satisfying micro action pair a bubble wrap pop with a ",
-     "lane": "transfer",
-     "parent": "",
-     "query": "bubble wrap pop vs snack crunch asmr"
-    },
-    "signals": {
-     "comments": 0,
-     "likes": 7,
-     "views": 1214
-    },
-    "source": "youtube",
-    "text": "Bubble Snacks ASMR 🫧🍟 Crispy Wrapper Sound & Satisfying Pops #shorts",
-    "title": "Bubble Snacks ASMR 🫧🍟 Crispy Wrapper Sound & Satisfying Pops #shorts",
-    "url": "https://www.youtube.com/watch?v=swIaw3v5zto"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "fun, energetic, helpful",
-    "fit": 0.8,
-    "format": "['short-form video', 'listicle']",
-    "hook": "relatable problem (3pm slump)",
-    "music_feel": "upbeat, playful",
-    "occasions": [
-     "after school",
-     "work break",
-     "study session"
-    ],
-    "structure": "quick cuts of different snack ideas",
-    "why": "The mechanism of showcasing quick, easy, and fun solutions to a common problem can be reused by any brand to engage their audience with relatable and helpful content."
-   },
-   "ref": {
-    "id": "web-598abae5",
-    "scout": {
-     "angle": "Problem‑first hook: 3 pm slump solved by a single DEFI bite, with a quick before‑after energy meter graphic",
-     "angle_key": "problem first hook 3 pm slump solved by a single defi bite with a quick before after energ",
-     "lane": "proven",
-     "parent": "",
-     "query": "snack slump before after"
-    },
-    "signals": {
-     "posted": "2 years ag"
-    },
-    "source": "web",
-    "text": "For example: Apple slices + peanut butter Cheese + whole-grain crackers Yogurt + fruit Hummus + pita or vegetables Toast + egg",
-    "title": "5 creative and fun after school or 3pm slump snacks that ...",
-    "url": "https://www.instagram.com/reel/DBKksZuNkun/?hl=en"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Amusement and annoyance",
-    "fit": 0.8,
-    "format": "A photo of a menu board",
-    "hook": "Curiosity and surprise at the absence of prices",
-    "music_feel": "None",
-    "occasions": [
-     "customer experience",
-     "dining out",
-     "marketing"
-    ],
-    "structure": "A single, static image with text overlay",
-    "why": "The mechanism of using a surprising or unconventional element to grab attention can be reused by any brand to create a memorable experience or advertisement."
-   },
-   "ref": {
-    "id": "set-aside-d3aaa52f",
-    "signals": {},
-    "source": "set-aside",
-    "text": "Images: https://preview.redd.it/2iws4r0uew1b1.jpg?auto=webp&amp;s=faad59320859a066fd4d76a848672fec09318903",
-    "title": "This menu with no prices at a corner bar",
-    "url": "https://www.reddit.com/r/mildlyinfuriating/comments/13r08g7/this_menu_with_no_prices_at_a_corner_bar/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Helpfulness and concern for well-being",
-    "fit": 0.8,
-    "format": "Hack/Tip video",
-    "hook": "Relatable problem statement",
-    "music_feel": "Upbeat and motivational",
-    "occasions": [
-     "afternoon slump",
-     "productivity tips",
-     "wellness advice"
-    ],
-    "structure": "'If-Then' cause-and-effect explanation",
-    "why": "The mechanism works because it addresses a universal problem and offers a practical solution, making it reusable for various brands in the health, wellness, and productivity spaces."
-   },
-   "ref": {
-    "id": "tiktok-c6c643e6",
-    "scout": {
-     "angle": "Problem‑first hook: 3 pm slump solved by a single DEFI bite, with a quick before‑after energy meter graphic",
-     "angle_key": "problem first hook 3 pm slump solved by a single defi bite with a quick before after energ",
-     "lane": "proven",
-     "parent": "",
-     "query": "snack slump before after"
-    },
-    "signals": {
-     "posted": "5 months a"
-    },
-    "source": "tiktok",
-    "text": "If you eat lunch at 1pm and don't have dinner until 6pm, relying on caffeine alone won't sustain your body or brain.",
-    "title": "How to Beat the 3pm Slump Without Coffee",
-    "url": "https://www.tiktok.com/@thriive.hc/video/7664444065924058389"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Convenience and productivity",
-    "fit": 0.8,
-    "format": "Hack or tip",
-    "hook": "Relatable problem statement",
-    "music_feel": "None",
-    "occasions": [
-     "Afternoon slump",
-     "Workday",
-     "Healthy eating"
-    ],
-    "structure": "['Problem introduction', 'Solution introduction', 'Step-by-step guide']",
-    "why": "The mechanism works because it provides a simple and actionable solution to a common problem, making it easily reusable for any brand promoting productivity or wellness."
-   },
-   "ref": {
-    "id": "instagram-13067bc6",
-    "scout": {
-     "angle": "Problem‑first hook: 3 pm slump solved by a single DEFI bite, with a quick before‑after energy meter graphic",
-     "angle_key": "problem first hook 3 pm slump solved by a single defi bite with a quick before after energ",
-     "lane": "proven",
-     "parent": "",
-     "query": "snack slump before after"
-    },
-    "signals": {
-     "posted": "9 years ag"
-    },
-    "source": "instagram",
-    "text": "Try this simple trick: Roast sweet potatoes ahead of time. Wash and cut zucchini. Roast a batch of cauliflower. Prepare some chicken ...",
-    "title": "Snacks for my afternoon slump @ work. I prefer to eat a ...",
-    "url": "https://www.instagram.com/p/BViN0wPF8uy/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Helpfulness and energy boost",
-    "fit": 0.8,
-    "format": "When to use listicle",
-    "hook": "Relatable problem statement",
-    "music_feel": "None",
-    "occasions": [
-     "afternoon slump",
-     "workday pick-me-up",
-     "healthy snacking"
-    ],
-    "structure": "Short, concise, and visually appealing list",
-    "why": "The mechanism works because it addresses a common problem and provides quick, easy, and healthy solutions, making it reusable for various brands and contexts."
-   },
-   "ref": {
-    "id": "web-b8206fc5",
-    "scout": {
-     "angle": "Problem‑first hook: 3 pm slump solved by a single DEFI bite, with a quick before‑after energy meter graphic",
-     "angle_key": "problem first hook 3 pm slump solved by a single defi bite with a quick before after energ",
-     "lane": "proven",
-     "parent": "",
-     "query": "snack slump before after"
-    },
-    "signals": {
-     "posted": "1 month ag"
-    },
-    "source": "web",
-    "text": "Greek yogurt with blueberries • Apple slices with nut butter or Parmesan cheese • Raw vegetables with hummus • Sardines on sourdough toast",
-    "title": "3 PM Crash? 6 Snack Ideas to Beat Afternoon Slump",
-    "url": "https://www.tiktok.com/@drtaniaelliott/video/7705204637342715167"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Disappointment and frustration",
-    "fit": 0.8,
-    "format": "A personal anecdote with a twist",
-    "hook": "Initial expectation vs. disappointing reality",
-    "music_feel": "None",
-    "occasions": [
-     "consumerism critiques",
-     "supporting local artisans"
-    ],
-    "structure": "Setup, contrast, and abrupt conclusion",
-    "why": "The mechanism of setting up an expectation and then subverting it with a disappointing reality can be reused by any brand to highlight the importance of authenticity and uniqueness."
-   },
-   "ref": {
-    "id": "set-aside-61125ae4",
-    "signals": {},
-    "source": "set-aside",
-    "text": "This is only a very small portion of what I saw. Out of the around 30 vendors at least 20 of them were selling drop shipped squishes or 3D printed garbage. I got some food from the only food truck without an AI sign and left.",
-    "title": "Tried to support crafters and artists today by going to a craft show…",
-    "url": "https://www.reddit.com/r/Anticonsumption/comments/1weoqtp/tried_to_support_crafters_and_artists_today_by/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Wistful, sentimental, comforting",
-    "fit": 0.9,
-    "format": "Nostalgia-driven montage",
-    "hook": "Relatable nostalgic references",
-    "music_feel": "Mellow, acoustic, indie",
-    "occasions": [
-     "Weekends",
-     "Rainy days",
-     "Lazy mornings"
-    ],
-    "structure": "Series of vignettes showcasing simple, cozy routines",
-    "why": "The mechanism works by evoking a universal sense of nostalgia and coziness, making it easily adaptable to various brands and products that aim to provide comfort and relaxation."
-   },
-   "ref": {
-    "id": "tiktok-e9bde59a",
-    "signals": {
-     "posted": "5 days ago"
-    },
-    "source": "tiktok",
-    "text": "This piece captures that moodboard-style nostalgia: simple routines, favorite songs, and small rituals that made weekend mornings feel different ...",
-    "title": "rainy day in 2014 #moodboard #nostalgia #liminal #aesthetic ...",
-    "url": "https://www.tiktok.com/@lyric.blvd/video/7722230613654228237"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "relief",
-    "fit": 0.8,
-    "format": "['short-form video', 'reel']",
-    "hook": "relatable problem",
-    "music_feel": "upbeat",
-    "occasions": [
-     "afternoon",
-     "workday",
-     "study session"
-    ],
-    "structure": "problem-solution",
-    "why": "The mechanism works by tapping into a universal problem and offering a simple solution, making it reusable for various brands that offer energy-boosting or productivity-related products."
-   },
-   "ref": {
-    "id": "instagram-74125448",
-    "scout": {
-     "angle": "Problem‑first hook: 3 pm slump solved by a single DEFI bite, with a quick before‑after energy meter graphic",
-     "angle_key": "problem first hook 3 pm slump solved by a single defi bite with a quick before after energ",
-     "lane": "proven",
-     "parent": "",
-     "query": "snack slump before after"
-    },
-    "signals": {
-     "posted": "8 months a"
-    },
-    "source": "instagram",
-    "text": "They recently shared an article around how a snack tin can help you avoid that afternoon slump. Afternoon slump is that dip in energy you feel ...",
-    "title": "Vogue would approve this snack tin to avoid that afternoon ...",
-    "url": "https://www.instagram.com/reel/DXajVEnIInf/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Convenience and energy boost",
-    "fit": 0.8,
-    "format": "A listicle with specific examples",
-    "hook": "Relatable problem (afternoon slump) with a clear solution",
-    "music_feel": "None",
-    "occasions": [
-     "workday pick-me-up",
-     "study break",
-     "pre-workout snack"
-    ],
-    "structure": "A brief introduction followed by a numbered list",
-    "why": "The mechanism of providing quick and easy solutions to a common problem can be reused by any brand offering products or services that address everyday challenges."
-   },
-   "ref": {
-    "id": "web-05b5680b",
-    "scout": {
-     "angle": "Problem‑first hook: 3 pm slump solved by a single DEFI bite, with a quick before‑after energy meter graphic",
-     "angle_key": "problem first hook 3 pm slump solved by a single defi bite with a quick before after energ",
-     "lane": "proven",
-     "parent": "",
-     "query": "snack slump before after"
-    },
-    "signals": {
-     "posted": "Oct 5, 202"
-    },
-    "source": "web",
-    "text": "Good examples are an apple with peanut butter, plain Greek yogurt with berries, a hard-boiled egg with whole-grain crackers, or a small handful ...",
-    "title": "Afternoon Slump Snacks: 20 Ideas for the 3 PM Energy Dip",
-    "url": "https://www.healthsnackideas.com/blog/afternoon-slump-snacks/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "'frustration' and 'disgust'",
-    "fit": 0.8,
-    "format": "A complaint post with visuals",
-    "hook": "A personal anecdote of disappointment",
-    "music_feel": "None",
-    "occasions": [
-     "dining out",
-     "food ordering"
-    ],
-    "structure": "'expectation vs reality' comparison",
-    "why": "The mechanism of sharing a personal experience of disappointment due to misleading visuals can be reused by any brand to highlight the importance of authenticity in advertising."
-   },
-   "ref": {
-    "id": "set-aside-a13ed281",
-    "signals": {},
-    "source": "set-aside",
-    "text": "Went to a place that is known for having one of the best cheesesteaks in town, was excited to try until I saw the menu. STOP USING AI FOR FOOD PROMOTION!!! It does not represent what your food actually looks like. I also love the $b1 price on the pizza 🤦♂️ the fries look sectioned off, the hot dog looks like it is pieced together, and the chicken sandwich looks like a bunch of fried dots bunched together, also the fries under the chicken sandwich makes no sense.",
-    "title": "AI food looked so gross I ended up leaving without eating",
-    "url": "https://www.reddit.com/r/isitAI/comments/1w94pwz/ai_food_looked_so_gross_i_ended_up_leaving/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Optimistic, energizing, hopeful",
-    "fit": 0.9,
-    "format": "Short-form video (15‑60 s) with a quick, demonstrative style",
-    "hook": "A direct question: ‘How much difference can a 10‑minute sunlight snack really make?’",
-    "music_feel": "Light, upbeat acoustic or pop, uplifting tempo",
-    "occasions": [
-     "winter",
-     "seasonal slump",
-     "mental health boost",
-     "productivity kick‑start",
-     "wellness routines"
-    ],
-    "structure": "1️⃣ Hook question 2️⃣ Brief demo of the sunlight snack 3️⃣ Quick before/after or testimonial 4️⃣ Call‑to‑action/encouragement",
-    "why": "It offers a concise, actionable wellness tip that any brand can adapt to promote quick, positive change."
-   },
-   "ref": {
-    "id": "youtube-b9f655ba",
-    "scout": {
-     "angle": "3‑pm winter slump solved in 5 seconds with a DEFI bite",
-     "angle_key": "3 pm winter slump solved in 5 seconds with a defi bite",
-     "lane": "proven",
-     "parent": "",
-     "query": "winter snack slump"
-    },
-    "signals": {
-     "comments": 0,
-     "likes": 0,
-     "views": 56
-    },
-    "source": "youtube",
-    "text": "Marie Claire Newsletter Celebrity news, beauty, fashion advice, and fascinating features, delivered straight to your inbox! (Image credit: Georgia Brown) Share Copy link Facebook X Pinterest Share thi",
-    "title": "How Much Difference Can a 10-Minute ‘Sunlight Snack’ Really Make to the Winter Slump? I Tr #shorts",
-    "url": "https://www.youtube.com/watch?v=jHgfDzZtTZI"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Warmth, comfort, nostalgia, indulgence",
-    "fit": 0.9,
-    "format": "List of recipe cards with images and concise descriptions",
-    "hook": "Cozy Winter Snack Recipes",
-    "music_feel": "Soft acoustic or jazz (optional)",
-    "occasions": [
-     "winter",
-     "holidays",
-     "family gatherings",
-     "party snacks",
-     "cozy nights",
-     "holiday parties",
-     "festive events"
-    ],
-    "structure": "Each card shows title, photo, brief intro, ingredients, quick steps, prep time, and serving suggestion",
-    "why": "A seasonal recipe list that offers quick, comforting snacks, easily adaptable for any brand’s food or lifestyle content"
-   },
-   "ref": {
-    "id": "web-2cbad6f0",
-    "scout": {
-     "angle": "3‑pm winter slump solved in 5 seconds with a DEFI bite",
-     "angle_key": "3 pm winter slump solved in 5 seconds with a defi bite",
-     "lane": "proven",
-     "parent": "",
-     "query": "winter snack slump"
-    },
-    "signals": {
-     "posted": "Feb 16, 20"
-    },
-    "source": "web",
-    "text": "Aussie Sausage Rolls. Roasted Pumpkin Nachos. Corned Beef Pizza Swirls. Buffalo Chicken Egg Rolls. Fried Prosciutto Tortellini",
-    "title": "31 Cozy Winter Snack Recipes",
-    "url": "https://www.tasteofhome.com/collection/cozy-winter-snack-recipes/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Warm, nostalgic, playful, and joyful",
-    "fit": 0.9,
-    "format": "POV storytime short clip",
-    "hook": "Playful \"Merry Christmas\" greeting delivered directly to the viewer",
-    "music_feel": "Upbeat, festive holiday jingle with light, cheerful instrumentation",
-    "occasions": [
-     "Christmas",
-     "holiday season",
-     "gift‑giving",
-     "family gatherings",
-     "festive events"
-    ],
-    "structure": "Intro greeting → quick montage of holiday moments → comedic twist punchline → closing call‑to‑action",
-    "why": "Its POV narrative, holiday cheer, and comedic twist create a universally relatable, easily adaptable format for any brand."
-   },
-   "ref": {
-    "id": "tiktok-a91ecc41",
-    "signals": {
-     "posted": "4 days ago"
-    },
-    "source": "tiktok",
-    "text": "This short POV storytime is playful and comedic, meant to share holiday cheer and a laugh. The original post pairs the Merry Christmas greeting ...",
-    "title": "Merry Christmas POV storytime — Chiggy gang holiday clip",
-    "url": "https://www.tiktok.com/@chiggyeats/video/7722958292942720264"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Warmth, nostalgia, togetherness, joyful surprise",
-    "fit": 0.9,
-    "format": "POV first-person perspective video showing a living room decorated for Christmas, filmed from a handheld camera",
-    "hook": "A surprise 'OMG' reaction to the familiar Christmas song 'Joy to the World' playing in the background, instantly connecting viewers to the holiday vibe",
-    "music_feel": "Classic upbeat Christmas tune, bright and familiar, creating a festive atmospher",
-    "occasions": [
-     "Christmas",
-     "Holiday season",
-     "Family gatherings",
-     "Thanksgiving",
-     "New Year celebrations",
-     "Winter holidays"
-    ],
-    "structure": "Short montage of close-up shots of decorations, family members laughing, a quick cut to a narrator saying 'Nothing beats being together as a family', ending with a wide shot of the whole room",
-    "why": "The POV, warm montage, and universal holiday song create a reusable template for any brand wanting to evoke family togetherness during festive seasons"
-   },
-   "ref": {
-    "id": "instagram-2b815541",
-    "signals": {
-     "posted": "2 days ago"
-    },
-    "source": "instagram",
-    "text": "Christmas POV = OMG 🫢😮 Joy to the world and right here in our living room. Nothing beats being together as a family and having the best time ...",
-    "title": "Christmas POV = OMG  Joy to the world and right here in ...",
-    "url": "https://www.instagram.com/reel/DhbmV7XA3u8/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "warm, comforting, satisfying",
-    "fit": 0.92,
-    "format": "short cooking tutorial",
-    "hook": "‘Healthy winter snack for your small hunger’ – a quick, tasty fix for the mid‑day craving",
-    "music_feel": "light, upbeat instrumental with a hint of Indian folk rhythm",
-    "occasions": [
-     "winter",
-     "snacking",
-     "health‑conscious meals",
-     "quick prep",
-     "holiday gatherings"
-    ],
-    "structure": "intro + ingredient list + step‑by‑step roasting instructions + final reveal + call‑to‑action",
-    "why": "Its concise, step‑by‑step format with a clear, relatable hook makes it universally adaptable for any brand’s quick‑recipe or snack promotion."
-   },
-   "ref": {
-    "id": "youtube-02d3ea6f",
-    "scout": {
-     "angle": "3‑pm winter slump solved in 5 seconds with a DEFI bite",
-     "angle_key": "3 pm winter slump solved in 5 seconds with a defi bite",
-     "lane": "proven",
-     "parent": "",
-     "query": "quick energy snack winter"
-    },
-    "signals": {
-     "comments": 720,
-     "likes": 283312,
-     "views": 9068776
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "Healthy winter snack for your Chhoti chhoti bhook #winterrecipe #healthysnacks #nutrition #roasted",
-    "url": "https://www.youtube.com/watch?v=WbOHfxNeDCg"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "warm nostalgia mixed with joyful excitement",
-    "fit": 0.88,
-    "format": "short‑form vertical video (TikTok/Reel)",
-    "hook": "immediate POV that puts the viewer in the scene (e.g., “you walk into a living room lit with Christmas lights”)",
-    "music_feel": "upbeat festive track – modern remix of classic Christmas jingle or trending holi",
-    "occasions": [
-     "Christmas",
-     "Winter holidays",
-     "New Year",
-     "Gift‑giving season",
-     "Family gatherings",
-     "Seasonal sales"
-    ],
-    "structure": "3‑second hook → rapid montage of relatable holiday moments (decor, cooking, gifting) with overlay text → emotional climax (gift reveal or family hug) → brief brand/CTA tag",
-    "why": "POV + quick montage + festive music creates a universally relatable, shareable vibe that any brand can slot its product or message into."
-   },
-   "ref": {
-    "id": "web-76b0913a",
-    "signals": {},
-    "source": "web",
-    "text": "Discover Pinterest's best ideas and inspiration for Christmas pov tiktok ideas. Get inspired and try out new things. Last updated 2h.",
-    "title": "Christmas Pov Tiktok Ideas",
-    "url": "https://www.pinterest.com/ideas/christmas-pov-tiktok-ideas/940308579772/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "light‑hearted humor and relief",
-    "fit": 0.87,
-    "format": "short vertical video with quick cuts and text overlay",
-    "hook": "relatable 2 pm slump framed as ‘last brain cells surviving’",
-    "music_feel": "upbeat, catchy pop/lo‑fi beat",
-    "occasions": [
-     "work break",
-     "study session",
-     "afternoon slump",
-     "office snack time",
-     "school lunch",
-     "remote meeting"
-    ],
-    "structure": "problem intro → rapid montage of snack ideas with labels → humorous punchline/CTA",
-    "why": "The meme‑style problem‑solution format with fast‑paced visuals and humor can be applied to any product category needing a relatable everyday pain point."
-   },
-   "ref": {
-    "id": "tiktok-09687650",
-    "scout": {
-     "angle": "3‑pm winter slump solved in 5 seconds with a DEFI bite",
-     "angle_key": "3 pm winter slump solved in 5 seconds with a defi bite",
-     "lane": "proven",
-     "parent": "",
-     "query": "winter snack slump"
-    },
-    "signals": {
-     "posted": "2 months a"
-    },
-    "source": "tiktok",
-    "text": "Choose snacks that are easy to pass around, don't require utensils, and suit both tastes. International snack picks to try - Japanese: Rice ...",
-    "title": "Last two brain cells trying to survive to the 2pm slump # ...",
-    "url": "https://www.tiktok.com/@snackverse/video/7694286666156002582"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Warmth, wonder, joy, nostalgia",
-    "fit": 0.9,
-    "format": "POV video montage",
-    "hook": "Christmas through their eyes",
-    "music_feel": "Soft, uplifting, nostalgic holiday tune",
-    "occasions": [
-     "Christmas",
-     "Holiday season",
-     "Family gatherings",
-     "Gift giving"
-    ],
-    "structure": "Candid, close‑up shots of a child’s reactions intercut with festive décor and gift‑unwrapping moments",
-    "why": "The POV hook and montage of small, warm moments evoke universal holiday joy that any brand can adapt."
-   },
-   "ref": {
-    "id": "instagram-cdfbb1c4",
-    "signals": {
-     "posted": "2 days ago"
-    },
-    "source": "instagram",
-    "text": "If I could bottle up one thing forever, it would be the magic of Christmas through her eyes. ✨ The excitement. The little giggles.",
-    "title": "pov: Christmas through their eyes 😍",
-    "url": "https://www.instagram.com/p/DhanF1EiJdS/"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Approachable accomplishment; healthy snacking feels doable, satisfying, and guil",
-    "fit": 0.9,
-    "format": "Vertical short-form recipe tutorial (under 60 seconds), fast-cut POV/overhead cooking demo with on-screen text overlays ",
-    "hook": "Opens with the finished bars being sliced or grabbed, with bold text promising an easy \"everyday SNACK\" before showing how it's made",
-    "music_feel": "Clean, upbeat lo-fi or pop instrumental with beat drops synced to mixing and sli",
-    "occasions": [
-     "post-workout refuel",
-     "meal prep Sunday",
-     "back-to-school snacks",
-     "New Year health kick",
-     "afternoon energy slump",
-     "guilt-free treat"
-    ],
-    "structure": "Result-first teaser → ingredient flash → rapid mix/press/chill/cut steps → final close-up → save/try CTA",
-    "why": "The result-first, fast-cut tutorial format with text overlays and satisfying audio works for any brand demonstrating how to make, assemble, or use a product quickly."
-   },
-   "ref": {
-    "id": "youtube-5550f041",
-    "scout": {
-     "angle": "3‑pm winter slump solved in 5 seconds with a DEFI bite",
-     "angle_key": "3 pm winter slump solved in 5 seconds with a defi bite",
-     "lane": "proven",
-     "parent": "",
-     "query": "quick energy snack winter"
-    },
-    "signals": {
-     "comments": 680,
-     "likes": 170137,
-     "views": 6643126
-    },
-    "source": "youtube",
-    "text": "",
-    "title": "Protein Bars at Home for your everyday SNACK #protein #snacks #healthyfood #explore #easyrecipe",
-    "url": "https://www.youtube.com/watch?v=X4m44Td6-Fg"
-   }
-  },
-  {
-   "mech": {
-    "emotion": "Cozy, practical relief; warm parental satisfaction with a productive, wintery fe",
-    "fit": 0.92,
-    "format": "Rapid-fire listicle video or carousel: 11 short clips/slides, each showing one snack with a text label and 2–3 visible i",
-    "hook": "Parent pain-point framing: kids come home hungry and homework is a struggle, positioned as “snack ideas that power through homework time.”",
-    "music_feel": "Light, upbeat acoustic or lo-fi instrumental with subtle seasonal sleigh bells; ",
-    "occasions": [
-     "back-to-school",
-     "winter",
-     "after-school routine",
-     "homework time",
-     "snow days",
-     "holiday break",
-     "weekend snack prep"
-    ],
-    "structure": "Problem setup (hungry after-school kids) → numbered montage of 11 quick snack demos (3–5 seconds each) → save/CTA frame for later reference.",
-    "why": "The numbered listicle hooking a daily pain point is a universal template any brand can swap in for gifts, workouts, recipes, or travel tips."
-   },
-   "ref": {
-    "id": "web-30d48730",
-    "scout": {
-     "angle": "3‑pm winter slump solved in 5 seconds with a DEFI bite",
-     "angle_key": "3 pm winter slump solved in 5 seconds with a defi bite",
-     "lane": "proven",
-     "parent": "",
-     "query": "winter snack slump"
-    },
-    "signals": {},
-    "source": "web",
-    "text": "Creative and fun after school snack ideas like banana sushi and apple sandwiches will help your kids power through homework time.",
-    "title": "11 winter snack ideas",
-    "url": "https://www.pinterest.com/wakesmartstart/winter-snack-ideas/"
-   }
-  },
   {
    "mech": {
     "emotion": "Sensory overload, exhaustion, and being alone in a crowd",
@@ -22147,6 +20585,1397 @@
  },
  "set_aside": [
   {
+   "id": "youtube-9ae77917",
+   "marketing": {
+    "creative": true,
+    "originality": 0.25,
+    "resonance": 0.45,
+    "score": 0.338,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.45 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "youtube",
+   "title": "Afternoon Slump? Try These 3 Tips to Boost Your Focus”Feeling sluggish in the afternoon?",
+   "url": "https://www.youtube.com/watch?v=CopVFAFlO5c"
+  },
+  {
+   "id": "web-a9427181",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.55,
+    "score": 0.4,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.40 is below the 0.46 line",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "web",
+   "title": "No shame in admitting you once ate a whole _____!",
+   "url": "https://www.youtube.com/watch?v=IkJ1WgFw5OY"
+  },
+  {
+   "id": "instagram-b9740d77",
+   "marketing": {
+    "creative": true,
+    "originality": 0.15,
+    "resonance": 0.3,
+    "score": 0.21,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.30 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "instagram",
+   "title": "Confession #fyp #funny #chat #ig #vegan #confession",
+   "url": "https://www.instagram.com/reel/C1Dj8SmIlDt/"
+  },
+  {
+   "id": "youtube-bce298ed",
+   "marketing": {
+    "creative": true,
+    "originality": 0.45,
+    "resonance": 0.5,
+    "score": 0.433,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.43 is below the 0.46 line",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "youtube",
+   "title": "POV: 3PM slump at your desk ☕⚔️",
+   "url": "https://www.youtube.com/watch?v=XrMH0PwAXcY"
+  },
+  {
+   "id": "web-3aafec66",
+   "marketing": {
+    "creative": true,
+    "originality": 0.15,
+    "resonance": 0.35,
+    "score": 0.279,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.35 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "web",
+   "title": "Nostalgic Rainy Day",
+   "url": "https://www.pinterest.com/ideas/nostalgic-rainy-day/922417988758/"
+  },
+  {
+   "id": "tiktok-c2327f8b",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.6,
+    "score": 0.435,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.43 is below the 0.46 line",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "tiktok",
+   "title": "Why I Eat the Whole Biscuit Pack — Relatable Morning ...",
+   "url": "https://www.tiktok.com/@court.whitwell/video/7712380860766489878"
+  },
+  {
+   "id": "instagram-6cbe4a11",
+   "marketing": {
+    "creative": true,
+    "originality": 0.15,
+    "resonance": 0.3,
+    "score": 0.218,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.30 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "instagram",
+   "title": "rainy school day nostalgia🌧️",
+   "url": "https://www.instagram.com/p/DdE1JOTCLLS/"
+  },
+  {
+   "id": "youtube-c54c114a",
+   "marketing": {
+    "creative": true,
+    "originality": 0.25,
+    "resonance": 0.65,
+    "score": 0.448,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.45 is below the 0.46 line",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "youtube",
+   "title": "Desk Snacks: Boost Energy, Beat the Slump, Stay Sharp  #healthtips #shortsvideo #healthy #nutrition",
+   "url": "https://www.youtube.com/watch?v=E7yGqDlpOtc"
+  },
+  {
+   "id": "web-41da4973",
+   "marketing": {
+    "creative": true,
+    "originality": 0.25,
+    "resonance": 0.5,
+    "score": 0.412,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.41 is below the 0.46 line",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "web",
+   "title": "Rainy day nostalgia Images - Free Download on ...",
+   "url": "https://www.magnific.com/free-photos-vectors/rainy-day-nostalgia"
+  },
+  {
+   "id": "tiktok-a3785e3d",
+   "marketing": {
+    "creative": true,
+    "originality": 0.4,
+    "resonance": 0.45,
+    "score": 0.432,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.45 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "tiktok",
+   "title": "Missing Tokyo: Rainy Nostalgia Cinematic Short",
+   "url": "https://www.tiktok.com/@myriam.aest/video/7684631705960975629"
+  },
+  {
+   "id": "youtube-71851323",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks is a product/brand suitable for a desk snack",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "youtube",
+   "title": "My 3PM Slump Fix Not Coffee  Sea Salt Cashews Desk Snack #shorts",
+   "url": "https://www.youtube.com/watch?v=QTvap10NU1o"
+  },
+  {
+   "id": "tiktok-2f4ac04f",
+   "marketing": {
+    "creative": true,
+    "originality": 0.35,
+    "resonance": 0.5,
+    "score": 0.447,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.45 is below the 0.46 line",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "tiktok",
+   "title": "Can you remember the rain — nostalgic rain video moments",
+   "url": "https://www.tiktok.com/@le4hcqlistoo/video/7720375341847416078"
+  },
+  {
+   "id": "web-f7ab8cf8",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks offers a simple, wholesome base or snack for",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "web",
+   "title": "Creative Snack Bag Ideas",
+   "url": "https://www.pinterest.com/ideas/creative-snack-bag-ideas/958610024270/"
+  },
+  {
+   "id": "instagram-f24c79e1",
+   "marketing": {
+    "creative": true,
+    "originality": 0.25,
+    "resonance": 0.42,
+    "score": 0.36,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.42 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "instagram",
+   "title": "Rainy Day Montage",
+   "url": "https://www.instagram.com/popular/rainy-day-montage/"
+  },
+  {
+   "id": "youtube-4e84cd7f",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.55,
+    "score": 0.363,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.36 is below the 0.46 line",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "youtube",
+   "title": "Lunchbox & 3pm Snack Sorted: Salted Pretzels | Foodworks Mitchell #Shorts",
+   "url": "https://www.youtube.com/watch?v=gtf2qI-VyWA"
+  },
+  {
+   "id": "web-2d8b92d6",
+   "marketing": {
+    "creative": true,
+    "originality": 0.22,
+    "resonance": 0.4,
+    "score": 0.336,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.40 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "web",
+   "title": "Rain Story Ideas",
+   "url": "https://www.pinterest.com/ideas/rain-story-ideas/925999157548/"
+  },
+  {
+   "id": "tiktok-9d5418ed",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks offers an edible snack product.; The feature",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "tiktok",
+   "title": "late night snacks",
+   "url": "https://www.tiktok.com/@mommailena/video/7717449542731320589"
+  },
+  {
+   "id": "instagram-ffeca95d",
+   "marketing": {
+    "creative": false,
+    "originality": 0.3,
+    "resonance": 0.3,
+    "score": 0.3,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "instagram",
+   "title": "Late night confessions from a hotel room. The struggle is ...",
+   "url": "https://www.instagram.com/reel/DfQLkcOyXIU/"
+  },
+  {
+   "id": "youtube-fa086696",
+   "marketing": {
+    "creative": true,
+    "originality": 0.35,
+    "resonance": 0.58,
+    "score": 0.439,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.44 is below the 0.46 line",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "youtube",
+   "title": "Bubble Wrapper Car & Snacks ASMR 🚗🍿 Pop, Crinkle & Crunch Sounds #shorts",
+   "url": "https://www.youtube.com/watch?v=VDGyGaS3Lx8"
+  },
+  {
+   "id": "tiktok-7cc939fb",
+   "marketing": {
+    "creative": true,
+    "originality": 0.45,
+    "resonance": 0.38,
+    "score": 0.405,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.38 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "tiktok",
+   "title": "Relatable Sunday Night Habits (Theatre Kid Edition)",
+   "url": "https://www.tiktok.com/@ellamottt/video/7718828715915955470"
+  },
+  {
+   "id": "instagram-cb3da5ca",
+   "marketing": {
+    "creative": true,
+    "originality": 0.32,
+    "resonance": 0.34,
+    "score": 0.333,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.34 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "instagram",
+   "title": "Some nights are meant to be taken in slowly. From the table ...",
+   "url": "https://www.instagram.com/reel/DUMOjnJEcVl/"
+  },
+  {
+   "id": "youtube-50c8db18",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks offers a snack product.; The product is pack",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "youtube",
+   "title": "Bubble Snacks ASMR 🫧🍟 Crispy Wrapper Sound & Satisfying Pops #shorts",
+   "url": "https://www.youtube.com/watch?v=swIaw3v5zto"
+  },
+  {
+   "id": "set-aside-d3aaa52f",
+   "marketing": {
+    "creative": false,
+    "originality": 0.22,
+    "resonance": 0.22,
+    "score": 0.22,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "set-aside",
+   "title": "This menu with no prices at a corner bar",
+   "url": "https://www.reddit.com/r/mildlyinfuriating/comments/13r08g7/this_menu_with_no_prices_at_a_corner_bar/"
+  },
+  {
+   "id": "tiktok-c6c643e6",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.52,
+    "score": 0.442,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.44 is below the 0.46 line",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "tiktok",
+   "title": "How to Beat the 3pm Slump Without Coffee",
+   "url": "https://www.tiktok.com/@thriive.hc/video/7664444065924058389"
+  },
+  {
+   "id": "instagram-13067bc6",
+   "marketing": {
+    "creative": false,
+    "originality": 0.18,
+    "resonance": 0.48,
+    "score": 0.374,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "instagram",
+   "title": "Snacks for my afternoon slump @ work. I prefer to eat a ...",
+   "url": "https://www.instagram.com/p/BViN0wPF8uy/"
+  },
+  {
+   "id": "web-b8206fc5",
+   "marketing": {
+    "creative": true,
+    "originality": 0.25,
+    "resonance": 0.55,
+    "score": 0.444,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.44 is below the 0.46 line",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "web",
+   "title": "3 PM Crash? 6 Snack Ideas to Beat Afternoon Slump",
+   "url": "https://www.tiktok.com/@drtaniaelliott/video/7705204637342715167"
+  },
+  {
+   "id": "set-aside-61125ae4",
+   "marketing": {
+    "creative": false,
+    "originality": 0.3,
+    "resonance": 0.25,
+    "score": 0.268,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "set-aside",
+   "title": "Tried to support crafters and artists today by going to a craft show…",
+   "url": "https://www.reddit.com/r/Anticonsumption/comments/1weoqtp/tried_to_support_crafters_and_artists_today_by/"
+  },
+  {
+   "id": "tiktok-e9bde59a",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.35,
+    "score": 0.332,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.35 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "tiktok",
+   "title": "rainy day in 2014 #moodboard #nostalgia #liminal #aesthetic ...",
+   "url": "https://www.tiktok.com/@lyric.blvd/video/7722230613654228237"
+  },
+  {
+   "id": "instagram-74125448",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks is available as a snack tin; Defi Snacks hel",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "instagram",
+   "title": "Vogue would approve this snack tin to avoid that afternoon ...",
+   "url": "https://www.instagram.com/reel/DXajVEnIInf/"
+  },
+  {
+   "id": "set-aside-a13ed281",
+   "marketing": {
+    "creative": false,
+    "originality": 0.3,
+    "resonance": 0.25,
+    "score": 0.268,
+    "verdict": "weak"
+   },
+   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "set-aside",
+   "title": "AI food looked so gross I ended up leaving without eating",
+   "url": "https://www.reddit.com/r/isitAI/comments/1w94pwz/ai_food_looked_so_gross_i_ended_up_leaving/"
+  },
+  {
+   "id": "youtube-b9f655ba",
+   "marketing": {
+    "creative": true,
+    "originality": 0.4,
+    "resonance": 0.5,
+    "score": 0.395,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.40 is below the 0.46 line",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "youtube",
+   "title": "How Much Difference Can a 10-Minute ‘Sunlight Snack’ Really Make to the Winter Slump? I Tr #shorts",
+   "url": "https://www.youtube.com/watch?v=jHgfDzZtTZI"
+  },
+  {
+   "id": "instagram-2b815541",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.5,
+    "score": 0.429,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.43 is below the 0.46 line",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "instagram",
+   "title": "Christmas POV = OMG  Joy to the world and right here in ...",
+   "url": "https://www.instagram.com/reel/DhbmV7XA3u8/"
+  },
+  {
+   "id": "web-76b0913a",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.45,
+    "score": 0.362,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.45 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "web",
+   "title": "Christmas Pov Tiktok Ideas",
+   "url": "https://www.pinterest.com/ideas/christmas-pov-tiktok-ideas/940308579772/"
+  },
+  {
+   "id": "instagram-cdfbb1c4",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.5,
+    "score": 0.429,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.43 is below the 0.46 line",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "instagram",
+   "title": "pov: Christmas through their eyes 😍",
+   "url": "https://www.instagram.com/p/DhanF1EiJdS/"
+  },
+  {
+   "id": "web-41e7d5c8",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: Defi Snacks offers pre-sliced ingredients; Defi Snacks p",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "web",
+   "title": "Easy Festive Snack Ideas When You're Exhausted",
+   "url": "https://www.tiktok.com/@ellenmarielee1/video/7722825061597596967"
+  },
+  {
+   "id": "tiktok-c23699a0",
+   "marketing": {
+    "creative": true,
+    "originality": 0.25,
+    "resonance": 0.38,
+    "score": 0.334,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.38 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "tiktok",
+   "title": "2027 Nostalgia: Bittersweet New Years Memories",
+   "url": "https://www.tiktok.com/@secret_strawberri/video/7723409313359809814"
+  },
+  {
+   "id": "instagram-509d9473",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.32,
+    "score": 0.278,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.32 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "instagram",
+   "title": "end of year nostalgia is well under way",
+   "url": "https://www.instagram.com/reel7/reel/DhWnZ-wPX2b/"
+  },
+  {
+   "id": "tiktok-fbca9aae",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.45,
+    "score": 0.362,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.45 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "tiktok",
+   "title": "Post-Holiday Exhaustion Relief: Tips for Beating January Fatigue",
+   "url": "https://www.tiktok.com/@hannasdergren/video/7725155916747722023"
+  },
+  {
+   "id": "instagram-70ea0bfd",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.3,
+    "score": 0.265,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.30 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "instagram",
+   "title": "New Year's nostalgia hits a little harder tonight. 🥹❤️ So ...",
+   "url": "https://www.instagram.com/reel/Dhnyf95Mzjx/"
+  },
+  {
+   "id": "youtube-377b9e90",
+   "marketing": {
+    "creative": true,
+    "originality": 0.25,
+    "resonance": 0.15,
+    "score": 0.203,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.15 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "youtube",
+   "title": "Day in the Life: Press Operator Edition",
+   "url": "https://www.youtube.com/watch?v=Tj_d4wsBWYU"
+  },
+  {
+   "id": "web-0a4f61c9",
+   "marketing": {
+    "creative": true,
+    "originality": 0.32,
+    "resonance": 0.48,
+    "score": 0.424,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.48 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "web",
+   "title": "New Year Nostalgia Aesthetic",
+   "url": "https://www.pinterest.com/ideas/new-year-nostalgia-aesthetic/951299872316/"
+  },
+  {
+   "id": "tiktok-0cb39073",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.42,
+    "score": 0.342,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.42 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "tiktok",
+   "title": "Exhausted after Christmas: how to recover energy by January 1st",
+   "url": "https://www.tiktok.com/@xo_tay22/video/7724394431444421906"
+  },
+  {
+   "id": "instagram-7cfad78c",
+   "marketing": {
+    "creative": true,
+    "originality": 0.12,
+    "resonance": 0.5,
+    "score": 0.366,
+    "verdict": "weak"
+   },
+   "reason": "marketing score 0.37 is below the 0.46 line",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "instagram",
+   "title": "Christmas Break Fuel  $62.57 for 10 days of travel nutrition",
+   "url": "https://www.instagram.com/reel/Dg_CvWSgpSu/"
+  },
+  {
+   "id": "youtube-6f4ea361",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.35,
+    "score": 0.417,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.35 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "youtube",
+   "title": "POV: Shroud in his PRIME 👴🏻 #cs2 #cs #csgo #pov #nostalgia",
+   "url": "https://www.youtube.com/watch?v=jPAPvzvW5pU"
+  },
+  {
+   "id": "web-16c316b9",
+   "marketing": {
+    "creative": true,
+    "originality": 0.4,
+    "resonance": 0.25,
+    "score": 0.303,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.25 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "web",
+   "title": "New Year Video Ideas: 12 Reels and Story Ideas for 2027",
+   "url": "https://picsart.com/blog/new-year-video-ideas/"
+  },
+  {
+   "id": "tiktok-83542b32",
+   "marketing": {
+    "creative": true,
+    "originality": 0.35,
+    "resonance": 0.3,
+    "score": 0.318,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.30 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "tiktok",
+   "title": "2026 nostalgia edit: Happy New Year 2026 status",
+   "url": "https://www.tiktok.com/@soyerxo/video/7725728332041555231"
+  },
+  {
+   "id": "tiktok-51afd1c4",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.35,
+    "score": 0.332,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.35 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "tiktok",
+   "title": "Exhausted After Multiple Christmas Celebrations? 6 Tips to ...",
+   "url": "https://www.tiktok.com/@brookegillespie0/video/7723696640674041102"
+  },
+  {
+   "id": "youtube-972160b7",
+   "marketing": {
+    "creative": true,
+    "originality": 0.55,
+    "resonance": 0.45,
+    "score": 0.495,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.45 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "youtube",
+   "title": "Pepsi Max - Funny OFFICE job INTERVIEW",
+   "url": "https://www.youtube.com/watch?v=LVCYmO1agUM"
+  },
+  {
+   "id": "tiktok-4567efbc",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.48,
+    "score": 0.416,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.48 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "tiktok",
+   "title": "Exhausted After Thanksgiving Lunch? Tips for Post-Meal Fatigue",
+   "url": "https://www.tiktok.com/@keith_dentistry/video/7712232511861968142"
+  },
+  {
+   "id": "instagram-ca300464",
+   "marketing": {
+    "creative": true,
+    "originality": 0.24,
+    "resonance": 0.32,
+    "score": 0.292,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.32 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "instagram",
+   "title": "sends me into immediate nostalgia 🥹",
+   "url": "https://www.instagram.com/reel/DhoaYbFSiaW/"
+  },
+  {
+   "id": "youtube-7bb15aa8",
+   "marketing": {
+    "creative": true,
+    "originality": 0.33,
+    "resonance": 0.42,
+    "score": 0.398,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.42 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "youtube",
+   "title": "MeritTrac | Product marketing video - Funny Job Interviews",
+   "url": "https://www.youtube.com/watch?v=V9Me4Wd4rsc"
+  },
+  {
+   "id": "web-89b15f72",
+   "marketing": {
+    "creative": true,
+    "originality": 0.22,
+    "resonance": 0.24,
+    "score": 0.233,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.24 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "web",
+   "title": "New Year Video Ideas for 2027: Reels and TikToks to Copy",
+   "url": "https://videodatabase.io/blog/new-year-video-ideas"
+  },
+  {
+   "id": "tiktok-c4338861",
+   "marketing": {
+    "creative": true,
+    "originality": 0.25,
+    "resonance": 0.28,
+    "score": 0.269,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.28 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "tiktok",
+   "title": "Thomas and Friends Nostalgia: Best Moments and New Year ...",
+   "url": "https://www.tiktok.com/@thomasandfriendsarchive/video/7725567263935433998"
+  },
+  {
+   "id": "youtube-02073b4c",
+   "marketing": {
+    "creative": true,
+    "originality": 0.31,
+    "resonance": 0.4,
+    "score": 0.336,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.40 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "youtube",
+   "title": "Funny job interviews at Google and Amazon (engineering and product)",
+   "url": "https://www.youtube.com/watch?v=T1lXJVE0Wso"
+  },
+  {
+   "id": "tiktok-c7c0f361",
+   "marketing": {
+    "creative": true,
+    "originality": 0.25,
+    "resonance": 0.45,
+    "score": 0.379,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.45 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "tiktok",
+   "title": "happy new years #2026 #2027 #nostalgia #viral #fyp",
+   "url": "https://www.tiktok.com/@justlikeheaven.mp3/video/7725596089197399335"
+  },
+  {
+   "id": "instagram-d40ceb1a",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.4,
+    "score": 0.329,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.40 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "instagram",
+   "title": "What a year #travel #cinema #fleetwoodmac #remeniscing # ...",
+   "url": "https://www.instagram.com/reel6/reel/DhqLraoyWPk/"
+  },
+  {
+   "id": "youtube-ea48343e",
+   "marketing": {
+    "creative": true,
+    "originality": 0.55,
+    "resonance": 0.25,
+    "score": 0.445,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.25 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "youtube",
+   "title": "BIG HERO 6 MEGABOT *3D PRINTED* #cool3dprints #satisfying #3dprinting #3dprint #bighero6 #asmr #cool",
+   "url": "https://www.youtube.com/watch?v=Bl60DUFF59I"
+  },
+  {
+   "id": "instagram-a080e0f3",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.35,
+    "score": 0.297,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.35 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "instagram",
+   "title": "Happy New Year from The Busy Signal! Here's a little 1990 ...",
+   "url": "https://www.instagram.com/reel/Dhq5einxezS/"
+  },
+  {
+   "id": "youtube-328d858c",
+   "marketing": {
+    "creative": true,
+    "originality": 0.4,
+    "resonance": 0.2,
+    "score": 0.365,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.20 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "youtube",
+   "title": "Mega Gross Minis Opening Satisfying Video ASMR! 🤮#shorts #asmr #mini",
+   "url": "https://www.youtube.com/watch?v=Xmg0-2voDdQ"
+  },
+  {
+   "id": "web-0609d5ed",
+   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: the adaptation wrote the brand as 'Defi Snack' instead of 'Defi Snacks' | duderobe: claim(s) not verifiable from the brand's ca",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "web",
+   "title": "4 Desk Snack Ideas That Actually Keep You Full ...",
+   "url": "https://www.instagram.com/p/DedYIW1oKxQ/"
+  },
+  {
+   "id": "tiktok-7c9d0416",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.48,
+    "score": 0.416,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.48 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "tiktok",
+   "title": "4-minute desk reset or beginner workout snack  I made this ...",
+   "url": "https://www.tiktok.com/@kartyfitnessperformance/video/7722669537266519326"
+  },
+  {
+   "id": "youtube-9a14f038",
+   "marketing": {
+    "creative": true,
+    "originality": 0.28,
+    "resonance": 0.42,
+    "score": 0.453,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.42 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "youtube",
+   "title": "The Best Close-Up ASMR Videos from OBJECT",
+   "url": "https://www.youtube.com/watch?v=8_sXAZRN5HA"
+  },
+  {
+   "id": "web-8c153f75",
+   "marketing": {
+    "creative": true,
+    "originality": 0.18,
+    "resonance": 0.38,
+    "score": 0.309,
+    "verdict": "weak"
+   },
+   "reason": "resonance 0.38 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "web",
+   "title": "Year End Video Ideas",
+   "url": "https://www.pinterest.com/ideas/year-end-video-ideas/923625485461/"
+  },
+  {
+   "id": "youtube-25bd46f5",
+   "marketing": {
+    "creative": true,
+    "originality": 0.62,
+    "resonance": 0.38,
+    "score": 0.524,
+    "verdict": "worth testing"
+   },
+   "reason": "resonance 0.38 is below the 0.50 line: the end audiences would scroll past it",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "youtube",
+   "title": "Minecraft Steve Satisfying Needlefelt Art",
+   "url": "https://www.youtube.com/watch?v=2dgtWabhjOI"
+  },
+  {
+   "id": "youtube-7c200f48",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.8,
+    "score": 0.695,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 81 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "youtube",
+   "title": "2010s YouTube Nostalgia 🥹",
+   "url": "https://www.youtube.com/watch?v=wYgJ0Z55tHs"
+  },
+  {
+   "id": "youtube-5550f041",
+   "marketing": {
+    "creative": true,
+    "originality": 0.4,
+    "resonance": 0.78,
+    "score": 0.669,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 82 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "youtube",
+   "title": "Protein Bars at Home for your everyday SNACK #protein #snacks #healthyfood #explore #easyrecipe",
+   "url": "https://www.youtube.com/watch?v=X4m44Td6-Fg"
+  },
+  {
+   "id": "web-0b533459",
+   "marketing": {
+    "creative": true,
+    "originality": 0.42,
+    "resonance": 0.78,
+    "score": 0.653,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 83 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "web",
+   "title": "Healthy Desk Snacks + 5 Easy Lunches",
+   "url": "https://www.lemon8-app.com/experience/office-desk-snacks?region=us"
+  },
+  {
+   "id": "instagram-ec00ff33",
+   "marketing": {
+    "creative": true,
+    "originality": 0.4,
+    "resonance": 0.78,
+    "score": 0.646,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 84 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "instagram",
+   "title": "The 3pm energy crash at your desk is where most fat-loss ...",
+   "url": "https://www.instagram.com/reel/DhXFfibBXzw/"
+  },
+  {
+   "id": "tiktok-09687650",
+   "marketing": {
+    "creative": true,
+    "originality": 0.45,
+    "resonance": 0.75,
+    "score": 0.644,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 85 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "tiktok",
+   "title": "Last two brain cells trying to survive to the 2pm slump # ...",
+   "url": "https://www.tiktok.com/@snackverse/video/7694286666156002582"
+  },
+  {
+   "id": "instagram-a5195c4f",
+   "marketing": {
+    "creative": true,
+    "originality": 0.45,
+    "resonance": 0.75,
+    "score": 0.644,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 86 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "instagram",
+   "title": "Busy days to say the least… but let's not forget to feed that body ...",
+   "url": "https://www.instagram.com/reel/DhI2kpqy25H/"
+  },
+  {
+   "id": "youtube-f6da9725",
+   "marketing": {
+    "creative": true,
+    "originality": 0.55,
+    "resonance": 0.55,
+    "score": 0.603,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 87 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "youtube",
+   "title": "Lunchly VS Lunchables Roast Battle 😂 #shorts #funny #relatable",
+   "url": "https://www.youtube.com/watch?v=b3CobqyO9ng"
+  },
+  {
+   "id": "instagram-1708418d",
+   "marketing": {
+    "creative": true,
+    "originality": 0.44,
+    "resonance": 0.66,
+    "score": 0.582,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 88 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "instagram",
+   "title": "The post-holiday slump. Ready for a reset but no energy. ...",
+   "url": "https://www.instagram.com/reel/DhffAuztDeK/"
+  },
+  {
+   "id": "tiktok-4615cd24",
+   "marketing": {
+    "creative": true,
+    "originality": 0.45,
+    "resonance": 0.65,
+    "score": 0.579,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 89 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "tiktok",
+   "title": "How to Create the Perfect Desk Snack for Energy and Weight ...",
+   "url": "https://www.tiktok.com/@georgiadalyfitness/video/7208610764750343429"
+  },
+  {
+   "id": "web-598abae5",
+   "marketing": {
+    "creative": true,
+    "originality": 0.28,
+    "resonance": 0.74,
+    "score": 0.578,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 90 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "web",
+   "title": "5 creative and fun after school or 3pm slump snacks that ...",
+   "url": "https://www.instagram.com/reel/DBKksZuNkun/?hl=en"
+  },
+  {
+   "id": "web-30d48730",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.72,
+    "score": 0.572,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 91 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "web",
+   "title": "11 winter snack ideas",
+   "url": "https://www.pinterest.com/wakesmartstart/winter-snack-ideas/"
+  },
+  {
+   "id": "web-82381a5e",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.7,
+    "score": 0.559,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 92 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "web",
+   "title": "Creative Snack Bag Ideas for Every Occasion",
+   "url": "https://www.lemon8-app.com/experience/creative-snack-bag-ideas?region=us"
+  },
+  {
+   "id": "web-cd6e75bb",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.7,
+    "score": 0.559,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 93 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "web",
+   "title": "20 Healthy Work Snack Ideas That Stay Fresh From Desk ...",
+   "url": "https://www.pinterest.com/pin/911627149591847108/"
+  },
+  {
+   "id": "web-e1b059c9",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.75,
+    "score": 0.556,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 94 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "web",
+   "title": "25 Healthy Snacks for Work, Commutes & Meetings",
+   "url": "https://www.eatcravers.com/blogs/facts/25-healthy-snacks-for-work-desk-commute-and-meeting-ideas?srsltid=AY6E960W-r-Rtg0MJPgfL9TuKaeVj_GNzG8wikHfMlFd07unqYvBVlHI"
+  },
+  {
+   "id": "youtube-ba1d592f",
+   "marketing": {
+    "creative": true,
+    "originality": 0.5,
+    "resonance": 0.5,
+    "score": 0.552,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 95 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "youtube",
+   "title": "Epic QVC Fail... Wig Blow-Out.... #funny #fail #shorts",
+   "url": "https://www.youtube.com/watch?v=YAup1Klwh4o"
+  },
+  {
+   "id": "instagram-1872ebf6",
+   "marketing": {
+    "creative": true,
+    "originality": 0.35,
+    "resonance": 0.65,
+    "score": 0.544,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 96 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "instagram",
+   "title": "Traveling this holiday season?  Here are some of the ...",
+   "url": "https://www.instagram.com/reel/DgupynVxzcN/"
+  },
+  {
+   "id": "web-749d1058",
+   "marketing": {
+    "creative": true,
+    "originality": 0.35,
+    "resonance": 0.62,
+    "score": 0.525,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 97 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "web",
+   "title": "Snack Packing Ideas",
+   "url": "https://www.pinterest.com/ideas/snack-packing-ideas/952540495581/"
+  },
+  {
+   "id": "tiktok-c360fb91",
+   "marketing": {
+    "creative": true,
+    "originality": 0.42,
+    "resonance": 0.58,
+    "score": 0.524,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 98 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "tiktok",
+   "title": "What's in Your Bedside Bag? The Ultimate Snack Storage Idea",
+   "url": "https://www.tiktok.com/@krashhh0064/video/7707088577951272223"
+  },
+  {
+   "id": "web-8ba9b00e",
+   "marketing": {
+    "creative": true,
+    "originality": 0.2,
+    "resonance": 0.7,
+    "score": 0.524,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 99 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "web",
+   "title": "Healthy Desk-Side Snacks. Smart Ideas for a Busy Day.",
+   "url": "https://healthyhappylife.com/healthy-desk-side-snacks-smart-ideas/"
+  },
+  {
+   "id": "youtube-ce8185c1",
+   "marketing": {
+    "creative": true,
+    "originality": 0.4,
+    "resonance": 0.7,
+    "score": 0.52,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 100 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "youtube",
+   "title": "Slump hits at 3pm. Vending card out again?",
+   "url": "https://www.youtube.com/watch?v=DitNXwJV1yg"
+  },
+  {
+   "id": "web-02760b0f",
+   "marketing": {
+    "creative": true,
+    "originality": 0.22,
+    "resonance": 0.68,
+    "score": 0.518,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 101 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "web",
+   "title": "Holiday Energy Bites - A Quick and Easy Appetizer!",
+   "url": "https://www.youtube.com/watch?v=0XqJmNsBbqM"
+  },
+  {
+   "id": "instagram-70b03e25",
+   "marketing": {
+    "creative": true,
+    "originality": 0.18,
+    "resonance": 0.7,
+    "score": 0.516,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 102 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "instagram",
+   "title": "Simple grab-and-go snack options to have on hand when ...",
+   "url": "https://www.instagram.com/reel/DMzz-EloFlo/"
+  },
+  {
+   "id": "instagram-24081a38",
+   "marketing": {
+    "creative": true,
+    "originality": 0.45,
+    "resonance": 0.55,
+    "score": 0.515,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 103 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "instagram",
+   "title": "Confession time... I once went TEN YEARS without eating a ...",
+   "url": "https://www.instagram.com/reel/DbbLW1NjJqM/"
+  },
+  {
+   "id": "tiktok-a91ecc41",
+   "marketing": {
+    "creative": true,
+    "originality": 0.45,
+    "resonance": 0.55,
+    "score": 0.515,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 104 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "tiktok",
+   "title": "Merry Christmas POV storytime — Chiggy gang holiday clip",
+   "url": "https://www.tiktok.com/@chiggyeats/video/7722958292942720264"
+  },
+  {
+   "id": "web-8e40248a",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.62,
+    "score": 0.507,
+    "verdict": "worth testing"
+   },
+   "reason": "cut: ranked 105 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "web",
+   "title": "Post Exercise Snacks",
+   "url": "https://www.youtube.com/playlist?list=PLA0CA2YXqagMPWx-M33blzGmZZbj8dJ4c"
+  },
+  {
+   "id": "tiktok-47e63db2",
+   "marketing": {
+    "creative": true,
+    "originality": 0.25,
+    "resonance": 0.62,
+    "score": 0.489,
+    "verdict": "weak"
+   },
+   "reason": "cut: ranked 106 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "tiktok",
+   "title": "Afternoon Crash at Work: 10 Effective Tips to Boost Energy ...",
+   "url": "https://www.tiktok.com/@esterpaksuniemi/video/7701812354014596374"
+  },
+  {
+   "id": "tiktok-1b7cbe1f",
+   "marketing": {
+    "creative": true,
+    "originality": 0.24,
+    "resonance": 0.62,
+    "score": 0.486,
+    "verdict": "weak"
+   },
+   "reason": "cut: ranked 107 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "tiktok",
+   "title": "Last Day of Work Before the Holidays: Office Energy Ball Snack ...",
+   "url": "https://www.tiktok.com/@oatcosuperfuel/video/7722447514061819175"
+  },
+  {
+   "id": "web-05b5680b",
+   "marketing": {
+    "creative": true,
+    "originality": 0.25,
+    "resonance": 0.6,
+    "score": 0.476,
+    "verdict": "weak"
+   },
+   "reason": "cut: ranked 108 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "web",
+   "title": "Afternoon Slump Snacks: 20 Ideas for the 3 PM Energy Dip",
+   "url": "https://www.healthsnackideas.com/blog/afternoon-slump-snacks/"
+  },
+  {
+   "id": "web-2cbad6f0",
+   "marketing": {
+    "creative": true,
+    "originality": 0.25,
+    "resonance": 0.6,
+    "score": 0.476,
+    "verdict": "weak"
+   },
+   "reason": "cut: ranked 109 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "web",
+   "title": "31 Cozy Winter Snack Recipes",
+   "url": "https://www.tasteofhome.com/collection/cozy-winter-snack-recipes/"
+  },
+  {
+   "id": "instagram-cb174ab1",
+   "marketing": {
+    "creative": true,
+    "originality": 0.32,
+    "resonance": 0.55,
+    "score": 0.469,
+    "verdict": "weak"
+   },
+   "reason": "cut: ranked 110 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "instagram",
+   "title": "\"Desk meals don't have to drain your energy, tiny rituals do ...",
+   "url": "https://www.instagram.com/p/DPOTtDpE-Mf/"
+  },
+  {
+   "id": "youtube-50826714",
+   "marketing": {
+    "creative": true,
+    "originality": 0.28,
+    "resonance": 0.6,
+    "score": 0.467,
+    "verdict": "weak"
+   },
+   "reason": "cut: ranked 111 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "youtube",
+   "title": "What Is The Best Doritos Flavor? 🤔",
+   "url": "https://www.youtube.com/watch?v=sAh-x5YYxUQ"
+  },
+  {
+   "id": "instagram-bb9dcad6",
+   "marketing": {
+    "creative": true,
+    "originality": 0.3,
+    "resonance": 0.55,
+    "score": 0.462,
+    "verdict": "weak"
+   },
+   "reason": "cut: ranked 112 of 112, below the 80-reference line (kept judged; looked at again after 30 days)",
+   "set_aside_at": "2027-01-02T06:16:50Z",
+   "source": "instagram",
+   "title": "rainy day nostalgia!!✨ - nostalgiacore (@nostalg1ac0re)",
+   "url": "https://www.instagram.com/p/DfavM_gDiUY/"
+  },
+  {
    "id": "web-bd1ad3a9",
    "reason": "mechanism fit 0.40 is below the 0.60 line",
    "set_aside_at": "2026-12-28T12:54:34Z",
@@ -24897,1439 +24726,6 @@
    "source": "instagram",
    "title": "Stop motion para collab",
    "url": "https://www.instagram.com/reel/DbRcRTEPLoy/"
-  },
-  {
-   "id": "tiktok-a4e49c61",
-   "marketing": {
-    "creative": true,
-    "originality": 0.7,
-    "resonance": 0.8,
-    "score": 0.68,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 83 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "tiktok",
-   "title": "Orange Marmalade Stop-Motion Animation and ASMR ...",
-   "url": "https://www.tiktok.com/@numnum.motion/video/7698857277410921741"
-  },
-  {
-   "id": "web-46213010",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.8,
-    "score": 0.68,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 84 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "web",
-   "title": "Animation Ideas: Cartoon, Anime, 3D and Pixel Art | Flick",
-   "url": "https://flick.art/blog/animation-ideas"
-  },
-  {
-   "id": "instagram-e080733e",
-   "marketing": {
-    "creative": true,
-    "originality": 0.7,
-    "resonance": 0.8,
-    "score": 0.68,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 85 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "instagram",
-   "title": "stop motion animation for @kayali with their miniature ...",
-   "url": "https://www.instagram.com/reel/Dbn0EMNqrlf/"
-  },
-  {
-   "id": "youtube-e0ebd36e",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.68,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 86 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "youtube",
-   "title": "Stitch Welcomes His BFF Angel! 💗 | LEGO Disney Sidekick Stories: Lilo & Stitch | LEGO",
-   "url": "https://www.youtube.com/watch?v=knsO-NxN-rA"
-  },
-  {
-   "id": "youtube-14fef9dd",
-   "marketing": {
-    "creative": true,
-    "originality": 0.3,
-    "resonance": 0.8,
-    "score": 0.68,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 87 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "youtube",
-   "title": "Utah moms on Nov 1st",
-   "url": "https://www.youtube.com/watch?v=dwlmNi4tBIo"
-  },
-  {
-   "id": "youtube-2e6d590e",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.68,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 88 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "youtube",
-   "title": "📼 Rainy Day REWIND | 80s Movie Montage | Sentimental Retrowave & Synthwave Mix",
-   "url": "https://www.youtube.com/watch?v=uUjwZVBBlEc"
-  },
-  {
-   "id": "archive-188a1163",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.68,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 89 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "archive",
-   "title": "The complete field guide to ChatGPT Images 2.0 - every feature, every price, 100 prompts to try, all in one post",
-   "url": "https://www.reddit.com/r/promptingmagic/comments/1ss8j4e/the_complete_field_guide_to_chatgpt_images_20/"
-  },
-  {
-   "id": "youtube-03525395",
-   "marketing": {
-    "creative": true,
-    "originality": 0.3,
-    "resonance": 0.8,
-    "score": 0.665,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 90 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "youtube",
-   "title": "Sentimental Christmas Gift for Parents: Keep Your Child's Little Voice",
-   "url": "https://www.youtube.com/watch?v=LNmrSSkLhrM"
-  },
-  {
-   "id": "archive-e9d0647b",
-   "marketing": {
-    "creative": true,
-    "originality": 0.78,
-    "resonance": 0.6,
-    "score": 0.664,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 91 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "archive",
-   "title": "🌿🦉 POV: You found Rowlet’s Summer Life hideout ☀️✨",
-   "url": "https://www.reddit.com/r/Meccha/comments/1vnsioj/pov_you_found_rowlets_summer_life_hideout/"
-  },
-  {
-   "id": "tiktok-bd052185",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.8,
-    "score": 0.65,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 92 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "tiktok",
-   "title": "Creative Stop Motion Cooking with Subway Sandwiches",
-   "url": "https://www.tiktok.com/@legocookingofficial/video/7486660778079128874"
-  },
-  {
-   "id": "tiktok-fc3b0a84",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.8,
-    "score": 0.65,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 93 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "tiktok",
-   "title": "Stop Motion Food",
-   "url": "https://www.tiktok.com/discover/stop-motion-food"
-  },
-  {
-   "id": "youtube-08615be2",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.8,
-    "score": 0.65,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 94 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "youtube",
-   "title": "Candy Pusher Sweet Land Challenge !!  FERRERO ROCHER CHOCOLATE BIG TOWER !! WINS !! 高級チョコスイートランド",
-   "url": "https://www.youtube.com/watch?v=hn8khbakm0E"
-  },
-  {
-   "id": "instagram-a818597c",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.8,
-    "score": 0.65,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 95 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "instagram",
-   "title": "STOP MOTION VEGAN BURGER 🔥🍔🔥 My friends! ...",
-   "url": "https://www.google.com/goto?url=CAESaQHEIkXX0TmTI6zNbDnLbBBAjuUpVXyFU8tFByyrpSildi4rGmB_cIGhSsZnE2D2hTCcf_-aEK9E3YAsEVfmtW17zqACCOJyvjNrv4enFG8NLLJHe4jTUMa83S8A9rihJVfRngRd45HORw&gsessionid=yXzhNnX22fQWuCDuH3meG7myXjAR6RR1cTZ5644d3AlQv2O_QRRjEQ"
-  },
-  {
-   "id": "youtube-0af0a900",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.8,
-    "score": 0.65,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 96 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "youtube",
-   "title": "Eggplant parmesan tower/Eggplant side dish #shorts #stopmotion",
-   "url": "https://www.youtube.com/watch?v=FEP9N0bSehU"
-  },
-  {
-   "id": "tiktok-2a6a965b",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.8,
-    "score": 0.65,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 97 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "tiktok",
-   "title": "Where the Candy? Funny Halloween Claymation Stop ...",
-   "url": "https://www.tiktok.com/@theoffseason.show/video/7702118380446305549"
-  },
-  {
-   "id": "instagram-4399cc20",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.8,
-    "score": 0.65,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 98 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "instagram",
-   "title": "10 ideas for stop motion videos with candy. 🍬 If you're a ...",
-   "url": "https://www.instagram.com/reel/DJpBe-nRrPU/"
-  },
-  {
-   "id": "tiktok-adff0cc2",
-   "marketing": {
-    "creative": true,
-    "originality": 0.7,
-    "resonance": 0.8,
-    "score": 0.65,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 99 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "tiktok",
-   "title": "Credit to @slash <title>Credit to @horrorfilms03 Stop ...",
-   "url": "https://www.google.com/goto?url=CAESdQHEIkXXTrfLbhWMW8IOu7-Y9C6lfUjJD-VhnxSO1s-M3Z9QrIZ4ZC7ofHucwPs0Mwwwhqz4tlFsc_2QU7Dkttifuh8fEQiCoDMNDoztcsvbwwBQ_q-qXFbSTQa3_fbt9arW-awcPgaXSXuTiovvtPyNzfCKBA&gsessionid=Z2C1P7zuBbaHju80gT9xpNJetPt6SzVWWChgAoLE19TaE6nngnVr6Q"
-  },
-  {
-   "id": "archive-b24326b6",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.8,
-    "score": 0.65,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 100 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "archive",
-   "title": "The M$G Wedding Pt. 2: Betty’s POV...Her “driveway with a basketball hoop” (to the spotlight)",
-   "url": "https://www.reddit.com/r/GaylorSwift/comments/1vj3e7x/the_mg_wedding_pt_2_bettys_povher_driveway_with_a/"
-  },
-  {
-   "id": "archive-8a14e9df",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.8,
-    "score": 0.65,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 101 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "archive",
-   "title": "atlantic city you’re so last summer 09/25",
-   "url": "https://www.reddit.com/r/takingbacksunday/comments/1x3fv5k/atlantic_city_youre_so_last_summer_0925/"
-  },
-  {
-   "id": "youtube-ff8e2fef",
-   "marketing": {
-    "creative": true,
-    "originality": 0.3,
-    "resonance": 0.8,
-    "score": 0.65,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 102 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "youtube",
-   "title": "POV: You’re Santa...",
-   "url": "https://www.youtube.com/watch?v=mMi2MZ_ZwiM"
-  },
-  {
-   "id": "archive-b0868b90",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.8,
-    "score": 0.65,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 103 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "archive",
-   "title": "Trying to find an old Wattpad story — billionaire’s son + childhood friends/second chance romance",
-   "url": "https://www.reddit.com/r/Wattpad/comments/1vvu9q4/trying_to_find_an_old_wattpad_story_billionaires/"
-  },
-  {
-   "id": "archive-3f7db7ec",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.65,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 104 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "archive",
-   "title": "🌐 24/7 Video Game | The Cat in the Hat: Rainy Day Mayhem Announce Trailer",
-   "url": "https://www.reddit.com/r/247videogame/comments/1tr236w/247_video_game_the_cat_in_the_hat_rainy_day/"
-  },
-  {
-   "id": "archive-cbcb85d7",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.8,
-    "score": 0.65,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 105 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "archive",
-   "title": "🏆 Game Professional | The Cat in the Hat: Rainy Day Mayhem Announce Trailer",
-   "url": "https://www.reddit.com/r/GameProfessional/comments/1tr236j/game_professional_the_cat_in_the_hat_rainy_day/"
-  },
-  {
-   "id": "archive-46d35893",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.8,
-    "score": 0.65,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 106 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "archive",
-   "title": "🥋 Tekkens | The Cat in the Hat: Rainy Day Mayhem Announce Trailer",
-   "url": "https://www.reddit.com/r/Tekkens/comments/1tr237f/tekkens_the_cat_in_the_hat_rainy_day_mayhem/"
-  },
-  {
-   "id": "archive-653ab01a",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.8,
-    "score": 0.65,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 107 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "archive",
-   "title": "⚙️ Gears Of Wars | The Cat in the Hat: Rainy Day Mayhem Announce Trailer",
-   "url": "https://www.reddit.com/r/GearsOfWars/comments/1tr237m/gears_of_wars_the_cat_in_the_hat_rainy_day_mayhem/"
-  },
-  {
-   "id": "archive-95fa4074",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.8,
-    "score": 0.65,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 108 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "archive",
-   "title": "Sinumpang Simbahan",
-   "url": "https://www.reddit.com/r/SpookySerye/comments/1w0vbp2/sinumpang_simbahan/"
-  },
-  {
-   "id": "archive-28a01bde",
-   "marketing": {
-    "creative": true,
-    "originality": 0.33,
-    "resonance": 0.8,
-    "score": 0.644,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 109 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "archive",
-   "title": "Lets Talk About Graffiti: I wanna start discussions about his albums since nobody I know wants to discuss Chris Brown's music.",
-   "url": "https://www.reddit.com/r/ChrisBrown/comments/1risd2f/lets_talk_about_graffiti_i_wanna_start/"
-  },
-  {
-   "id": "archive-b99dc158",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.8,
-    "score": 0.635,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 110 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "archive",
-   "title": "\"Mister Americana\" Part 55",
-   "url": "https://www.reddit.com/r/TalesFromTheCreeps/comments/1t2a0fs/mister_americana_part_55/"
-  },
-  {
-   "id": "archive-23605738",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.8,
-    "score": 0.635,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 111 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "archive",
-   "title": "Sharing my favorite Tera AMV/GMV, a very special and emotional one for me, while I'm diving back into the game! (\"The Girls of Tera Online #2\", made by RocDisjo",
-   "url": "https://www.reddit.com/r/TeraOnline/comments/1u9ygn4/sharing_my_favorite_tera_amvgmv_a_very_special/"
-  },
-  {
-   "id": "web-54728fdb",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.62,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 112 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "web",
-   "title": "Creative After-School Ideas to Expand Your Child's World Without Stress",
-   "url": "https://nikkayuko.com/creative-after-school-ideas-to-expand-your-childs-world-without-stress/"
-  },
-  {
-   "id": "instagram-6e67b664",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.8,
-    "score": 0.62,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 113 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "instagram",
-   "title": "Amazing stop motion!😉 Favorite 1-5? Credit @hypnomotion",
-   "url": "https://www.instagram.com/p/CzY43tdvtzj/"
-  },
-  {
-   "id": "tiktok-35f551e4",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.62,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 114 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "tiktok",
-   "title": "Old Disney Christmas: nostalgic holiday montage",
-   "url": "https://www.tiktok.com/@mdxcore/video/7712872086154317087"
-  },
-  {
-   "id": "tiktok-8dd043ba",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.62,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 115 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "tiktok",
-   "title": "2000s Christmas Nostalgia: A Look Back at the Holidays",
-   "url": "https://www.google.com/goto?url=CAEShAEBxCJF10cPUsRX2IFHPxjH15D7dVjUqZlS_RFalQ7a87-xhcYs-rVKcBg_Ka5_u4qkGXrOwc1DT5DjxBdQ9F5vBLU2INdzr6mX3n4vXdhez9UP627UMseCMHHlcU5Dt-a5jbELgYp384BvCUzRDDxdr6F26ohOtmcTbv6dME0q1CBB1Bo&gsessionid=9m2NktH7xicd65-G6M-tnEI93t2O3yxegURC4EAsNkv6ZCFpV3TZ8A"
-  },
-  {
-   "id": "instagram-26ff0436",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.62,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 116 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "instagram",
-   "title": "will be capturing christmas on my camcorder this year ...",
-   "url": "https://www.instagram.com/reel/DgVXB0wNzdW/"
-  },
-  {
-   "id": "tiktok-7d44159b",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.62,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 117 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "tiktok",
-   "title": "Christmas Nostalgia Edit Ideas",
-   "url": "https://www.google.com/goto?url=CAESfAHEIkXXnU7B2GNPjSZK36r_fA4D_TPw_vOp6z9Fd_haxEvVBGiGQ4AnMprbzGzrzRGZEhRoi_-0kp5dLh88hW7_ns-1tv9bCDjPwvvVg74aNza5GRgylCjxMhUOJ78ZRQ5fCtsw_nzRl34ytzRTwqR1k17Maxy0gLZ64VI&gsessionid=9m2NktH7xicd65-G6M-tnEI93t2O3yxegURC4EAsNkv6ZCFpV3TZ8A"
-  },
-  {
-   "id": "web-e5101e83",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.62,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 118 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "web",
-   "title": "The Best Nostalgic Christmas Decorations for Your Home",
-   "url": "https://www.hgtv.com/lifestyle/holidays/nostalgic-holiday-decor-ideas"
-  },
-  {
-   "id": "web-335ea2b8",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.62,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 119 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "web",
-   "title": "11 Vintage Christmas Decorations That Deserve to Make a Comeback",
-   "url": "https://www.veranda.com/decorating-ideas/g74275957/vintage-christmas-decor-making-a-comeback-2026-explained/"
-  },
-  {
-   "id": "instagram-1149106c",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.59,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 120 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "instagram",
-   "title": "Stop Motion Video for Food Brands ...",
-   "url": "https://www.instagram.com/reel/DMqbGwtyG8T/"
-  },
-  {
-   "id": "instagram-297cbc86",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.59,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 121 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "instagram",
-   "title": "POV: December 1985… again one last time 🎄",
-   "url": "https://www.google.com/goto?url=CAESaQHEIkXX-zufsP0HwWqjBAXRXb2UUNa6G5wLktR3jOsNc9x9RyYsK-EG6epUwWGUn5LZHwQQkqJiviXXU_GuPAYNs_9kXtV8ksPicxWtFaX6ek9Hvjc5EG_YGWIUD55c5LDg7bbTNxqnYg&gsessionid=1Yju78SNqh7ixBSL_XQn4tclB66pGtrh4BQYBjEH8DByUkBAFSstFA"
-  },
-  {
-   "id": "instagram-ad2a7053",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.59,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 122 of 122, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-19T03:35:58Z",
-   "source": "instagram",
-   "title": "Wouldn't this be nice? #christmas ...",
-   "url": "https://www.google.com/goto?url=CAESaQHEIkXX8yPAxdh4yQZsaJv2I0H0v4d5wHVvW_QxMpMsYGl6Z-w8BzOw__ZuDEP2g4MIfNiW5qUF1GsWnu6z1TL9WcFULNhwCMDaev17uiY-hM_85DRsXqm0_1LA86ZYiIg9qY5eaSqcrw&gsessionid=1Yju78SNqh7ixBSL_XQn4tclB66pGtrh4BQYBjEH8DByUkBAFSstFA"
-  },
-  {
-   "id": "archive-32e277b8",
-   "marketing": {
-    "creative": true,
-    "originality": 0.4,
-    "resonance": 0.6,
-    "score": 0.465,
-    "verdict": "weak"
-   },
-   "reason": "marketing score 0.47 is below the 0.48 line",
-   "set_aside_at": "2026-12-18T16:46:37Z",
-   "source": "archive",
-   "title": "[YTPROJECT] Fragmovie Memento - Nostalgia in Motion",
-   "url": "https://www.reddit.com/r/ArenaFPS/comments/1prottb/ytproject_fragmovie_memento_nostalgia_in_motion/"
-  },
-  {
-   "id": "archive-bf2ce6f9",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.62,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 81 of 81, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-18T16:46:37Z",
-   "source": "archive",
-   "title": "My videos died at 290 views until I changed these 5 things",
-   "url": "https://www.reddit.com/r/tiktokcreatorclub/comments/1pqfol2/my_videos_died_at_290_views_until_i_changed_these/"
-  },
-  {
-   "id": "archive-6e9575cd",
-   "marketing": {
-    "creative": false,
-    "originality": 0.0,
-    "resonance": 0.0,
-    "score": 0.015,
-    "verdict": "weak"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-18T03:19:42Z",
-   "source": "archive",
-   "title": "Cherry Mini Review",
-   "url": "https://www.reddit.com/r/OnaholeToys/comments/1tatvmw/cherry_mini_review/"
-  },
-  {
-   "id": "set-aside-7c9618d8",
-   "marketing": {
-    "creative": false,
-    "originality": 0.0,
-    "resonance": 0.0,
-    "score": 0.0,
-    "verdict": "weak"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-18T03:19:42Z",
-   "source": "set-aside",
-   "title": "[B/S] Sister Accidentally Saw One of My Nudes, and Now Things Are Different — UPDATE 25",
-   "url": "https://www.reddit.com/r/incestsexstories/comments/1sbjp8e/bs_sister_accidentally_saw_one_of_my_nudes_and/"
-  },
-  {
-   "id": "set-aside-7ddf8122",
-   "marketing": {
-    "creative": false,
-    "originality": 0.0,
-    "resonance": 0.0,
-    "score": 0.0,
-    "verdict": "weak"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-18T03:19:42Z",
-   "source": "set-aside",
-   "title": "Don't Tell Mom The Babysitter's Bred - Parts 17, 18 and 19 [M44/F22] [Age Gap] [DILF] [Curvy College Babysitter] [Public Teasing/Masturbation] [Big Cock] [Dirty",
-   "url": "https://www.reddit.com/r/Erotica/comments/1qbpli5/dont_tell_mom_the_babysitters_bred_parts_17_18/"
-  },
-  {
-   "id": "archive-102d6cf3",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.62,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 81 of 104, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T11:48:46Z",
-   "source": "archive",
-   "title": "I finished the 2025 Bingo card!",
-   "url": "https://www.reddit.com/r/Fantasy/comments/1rvulfg/i_finished_the_2025_bingo_card/"
-  },
-  {
-   "id": "archive-a81e836f",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.62,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 82 of 104, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T11:48:46Z",
-   "source": "archive",
-   "title": "⬆️ Game Shop | The Cat in the Hat: Rainy Day Mayhem Announce Trailer",
-   "url": "https://www.reddit.com/r/UpGameShop/comments/1tr2376/game_shop_the_cat_in_the_hat_rainy_day_mayhem/"
-  },
-  {
-   "id": "archive-3789ab5c",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.62,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 83 of 104, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T11:48:46Z",
-   "source": "archive",
-   "title": "🛍️ eBay Video Games | The Cat in the Hat: Rainy Day Mayhem Announce Trailer",
-   "url": "https://www.reddit.com/r/eBayVideoGames/comments/1tr2385/ebay_video_games_the_cat_in_the_hat_rainy_day/"
-  },
-  {
-   "id": "archive-add4790c",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.62,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 84 of 104, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T11:48:46Z",
-   "source": "archive",
-   "title": "💫 Halo Infinity | The Cat in the Hat: Rainy Day Mayhem Announce Trailer",
-   "url": "https://www.reddit.com/r/HaloInfinity/comments/1tr238a/halo_infinity_the_cat_in_the_hat_rainy_day_mayhem/"
-  },
-  {
-   "id": "archive-a65854f9",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.62,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 85 of 104, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T11:48:46Z",
-   "source": "archive",
-   "title": "I ranked the Cheetah Girls 2 movie soundtrack 🐾 : r/DisneyChannel",
-   "url": "https://www.reddit.com/r/u_myDCandmorerankings/comments/1vitars/i_ranked_the_cheetah_girls_2_movie_soundtrack/"
-  },
-  {
-   "id": "archive-7561516b",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.62,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 86 of 104, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T11:48:46Z",
-   "source": "archive",
-   "title": "PHM reminded me of something I forgot...",
-   "url": "https://www.reddit.com/r/ProjectHailMary/comments/1uezh16/phm_reminded_me_of_something_i_forgot/"
-  },
-  {
-   "id": "archive-4a41e51e",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.62,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 87 of 104, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T11:48:46Z",
-   "source": "archive",
-   "title": "Bingo board - first five squares down",
-   "url": "https://www.reddit.com/r/Fantasy/comments/1u2q0rb/bingo_board_first_five_squares_down/"
-  },
-  {
-   "id": "archive-173f3f1a",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.62,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 88 of 104, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T11:48:46Z",
-   "source": "archive",
-   "title": "/r/Gallifrey's No Stupid Questions - Moronic Mondays for Pudding Brains to Ask Anything: The 'Random Questions that Don't Deserve Their Own Thread' Thread - 202",
-   "url": "https://www.reddit.com/r/gallifrey/comments/1vkivkl/rgallifreys_no_stupid_questions_moronic_mondays/"
-  },
-  {
-   "id": "archive-b9f1f6b8",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.62,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 89 of 104, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T11:48:46Z",
-   "source": "archive",
-   "title": "Pride month sum up",
-   "url": "https://www.reddit.com/r/HistoricalRomance/comments/1uk44wj/pride_month_sum_up/"
-  },
-  {
-   "id": "archive-09a5c585",
-   "marketing": {
-    "creative": true,
-    "originality": 0.65,
-    "resonance": 0.6,
-    "score": 0.618,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 90 of 104, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T11:48:46Z",
-   "source": "archive",
-   "title": "Sandbox Philosophy and the Thoughtful Creator Renaissance: Why 2026 YouTube is Quietly Shifting Toward Depth Over Slop",
-   "url": "https://www.reddit.com/r/HotTakeYouTubers/comments/1unrpz6/sandbox_philosophy_and_the_thoughtful_creator/"
-  },
-  {
-   "id": "youtube-2637f4dd",
-   "marketing": {
-    "creative": true,
-    "originality": 0.3,
-    "resonance": 0.7,
-    "score": 0.61,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 91 of 104, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T11:48:46Z",
-   "source": "youtube",
-   "title": "I Stole and Returned Christmas",
-   "url": "https://www.youtube.com/watch?v=AI4IQDfoUVo"
-  },
-  {
-   "id": "archive-d8ecd532",
-   "marketing": {
-    "creative": true,
-    "originality": 0.4,
-    "resonance": 0.85,
-    "score": 0.61,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 92 of 104, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T11:48:46Z",
-   "source": "archive",
-   "title": "[YTPROJECT] Fragmovies Remastered — Nostalgia in Motion",
-   "url": "https://www.reddit.com/r/CoDCompetitive/comments/1ppa7cu/ytproject_fragmovies_remastered_nostalgia_in/"
-  },
-  {
-   "id": "archive-5a6ef152",
-   "marketing": {
-    "creative": true,
-    "originality": 0.8,
-    "resonance": 0.5,
-    "score": 0.606,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 93 of 104, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T11:48:46Z",
-   "source": "archive",
-   "title": "🏆 Game Professional | Backyard Baseball – Official Cinematic Trailer",
-   "url": "https://www.reddit.com/r/GameProfessional/comments/1twn7wv/game_professional_backyard_baseball_official/"
-  },
-  {
-   "id": "youtube-fe064a4e",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.605,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 94 of 104, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T11:48:46Z",
-   "source": "youtube",
-   "title": "#montagem #montage #mhacommunity #storytelling #gibili 1990s Rainy day",
-   "url": "https://www.youtube.com/watch?v=4LfS787Pd2k"
-  },
-  {
-   "id": "archive-c8330fd5",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.8,
-    "score": 0.605,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 95 of 104, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T11:48:46Z",
-   "source": "archive",
-   "title": "I feel sorry for my ex",
-   "url": "https://www.reddit.com/r/Vent/comments/1vwx91p/i_feel_sorry_for_my_ex/"
-  },
-  {
-   "id": "archive-8ebd06e9",
-   "marketing": {
-    "creative": true,
-    "originality": 0.7,
-    "resonance": 0.55,
-    "score": 0.603,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 96 of 104, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T11:48:46Z",
-   "source": "archive",
-   "title": "RU POV: Modernised T-80UE-1 (2026 model) at a testing ground in the Omsk Region, summer 2026",
-   "url": "https://www.reddit.com/r/UkraineRussiaReport/comments/1v3huui/ru_pov_modernised_t80ue1_2026_model_at_a_testing/"
-  },
-  {
-   "id": "instagram-4993625c",
-   "marketing": {
-    "creative": true,
-    "originality": 0.2,
-    "resonance": 0.8,
-    "score": 0.588,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 97 of 104, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T11:48:46Z",
-   "source": "instagram",
-   "title": "A Christmas montage of holiday memories with Judy Garland ...",
-   "url": "https://www.instagram.com/p/DgudcsRkSRl/"
-  },
-  {
-   "id": "set-aside-7d3f23ea",
-   "marketing": {
-    "creative": true,
-    "originality": 0.2,
-    "resonance": 0.8,
-    "score": 0.588,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 98 of 104, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T11:48:46Z",
-   "source": "set-aside",
-   "title": "Someone turns to reddit when to help their brother, who was trapped in his car during the 2022 Buffalo Blizzard",
-   "url": "https://www.reddit.com/r/BestofRedditorUpdates/comments/1hvvx8v/someone_turns_to_reddit_when_to_help_their/"
-  },
-  {
-   "id": "set-aside-9002ca24",
-   "marketing": {
-    "creative": true,
-    "originality": 0.2,
-    "resonance": 0.8,
-    "score": 0.588,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 99 of 104, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T11:48:46Z",
-   "source": "set-aside",
-   "title": "AITAH for refusing to \"cover up\" in front of my roommates?",
-   "url": "https://www.reddit.com/r/BestofRedditorUpdates/comments/1poo13u/aitah_for_refusing_to_cover_up_in_front_of_my/"
-  },
-  {
-   "id": "archive-d59e5472",
-   "marketing": {
-    "creative": true,
-    "originality": 0.3,
-    "resonance": 0.74,
-    "score": 0.585,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 100 of 104, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T11:48:46Z",
-   "source": "archive",
-   "title": "Your POV all summer",
-   "url": "https://www.reddit.com/r/skirtsgw/comments/1v5q6b5/your_pov_all_summer/"
-  },
-  {
-   "id": "archive-aa5166d4",
-   "marketing": {
-    "creative": true,
-    "originality": 0.2,
-    "resonance": 0.78,
-    "score": 0.575,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 101 of 104, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T11:48:46Z",
-   "source": "archive",
-   "title": "2026 Bingo completion and short reviews",
-   "url": "https://www.reddit.com/r/Fantasy/comments/1whhpt6/2026_bingo_completion_and_short_reviews/"
-  },
-  {
-   "id": "archive-217f7b9d",
-   "marketing": {
-    "creative": true,
-    "originality": 0.8,
-    "resonance": 0.6,
-    "score": 0.572,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 102 of 104, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T11:48:46Z",
-   "source": "archive",
-   "title": "How I would've written Brand New Day",
-   "url": "https://www.reddit.com/r/MauLer/comments/1x4cwe2/how_i_wouldve_written_brand_new_day/"
-  },
-  {
-   "id": "archive-3da4e0f6",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.55,
-    "score": 0.568,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 103 of 104, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T11:48:46Z",
-   "source": "archive",
-   "title": "The purgatory, Chapter 4: Echoes of a Forgotten Fire",
-   "url": "https://www.reddit.com/r/TenkaichiManga/comments/1tagpc8/the_purgatory_chapter_4_echoes_of_a_forgotten_fire/"
-  },
-  {
-   "id": "youtube-88628959",
-   "marketing": {
-    "creative": true,
-    "originality": 0.2,
-    "resonance": 0.7,
-    "score": 0.565,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 104 of 104, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T11:48:46Z",
-   "source": "youtube",
-   "title": "When You Can't Fall Asleep On Christmas Eve #Shorts",
-   "url": "https://www.youtube.com/watch?v=s5gy7YIeJ78"
-  },
-  {
-   "id": "archive-f81c45c9",
-   "marketing": {
-    "creative": false,
-    "originality": 0.2,
-    "resonance": 0.5,
-    "score": 0.337,
-    "verdict": "weak"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-17T11:16:37Z",
-   "source": "archive",
-   "title": "Advice on friend group fallout",
-   "url": "https://www.reddit.com/r/FriendshipAdvice/comments/1vgmkf7/advice_on_friend_group_fallout/"
-  },
-  {
-   "id": "archive-5c6f332a",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.6,
-    "score": 0.565,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 81 of 83, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T11:16:37Z",
-   "source": "archive",
-   "title": "Classic Soul, Modern Scroll: How to Promote Your House Music in 2026 Without Losing Your Soul",
-   "url": "https://www.reddit.com/r/HouseMusicProducers/comments/1t6c1wl/classic_soul_modern_scroll_how_to_promote_your/"
-  },
-  {
-   "id": "archive-11",
-   "marketing": {
-    "creative": true,
-    "originality": 0.68,
-    "resonance": 0.5,
-    "score": 0.564,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 82 of 83, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T11:16:37Z",
-   "source": "archive",
-   "title": "Super Fishing Guide",
-   "url": "https://www.reddit.com/r/NevernessToEverness/comments/1vbv6gp/super_fishing_guide/"
-  },
-  {
-   "id": "archive-d55cc938",
-   "marketing": {
-    "creative": true,
-    "originality": 0.8,
-    "resonance": 0.5,
-    "score": 0.545,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 83 of 83, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T11:16:37Z",
-   "source": "archive",
-   "title": "POV: When you’re out for a summer drive with a shy little clitty 🥰",
-   "url": "https://www.reddit.com/r/chubbysmallcock/comments/1vojnwv/pov_when_youre_out_for_a_summer_drive_with_a_shy/"
-  },
-  {
-   "id": "web-849d2cb3",
-   "marketing": {
-    "creative": false,
-    "originality": 0.1,
-    "resonance": 0.3,
-    "score": 0.229,
-    "verdict": "weak"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-17T03:39:25Z",
-   "source": "web",
-   "title": "Creative, smart and inspirational unboxing",
-   "url": "https://www.billerud.com/archive/pida/stories2/creative-smart-and-inspirational-unboxing"
-  },
-  {
-   "id": "tiktok-4eb5b36d",
-   "marketing": {
-    "creative": false,
-    "originality": 0.1,
-    "resonance": 0.2,
-    "score": 0.165,
-    "verdict": "weak"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-17T03:39:25Z",
-   "source": "tiktok",
-   "title": "How to Record The Best Day in The Life Reels",
-   "url": "https://www.tiktok.com/discover/how-to-record-the-best-day-in-the-life-reels"
-  },
-  {
-   "id": "web-1c0ec198",
-   "marketing": {
-    "creative": true,
-    "originality": 0.2,
-    "resonance": 0.4,
-    "score": 0.329,
-    "verdict": "weak"
-   },
-   "reason": "resonance 0.40 is below the 0.50 line: the end audiences would scroll past it",
-   "set_aside_at": "2026-12-17T03:39:25Z",
-   "source": "web",
-   "title": "Creative Unboxing Video Ideas",
-   "url": "https://www.pinterest.com/ideas/creative-unboxing-video-ideas/954422507665/"
-  },
-  {
-   "id": "instagram-33472dde",
-   "marketing": {
-    "creative": true,
-    "originality": 0.3,
-    "resonance": 0.3,
-    "score": 0.3,
-    "verdict": "weak"
-   },
-   "reason": "resonance 0.30 is below the 0.50 line: the end audiences would scroll past it",
-   "set_aside_at": "2026-12-17T03:39:25Z",
-   "source": "instagram",
-   "title": "Ready, set, pop Come unbox the new Barbie Pop Reveal with us and ...",
-   "url": "https://www.instagram.com/reel/C0W7daWva5g/"
-  },
-  {
-   "id": "tiktok-92e2e270",
-   "marketing": {
-    "creative": false,
-    "originality": 0.1,
-    "resonance": 0.2,
-    "score": 0.165,
-    "verdict": "weak"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-17T03:39:25Z",
-   "source": "tiktok",
-   "title": "How to Edit a Day in the Life Vlog (Simple DITL Formula)",
-   "url": "https://www.tiktok.com/@statusphere/video/7670645105971219725"
-  },
-  {
-   "id": "tiktok-5c9055df",
-   "marketing": {
-    "creative": true,
-    "originality": 0.3,
-    "resonance": 0.5,
-    "score": 0.429,
-    "verdict": "weak"
-   },
-   "reason": "marketing score 0.43 is below the 0.48 line",
-   "set_aside_at": "2026-12-17T03:39:25Z",
-   "source": "tiktok",
-   "title": "How to Make A Day in The Life Video with Timestamps",
-   "url": "https://www.tiktok.com/discover/how-to-make-a-day-in-the-life-video-with-timestamps"
-  },
-  {
-   "id": "web-839b14f0",
-   "reason": "no adaptation survived the brand-name and claims check: defi_snacks: claim(s) not verifiable from the brand's catalogue or approved claims: unique packaging design; hidden magnetic closure; Defi S",
-   "set_aside_at": "2026-12-17T03:39:25Z",
-   "source": "web",
-   "title": "Creative Unboxing Packages",
-   "url": "https://www.tiktok.com/discover/creative-unboxing-packages"
-  },
-  {
-   "id": "instagram-172c39b5",
-   "marketing": {
-    "creative": true,
-    "originality": 0.4,
-    "resonance": 0.5,
-    "score": 0.465,
-    "verdict": "weak"
-   },
-   "reason": "marketing score 0.47 is below the 0.48 line",
-   "set_aside_at": "2026-12-17T03:39:25Z",
-   "source": "instagram",
-   "title": "I fear I'm going to be insufferable with this one  @apple . . . . . . iPhone 18 ...",
-   "url": "https://www.instagram.com/reel/DgxM3FFI-mM/"
-  },
-  {
-   "id": "web-0e203847",
-   "marketing": {
-    "creative": false,
-    "originality": 0.0,
-    "resonance": 0.0,
-    "score": 0.0,
-    "verdict": "weak"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-17T03:39:25Z",
-   "source": "web",
-   "title": "Creative Unboxing Ideas For Instagram Reels",
-   "url": "https://www.instagram.com/popular/creative-unboxing-ideas-for-instagram-reels/"
-  },
-  {
-   "id": "instagram-e0af47ad",
-   "marketing": {
-    "creative": false,
-    "originality": 0.0,
-    "resonance": 0.0,
-    "score": 0.0,
-    "verdict": "weak"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-17T03:39:25Z",
-   "source": "instagram",
-   "title": "We're unboxing even more toys on my YouTube channel!! Go watch!",
-   "url": "https://www.instagram.com/reel/C0ubUUBPy_E/"
-  },
-  {
-   "id": "youtube-9acb2247",
-   "marketing": {
-    "creative": false,
-    "originality": 0.0,
-    "resonance": 0.0,
-    "score": 0.0,
-    "verdict": "weak"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-17T03:39:25Z",
-   "source": "youtube",
-   "title": "POV cliff dives up to 27m 🤯 #shorts",
-   "url": "https://www.youtube.com/watch?v=ZyCxyis9F_s"
-  },
-  {
-   "id": "web-02fff201",
-   "marketing": {
-    "creative": false,
-    "originality": 0.0,
-    "resonance": 0.0,
-    "score": 0.0,
-    "verdict": "weak"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-17T03:39:25Z",
-   "source": "web",
-   "title": "How I Create My Day-In-The-Life Reels",
-   "url": "https://beautifuldetour.com/dayinthelife/"
-  },
-  {
-   "id": "youtube-86024e51",
-   "marketing": {
-    "creative": false,
-    "originality": 0.0,
-    "resonance": 0.0,
-    "score": 0.0,
-    "verdict": "weak"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-17T03:39:25Z",
-   "source": "youtube",
-   "title": "This machines the best 😮💨❄️ #fyp #summer",
-   "url": "https://www.youtube.com/watch?v=Xlb_lzn9Spk"
-  },
-  {
-   "id": "web-792e7093",
-   "marketing": {
-    "creative": false,
-    "originality": 0.0,
-    "resonance": 0.0,
-    "score": 0.0,
-    "verdict": "weak"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-17T03:39:25Z",
-   "source": "web",
-   "title": "How to Make a Day in the Life Instagram REEL",
-   "url": "https://www.youtube.com/watch?v=HASUf-9n268"
-  },
-  {
-   "id": "youtube-e0504a5d",
-   "marketing": {
-    "creative": false,
-    "originality": 0.0,
-    "resonance": 0.0,
-    "score": 0.0,
-    "verdict": "weak"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-17T03:39:25Z",
-   "source": "youtube",
-   "title": "that kid at summer camp #nostalgia #childhoodmemories #summercamp",
-   "url": "https://www.youtube.com/watch?v=Ums9v6TXc2o"
-  },
-  {
-   "id": "web-74f62525",
-   "marketing": {
-    "creative": false,
-    "originality": 0.0,
-    "resonance": 0.0,
-    "score": 0.0,
-    "verdict": "weak"
-   },
-   "reason": "not a creative mechanism a marketer could reuse (a personal story, news, a question or a plain discussion)",
-   "set_aside_at": "2026-12-17T03:39:25Z",
-   "source": "web",
-   "title": "day in the life reels",
-   "url": "https://www.instagram.com/popular/day-in-the-life/?hl=en"
-  },
-  {
-   "id": "archive-9e7ebc13",
-   "marketing": {
-    "creative": true,
-    "originality": 0.2,
-    "resonance": 0.8,
-    "score": 0.56,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 81 of 88, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T03:39:25Z",
-   "source": "archive",
-   "title": "FuLL BREAKDOWN OF THE BOWMAN SITuATION!",
-   "url": "https://www.reddit.com/r/EnglishPumpkinParty/comments/1vfgczg/full_breakdown_of_the_bowman_situation/"
-  },
-  {
-   "id": "archive-0b95bd6c",
-   "marketing": {
-    "creative": true,
-    "originality": 0.2,
-    "resonance": 0.73,
-    "score": 0.543,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 82 of 88, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T03:39:25Z",
-   "source": "archive",
-   "title": "[HIRING] UGC Creators in Europe, Moms Niche (Kids up to 8) - Personalized Storybook App - Gifted Collab",
-   "url": "https://www.reddit.com/r/UGCForBrands/comments/1usidxt/hiring_ugc_creators_in_europe_moms_niche_kids_up/"
-  },
-  {
-   "id": "set-aside-49cd6f1a",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.5,
-    "score": 0.535,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 83 of 88, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T03:39:25Z",
-   "source": "set-aside",
-   "title": "My Burger King has no burgers",
-   "url": "https://www.reddit.com/r/mildlyinteresting/comments/1qyqjfv/my_burger_king_has_no_burgers/"
-  },
-  {
-   "id": "archive-5",
-   "marketing": {
-    "creative": true,
-    "originality": 0.6,
-    "resonance": 0.5,
-    "score": 0.535,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 84 of 88, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T03:39:25Z",
-   "source": "archive",
-   "title": "Erand Resonance 5 IEMs Full Review + Ratings",
-   "url": "https://www.reddit.com/r/IemReviews/comments/1u07ijo/erand_resonance_5_iems_full_review_ratings/"
-  },
-  {
-   "id": "archive-755a6680",
-   "marketing": {
-    "creative": true,
-    "originality": 0.5,
-    "resonance": 0.55,
-    "score": 0.532,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 85 of 88, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T03:39:25Z",
-   "source": "archive",
-   "title": "Should You Watch It? Spring 2026, Part 2",
-   "url": "https://www.reddit.com/r/anime/comments/1t6nfx1/should_you_watch_it_spring_2026_part_2/"
-  },
-  {
-   "id": "web-4ba109ef",
-   "marketing": {
-    "creative": true,
-    "originality": 0.4,
-    "resonance": 0.6,
-    "score": 0.529,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 86 of 88, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T03:39:25Z",
-   "source": "web",
-   "title": "110 Unboxing Experiences ideas in 2026 | creative packaging ...",
-   "url": "https://www.pinterest.com/justdrengen/unboxing-experiences/"
-  },
-  {
-   "id": "instagram-12a4e10a",
-   "marketing": {
-    "creative": true,
-    "originality": 0.4,
-    "resonance": 0.6,
-    "score": 0.529,
-    "verdict": "worth testing"
-   },
-   "reason": "cut: ranked 87 of 88, below the 80-reference line (kept judged; looked at again after 30 days)",
-   "set_aside_at": "2026-12-17T03:39:25Z",
-   "source": "instagram",
-   "title": "Unboxing time... wait for the reveal  Part 2! Headphones on  Which jar ...",
-   "url": "https://www.instagram.com/reel9/reel/Dg329U_u_ey/"
   }
  ],
  "tuning": {
@@ -26338,21 +24734,6 @@
    0.6
   ],
   "history": [
-   {
-    "at": "2026-12-16T05:06:00Z",
-    "judged": 24,
-    "kept": 24,
-    "line": 0.48,
-    "old": 0.48,
-    "spread": {
-     "max": 0.815,
-     "median": 0.695,
-     "min": 0.605,
-     "n": 24,
-     "p25": 0.695,
-     "p75": 0.725
-    }
-   },
    {
     "at": "2026-12-16T13:47:32Z",
     "judged": 0,
@@ -26689,6 +25070,21 @@
     "line": 0.46,
     "old": 0.46,
     "spread": {}
+   },
+   {
+    "at": "2027-01-02T06:16:50Z",
+    "judged": 78,
+    "kept": 32,
+    "line": 0.46,
+    "old": 0.46,
+    "spread": {
+     "max": 0.714,
+     "median": 0.507,
+     "min": 0.203,
+     "n": 78,
+     "p25": 0.398,
+     "p75": 0.559
+    }
    }
   ],
   "line": 0.46,
@@ -26697,5 +25093,5 @@
   "survived": 0,
   "watch": []
  },
- "updated_at": "2026-12-30T16:13:23Z"
+ "updated_at": "2027-01-02T06:16:50Z"
 }

@@ -112,6 +112,13 @@
    "last_run": "2026-12-24",
    "runs": 1
   },
+  "compliment hook a friend says you always bring the best snacks as a defi pack appears in a": {
+   "angle": "Compliment hook: a friend says 'you always bring the best snacks' as a DEFI pack appears in a warm winter hangout",
+   "gathered": 25,
+   "kept": 0,
+   "last_run": "2027-01-02",
+   "runs": 1
+  },
   "constantly changing visual backdrop while a defi bite stays centered shifting from winter ": {
    "angle": "Constantly changing visual backdrop while a DEFI bite stays centered, shifting from winter lights to beach",
    "gathered": 30,
@@ -131,6 +138,13 @@
    "gathered": 40,
    "kept": 0,
    "last_run": "2026-12-29",
+   "runs": 1
+  },
+  "creator debate hook two fitness creators argue which defi flavor wins viewers vote in comm": {
+   "angle": "Creator debate hook: two fitness creators argue which DEFI flavor wins, viewers vote in comments",
+   "gathered": 32,
+   "kept": 0,
+   "last_run": "2027-01-02",
    "runs": 1
   },
   "crowd designed packaging contest fans submit artwork for limited edition defi wrapper": {
@@ -413,6 +427,13 @@
    "last_run": "2026-12-19",
    "runs": 1
   },
+  "new year reset problem first hook post holiday fatigue at a desk a quick defi bite then a ": {
+   "angle": "New Year reset problem-first hook: post-holiday fatigue at a desk, a quick DEFI bite, then a calm energy-return beat",
+   "gathered": 142,
+   "kept": 0,
+   "last_run": "2027-01-02",
+   "runs": 1
+  },
   "new year resolution snack haul for people who won t give up chocolate": {
    "angle": "New Year resolution snack haul for people who won't give up chocolate",
    "gathered": 0,
@@ -560,6 +581,13 @@
    "last_run": "2026-12-20",
    "runs": 1
   },
+  "satisfying micro action pairing a pen click sound synced with a defi bite snap in split sc": {
+   "angle": "Satisfying micro-action pairing: a pen-click sound synced with a DEFI bite snap in split-screen ASMR",
+   "gathered": 35,
+   "kept": 0,
+   "last_run": "2027-01-02",
+   "runs": 1
+  },
   "saturday reset a cozy snack plate for slow mornings and holiday downtime": {
    "angle": "Saturday reset: a cozy snack plate for slow mornings and holiday downtime",
    "gathered": 40,
@@ -637,6 +665,13 @@
    "last_run": "2026-12-25",
    "runs": 1
   },
+  "stop motion sequence defi bites roll like snowballs into a tiny winter village scene with ": {
+   "angle": "Stop-motion sequence: DEFI bites roll like snowballs into a tiny winter village scene with warm lighting",
+   "gathered": 35,
+   "kept": 1,
+   "last_run": "2027-01-02",
+   "runs": 1
+  },
   "stop motion sequence of duderobe fabric folding into a tiny house set to a whimsical sound": {
    "angle": "Stop-motion sequence of DudeRobe fabric folding into a tiny house, set to a whimsical soundtrack",
    "gathered": 39,
@@ -670,6 +705,13 @@
    "gathered": 140,
    "kept": 0,
    "last_run": "2026-12-23",
+   "runs": 1
+  },
+  "unconventional job description a mock director of cozy winter snack breaks interview where": {
+   "angle": "Unconventional job description: a mock 'Director of Cozy Winter Snack Breaks' interview where duties include taste-testi",
+   "gathered": 33,
+   "kept": 0,
+   "last_run": "2027-01-02",
    "runs": 1
   },
   "unconventional job description a mock official crunch tester interview where the product i": {
@@ -715,7 +757,7 @@
    "runs": 1
   }
  },
- "derived_at": "2026-12-30",
+ "derived_at": "2027-01-02",
  "refresh_days": 7,
  "runs": [
   {
@@ -904,6 +946,17 @@
     "Morning self‑care ritual: a calm‑pacing video of a user waking, meditating, and sipping coffee while wrapped in a DudeRo"
    ],
    "at": "2026-12-30"
+  },
+  {
+   "angles": [
+    "New Year reset problem-first hook: post-holiday fatigue at a desk, a quick DEFI bite, then a calm energy-return beat",
+    "Creator debate hook: two fitness creators argue which DEFI flavor wins, viewers vote in comments",
+    "Unconventional job description: a mock 'Director of Cozy Winter Snack Breaks' interview where duties include taste-testi",
+    "Satisfying micro-action pairing: a pen-click sound synced with a DEFI bite snap in split-screen ASMR",
+    "Stop-motion sequence: DEFI bites roll like snowballs into a tiny winter village scene with warm lighting",
+    "Compliment hook: a friend says 'you always bring the best snacks' as a DEFI pack appears in a warm winter hangout"
+   ],
+   "at": "2027-01-02"
   }
  ]
 }

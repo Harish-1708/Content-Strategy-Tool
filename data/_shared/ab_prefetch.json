@@ -141,5 +141,16 @@
   "read": 115,
   "skipped_targets": 0,
   "skipped_searches": 0
+ },
+ {
+  "since": "2027-01-02T04:28:51Z",
+  "day": "2027-01-02",
+  "arm": "on",
+  "primary_taken": 144,
+  "primary_kept": 40,
+  "asked": 270,
+  "read": 164,
+  "skipped_targets": 0,
+  "skipped_searches": 0
  }
 ]
