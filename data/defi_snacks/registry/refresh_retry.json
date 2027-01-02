@@ -1,0 +1,17 @@
+{
+ "https://app.dealroom.co/companies/defi_snacks": {
+  "attempts": 1,
+  "last": "2027-01-02T12:19:19Z",
+  "reason": "the fetch returned an empty page"
+ },
+ "https://tracxn.com/d/companies/defi-snacks/__w3ou_wi4Ky8bLsotK-XPYIgaMEPSYuHsdfppY3wnWyc": {
+  "attempts": 1,
+  "last": "2027-01-02T12:19:19Z",
+  "reason": "the fetch returned an empty page"
+ },
+ "https://www.amazon.com/stores/DEFISnacks/page/2937AAF2-2756-414F-980A-397F923F9385": {
+  "attempts": 1,
+  "last": "2027-01-02T12:19:19Z",
+  "reason": "the fetch returned an empty page"
+ }
+}
